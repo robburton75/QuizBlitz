@@ -54,18 +54,25 @@ CREATE TABLE ingest.StagingQuestion
     RowNumber           int            NOT NULL,   -- order of the question in the file (1-based)
     SourceLine          int            NULL,       -- line number where the question starts
     -- Raw values as read from the file
+    SourceRef           nvarchar(50)   NULL,       -- the file's own id for the row, if it has one
     CategoryText        nvarchar(100)  NULL,
+    SubCategoryText     nvarchar(150)  NULL,
     DifficultyText      nvarchar(50)   NULL,
+    QuestionTypeText    nvarchar(50)   NULL,
+    IsTrap              bit            NULL,
     QuestionText        nvarchar(500)  NULL,
     CorrectAnswerText   nvarchar(200)  NULL,
     Explanation         nvarchar(1000) NULL,
     FunFact             nvarchar(500)  NULL,
     -- Resolved / derived values
     CategoryId          int            NULL CONSTRAINT FK_StagingQuestion_Category REFERENCES ref.Category (CategoryId),
+    SubCategoryId       int            NULL CONSTRAINT FK_StagingQuestion_SubCategory REFERENCES ref.SubCategory (SubCategoryId),
     DifficultyId        tinyint        NULL CONSTRAINT FK_StagingQuestion_Difficulty REFERENCES ref.Difficulty (DifficultyId),
+    QuestionTypeId      int            NULL CONSTRAINT FK_StagingQuestion_QuestionType REFERENCES ref.QuestionType (QuestionTypeId),
     NormalisedQuestion  nvarchar(500)  NULL,
     NormalisedAnswer    nvarchar(200)  NULL,
     DedupHash           binary(32)     NULL,
+    TokenHash           binary(32)     NULL,
     -- Outcome
     IngestOutcomeId     tinyint        NULL CONSTRAINT FK_StagingQuestion_Outcome REFERENCES ref.IngestOutcome (IngestOutcomeId),
     QuestionId          int            NULL,       -- the question created from this row

@@ -54,8 +54,10 @@ AS
 SELECT
     q.QuestionId,
     Category      = c.Name,
+    SubCategory   = sc.Name,
     Difficulty    = d.Name,
     Status        = s.Code,
+    q.IsTrap,
     q.QuestionText,
     CorrectAnswer = qa.AnswerText,
     Options       = (SELECT STRING_AGG(a.AnswerText, N' | ') WITHIN GROUP (ORDER BY qo.SortOrder)
@@ -68,11 +70,13 @@ SELECT
     u.NextUsedOn,
     SourceFile    = sf.FileName,
     q.SourceRowNumber,
+    q.SourceRef,
     q.CreatedAt
 FROM content.Question AS q
 JOIN ref.Category AS c ON c.CategoryId = q.CategoryId
 JOIN ref.Difficulty AS d ON d.DifficultyId = q.DifficultyId
 JOIN ref.QuestionStatus AS s ON s.QuestionStatusId = q.QuestionStatusId
+LEFT JOIN ref.SubCategory AS sc ON sc.SubCategoryId = q.SubCategoryId
 LEFT JOIN content.vQuestionAnswer AS qa ON qa.QuestionId = q.QuestionId
 LEFT JOIN content.vQuestionUsage AS u ON u.QuestionId = q.QuestionId
 LEFT JOIN ingest.Batch AS b ON b.BatchId = q.SourceBatchId

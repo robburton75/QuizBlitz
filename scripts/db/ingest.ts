@@ -2,10 +2,11 @@
  * Imports question files into the database.
  *
  *   npm run db:ingest -- questions/geography.txt
- *   npm run db:ingest -- questions/                    every .txt / .json file in a folder
+ *   npm run db:ingest -- questions/                    every .csv / .tsv / .txt / .json file in a folder
  *   npm run db:ingest -- questions/ --dry-run          check everything, change nothing
  *   npm run db:ingest -- file.txt --category Geography --difficulty Hard    defaults for rows that don't say
  *   npm run db:ingest -- file.txt --force              import again even though this exact file was imported
+ *   npm run db:ingest -- file.csv --create-categories  add categories the database doesn't know yet
  *   npm run db:ingest -- questions/ --report out/ingest-report.json
  *
  * Each file is imported in one transaction by ingest.usp_IngestFile:
@@ -20,10 +21,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { connect, readSettings } from './lib/db';
-import { pickParser } from './lib/parsers';
+import { decodeText, pickParser } from './lib/parsers';
 
-const HELP = `Usage: npm run db:ingest -- <file|folder>... [--dry-run] [--force] [--format txt|json]
-                         [--category <name>] [--difficulty <name>] [--report <file.json>] [--quiet]`;
+const HELP = `Usage: npm run db:ingest -- <file|folder>... [--dry-run] [--force] [--format csv|txt|json]
+                         [--category <name>] [--difficulty <name>] [--create-categories]
+                         [--report <file.json>] [--quiet]`;
 
 interface SummaryRow {
   BatchId: number | null;
@@ -54,7 +56,7 @@ const collectFiles = (inputs: string[], format?: string): string[] =>
     const full = path.resolve(input);
     if (!fs.existsSync(full)) throw new Error(`Not found: ${input}`);
     if (fs.statSync(full).isDirectory()) {
-      const ext = format ? [`.${format}`] : ['.txt', '.json'];
+      const ext = format ? [`.${format}`] : ['.csv', '.tsv', '.txt', '.json'];
       return fs
         .readdirSync(full)
         .filter((f) => ext.includes(path.extname(f).toLowerCase()))
@@ -73,6 +75,7 @@ const main = async () => {
       format: { type: 'string' },
       category: { type: 'string' },
       difficulty: { type: 'string' },
+      'create-categories': { type: 'boolean', default: false },
       report: { type: 'string' },
       quiet: { type: 'boolean', default: false },
       help: { type: 'boolean', default: false },
@@ -97,7 +100,9 @@ const main = async () => {
       const bytes = fs.readFileSync(file);
       const hash = crypto.createHash('sha256').update(bytes).digest();
       try {
-        const parsed = pickParser(file, values.format)(bytes.toString('utf8'), name);
+        const { text, encoding } = decodeText(bytes);
+        const parsed = pickParser(file, text, values.format)(text, name);
+        if (encoding !== 'utf-8') parsed.warnings.push(`Read as ${encoding} (not UTF-8): check accented letters came through.`);
         const result = await pool
           .request()
           .input('FileName', sql.NVarChar(260), name)
@@ -109,6 +114,7 @@ const main = async () => {
           .input('ParserVersion', sql.VarChar(20), parsed.version)
           .input('DefaultCategory', sql.NVarChar(100), values.category ?? null)
           .input('DefaultDifficulty', sql.NVarChar(50), values.difficulty ?? null)
+          .input('CreateCategories', sql.Bit, values['create-categories'])
           .input('Force', sql.Bit, values.force)
           .input('DryRun', sql.Bit, values['dry-run'])
           .output('BatchId', sql.Int)

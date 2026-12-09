@@ -34,7 +34,7 @@ Requires SQL Server 2017 or later (Express and Developer editions are fine). Tes
    The same names work as environment variables. For a SQL login on a local Express instance, enable
    "SQL Server and Windows Authentication mode" and TCP/IP in SQL Server Configuration Manager.
 
-3. **Check it works:** `npm run db:test` builds a scratch database `QuizBlitz_Test`, runs 20 end-to-end
+3. **Check it works:** `npm run db:test` builds a scratch database `QuizBlitz_Test`, runs 25 end-to-end
    checks (import, duplicates, review, planning, cooldowns, export, render sync) and drops it again.
 
 ## Day-to-day workflow
@@ -58,7 +58,38 @@ EXEC video.usp_RecordPublication @OutputName = 'geography-20261214-12', @Platfor
 ### Importing
 
 `npm run db:ingest -- <files or folders>` options: `--dry-run`, `--force` (re-import an unchanged file),
-`--category` / `--difficulty` (defaults for rows that don't say), `--report file.json`, `--quiet`.
+`--category` / `--difficulty` (defaults for rows that don't say), `--create-categories` (add categories the
+database doesn't know yet, instead of rejecting those rows), `--report file.json`, `--quiet`.
+
+#### File formats
+
+Any table with a header row, as `.csv`, `.tsv` or `.txt`: comma, semicolon, tab or pipe separated (detected
+automatically), quoted fields allowed, UTF-8 or Windows-1252 (Excel). Columns can be in any order, extra
+columns are ignored (and listed), and names are matched loosely:
+
+| Field | Column names accepted (case, spaces and `_` ignored) | Required |
+| --- | --- | --- |
+| Question | `question`, `question_text`, `q`, `text`, `prompt` | yes |
+| Correct answer | `answer`, `correct_answer`, `correct`, `solution`; a letter (`B`) picks from the option columns | yes |
+| Options | `options` / `choices` (`A \| B \| C` or JSON), or `option1..4` / `option_a..d`, or `wrong1..3` / `incorrect1..3` / `distractor1..3` | no |
+| Category | `category`, `topic`, `subject` | yes (or `--category`) |
+| Sub-category | `sub_category`, `subtopic`, `section` | no |
+| Difficulty | `difficulty`, `level`: `Easy` `Medium` `Hard` `Expert` or `1`-`4` | yes (or `--difficulty`) |
+| Question type | `question_type`, `type` | no |
+| Trap question | `is_trap`, `trap`, `trick`: True/False, Yes/No, 1/0 | no |
+| Explanation, fun fact | `explanation`, `fun_fact` / `trivia` | no |
+| Source id | `id`, `question_id`, `ref` | no |
+
+JSON works too: a quiz file, `batch/question-bank.json`, or an array of question objects. A `.txt` that is not
+a table (free-form text) is refused with a clear message, so a parser can be added for it.
+
+**Questions without wrong answers** (like the mythology files, which only give the answer) are fine: when a
+video is planned, each question is topped up to 3 options (`OptionsPerQuestion` in `ref.Setting`) with correct
+answers of other questions, most similar first: same sub-category, then same sub-category group ("Norse
+Mythology"), then the same category, preferring questions that start with the same word (who/what/which).
+Add your own wrong answers in the file whenever the automatic ones would be too easy or don't fit.
+
+**No explanation** is fine too: the answer screen then shows just the answer.
 
 Each file is imported in one transaction by `ingest.usp_IngestFile`, and every row gets an outcome:
 
@@ -66,9 +97,14 @@ Each file is imported in one transaction by `ingest.usp_IngestFile`, and every r
 | --- | --- |
 | `Inserted` | New question, available for videos |
 | `InsertedForReview` | Added but held back: it looks like an existing question (see review below) |
-| `ExactDuplicate` | Same question **and** answer already in the bank (after normalising case, punctuation, accents, spacing and a leading "The" on answers). Skipped |
-| `DuplicateInFile` | Same question and answer earlier in the same file. Skipped |
+| `ExactDuplicate` | Same question **and** answer already in the bank. Skipped. "Same" ignores case, punctuation, accents, spacing, a leading "The" on answers, and filler words: *"Which Greek figure is the god of the sea? (Greek mythology)"* = *"Who is the god of the sea in Greek mythology?"* = *"Who is the god of the sea?"* in a Greek Mythology sub-category |
+| `DuplicateInFile` | The same, earlier in the same file. Skipped |
 | `Invalid` | Skipped, with the reason: missing text, 2-4 options needed, answer not among the options, two identical options, unknown category or difficulty, text too long |
+
+A duplicate still adds what the bank copy is missing: the trap flag, sub-category, question type, explanation
+or a new fun fact. If the bank wording doesn't name its topic ("Who is the god of the sea?") and the duplicate
+does ("... in Greek mythology?"), the clearer wording replaces it (the shortest such variant; only while the
+question hasn't been used in a video; the old wording is kept in `Notes`).
 
 An unchanged file (same SHA-256) is skipped as `AlreadyImported`. The command exits with code 1 if a file
 fails or has invalid rows. Every row of every import is kept in `ingest.StagingQuestion` as an audit log.
@@ -80,7 +116,10 @@ New questions are compared with every existing question (all categories) on thei
 
 - the wording matches an existing question but the correct answer differs (`SameQuestionDifferentAnswer`),
 - the word overlap is at least 0.70 (`SimilarWording`), or
-- the correct answer is the same and the overlap is at least 0.40 (`SimilarWordingSameAnswer`).
+- the correct answer is the same and the overlap is at least 0.60 (`SimilarWordingSameAnswer`).
+
+Questions that merely share an answer ("Who killed Osiris?" / "Who is the god of storms?", both Set) are not
+flagged: the `CORRECT_ANSWER` cooldown already keeps them apart.
 
 Thresholds live in `ref.Setting`. To review:
 
@@ -155,14 +194,16 @@ erDiagram
 | Table | Purpose |
 | --- | --- |
 | `ref.Category`, `ref.CategoryAlias` | Categories (with default theme) and other spellings found in files ("Sports", "GK") |
-| `ref.Difficulty`, `ref.Theme`, `ref.Platform` | Lookups. `Theme.Code` = file name in `/themes` |
+| `ref.SubCategory` | Sub-categories from the files (added automatically); `GroupName` = the part before " - " |
+| `ref.Difficulty` | Easy, Medium, Hard, Expert (files may use 1-4) |
+| `ref.QuestionType`, `ref.Theme`, `ref.Platform` | Lookups. `Theme.Code` = file name in `/themes` |
 | `ref.QuestionStatus` | Active, PendingReview, Rejected, Retired |
 | `ref.VideoStatus` | Planned, Rendered, Published, Failed, Cancelled (only Cancelled frees content) |
 | `ref.CooldownRule`, `ref.CooldownScope` | Cooldown rules |
 | `ref.Setting`, `ref.StopWord` | Near-duplicate thresholds and ignored words |
-| `content.Question` | Question text, explanation, category, difficulty, status, normalised text + hashes, source file/row |
+| `content.Question` | Question text, optional explanation, category, sub-category, difficulty, type, trap flag, status, normalised text + hashes, source file/row/id |
 | `content.Answer` | Each distinct answer text once, shared by all questions offering it |
-| `content.QuestionOption` | A question's options and which one is correct (enforced: at most one correct) |
+| `content.QuestionOption` | A question's own options (1-4) and which one is correct (enforced: at most one correct) |
 | `content.FunFact` | 0..n fun facts per question; the least used is picked for each video |
 | `content.QuestionToken`, `content.QuestionSimilarity` | Near-duplicate detection and review decisions |
 | `content.EngagementCopy` | Hooks, sub-hooks, closing lines, CTAs; optional per category; `{category}`, `{categoryLower}`, `{count}` placeholders |
@@ -185,17 +226,20 @@ database/
 │   ├── 07_views.sql            usage, availability, review queue, stock, summaries
 │   ├── 08_ingest_procedures.sql
 │   ├── 09_video_procedures.sql planning, JSON export, status, publication
-│   └── 10_seed_reference_data.sql
+│   └── 10_seed_reference_data.sql   lookups, Mythology category, cooldowns, settings, stop words, copy
 ├── QuizBlitz_full.sql          all of the above in one file for SSMS (npm run db:build -- --bundle)
 └── db.env                      your connection settings (git-ignored)
 scripts/db/
 ├── build.ts  ingest.ts  export.ts  sync.ts  test.ts
-└── lib/db.ts  lib/parsers.ts   connection, and the file parsers (.json now, .txt once the format is known)
+└── lib/db.ts  lib/parsers.ts   connection, and the file parsers (CSV/TSV/text tables and JSON)
 ```
 
 To change the schema later, edit the numbered scripts (keeping them idempotent: `IF ... IS NULL CREATE`,
 `ALTER TABLE ... ADD` guarded by a column check, `CREATE OR ALTER` for code), then run
 `npm run db:build -- --bundle` and `npm run db:test`.
+
+First real import: the nine mythology CSV files (1,360 rows) gave 274 distinct questions and 5 for review;
+1,081 rows were duplicates, and 64 Greek questions took the clearer "in Greek mythology" wording.
 
 Performance check: 20,000 questions imported in five files of 4,000 took about 10 seconds per file including
 near-duplicate checks; planning and exporting 30 five-question videos against that bank took about 40 seconds.

@@ -3,7 +3,8 @@
 
     Question            One multiple-choice question with its explanation.
     Answer              Each distinct answer text, stored once and shared by every question that offers it.
-    QuestionOption      The options a question offers (2-4), exactly one of them correct.
+    QuestionOption      The options a question offers (1-4), exactly one of them correct. Questions with fewer
+                        options than a video needs get extra wrong answers picked when the video is planned.
     FunFact             Optional fun facts for a question (0..n; one is picked per video).
     QuestionToken       Significant words of each question, used for near-duplicate detection.
     QuestionSimilarity  Pairs of questions that look alike, and the review decision for each pair.
@@ -19,21 +20,28 @@ CREATE TABLE content.Question
 (
     QuestionId        int IDENTITY(1,1) NOT NULL CONSTRAINT PK_Question PRIMARY KEY,
     CategoryId        int            NOT NULL CONSTRAINT FK_Question_Category REFERENCES ref.Category (CategoryId),
+    SubCategoryId     int            NULL CONSTRAINT FK_Question_SubCategory REFERENCES ref.SubCategory (SubCategoryId),
     DifficultyId      tinyint        NOT NULL CONSTRAINT FK_Question_Difficulty REFERENCES ref.Difficulty (DifficultyId),
+    QuestionTypeId    int            NULL CONSTRAINT FK_Question_QuestionType REFERENCES ref.QuestionType (QuestionTypeId),
     QuestionStatusId  tinyint        NOT NULL CONSTRAINT FK_Question_Status REFERENCES ref.QuestionStatus (QuestionStatusId),
+    IsTrap            bit            NULL,      -- designed to catch people out; NULL = the file didn't say
     QuestionText      nvarchar(500)  NOT NULL,
-    Explanation       nvarchar(1000) NOT NULL,
+    Explanation       nvarchar(1000) NULL,       -- optional: without it the reveal screen shows just the answer
     -- Normalised form (lower case, no punctuation/accents, single spaces) used for duplicate checks
     NormalisedText    nvarchar(500)  NOT NULL,
     QuestionHash      AS CAST(HASHBYTES('SHA2_256', NormalisedText) AS binary(32)) PERSISTED,
     -- Hash of normalised question + normalised correct answer: an identical question is never stored twice
     DedupHash         binary(32)     NOT NULL,
+    -- Hash of the significant words (sorted) + correct answer: catches rewordings that only differ in filler words,
+    -- e.g. "Which figure is the god of war in Roman mythology?" = "Who is the Roman god of war?"
+    TokenHash         binary(32)     NULL,
     SourceBatchId     int            NULL CONSTRAINT FK_Question_Batch REFERENCES ingest.Batch (BatchId),
     SourceRowNumber   int            NULL,
+    SourceRef         nvarchar(50)   NULL,
     CreatedAt         datetime2(0)   NOT NULL CONSTRAINT DF_Question_CreatedAt DEFAULT (SYSUTCDATETIME()),
     UpdatedAt         datetime2(0)   NOT NULL CONSTRAINT DF_Question_UpdatedAt DEFAULT (SYSUTCDATETIME()),
     Notes             nvarchar(500)  NULL,
-    CONSTRAINT CK_Question_Text CHECK (LEN(QuestionText) > 0 AND LEN(Explanation) > 0)
+    CONSTRAINT CK_Question_Text CHECK (LEN(QuestionText) > 0)
 );
 GO
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'UX_Question_DedupHash')
@@ -41,6 +49,9 @@ IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'UX_Question_DedupHash')
 GO
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_Question_QuestionHash')
     CREATE INDEX IX_Question_QuestionHash ON content.Question (QuestionHash);
+GO
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_Question_TokenHash')
+    CREATE INDEX IX_Question_TokenHash ON content.Question (TokenHash);
 GO
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_Question_Category_Difficulty')
     CREATE INDEX IX_Question_Category_Difficulty ON content.Question (CategoryId, DifficultyId, QuestionStatusId);

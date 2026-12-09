@@ -98,3 +98,13 @@ RETURN
       AND (r.CategoryId = @CategoryId OR r.CategoryId IS NULL)
     ORDER BY CASE WHEN r.CategoryId IS NULL THEN 1 ELSE 0 END;
 GO
+
+/* The significant words of a normalised text, sorted and space-separated: equal keys = same wording apart from filler words. */
+CREATE OR ALTER FUNCTION content.fn_TokenKey (@NormalisedText nvarchar(1000))
+RETURNS nvarchar(1000)
+AS
+BEGIN
+    RETURN (SELECT STRING_AGG(CAST(t.Token AS nvarchar(1000)), N' ') WITHIN GROUP (ORDER BY t.Token)
+            FROM content.fn_Tokens(@NormalisedText) AS t);
+END;
+GO

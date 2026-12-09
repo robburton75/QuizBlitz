@@ -119,7 +119,7 @@ export const validateQuiz = (input: unknown, source = 'quiz'): QuizVideo => {
       }
       str(issues, q, 'question', path);
       str(issues, q, 'correctAnswer', path);
-      str(issues, q, 'explanation', path);
+      str(issues, q, 'explanation', path, true);
       str(issues, q, 'funFact', path, true);
       num(issues, q, 'timerSeconds', path, 1, true);
       num(issues, q, 'revealSeconds', path, 1, true);

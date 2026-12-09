@@ -11,7 +11,7 @@ GO
 
 /* ---- Fixed lookups ------------------------------------------------------------------------------ */
 MERGE ref.Difficulty AS t
-USING (VALUES (1, 'Easy', N'Easy', 1), (2, 'Medium', N'Medium', 2), (3, 'Hard', N'Hard', 3)) AS s (Id, Code, Name, SortOrder)
+USING (VALUES (1, 'Easy', N'Easy', 1), (2, 'Medium', N'Medium', 2), (3, 'Hard', N'Hard', 3), (4, 'Expert', N'Expert', 4)) AS s (Id, Code, Name, SortOrder)
    ON t.DifficultyId = s.Id
 WHEN MATCHED THEN UPDATE SET Code = s.Code, Name = s.Name, SortOrder = s.SortOrder
 WHEN NOT MATCHED THEN INSERT (DifficultyId, Code, Name, SortOrder) VALUES (s.Id, s.Code, s.Name, s.SortOrder);
@@ -118,7 +118,8 @@ GO
 
 MERGE ref.Category AS t
 USING (VALUES ('GEOGRAPHY', N'Geography', 'geography'), ('HISTORY', N'History', 'history'), ('SCIENCE', N'Science', 'science'),
-              ('SPORT', N'Sport', 'sport'), ('GENERAL_KNOWLEDGE', N'General Knowledge', 'generalknowledge')) AS s (Code, Name, ThemeCode)
+              ('SPORT', N'Sport', 'sport'), ('GENERAL_KNOWLEDGE', N'General Knowledge', 'generalknowledge'),
+              ('MYTHOLOGY', N'Mythology', 'history')) AS s (Code, Name, ThemeCode)
    ON t.Code = s.Code
 WHEN NOT MATCHED THEN INSERT (Code, Name, DefaultThemeId) VALUES (s.Code, s.Name, (SELECT ThemeId FROM ref.Theme WHERE Code = s.ThemeCode));
 GO
@@ -146,8 +147,10 @@ INSERT ref.Setting (SettingKey, SettingValue, Description)
 SELECT s.k, s.v, s.d
 FROM (VALUES
     ('NearDuplicateThreshold', N'0.70', N'Word-overlap score (0-1) from which a new question is held for review'),
-    ('SameAnswerThreshold',    N'0.40', N'Lower word-overlap score that is enough when the correct answer is also the same'),
-    ('MinSharedTokens',        N'2',    N'Minimum number of shared significant words before two questions are compared')
+    ('SameAnswerThreshold',    N'0.60', N'Lower word-overlap score that is enough when the correct answer is also the same'),
+    ('MinSharedTokens',        N'2',    N'Minimum number of shared significant words before two questions are compared'),
+    ('OptionsPerQuestion',     N'3',    N'Options shown per question; questions with fewer get wrong answers picked from similar questions'),
+    ('DefaultThemeCode',       N'generalknowledge', N'Theme for categories created automatically by imports (--create-categories)')
 ) AS s (k, v, d)
 WHERE NOT EXISTS (SELECT 1 FROM ref.Setting AS x WHERE x.SettingKey = s.k);
 GO
@@ -162,7 +165,8 @@ FROM (VALUES (N'a'),(N'an'),(N'the'),(N'of'),(N'in'),(N'on'),(N'at'),(N'to'),(N'
              (N'their'),(N'they'),(N'he'),(N'she'),(N'his'),(N'her'),(N'you'),(N'your'),(N'can'),(N'could'),(N'would'),
              (N'will'),(N'shall'),(N'should'),(N'many'),(N'much'),(N'following'),(N'these'),(N'called'),(N'known'),
              (N'name'),(N'named'),(N'about'),(N'also'),(N'only'),(N'one'),(N'not'),(N's'),(N'all'),(N'any'),(N'some'),
-             (N'most'),(N'more'),(N'out'),(N'up'),(N'if'),(N'so'),(N'such'),(N'whom'),(N'every'),(N'each'),(N'per')) AS s (w)
+             (N'most'),(N'more'),(N'out'),(N'up'),(N'if'),(N'so'),(N'such'),(N'whom'),(N'every'),(N'each'),(N'per'),
+             (N'figure'),(N'mythology'),(N'person'),(N'thing')) AS s (w)
 WHERE NOT EXISTS (SELECT 1 FROM ref.StopWord AS x WHERE x.Word = s.w)
 GROUP BY s.w;
 GO

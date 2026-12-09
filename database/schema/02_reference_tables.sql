@@ -42,6 +42,29 @@ CREATE TABLE ref.CategoryAlias
 );
 GO
 
+/* Sub-categories, e.g. "Egyptian Mythology - Roles". Created automatically by imports. GroupName is the part
+   before " - " ("Egyptian Mythology") and is used to pick believable wrong answers. */
+IF OBJECT_ID(N'ref.SubCategory', N'U') IS NULL
+CREATE TABLE ref.SubCategory
+(
+    SubCategoryId  int IDENTITY(1,1) NOT NULL CONSTRAINT PK_SubCategory PRIMARY KEY,
+    CategoryId     int           NOT NULL CONSTRAINT FK_SubCategory_Category REFERENCES ref.Category (CategoryId),
+    Name           nvarchar(150) NOT NULL,
+    GroupName      AS CAST(CASE WHEN CHARINDEX(N' - ', Name) > 0 THEN LEFT(Name, CHARINDEX(N' - ', Name) - 1) ELSE Name END AS nvarchar(150)) PERSISTED,
+    CreatedAt      datetime2(0)  NOT NULL CONSTRAINT DF_SubCategory_CreatedAt DEFAULT (SYSUTCDATETIME()),
+    CONSTRAINT UQ_SubCategory UNIQUE (CategoryId, Name)
+);
+GO
+
+/* Question styles from the files, e.g. "direct". Created automatically by imports. */
+IF OBJECT_ID(N'ref.QuestionType', N'U') IS NULL
+CREATE TABLE ref.QuestionType
+(
+    QuestionTypeId  int IDENTITY(1,1) NOT NULL CONSTRAINT PK_QuestionType PRIMARY KEY,
+    Code            nvarchar(50) NOT NULL CONSTRAINT UQ_QuestionType_Code UNIQUE
+);
+GO
+
 IF OBJECT_ID(N'ref.Difficulty', N'U') IS NULL
 CREATE TABLE ref.Difficulty
 (

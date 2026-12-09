@@ -27,7 +27,8 @@ BEGIN
     SET NOCOUNT ON;
     SET XACT_ABORT ON;
 
-    DECLARE @CategoryId int, @CategoryName nvarchar(100), @ThemeId int, @DifficultyId tinyint, @DifficultyOrder tinyint;
+    DECLARE @CategoryId int, @CategoryName nvarchar(100), @ThemeId int, @DifficultyId tinyint, @DifficultyOrder tinyint,
+            @QRejectedId tinyint = (SELECT QuestionStatusId FROM ref.QuestionStatus WHERE Code = 'Rejected');
 
     SELECT @CategoryId = c.CategoryId, @CategoryName = c.Name, @ThemeId = c.DefaultThemeId
     FROM ref.Category AS c WHERE (c.Code = @CategoryCode OR c.Name = @CategoryCode) AND c.IsActive = 1;
@@ -40,7 +41,7 @@ BEGIN
     IF @DifficultyCode IS NOT NULL
     BEGIN
         SELECT @DifficultyId = DifficultyId, @DifficultyOrder = SortOrder FROM ref.Difficulty
-        WHERE Code = @DifficultyCode OR Name = @DifficultyCode;
+        WHERE Code = @DifficultyCode OR Name = @DifficultyCode OR CAST(SortOrder AS varchar(10)) = @DifficultyCode;
         IF @DifficultyId IS NULL THROW 50101, N'Unknown difficulty.', 1;
     END;
 
@@ -126,10 +127,57 @@ BEGIN
             ORDER BY (SELECT COUNT(*) FROM video.VideoQuestion AS vq WHERE vq.FunFactId = f.FunFactId), NEWID())
     FROM #Chosen AS x;
 
-    /* Options in a fresh random order. */
+    /* Options: the question's own options, topped up to OptionsPerQuestion with wrong answers taken from the
+       correct answers of other questions. Most believable first: same sub-category, then same sub-category group
+       (e.g. "Norse Mythology"), then same category; within each, questions that start with the same word
+       (who / what / which ...), then random. Then everything is shuffled. */
+    DECLARE @OptionsPerQuestion int = CAST(ref.fn_SettingDecimal('OptionsPerQuestion', 3) AS int);
+    CREATE TABLE #Opt (Position tinyint, AnswerId int, NormalisedText nvarchar(200));
+    INSERT #Opt (Position, AnswerId, NormalisedText)
+    SELECT x.Position, qo.AnswerId, a.NormalisedText
+    FROM #Chosen AS x
+    JOIN content.QuestionOption AS qo ON qo.QuestionId = x.QuestionId
+    JOIN content.Answer AS a ON a.AnswerId = qo.AnswerId;
+
+    DECLARE @Pos tinyint = 1, @Need int, @QId int, @SubCategoryId int, @SubGroup nvarchar(150), @FirstWord nvarchar(100);
+    WHILE @Pos <= @QuestionCount
+    BEGIN
+        SET @Need = @OptionsPerQuestion - (SELECT COUNT(*) FROM #Opt WHERE Position = @Pos);
+        IF @Need > 0
+        BEGIN
+            SELECT @QId = q.QuestionId, @SubCategoryId = q.SubCategoryId, @SubGroup = sc.GroupName,
+                   @FirstWord = LEFT(q.NormalisedText, CHARINDEX(N' ', q.NormalisedText + N' ') - 1)
+            FROM #Chosen AS x JOIN content.Question AS q ON q.QuestionId = x.QuestionId
+            LEFT JOIN ref.SubCategory AS sc ON sc.SubCategoryId = q.SubCategoryId
+            WHERE x.Position = @Pos;
+
+            INSERT #Opt (Position, AnswerId, NormalisedText)
+            SELECT TOP (@Need) @Pos, c.AnswerId, c.NormalisedAnswer
+            FROM (
+                SELECT AnswerId = MIN(qa.AnswerId), qa.NormalisedAnswer,
+                       Tier = MIN(CASE WHEN q2.SubCategoryId = @SubCategoryId THEN 0
+                                       WHEN sc2.GroupName = @SubGroup THEN 1 ELSE 2 END),
+                       SameStart = MAX(CASE WHEN LEFT(q2.NormalisedText, CHARINDEX(N' ', q2.NormalisedText + N' ') - 1) = @FirstWord
+                                            THEN 1 ELSE 0 END)
+                FROM content.Question AS q2
+                JOIN content.vQuestionAnswer AS qa ON qa.QuestionId = q2.QuestionId
+                LEFT JOIN ref.SubCategory AS sc2 ON sc2.SubCategoryId = q2.SubCategoryId
+                WHERE q2.CategoryId = @CategoryId AND q2.QuestionId <> @QId AND q2.QuestionStatusId <> @QRejectedId
+                  AND qa.NormalisedAnswer NOT IN (SELECT NormalisedText FROM #Opt WHERE Position = @Pos)
+                GROUP BY qa.NormalisedAnswer) AS c
+            ORDER BY c.Tier, c.SameStart DESC, NEWID();
+        END;
+        IF (SELECT COUNT(*) FROM #Opt WHERE Position = @Pos) < 2
+        BEGIN
+            ROLLBACK TRANSACTION;
+            THROW 50107, N'Could not find enough wrong answers for a question: the category needs more questions.', 1;
+        END;
+        SET @Pos += 1;
+    END;
+
     INSERT video.VideoQuestionOption (VideoId, Position, DisplayOrder, AnswerId)
-    SELECT @VideoId, x.Position, ROW_NUMBER() OVER (PARTITION BY x.Position ORDER BY NEWID()), qo.AnswerId
-    FROM #Chosen AS x JOIN content.QuestionOption AS qo ON qo.QuestionId = x.QuestionId;
+    SELECT @VideoId, Position, ROW_NUMBER() OVER (PARTITION BY Position ORDER BY NEWID()), AnswerId
+    FROM #Opt;
 
     /* Engagement copy: per copy type, prefer copy outside its cooldown, then least used, then random. */
     DECLARE @CopyCooldown int = ISNULL((SELECT CooldownDays FROM ref.fn_CooldownRule('ENGAGEMENT_COPY', @CategoryId)), 0);

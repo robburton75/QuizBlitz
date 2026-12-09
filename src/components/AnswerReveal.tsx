@@ -42,6 +42,7 @@ export const AnswerReveal: React.FC<AnswerRevealProps> = ({ question, index, tot
 
   // ---- Vertical budget -------------------------------------------------------
   const funFact = question.funFact?.trim();
+  const explanation = question.explanation?.trim();
   const answerHeight = measureFittedHeight(themeContext, {
     text: question.correctAnswer,
     role: 'answer',
@@ -49,7 +50,7 @@ export const AnswerReveal: React.FC<AnswerRevealProps> = ({ question, index, tot
     maxWidth: cardTextWidth,
     maxHeight: ANSWER_MAX_HEIGHT,
   });
-  const sections = 5 + (funFact ? 1 : 0);
+  const sections = 4 + (explanation ? 1 : 0) + (funFact ? 1 : 0);
   const remaining =
     metrics.contentHeight -
     HEADER_HEIGHT -
@@ -57,8 +58,9 @@ export const AnswerReveal: React.FC<AnswerRevealProps> = ({ question, index, tot
     labelHeight -
     (answerHeight + CARD_PADDING_Y * 2 + CARD_BORDER * 2) -
     layout.gap * (sections - 1);
-  const explanationMax = funFact ? remaining * 0.5 : remaining;
-  const funFactMax = funFact ? remaining * 0.5 - CARD_PADDING_Y * 2 - CARD_BORDER * 2 - FUN_FACT_LABEL_HEIGHT : 0;
+  const explanationMax = explanation ? (funFact ? remaining * 0.5 : remaining) : 0;
+  const funFactShare = explanation ? remaining * 0.5 : remaining;
+  const funFactMax = funFact ? funFactShare - CARD_PADDING_Y * 2 - CARD_BORDER * 2 - FUN_FACT_LABEL_HEIGHT : 0;
 
   // ---- Animation -------------------------------------------------------------
   const iconProgress = progress(frame, 0, entranceFrames * 1.4, 'back-out');
@@ -132,15 +134,17 @@ export const AnswerReveal: React.FC<AnswerRevealProps> = ({ question, index, tot
         />
       </div>
 
-      <FittedText
-        text={question.explanation}
-        role="explanation"
-        font="body"
-        maxWidth={metrics.contentWidth}
-        maxHeight={Math.max(0, explanationMax)}
-        className="text-body"
-        style={reveal(3)}
-      />
+      {explanation ? (
+        <FittedText
+          text={explanation}
+          role="explanation"
+          font="body"
+          maxWidth={metrics.contentWidth}
+          maxHeight={Math.max(0, explanationMax)}
+          className="text-body"
+          style={reveal(3)}
+        />
+      ) : null}
 
       {funFact ? (
         <div className="card fun-fact" style={{ width: '100%', padding: `${CARD_PADDING_Y}px ${CARD_PADDING_X}px`, ...reveal(4) }}>

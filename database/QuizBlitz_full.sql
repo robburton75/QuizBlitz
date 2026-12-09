@@ -80,6 +80,29 @@ CREATE TABLE ref.CategoryAlias
 );
 GO
 
+/* Sub-categories, e.g. "Egyptian Mythology - Roles". Created automatically by imports. GroupName is the part
+   before " - " ("Egyptian Mythology") and is used to pick believable wrong answers. */
+IF OBJECT_ID(N'ref.SubCategory', N'U') IS NULL
+CREATE TABLE ref.SubCategory
+(
+    SubCategoryId  int IDENTITY(1,1) NOT NULL CONSTRAINT PK_SubCategory PRIMARY KEY,
+    CategoryId     int           NOT NULL CONSTRAINT FK_SubCategory_Category REFERENCES ref.Category (CategoryId),
+    Name           nvarchar(150) NOT NULL,
+    GroupName      AS CAST(CASE WHEN CHARINDEX(N' - ', Name) > 0 THEN LEFT(Name, CHARINDEX(N' - ', Name) - 1) ELSE Name END AS nvarchar(150)) PERSISTED,
+    CreatedAt      datetime2(0)  NOT NULL CONSTRAINT DF_SubCategory_CreatedAt DEFAULT (SYSUTCDATETIME()),
+    CONSTRAINT UQ_SubCategory UNIQUE (CategoryId, Name)
+);
+GO
+
+/* Question styles from the files, e.g. "direct". Created automatically by imports. */
+IF OBJECT_ID(N'ref.QuestionType', N'U') IS NULL
+CREATE TABLE ref.QuestionType
+(
+    QuestionTypeId  int IDENTITY(1,1) NOT NULL CONSTRAINT PK_QuestionType PRIMARY KEY,
+    Code            nvarchar(50) NOT NULL CONSTRAINT UQ_QuestionType_Code UNIQUE
+);
+GO
+
 IF OBJECT_ID(N'ref.Difficulty', N'U') IS NULL
 CREATE TABLE ref.Difficulty
 (
@@ -267,18 +290,25 @@ CREATE TABLE ingest.StagingQuestion
     RowNumber           int            NOT NULL,   -- order of the question in the file (1-based)
     SourceLine          int            NULL,       -- line number where the question starts
     -- Raw values as read from the file
+    SourceRef           nvarchar(50)   NULL,       -- the file's own id for the row, if it has one
     CategoryText        nvarchar(100)  NULL,
+    SubCategoryText     nvarchar(150)  NULL,
     DifficultyText      nvarchar(50)   NULL,
+    QuestionTypeText    nvarchar(50)   NULL,
+    IsTrap              bit            NULL,
     QuestionText        nvarchar(500)  NULL,
     CorrectAnswerText   nvarchar(200)  NULL,
     Explanation         nvarchar(1000) NULL,
     FunFact             nvarchar(500)  NULL,
     -- Resolved / derived values
     CategoryId          int            NULL CONSTRAINT FK_StagingQuestion_Category REFERENCES ref.Category (CategoryId),
+    SubCategoryId       int            NULL CONSTRAINT FK_StagingQuestion_SubCategory REFERENCES ref.SubCategory (SubCategoryId),
     DifficultyId        tinyint        NULL CONSTRAINT FK_StagingQuestion_Difficulty REFERENCES ref.Difficulty (DifficultyId),
+    QuestionTypeId      int            NULL CONSTRAINT FK_StagingQuestion_QuestionType REFERENCES ref.QuestionType (QuestionTypeId),
     NormalisedQuestion  nvarchar(500)  NULL,
     NormalisedAnswer    nvarchar(200)  NULL,
     DedupHash           binary(32)     NULL,
+    TokenHash           binary(32)     NULL,
     -- Outcome
     IngestOutcomeId     tinyint        NULL CONSTRAINT FK_StagingQuestion_Outcome REFERENCES ref.IngestOutcome (IngestOutcomeId),
     QuestionId          int            NULL,       -- the question created from this row
@@ -307,7 +337,8 @@ GO
 
     Question            One multiple-choice question with its explanation.
     Answer              Each distinct answer text, stored once and shared by every question that offers it.
-    QuestionOption      The options a question offers (2-4), exactly one of them correct.
+    QuestionOption      The options a question offers (1-4), exactly one of them correct. Questions with fewer
+                        options than a video needs get extra wrong answers picked when the video is planned.
     FunFact             Optional fun facts for a question (0..n; one is picked per video).
     QuestionToken       Significant words of each question, used for near-duplicate detection.
     QuestionSimilarity  Pairs of questions that look alike, and the review decision for each pair.
@@ -323,21 +354,28 @@ CREATE TABLE content.Question
 (
     QuestionId        int IDENTITY(1,1) NOT NULL CONSTRAINT PK_Question PRIMARY KEY,
     CategoryId        int            NOT NULL CONSTRAINT FK_Question_Category REFERENCES ref.Category (CategoryId),
+    SubCategoryId     int            NULL CONSTRAINT FK_Question_SubCategory REFERENCES ref.SubCategory (SubCategoryId),
     DifficultyId      tinyint        NOT NULL CONSTRAINT FK_Question_Difficulty REFERENCES ref.Difficulty (DifficultyId),
+    QuestionTypeId    int            NULL CONSTRAINT FK_Question_QuestionType REFERENCES ref.QuestionType (QuestionTypeId),
     QuestionStatusId  tinyint        NOT NULL CONSTRAINT FK_Question_Status REFERENCES ref.QuestionStatus (QuestionStatusId),
+    IsTrap            bit            NULL,      -- designed to catch people out; NULL = the file didn't say
     QuestionText      nvarchar(500)  NOT NULL,
-    Explanation       nvarchar(1000) NOT NULL,
+    Explanation       nvarchar(1000) NULL,       -- optional: without it the reveal screen shows just the answer
     -- Normalised form (lower case, no punctuation/accents, single spaces) used for duplicate checks
     NormalisedText    nvarchar(500)  NOT NULL,
     QuestionHash      AS CAST(HASHBYTES('SHA2_256', NormalisedText) AS binary(32)) PERSISTED,
     -- Hash of normalised question + normalised correct answer: an identical question is never stored twice
     DedupHash         binary(32)     NOT NULL,
+    -- Hash of the significant words (sorted) + correct answer: catches rewordings that only differ in filler words,
+    -- e.g. "Which figure is the god of war in Roman mythology?" = "Who is the Roman god of war?"
+    TokenHash         binary(32)     NULL,
     SourceBatchId     int            NULL CONSTRAINT FK_Question_Batch REFERENCES ingest.Batch (BatchId),
     SourceRowNumber   int            NULL,
+    SourceRef         nvarchar(50)   NULL,
     CreatedAt         datetime2(0)   NOT NULL CONSTRAINT DF_Question_CreatedAt DEFAULT (SYSUTCDATETIME()),
     UpdatedAt         datetime2(0)   NOT NULL CONSTRAINT DF_Question_UpdatedAt DEFAULT (SYSUTCDATETIME()),
     Notes             nvarchar(500)  NULL,
-    CONSTRAINT CK_Question_Text CHECK (LEN(QuestionText) > 0 AND LEN(Explanation) > 0)
+    CONSTRAINT CK_Question_Text CHECK (LEN(QuestionText) > 0)
 );
 GO
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'UX_Question_DedupHash')
@@ -345,6 +383,9 @@ IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'UX_Question_DedupHash')
 GO
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_Question_QuestionHash')
     CREATE INDEX IX_Question_QuestionHash ON content.Question (QuestionHash);
+GO
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_Question_TokenHash')
+    CREATE INDEX IX_Question_TokenHash ON content.Question (TokenHash);
 GO
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_Question_Category_Difficulty')
     CREATE INDEX IX_Question_Category_Difficulty ON content.Question (CategoryId, DifficultyId, QuestionStatusId);
@@ -660,6 +701,16 @@ RETURN
     ORDER BY CASE WHEN r.CategoryId IS NULL THEN 1 ELSE 0 END;
 GO
 
+/* The significant words of a normalised text, sorted and space-separated: equal keys = same wording apart from filler words. */
+CREATE OR ALTER FUNCTION content.fn_TokenKey (@NormalisedText nvarchar(1000))
+RETURNS nvarchar(1000)
+AS
+BEGIN
+    RETURN (SELECT STRING_AGG(CAST(t.Token AS nvarchar(1000)), N' ') WITHIN GROUP (ORDER BY t.Token)
+            FROM content.fn_Tokens(@NormalisedText) AS t);
+END;
+GO
+
 
 /* ==== 07_views.sql ==== */
 /*
@@ -718,8 +769,10 @@ AS
 SELECT
     q.QuestionId,
     Category      = c.Name,
+    SubCategory   = sc.Name,
     Difficulty    = d.Name,
     Status        = s.Code,
+    q.IsTrap,
     q.QuestionText,
     CorrectAnswer = qa.AnswerText,
     Options       = (SELECT STRING_AGG(a.AnswerText, N' | ') WITHIN GROUP (ORDER BY qo.SortOrder)
@@ -732,11 +785,13 @@ SELECT
     u.NextUsedOn,
     SourceFile    = sf.FileName,
     q.SourceRowNumber,
+    q.SourceRef,
     q.CreatedAt
 FROM content.Question AS q
 JOIN ref.Category AS c ON c.CategoryId = q.CategoryId
 JOIN ref.Difficulty AS d ON d.DifficultyId = q.DifficultyId
 JOIN ref.QuestionStatus AS s ON s.QuestionStatusId = q.QuestionStatusId
+LEFT JOIN ref.SubCategory AS sc ON sc.SubCategoryId = q.SubCategoryId
 LEFT JOIN content.vQuestionAnswer AS qa ON qa.QuestionId = q.QuestionId
 LEFT JOIN content.vQuestionUsage AS u ON u.QuestionId = q.QuestionId
 LEFT JOIN ingest.Batch AS b ON b.BatchId = q.SourceBatchId
@@ -907,13 +962,16 @@ GO
     content.usp_ResolveSimilarity   Records the review decision for a possible duplicate.
     content.usp_SetQuestionStatus   Retires / re-activates a question by hand.
 
-    The .txt parser (scripts/db/ingest.ts) turns a file into this JSON array and calls usp_IngestFile:
+    The file parsers (scripts/db/lib/parsers.ts) turn a CSV / text / JSON file into this JSON array:
     [
-      { "row": 1, "line": 12, "category": "Geography", "difficulty": "Hard",
-        "question": "What is the capital of Australia?", "options": ["Sydney", "Canberra", "Melbourne"],
-        "correctAnswer": "Canberra", "explanation": "...", "funFact": "..." }
+      { "row": 1, "line": 2, "sourceRef": "17", "category": "Mythology", "subCategory": "Norse Mythology - Roles",
+        "difficulty": "2", "questionType": "direct", "isTrap": true,
+        "question": "Who is the god of thunder in Norse mythology?", "correctAnswer": "Thor",
+        "options": ["Thor", "Odin", "Loki"], "explanation": "...", "funFact": "..." }
     ]
-    "line", "category", "difficulty" and "funFact" are optional; @DefaultCategory / @DefaultDifficulty fill gaps.
+    Only "question" and "correctAnswer" are required. "options" may be left out (the correct answer becomes the only
+    stored option, and wrong answers are picked per video). @DefaultCategory / @DefaultDifficulty fill gaps.
+    Difficulty may be a code, a name or its number (1 Easy, 2 Medium, 3 Hard, 4 Expert).
 */
 SET ANSI_NULLS ON;
 SET QUOTED_IDENTIFIER ON;
@@ -930,6 +988,7 @@ CREATE OR ALTER PROCEDURE ingest.usp_IngestFile
     @FileSizeBytes      bigint         = NULL,
     @DefaultCategory    nvarchar(100)  = NULL,
     @DefaultDifficulty  nvarchar(50)   = NULL,
+    @CreateCategories   bit            = 0,   -- 1 = add unknown categories instead of rejecting their rows
     @Force              bit            = 0,   -- import again even though this exact file was imported before
     @DryRun             bit            = 0,   -- do everything, report, then roll back
     @BatchId            int            = NULL OUTPUT
@@ -978,7 +1037,7 @@ BEGIN
             @QRejected       tinyint = (SELECT QuestionStatusId FROM ref.QuestionStatus WHERE Code = 'Rejected'),
             @SimPending      tinyint = (SELECT SimilarityStatusId FROM ref.SimilarityStatus WHERE Code = 'Pending'),
             @NearThreshold   decimal(18,4) = ref.fn_SettingDecimal('NearDuplicateThreshold', 0.70),
-            @SameAnsThreshold decimal(18,4) = ref.fn_SettingDecimal('SameAnswerThreshold', 0.40),
+            @SameAnsThreshold decimal(18,4) = ref.fn_SettingDecimal('SameAnswerThreshold', 0.60),
             @MinShared       int = CAST(ref.fn_SettingDecimal('MinSharedTokens', 2) AS int);
 
     BEGIN TRY
@@ -999,35 +1058,49 @@ BEGIN
         VALUES (@SourceFileId, @StatusRunning, @ParserName, @ParserVersion);
         SET @BatchId = SCOPE_IDENTITY();
 
+        CREATE TABLE #Reworded (QuestionId int PRIMARY KEY);
+
         /* ---- 2. Shred the JSON into staging (raw values kept, over-long text flagged) ------------- */
         CREATE TABLE #Raw
         (
-            RowNumber int, SourceLine int, Category nvarchar(max), Difficulty nvarchar(max), Question nvarchar(max),
+            RowNumber int, SourceLine int, SourceRef nvarchar(max), Category nvarchar(max), SubCategory nvarchar(max),
+            Difficulty nvarchar(max), QuestionType nvarchar(max), IsTrap bit, Question nvarchar(max),
             CorrectAnswer nvarchar(max), Explanation nvarchar(max), FunFact nvarchar(max), Options nvarchar(max), TooLong nvarchar(200)
         );
-        INSERT #Raw (RowNumber, SourceLine, Category, Difficulty, Question, CorrectAnswer, Explanation, FunFact, Options)
-        SELECT COALESCE(j.[row], CAST(r.[key] AS int) + 1), j.line,
-               NULLIF(LTRIM(RTRIM(COALESCE(j.category, @DefaultCategory))), N''),
-               NULLIF(LTRIM(RTRIM(COALESCE(j.difficulty, @DefaultDifficulty))), N''),
+        INSERT #Raw (RowNumber, SourceLine, SourceRef, Category, SubCategory, Difficulty, QuestionType, IsTrap, Question,
+                     CorrectAnswer, Explanation, FunFact, Options)
+        SELECT COALESCE(j.[row], CAST(r.[key] AS int) + 1), j.line, NULLIF(LTRIM(RTRIM(j.sourceRef)), N''),
+               NULLIF(LTRIM(RTRIM(COALESCE(NULLIF(j.category, N''), @DefaultCategory))), N''),
+               NULLIF(LTRIM(RTRIM(j.subCategory)), N''),
+               NULLIF(LTRIM(RTRIM(COALESCE(NULLIF(j.difficulty, N''), @DefaultDifficulty))), N''),
+               NULLIF(LTRIM(RTRIM(j.questionType)), N''), j.isTrap,
                NULLIF(LTRIM(RTRIM(j.question)), N''), NULLIF(LTRIM(RTRIM(j.correctAnswer)), N''),
                NULLIF(LTRIM(RTRIM(j.explanation)), N''), NULLIF(LTRIM(RTRIM(j.funFact)), N''), j.options
         FROM OPENJSON(@QuestionsJson) AS r
         CROSS APPLY OPENJSON(r.[value]) WITH (
-            [row] int '$.row', line int '$.line', category nvarchar(max) '$.category', difficulty nvarchar(max) '$.difficulty',
+            [row] int '$.row', line int '$.line', sourceRef nvarchar(max) '$.sourceRef',
+            category nvarchar(max) '$.category', subCategory nvarchar(max) '$.subCategory',
+            difficulty nvarchar(max) '$.difficulty', questionType nvarchar(max) '$.questionType', isTrap bit '$.isTrap',
             question nvarchar(max) '$.question', options nvarchar(max) '$.options' AS JSON, correctAnswer nvarchar(max) '$.correctAnswer',
             explanation nvarchar(max) '$.explanation', funFact nvarchar(max) '$.funFact') AS j;
+
+        /* No options given: the correct answer is the only stored option (wrong answers are picked per video). */
+        UPDATE #Raw SET Options = N'["' + STRING_ESCAPE(CorrectAnswer, 'json') + N'"]'
+        WHERE (Options IS NULL OR ISJSON(Options) = 0 OR REPLACE(Options, N' ', N'') = N'[]') AND CorrectAnswer IS NOT NULL;
 
         UPDATE #Raw SET TooLong = NULLIF(CONCAT(
               CASE WHEN LEN(Question) > 500 THEN N'question > 500 characters; ' END,
               CASE WHEN LEN(Explanation) > 1000 THEN N'explanation > 1000 characters; ' END,
               CASE WHEN LEN(FunFact) > 500 THEN N'fun fact > 500 characters; ' END,
               CASE WHEN LEN(CorrectAnswer) > 200 THEN N'answer > 200 characters; ' END,
-              CASE WHEN LEN(Category) > 100 OR LEN(Difficulty) > 50 THEN N'category/difficulty too long; ' END), N'');
+              CASE WHEN LEN(Category) > 100 OR LEN(Difficulty) > 50 OR LEN(SubCategory) > 150 OR LEN(QuestionType) > 50
+                   OR LEN(SourceRef) > 50 THEN N'category/sub-category/difficulty/type/id too long; ' END), N'');
 
-        INSERT ingest.StagingQuestion (BatchId, RowNumber, SourceLine, CategoryText, DifficultyText, QuestionText,
-                                       CorrectAnswerText, Explanation, FunFact, Message)
-        SELECT @BatchId, RowNumber, SourceLine, LEFT(Category, 100), LEFT(Difficulty, 50), LEFT(Question, 500),
-               LEFT(CorrectAnswer, 200), LEFT(Explanation, 1000), LEFT(FunFact, 500), TooLong
+        INSERT ingest.StagingQuestion (BatchId, RowNumber, SourceLine, SourceRef, CategoryText, SubCategoryText, DifficultyText,
+                                       QuestionTypeText, IsTrap, QuestionText, CorrectAnswerText, Explanation, FunFact, Message)
+        SELECT @BatchId, RowNumber, SourceLine, LEFT(SourceRef, 50), LEFT(Category, 100), LEFT(SubCategory, 150), LEFT(Difficulty, 50),
+               LEFT(QuestionType, 50), IsTrap, LEFT(Question, 500), LEFT(CorrectAnswer, 200), LEFT(Explanation, 1000),
+               LEFT(FunFact, 500), TooLong
         FROM #Raw;
 
         INSERT ingest.StagingOption (StagingQuestionId, OptionNumber, OptionText, NormalisedText)
@@ -1045,11 +1118,23 @@ BEGIN
                       WHERE r.RowNumber = sq.RowNumber AND ISJSON(r.Options) = 1 AND LEN(o.[value]) > 200);
 
         /* ---- 3. Resolve and normalise ------------------------------------------------------------- */
+        IF @CreateCategories = 1
+            INSERT ref.Category (Code, Name, DefaultThemeId)
+            SELECT DISTINCT LEFT(UPPER(REPLACE(content.fn_NormaliseText(sq.CategoryText), N' ', N'_')), 50), sq.CategoryText,
+                   (SELECT ThemeId FROM ref.Theme WHERE Code = CAST(ISNULL((SELECT SettingValue FROM ref.Setting
+                                                                             WHERE SettingKey = 'DefaultThemeCode'), N'generalknowledge') AS varchar(50)))
+            FROM ingest.StagingQuestion AS sq
+            WHERE sq.BatchId = @BatchId AND sq.CategoryText IS NOT NULL
+              AND NOT EXISTS (SELECT 1 FROM ref.Category AS c WHERE c.Code = sq.CategoryText OR c.Name = sq.CategoryText)
+              AND NOT EXISTS (SELECT 1 FROM ref.CategoryAlias AS a WHERE a.Alias = sq.CategoryText);
+
         UPDATE sq SET
             CategoryId = COALESCE(
                 (SELECT c.CategoryId FROM ref.Category AS c WHERE c.Code = sq.CategoryText OR c.Name = sq.CategoryText),
                 (SELECT a.CategoryId FROM ref.CategoryAlias AS a WHERE a.Alias = sq.CategoryText)),
-            DifficultyId = (SELECT d.DifficultyId FROM ref.Difficulty AS d WHERE d.Code = sq.DifficultyText OR d.Name = sq.DifficultyText),
+            DifficultyId = (SELECT d.DifficultyId FROM ref.Difficulty AS d
+                            WHERE d.Code = sq.DifficultyText OR d.Name = sq.DifficultyText
+                               OR CAST(d.SortOrder AS nvarchar(10)) = sq.DifficultyText),
             NormalisedQuestion = LEFT(content.fn_NormaliseText(sq.QuestionText), 500),
             NormalisedAnswer   = LEFT(content.fn_NormaliseAnswer(sq.CorrectAnswerText), 200)
         FROM ingest.StagingQuestion AS sq
@@ -1059,16 +1144,50 @@ BEGIN
         SET DedupHash = CAST(HASHBYTES('SHA2_256', CONCAT(NormalisedQuestion, N'|', NormalisedAnswer)) AS binary(32))
         WHERE BatchId = @BatchId AND NormalisedQuestion <> N'' AND NormalisedAnswer <> N'';
 
+        /* Sub-categories and question types are free text: new ones are added (only for valid categories). */
+        INSERT ref.SubCategory (CategoryId, Name)
+        SELECT DISTINCT sq.CategoryId, sq.SubCategoryText
+        FROM ingest.StagingQuestion AS sq
+        WHERE sq.BatchId = @BatchId AND sq.CategoryId IS NOT NULL AND sq.SubCategoryText IS NOT NULL
+          AND NOT EXISTS (SELECT 1 FROM ref.SubCategory AS x WHERE x.CategoryId = sq.CategoryId AND x.Name = sq.SubCategoryText);
+
+        INSERT ref.QuestionType (Code)
+        SELECT DISTINCT sq.QuestionTypeText
+        FROM ingest.StagingQuestion AS sq
+        WHERE sq.BatchId = @BatchId AND sq.QuestionTypeText IS NOT NULL
+          AND NOT EXISTS (SELECT 1 FROM ref.QuestionType AS x WHERE x.Code = sq.QuestionTypeText);
+
+        UPDATE sq SET
+            SubCategoryId  = (SELECT x.SubCategoryId FROM ref.SubCategory AS x WHERE x.CategoryId = sq.CategoryId AND x.Name = sq.SubCategoryText),
+            QuestionTypeId = (SELECT x.QuestionTypeId FROM ref.QuestionType AS x WHERE x.Code = sq.QuestionTypeText)
+        FROM ingest.StagingQuestion AS sq
+        WHERE sq.BatchId = @BatchId;
+
+        /* Token hash: significant words that are not already implied by the topic, plus the topic and answer.
+           "Who is the god of the sea?" and "Which Greek figure is the god of the sea in Greek mythology?" in
+           "Greek Mythology - Roles" both reduce to "god sea" + Greek Mythology + Poseidon, so they match;
+           the Roman "god of the sea" (Neptune, Roman Mythology) does not. */
+        UPDATE sq
+        SET TokenHash = CASE WHEN k.TokenKey IS NOT NULL THEN
+                CAST(HASHBYTES('SHA2_256', CONCAT(ctx.TopicKey, N'|', k.TokenKey, N'|', sq.NormalisedAnswer)) AS binary(32)) END
+        FROM ingest.StagingQuestion AS sq
+        JOIN ref.Category AS c ON c.CategoryId = sq.CategoryId
+        LEFT JOIN ref.SubCategory AS sc ON sc.SubCategoryId = sq.SubCategoryId
+        CROSS APPLY (SELECT TopicKey = content.fn_NormaliseText(CONCAT(c.Name, N' ', sc.GroupName))) AS ctx
+        CROSS APPLY (SELECT TokenKey = STRING_AGG(CAST(t.Token AS nvarchar(1000)), N' ') WITHIN GROUP (ORDER BY t.Token)
+                     FROM content.fn_Tokens(sq.NormalisedQuestion) AS t
+                     WHERE t.Token NOT IN (SELECT ct.Token FROM content.fn_Tokens(ctx.TopicKey) AS ct)) AS k
+        WHERE sq.BatchId = @BatchId AND sq.DedupHash IS NOT NULL;
+
         /* ---- 4. Validate -------------------------------------------------------------------------- */
         UPDATE sq SET Message = NULLIF(CONCAT(sq.Message,
               CASE WHEN sq.QuestionText IS NULL OR sq.NormalisedQuestion = N'' THEN N'question is missing; ' END,
               CASE WHEN sq.CorrectAnswerText IS NULL THEN N'correct answer is missing; ' END,
-              CASE WHEN sq.Explanation IS NULL THEN N'explanation is missing; ' END,
               CASE WHEN sq.CategoryText IS NULL THEN N'category is missing; '
                    WHEN sq.CategoryId IS NULL THEN CONCAT(N'unknown category "', sq.CategoryText, N'"; ') END,
               CASE WHEN sq.DifficultyText IS NULL THEN N'difficulty is missing; '
                    WHEN sq.DifficultyId IS NULL THEN CONCAT(N'unknown difficulty "', sq.DifficultyText, N'"; ') END,
-              CASE WHEN o.OptionCount NOT BETWEEN 2 AND 4 THEN CONCAT(N'has ', o.OptionCount, N' options (2-4 allowed); ') END,
+              CASE WHEN o.OptionCount > 4 THEN CONCAT(N'has ', o.OptionCount, N' options (at most 4); ') END,
               CASE WHEN o.EmptyCount > 0 THEN N'an option is empty; ' END,
               CASE WHEN o.DistinctCount < o.OptionCount - o.EmptyCount THEN N'two options are the same; ' END,
               CASE WHEN sq.CorrectAnswerText IS NOT NULL AND o.CorrectCount = 0 THEN CONCAT(N'correct answer "', sq.CorrectAnswerText, N'" is not one of the options; ')
@@ -1103,6 +1222,94 @@ BEGIN
         JOIN content.Question AS q ON q.DedupHash = sq.DedupHash
         WHERE sq.BatchId = @BatchId AND sq.IngestOutcomeId IS NULL;
 
+        /* Same significant words and same answer = the same question reworded with filler
+           ("Which figure is ... in Greek mythology?" vs "Who is ...?"): treated as a duplicate too. */
+        WITH d AS (
+            SELECT sq.StagingQuestionId, sq.Message, sq.IngestOutcomeId,
+                   FirstRow = FIRST_VALUE(sq.RowNumber) OVER (PARTITION BY sq.TokenHash ORDER BY sq.RowNumber),
+                   rn = ROW_NUMBER() OVER (PARTITION BY sq.TokenHash ORDER BY sq.RowNumber)
+            FROM ingest.StagingQuestion AS sq
+            WHERE sq.BatchId = @BatchId AND sq.IngestOutcomeId IS NULL AND sq.TokenHash IS NOT NULL)
+        UPDATE d SET IngestOutcomeId = @OutFileDup,
+                     Message = CONCAT(N'same question (only filler words differ) and answer as row ', FirstRow, N' of this file')
+        WHERE rn > 1;
+
+        UPDATE sq SET IngestOutcomeId = @OutExactDup, MatchedQuestionId = q.QuestionId, MatchScore = 1,
+               Message = CONCAT(N'same as question ', q.QuestionId, N' apart from filler words',
+                                CASE WHEN q.QuestionStatusId = @QRejected THEN N' (previously rejected)' END)
+        FROM ingest.StagingQuestion AS sq
+        CROSS APPLY (SELECT TOP (1) q2.QuestionId, q2.QuestionStatusId FROM content.Question AS q2
+                     WHERE q2.TokenHash = sq.TokenHash ORDER BY q2.QuestionId) AS q
+        WHERE sq.BatchId = @BatchId AND sq.IngestOutcomeId IS NULL AND sq.TokenHash IS NOT NULL;
+
+        /* A duplicate can still add what the existing question lacks: trap flag, sub-category, type, explanation,
+           or a new fun fact. */
+        UPDATE q SET
+            IsTrap         = COALESCE(q.IsTrap, d.IsTrap),
+            SubCategoryId  = COALESCE(q.SubCategoryId, d.SubCategoryId),
+            QuestionTypeId = COALESCE(q.QuestionTypeId, d.QuestionTypeId),
+            Explanation    = COALESCE(q.Explanation, d.Explanation),
+            UpdatedAt      = SYSUTCDATETIME()
+        FROM content.Question AS q
+        JOIN (SELECT MatchedQuestionId, IsTrap = MAX(CAST(IsTrap AS tinyint)), SubCategoryId = MIN(SubCategoryId),
+                     QuestionTypeId = MIN(QuestionTypeId), Explanation = MIN(Explanation)
+              FROM ingest.StagingQuestion WHERE BatchId = @BatchId AND IngestOutcomeId = @OutExactDup
+              GROUP BY MatchedQuestionId) AS d ON d.MatchedQuestionId = q.QuestionId
+        WHERE (q.IsTrap IS NULL AND d.IsTrap IS NOT NULL) OR (q.SubCategoryId IS NULL AND d.SubCategoryId IS NOT NULL)
+           OR (q.QuestionTypeId IS NULL AND d.QuestionTypeId IS NOT NULL) OR (q.Explanation IS NULL AND d.Explanation IS NOT NULL);
+
+        /* Prefer wording that names its topic: if the bank has "Who is the god of the sea?" and this file has
+           "Who is the god of the sea in Greek mythology?", the bank question takes the clearer wording (shortest
+           variant that names the topic), as long as it has not been used in a video yet. */
+        WITH Candidate AS (
+            -- rows matched to the bank, plus their own repeats later in this file
+            SELECT sq.RowNumber, sq.QuestionText, sq.NormalisedQuestion, sq.DedupHash, sq.SubCategoryId,
+                   MatchedQuestionId = COALESCE(sq.MatchedQuestionId,
+                       (SELECT TOP (1) m.MatchedQuestionId FROM ingest.StagingQuestion AS m
+                        WHERE m.BatchId = @BatchId AND m.IngestOutcomeId = @OutExactDup
+                          AND (m.TokenHash = sq.TokenHash OR m.DedupHash = sq.DedupHash)))
+            FROM ingest.StagingQuestion AS sq
+            WHERE sq.BatchId = @BatchId AND sq.IngestOutcomeId IN (@OutExactDup, @OutFileDup)),
+        Better AS (
+            SELECT sq.MatchedQuestionId, sq.QuestionText, sq.NormalisedQuestion, sq.DedupHash,
+                   rn = ROW_NUMBER() OVER (PARTITION BY sq.MatchedQuestionId ORDER BY LEN(sq.QuestionText), sq.RowNumber)
+            FROM Candidate AS sq
+            JOIN content.Question AS q ON q.QuestionId = sq.MatchedQuestionId
+            JOIN ref.SubCategory AS sc ON sc.SubCategoryId = COALESCE(q.SubCategoryId, sq.SubCategoryId)
+            CROSS APPLY (SELECT Topic = content.fn_NormaliseText(sc.GroupName)) AS t
+            WHERE sq.DedupHash <> q.DedupHash
+              AND LEN(t.Topic) > 0
+              AND CHARINDEX(t.Topic, sq.NormalisedQuestion) > 0 AND CHARINDEX(t.Topic, q.NormalisedText) = 0
+              AND NOT EXISTS (SELECT 1 FROM video.VideoQuestion AS vq WHERE vq.QuestionId = q.QuestionId)
+              AND NOT EXISTS (SELECT 1 FROM content.Question AS x WHERE x.DedupHash = sq.DedupHash))
+        UPDATE q SET
+            Notes          = LEFT(CONCAT(N'Reworded from "', q.QuestionText, N'" (batch ', @BatchId, N')'), 500),
+            QuestionText   = b.QuestionText,
+            NormalisedText = b.NormalisedQuestion,
+            DedupHash      = b.DedupHash,
+            UpdatedAt      = SYSUTCDATETIME()
+        OUTPUT inserted.QuestionId INTO #Reworded (QuestionId)
+        FROM content.Question AS q
+        JOIN Better AS b ON b.MatchedQuestionId = q.QuestionId AND b.rn = 1;
+
+        DELETE t FROM content.QuestionToken AS t JOIN #Reworded AS r ON r.QuestionId = t.QuestionId;
+        INSERT content.QuestionToken (QuestionId, Token)
+        SELECT q.QuestionId, tk.Token
+        FROM content.Question AS q JOIN #Reworded AS r ON r.QuestionId = q.QuestionId
+        CROSS APPLY content.fn_Tokens(q.NormalisedText) AS tk;
+
+        UPDATE sq SET Message = CONCAT(sq.Message, N'; its wording replaced the less specific bank wording')
+        FROM ingest.StagingQuestion AS sq
+        JOIN content.Question AS q ON q.QuestionId = sq.MatchedQuestionId AND q.DedupHash = sq.DedupHash
+        JOIN #Reworded AS r ON r.QuestionId = q.QuestionId
+        WHERE sq.BatchId = @BatchId;
+
+        INSERT content.FunFact (QuestionId, FactText)
+        SELECT DISTINCT sq.MatchedQuestionId, sq.FunFact
+        FROM ingest.StagingQuestion AS sq
+        WHERE sq.BatchId = @BatchId AND sq.IngestOutcomeId = @OutExactDup AND sq.FunFact IS NOT NULL
+          AND NOT EXISTS (SELECT 1 FROM content.FunFact AS f WHERE f.QuestionId = sq.MatchedQuestionId AND f.FactText = sq.FunFact);
+
         /* ---- 6. Insert new answers, questions, options, fun facts and tokens ---------------------- */
         INSERT content.Answer (AnswerText, NormalisedText)
         SELECT DISTINCT so.OptionText COLLATE Latin1_General_100_CS_AS, so.NormalisedText
@@ -1112,10 +1319,10 @@ BEGIN
           AND NOT EXISTS (SELECT 1 FROM content.Answer AS a WHERE a.AnswerText = so.OptionText COLLATE Latin1_General_100_CS_AS);
 
         /* Identity values follow the ORDER BY, so earlier rows of the file get lower QuestionIds. */
-        INSERT content.Question (CategoryId, DifficultyId, QuestionStatusId, QuestionText, Explanation, NormalisedText,
-                                 DedupHash, SourceBatchId, SourceRowNumber)
-        SELECT sq.CategoryId, sq.DifficultyId, @QActive, sq.QuestionText, sq.Explanation, sq.NormalisedQuestion,
-               sq.DedupHash, @BatchId, sq.RowNumber
+        INSERT content.Question (CategoryId, SubCategoryId, DifficultyId, QuestionTypeId, QuestionStatusId, IsTrap, QuestionText,
+                                 Explanation, NormalisedText, DedupHash, TokenHash, SourceBatchId, SourceRowNumber, SourceRef)
+        SELECT sq.CategoryId, sq.SubCategoryId, sq.DifficultyId, sq.QuestionTypeId, @QActive, sq.IsTrap, sq.QuestionText,
+               sq.Explanation, sq.NormalisedQuestion, sq.DedupHash, sq.TokenHash, @BatchId, sq.RowNumber, sq.SourceRef
         FROM ingest.StagingQuestion AS sq
         WHERE sq.BatchId = @BatchId AND sq.IngestOutcomeId IS NULL
         ORDER BY sq.RowNumber;
@@ -1393,7 +1600,8 @@ BEGIN
     SET NOCOUNT ON;
     SET XACT_ABORT ON;
 
-    DECLARE @CategoryId int, @CategoryName nvarchar(100), @ThemeId int, @DifficultyId tinyint, @DifficultyOrder tinyint;
+    DECLARE @CategoryId int, @CategoryName nvarchar(100), @ThemeId int, @DifficultyId tinyint, @DifficultyOrder tinyint,
+            @QRejectedId tinyint = (SELECT QuestionStatusId FROM ref.QuestionStatus WHERE Code = 'Rejected');
 
     SELECT @CategoryId = c.CategoryId, @CategoryName = c.Name, @ThemeId = c.DefaultThemeId
     FROM ref.Category AS c WHERE (c.Code = @CategoryCode OR c.Name = @CategoryCode) AND c.IsActive = 1;
@@ -1406,7 +1614,7 @@ BEGIN
     IF @DifficultyCode IS NOT NULL
     BEGIN
         SELECT @DifficultyId = DifficultyId, @DifficultyOrder = SortOrder FROM ref.Difficulty
-        WHERE Code = @DifficultyCode OR Name = @DifficultyCode;
+        WHERE Code = @DifficultyCode OR Name = @DifficultyCode OR CAST(SortOrder AS varchar(10)) = @DifficultyCode;
         IF @DifficultyId IS NULL THROW 50101, N'Unknown difficulty.', 1;
     END;
 
@@ -1492,10 +1700,57 @@ BEGIN
             ORDER BY (SELECT COUNT(*) FROM video.VideoQuestion AS vq WHERE vq.FunFactId = f.FunFactId), NEWID())
     FROM #Chosen AS x;
 
-    /* Options in a fresh random order. */
+    /* Options: the question's own options, topped up to OptionsPerQuestion with wrong answers taken from the
+       correct answers of other questions. Most believable first: same sub-category, then same sub-category group
+       (e.g. "Norse Mythology"), then same category; within each, questions that start with the same word
+       (who / what / which ...), then random. Then everything is shuffled. */
+    DECLARE @OptionsPerQuestion int = CAST(ref.fn_SettingDecimal('OptionsPerQuestion', 3) AS int);
+    CREATE TABLE #Opt (Position tinyint, AnswerId int, NormalisedText nvarchar(200));
+    INSERT #Opt (Position, AnswerId, NormalisedText)
+    SELECT x.Position, qo.AnswerId, a.NormalisedText
+    FROM #Chosen AS x
+    JOIN content.QuestionOption AS qo ON qo.QuestionId = x.QuestionId
+    JOIN content.Answer AS a ON a.AnswerId = qo.AnswerId;
+
+    DECLARE @Pos tinyint = 1, @Need int, @QId int, @SubCategoryId int, @SubGroup nvarchar(150), @FirstWord nvarchar(100);
+    WHILE @Pos <= @QuestionCount
+    BEGIN
+        SET @Need = @OptionsPerQuestion - (SELECT COUNT(*) FROM #Opt WHERE Position = @Pos);
+        IF @Need > 0
+        BEGIN
+            SELECT @QId = q.QuestionId, @SubCategoryId = q.SubCategoryId, @SubGroup = sc.GroupName,
+                   @FirstWord = LEFT(q.NormalisedText, CHARINDEX(N' ', q.NormalisedText + N' ') - 1)
+            FROM #Chosen AS x JOIN content.Question AS q ON q.QuestionId = x.QuestionId
+            LEFT JOIN ref.SubCategory AS sc ON sc.SubCategoryId = q.SubCategoryId
+            WHERE x.Position = @Pos;
+
+            INSERT #Opt (Position, AnswerId, NormalisedText)
+            SELECT TOP (@Need) @Pos, c.AnswerId, c.NormalisedAnswer
+            FROM (
+                SELECT AnswerId = MIN(qa.AnswerId), qa.NormalisedAnswer,
+                       Tier = MIN(CASE WHEN q2.SubCategoryId = @SubCategoryId THEN 0
+                                       WHEN sc2.GroupName = @SubGroup THEN 1 ELSE 2 END),
+                       SameStart = MAX(CASE WHEN LEFT(q2.NormalisedText, CHARINDEX(N' ', q2.NormalisedText + N' ') - 1) = @FirstWord
+                                            THEN 1 ELSE 0 END)
+                FROM content.Question AS q2
+                JOIN content.vQuestionAnswer AS qa ON qa.QuestionId = q2.QuestionId
+                LEFT JOIN ref.SubCategory AS sc2 ON sc2.SubCategoryId = q2.SubCategoryId
+                WHERE q2.CategoryId = @CategoryId AND q2.QuestionId <> @QId AND q2.QuestionStatusId <> @QRejectedId
+                  AND qa.NormalisedAnswer NOT IN (SELECT NormalisedText FROM #Opt WHERE Position = @Pos)
+                GROUP BY qa.NormalisedAnswer) AS c
+            ORDER BY c.Tier, c.SameStart DESC, NEWID();
+        END;
+        IF (SELECT COUNT(*) FROM #Opt WHERE Position = @Pos) < 2
+        BEGIN
+            ROLLBACK TRANSACTION;
+            THROW 50107, N'Could not find enough wrong answers for a question: the category needs more questions.', 1;
+        END;
+        SET @Pos += 1;
+    END;
+
     INSERT video.VideoQuestionOption (VideoId, Position, DisplayOrder, AnswerId)
-    SELECT @VideoId, x.Position, ROW_NUMBER() OVER (PARTITION BY x.Position ORDER BY NEWID()), qo.AnswerId
-    FROM #Chosen AS x JOIN content.QuestionOption AS qo ON qo.QuestionId = x.QuestionId;
+    SELECT @VideoId, Position, ROW_NUMBER() OVER (PARTITION BY Position ORDER BY NEWID()), AnswerId
+    FROM #Opt;
 
     /* Engagement copy: per copy type, prefer copy outside its cooldown, then least used, then random. */
     DECLARE @CopyCooldown int = ISNULL((SELECT CooldownDays FROM ref.fn_CooldownRule('ENGAGEMENT_COPY', @CategoryId)), 0);
@@ -1721,7 +1976,7 @@ GO
 
 /* ---- Fixed lookups ------------------------------------------------------------------------------ */
 MERGE ref.Difficulty AS t
-USING (VALUES (1, 'Easy', N'Easy', 1), (2, 'Medium', N'Medium', 2), (3, 'Hard', N'Hard', 3)) AS s (Id, Code, Name, SortOrder)
+USING (VALUES (1, 'Easy', N'Easy', 1), (2, 'Medium', N'Medium', 2), (3, 'Hard', N'Hard', 3), (4, 'Expert', N'Expert', 4)) AS s (Id, Code, Name, SortOrder)
    ON t.DifficultyId = s.Id
 WHEN MATCHED THEN UPDATE SET Code = s.Code, Name = s.Name, SortOrder = s.SortOrder
 WHEN NOT MATCHED THEN INSERT (DifficultyId, Code, Name, SortOrder) VALUES (s.Id, s.Code, s.Name, s.SortOrder);
@@ -1828,7 +2083,8 @@ GO
 
 MERGE ref.Category AS t
 USING (VALUES ('GEOGRAPHY', N'Geography', 'geography'), ('HISTORY', N'History', 'history'), ('SCIENCE', N'Science', 'science'),
-              ('SPORT', N'Sport', 'sport'), ('GENERAL_KNOWLEDGE', N'General Knowledge', 'generalknowledge')) AS s (Code, Name, ThemeCode)
+              ('SPORT', N'Sport', 'sport'), ('GENERAL_KNOWLEDGE', N'General Knowledge', 'generalknowledge'),
+              ('MYTHOLOGY', N'Mythology', 'history')) AS s (Code, Name, ThemeCode)
    ON t.Code = s.Code
 WHEN NOT MATCHED THEN INSERT (Code, Name, DefaultThemeId) VALUES (s.Code, s.Name, (SELECT ThemeId FROM ref.Theme WHERE Code = s.ThemeCode));
 GO
@@ -1856,8 +2112,10 @@ INSERT ref.Setting (SettingKey, SettingValue, Description)
 SELECT s.k, s.v, s.d
 FROM (VALUES
     ('NearDuplicateThreshold', N'0.70', N'Word-overlap score (0-1) from which a new question is held for review'),
-    ('SameAnswerThreshold',    N'0.40', N'Lower word-overlap score that is enough when the correct answer is also the same'),
-    ('MinSharedTokens',        N'2',    N'Minimum number of shared significant words before two questions are compared')
+    ('SameAnswerThreshold',    N'0.60', N'Lower word-overlap score that is enough when the correct answer is also the same'),
+    ('MinSharedTokens',        N'2',    N'Minimum number of shared significant words before two questions are compared'),
+    ('OptionsPerQuestion',     N'3',    N'Options shown per question; questions with fewer get wrong answers picked from similar questions'),
+    ('DefaultThemeCode',       N'generalknowledge', N'Theme for categories created automatically by imports (--create-categories)')
 ) AS s (k, v, d)
 WHERE NOT EXISTS (SELECT 1 FROM ref.Setting AS x WHERE x.SettingKey = s.k);
 GO
@@ -1872,7 +2130,8 @@ FROM (VALUES (N'a'),(N'an'),(N'the'),(N'of'),(N'in'),(N'on'),(N'at'),(N'to'),(N'
              (N'their'),(N'they'),(N'he'),(N'she'),(N'his'),(N'her'),(N'you'),(N'your'),(N'can'),(N'could'),(N'would'),
              (N'will'),(N'shall'),(N'should'),(N'many'),(N'much'),(N'following'),(N'these'),(N'called'),(N'known'),
              (N'name'),(N'named'),(N'about'),(N'also'),(N'only'),(N'one'),(N'not'),(N's'),(N'all'),(N'any'),(N'some'),
-             (N'most'),(N'more'),(N'out'),(N'up'),(N'if'),(N'so'),(N'such'),(N'whom'),(N'every'),(N'each'),(N'per')) AS s (w)
+             (N'most'),(N'more'),(N'out'),(N'up'),(N'if'),(N'so'),(N'such'),(N'whom'),(N'every'),(N'each'),(N'per'),
+             (N'figure'),(N'mythology'),(N'person'),(N'thing')) AS s (w)
 WHERE NOT EXISTS (SELECT 1 FROM ref.StopWord AS x WHERE x.Word = s.w)
 GROUP BY s.w;
 GO
