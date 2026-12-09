@@ -113,8 +113,19 @@ cloud machine with one browser tab, a 42-second video took 2 to 9 minutes (the b
 backgrounds are the slowest). A desktop with more cores, Remotion's own Headless Shell and a higher
 `--concurrency` is much faster. Run `--limit 5` first to measure your machine.
 
-To plug in a database later, replace the generator with a script that writes the same quiz JSON files
-(or one manifest with inline quizzes). The renderer needs no changes.
+### From the SQL Server question bank
+
+`database/` holds a SQL Server question bank with file import, duplicate detection, usage history and
+cooldowns. `npm run db:export` plans videos from it and writes quiz files plus a manifest in the same format,
+so it replaces the sample generator. See [database/README.md](database/README.md).
+
+| Command | What it does |
+| --- | --- |
+| `npm run db:build` | Creates or upgrades the database |
+| `npm run db:ingest -- <files or folders>` | Imports question files (`--dry-run` to check first) |
+| `npm run db:export -- --start <date> --days 7 --per-day 3` | Plans videos and writes quiz JSON + manifest |
+| `npm run db:sync -- <batch-report.json>` | Records rendered / failed videos |
+| `npm run db:test` | End-to-end test against a scratch database |
 
 ## Using a local Chrome
 
