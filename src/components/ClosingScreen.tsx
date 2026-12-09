@@ -40,19 +40,24 @@ export const ClosingScreen: React.FC<ClosingScreenProps> = ({ outro, durationInF
   const sub = outro.closingSubMessage?.trim();
   const cta = outro.callToAction?.trim();
   const handle = branding.handle?.trim();
+  const strapline = branding.strapline?.trim();
   const ctaWidth = metrics.contentWidth - CTA_PADDING_X * 2;
 
   // ---- Vertical budget -------------------------------------------------------
+  const straplineHeight = strapline
+    ? measureFittedHeight(themeContext, { text: strapline, role: 'label', font: 'heading', maxWidth: metrics.contentWidth, uppercase: true, letterSpacingEm: 0.12 })
+    : 0;
   const subHeight = sub
     ? measureFittedHeight(themeContext, { text: sub, role: 'closingSub', font: 'body', maxWidth: metrics.contentWidth })
     : 0;
   const ctaHeight = cta
     ? measureFittedHeight(themeContext, { text: cta, role: 'cta', font: 'heading', maxWidth: ctaWidth }) + CTA_PADDING_Y * 2
     : 0;
-  const sections = 1 + (heroLogo ? 1 : 0) + (sub ? 1 : 0) + (cta ? 1 : 0) + (handle ? 1 : 0);
+  const sections = 1 + (heroLogo ? 1 : 0) + (strapline ? 1 : 0) + (sub ? 1 : 0) + (cta ? 1 : 0) + (handle ? 1 : 0);
   const closingMaxHeight =
     metrics.contentHeight -
     (heroLogo ? layout.heroLogoHeight : 0) -
+    straplineHeight -
     subHeight -
     ctaHeight -
     (handle ? HANDLE_HEIGHT : 0) -
@@ -76,6 +81,19 @@ export const ClosingScreen: React.FC<ClosingScreenProps> = ({ outro, durationInF
         <div style={step(0, 'scale')}>
           <HeroLogo />
         </div>
+      ) : null}
+
+      {strapline ? (
+        <FittedText
+          text={strapline}
+          role="label"
+          font="heading"
+          maxWidth={metrics.contentWidth}
+          uppercase
+          letterSpacingEm={0.12}
+          className="strapline"
+          style={step(0.5, 'fade')}
+        />
       ) : null}
 
       <FittedText

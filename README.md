@@ -304,13 +304,15 @@ messages such as `quiz.questions[1].correctAnswer "Paris" is not one of the opti
   `public/assets/`. Categories whose slug matches the file name use it automatically.
 - **New quiz:** add `data/<id>.json`, or pass it inline in a job.
 - **Brand:** the brand is QuizBlitz. The name lives in `config.branding.brandName`, the social handle in
-  `config.branding.handle` (placeholder `@quizblitz`), and the logo images in each theme's `assets.logo`.
-  Position, size and visibility are also under `branding`.
+  `config.branding.handle` (placeholder `@quizblitz`), the strapline in `config.branding.strapline`
+  ("Think fast. Answer faster.", shown under the logo on the closing screen; remove it to hide it), and the
+  logo images in each theme's `assets.logo`. Position, size and visibility are also under `branding`.
+  Master logo files (square icon, wide lockups for dark and light backgrounds, SVG and PNG) are in `brand/`.
 - **Other languages:** override `labels` per quiz or in the config.
 
 ## Assets
 
 - Fonts are from Google Fonts via Fontsource, under the SIL Open Font License (licences in `public/fonts/`).
-- The QuizBlitz logos are simple placeholders, and the background images and two music loops were made for
+- The QuizBlitz "Bolt Q" logos use outlined text (no font needed to display them). The background images and two music loops were made for
   this project and are free to use.
   Swap in your own branded assets by changing the theme JSON.
