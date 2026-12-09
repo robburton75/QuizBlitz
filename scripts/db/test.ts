@@ -118,7 +118,7 @@ const main = async () => {
       { category: 'Science', difficulty: 'Easy', ...q('What is the chemical symbol for gold?', ['Au', 'Ag', 'Gd'], 'Au', { funFact: 'From the Latin aurum.' }) },
       // 3 same as row 2 (in-file duplicate)
       { category: 'Science', difficulty: 'Easy', ...q('What is the chemical symbol for Gold', ['Ag', 'Au', 'Gd'], 'Au') },
-      // 4 reworded version of row 2, same answer -> held for review
+      // 4 row 2's words plus one more, same answer -> rejected automatically as a near-duplicate
       { category: 'Science', difficulty: 'Easy', ...q('Gold is represented by which chemical symbol?', ['Au', 'Go', 'Gl'], 'Au') },
       // 5 same wording as row 2 but a different answer -> held for review
       { category: 'Science', difficulty: 'Easy', ...q('What is the chemical symbol for gold?', ['Au', 'Ag', 'Gd'], 'Ag') },
@@ -132,6 +132,8 @@ const main = async () => {
       { category: 'Sports', difficulty: 'Medium', ...q('How many pins are used in ten-pin bowling?', ['9', '10', '12'], '10') },
       // 12 same as row 2 apart from filler words -> duplicate
       { category: 'Science', difficulty: 'Easy', ...q('Gold has which chemical symbol?', ['Au', 'Go', 'Gl'], 'Au') },
+      // 13 reworded version of row 11 with words of its own, same answer -> kept, automatically Related
+      { category: 'Sport', difficulty: 'Medium', ...q('How many pins stand in ten-pin bowling?', ['8', '10', '12'], '10') },
     ]);
 
     await step('dry run reports but changes nothing', async () => {
@@ -155,7 +157,7 @@ const main = async () => {
         1: 'ExactDuplicate',
         2: 'Inserted',
         3: 'DuplicateInFile',
-        4: 'InsertedForReview',
+        4: 'NearDuplicate',
         5: 'InsertedForReview',
         6: 'Invalid',
         7: 'Invalid',
@@ -164,6 +166,7 @@ const main = async () => {
         10: 'Invalid',
         11: 'Inserted',
         12: 'DuplicateInFile',
+        13: 'Inserted',
       }, JSON.stringify(rows, null, 1));
       const msg = Object.fromEntries(rows.map((x) => [x.RowNumber, x.Message ?? '']));
       assert.match(msg[6], /not one of the options/);
@@ -190,23 +193,29 @@ const main = async () => {
       const queue = await all<{ QuestionId: number; SimilarQuestionId: number; MatchReason: string }>(
         `SELECT QuestionId, SimilarQuestionId, MatchReason FROM content.vReviewQueue ORDER BY QuestionId`,
       );
-      assert.ok(queue.length >= 2, JSON.stringify(queue));
-      const reworded = queue.find((x) => x.MatchReason === 'SimilarWordingSameAnswer');
       const conflict = queue.find((x) => x.MatchReason === 'SameQuestionDifferentAnswer');
-      assert.ok(reworded && conflict, JSON.stringify(queue));
+      assert.ok(conflict, JSON.stringify(queue));
+      assert.ok(!queue.some((x) => x.MatchReason === 'SimilarWordingSameAnswer'), 'same-answer matches are settled automatically');
 
-      await pool.request().query(`EXEC content.usp_ResolveSimilarity ${reworded.QuestionId}, ${reworded.SimilarQuestionId}, 'Related'`);
-      await pool.request().query(`EXEC content.usp_ResolveSimilarity ${conflict.QuestionId}, ${conflict.SimilarQuestionId}, 'Duplicate'`);
-      const s = await all<{ QuestionId: number; Status: string }>(
-        `SELECT QuestionId, Status FROM content.vQuestionDetail WHERE QuestionId IN (${reworded.QuestionId}, ${conflict.QuestionId})`,
+      // automatic decisions: row 4 rejected as a duplicate, row 13 kept and Related to row 11
+      const auto = await all<{ Question: string; Status: string; Decision: string; ReviewedBy: string }>(
+        `SELECT Question = q.QuestionText, Status = qs.Code, Decision = ss.Code, s.ReviewedBy
+         FROM content.QuestionSimilarity s JOIN content.Question q ON q.QuestionId = s.QuestionId
+         JOIN ref.QuestionStatus qs ON qs.QuestionStatusId = q.QuestionStatusId
+         JOIN ref.SimilarityStatus ss ON ss.SimilarityStatusId = s.SimilarityStatusId
+         WHERE q.QuestionText IN (N'Gold is represented by which chemical symbol?', N'How many pins stand in ten-pin bowling?')
+         ORDER BY q.QuestionText`,
       );
-      const status = Object.fromEntries(s.map((x) => [x.QuestionId, x.Status]));
-      // the reworded question may have other open reviews; resolve any that remain as Distinct
+      assert.deepEqual(auto.map((x) => [x.Question, x.Status, x.Decision, x.ReviewedBy]), [
+        ['Gold is represented by which chemical symbol?', 'Rejected', 'Duplicate', 'auto'],
+        ['How many pins stand in ten-pin bowling?', 'Active', 'Related', 'auto'],
+      ]);
+
+      await pool.request().query(`EXEC content.usp_ResolveSimilarity ${conflict.QuestionId}, ${conflict.SimilarQuestionId}, 'Duplicate'`);
       for (const rest of await all<{ QuestionId: number; SimilarQuestionId: number }>(`SELECT QuestionId, SimilarQuestionId FROM content.vReviewQueue`))
         await pool.request().query(`EXEC content.usp_ResolveSimilarity ${rest.QuestionId}, ${rest.SimilarQuestionId}, 'Distinct'`);
-      assert.equal(status[conflict.QuestionId], 'Rejected');
-      const after = await one<{ Status: string }>(`SELECT Status FROM content.vQuestionDetail WHERE QuestionId = ${reworded.QuestionId}`);
-      assert.equal(after.Status, 'Active');
+      const after = await one<{ Status: string }>(`SELECT Status FROM content.vQuestionDetail WHERE QuestionId = ${conflict.QuestionId}`);
+      assert.equal(after.Status, 'Rejected');
     });
 
     await step('a rejected question is recognised if imported again', async () => {
@@ -282,6 +291,28 @@ const main = async () => {
       assert.equal(r2.code, 0, r2.out);
       const q2 = await one<{ Options: string }>(`SELECT Options FROM content.vQuestionDetail WHERE QuestionText = N'What is the largest planet?'`);
       assert.equal(q2.Options, 'Jupiter | Saturn | Neptune');
+    });
+    await step('CSV: "Very Hard" difficulty, new categories and "Name the ...?" wording repairs', async () => {
+      const file = csv('hobbies.csv', [
+        'id,question,answer,category,sub_category,difficulty,question_type,is_trap',
+        '1,Name the is the highest hand in poker?,Royal flush,Hobbies & Pastimes,Board Games & Card Games,Very Hard,direct,False',
+        "2,Name the artist released 'Royals'?,Lorde,Music,2010s Music,1,direct,False",
+        "3,Name the author of 'Emma'?,Jane Austen,Literature,Authors,2,direct,False",
+        '4,Which animal is the largest fish?,Whale shark,Nature,Animals,2,direct,False',
+      ].join('\n'));
+      const r = cli('ingest.ts', [file]);
+      assert.equal(r.code, 0, r.out);
+      assert.match(r.out, /Reworded 2 "Name the \.\.\.\?" question/, r.out);
+      const rows = await all<{ QuestionText: string; Category: string; Difficulty: string }>(
+        `SELECT QuestionText, Category, Difficulty FROM content.vQuestionDetail WHERE SourceRef IN ('1','2','3','4')
+           AND SubCategory IN (N'Board Games & Card Games', N'2010s Music', N'Authors', N'Animals') ORDER BY SourceRef`,
+      );
+      assert.deepEqual(rows.map((x) => [x.QuestionText, x.Category, x.Difficulty]), [
+        ['What is the highest hand in poker?', 'Hobbies & Pastimes', 'Expert'],
+        ["Which artist released 'Royals'?", 'Music', 'Easy'],
+        ["Name the author of 'Emma'?", 'Literature', 'Medium'],
+        ['Which animal is the largest fish?', 'Natural World', 'Medium'],
+      ]);
     });
     await step('a .txt that is not a table is refused with a clear message', () => {
       const r = cli('ingest.ts', [csv('free.txt', 'Q1. What is 2+2?\nA) 3\nB) 4\n')]);

@@ -72,13 +72,23 @@ columns are ignored (and listed), and names are matched loosely:
 | Question | `question`, `question_text`, `q`, `text`, `prompt` | yes |
 | Correct answer | `answer`, `correct_answer`, `correct`, `solution`; a letter (`B`) picks from the option columns | yes |
 | Options | `options` / `choices` (`A \| B \| C` or JSON), or `option1..4` / `option_a..d`, or `wrong1..3` / `incorrect1..3` / `distractor1..3` | no |
-| Category | `category`, `topic`, `subject` | yes (or `--category`) |
+| Category | `category`, `topic`, `subject`: a category name, code or alias (`Sports`, `Nature`, `TV`, `Maths` ...) | yes (or `--category`) |
 | Sub-category | `sub_category`, `subtopic`, `section` | no |
-| Difficulty | `difficulty`, `level`: `Easy` `Medium` `Hard` `Expert` or `1`-`4` | yes (or `--difficulty`) |
+| Difficulty | `difficulty`, `level`: `Easy` `Medium` `Hard` `Expert`, `1`-`4`, or an alias such as `Very Hard` (`ref.DifficultyAlias`) | yes (or `--difficulty`) |
 | Question type | `question_type`, `type` | no |
 | Trap question | `is_trap`, `trap`, `trick`: True/False, Yes/No, 1/0 | no |
 | Explanation, fun fact | `explanation`, `fun_fact` / `trivia` | no |
 | Source id | `id`, `question_id`, `ref` | no |
+
+Categories already set up: Geography, History, Science, Sport, General Knowledge, Mythology, Music, Film,
+Television, Celebrity, Entertainment, Literature, Language, Wordplay, Art, Natural World, Math, Technology,
+Food & Drink, Hobbies & Pastimes. Add others in `ref.Category` / `ref.CategoryAlias`, or import with
+`--create-categories`.
+
+**Wording repairs:** questions that start "Name the" and end with "?" but don't read as a sentence are
+reworded on import: *"Name the is the highest hand in poker?"* becomes *"What is the highest hand in poker?"*
+and *"Name the artist released 'Royals'?"* becomes *"Which artist released 'Royals'?"*. Ones that already read
+fine (*"Name the author of 'Emma'?"*) are left alone. The import lists how many were reworded per file.
 
 JSON works too: a quiz file, `batch/question-bank.json`, or an array of question objects. A `.txt` that is not
 a table (free-form text) is refused with a clear message, so a parser can be added for it.
@@ -99,6 +109,7 @@ Each file is imported in one transaction by `ingest.usp_IngestFile`, and every r
 | `InsertedForReview` | Added but held back: it looks like an existing question (see review below) |
 | `ExactDuplicate` | Same question **and** answer already in the bank. Skipped. "Same" ignores case, punctuation, accents, spacing, a leading "The" on answers, and filler words: *"Which Greek figure is the god of the sea? (Greek mythology)"* = *"Who is the god of the sea in Greek mythology?"* = *"Who is the god of the sea?"* in a Greek Mythology sub-category |
 | `DuplicateInFile` | The same, earlier in the same file. Skipped |
+| `NearDuplicate` | Same answer as an existing question, and one question's significant words are all in the other (*"Multiply 43 by 17."* / *"What is 43 × 17?"*). Rejected automatically (see below) |
 | `Invalid` | Skipped, with the reason: missing text, 2-4 options needed, answer not among the options, two identical options, unknown category or difficulty, text too long |
 
 A duplicate still adds what the bank copy is missing: the trap flag, sub-category, question type, explanation
@@ -112,11 +123,23 @@ fails or has invalid rows. Every row of every import is kept in `ingest.StagingQ
 ### Near-duplicate review
 
 New questions are compared with every existing question (all categories) on their significant words
-(stop words removed, simple plurals folded). A question is held for review when:
+(stop words removed, simple plurals folded). A pair is a match when:
 
 - the wording matches an existing question but the correct answer differs (`SameQuestionDifferentAnswer`),
 - the word overlap is at least 0.70 (`SimilarWording`), or
 - the correct answer is the same and the overlap is at least 0.60 (`SimilarWordingSameAnswer`).
+
+Most matches are clear-cut, so they are settled automatically (`ReviewedBy = 'auto'` in
+`content.QuestionSimilarity`, so you can see and overturn them):
+
+| Match | Decision |
+| --- | --- |
+| Same answer, and one question's words are all in the other | **Duplicate**: the new question is rejected (`NearDuplicate`) |
+| Same answer, each has words the other lacks (*"Main language of Lebanon?"* / *"... of Palestine?"*) | **Related**: both kept, shared cooldown, never in the same video |
+| Different answers that share no word (*"Chemical symbol Hg?"* / *"Chemical symbol S?"*) | **Distinct**: both kept |
+| Anything else: same wording with a different answer, or answers that overlap (*"Austen"* / *"Jane Austen"*) | held for **review** |
+
+Set `AutoResolveSimilar` to `0` in `ref.Setting` to send every match to review instead.
 
 Questions that merely share an answer ("Who killed Osiris?" / "Who is the god of storms?", both Set) are not
 flagged: the `CORRECT_ANSWER` cooldown already keeps them apart.
@@ -240,6 +263,11 @@ To change the schema later, edit the numbered scripts (keeping them idempotent: 
 
 First real import: the nine mythology CSV files (1,360 rows) gave 274 distinct questions and 5 for review;
 1,081 rows were duplicates, and 64 Greek questions took the clearer "in Greek mythology" wording.
+
+Full import of 95 files (36,835 rows, about 5 minutes): 10,629 distinct questions are available and 38 are
+held for review. 17,922 rows were repeats within the same file, 7,120 were already in the bank from another
+file, 1,126 were near-duplicates rejected automatically, none were invalid, and 2,748 rows had their
+"Name the ...?" wording repaired. More than half of the bank (6,104) is Math.
 
 Performance check: 20,000 questions imported in five files of 4,000 took about 10 seconds per file including
 near-duplicate checks; planning and exporting 30 five-question videos against that bank took about 40 seconds.

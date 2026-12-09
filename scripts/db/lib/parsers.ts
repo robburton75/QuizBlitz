@@ -269,6 +269,45 @@ export const parseJson: Parser = (text) => {
 };
 
 /* ------------------------------------------------------------------------------------------------ */
+/* Wording repairs                                                                                   */
+/* ------------------------------------------------------------------------------------------------ */
+
+const VERB_AFTER_NAME = /^(is|are|was|were|does|do|did|can|has|have|had)\b/i;
+const RELATIVE_AFTER_NOUN = /^(?:\S+\s+){1,4}?(who|whose|that|which|where|when)\b/i;
+const PREPOSITION_AFTER_NOUN =
+  /^(?:\S+\s+){1,2}?(of|in|from|for|with|on|at|known|called|described|associated|nicknamed|named)\b/i;
+const AUXILIARY = /\b(is|are|was|were|does|do|did|has|have|had)\b/i;
+
+/**
+ * Some generated files phrase questions as "Name the <thing> ...?" which often reads badly
+ * ("Name the is the highest hand in poker?", "Name the artist released 'Royals'?"). Those are reworded to
+ * "What is ...?" / "Which artist released ...?". Ones that already read well ("Name the author of X?",
+ * "Name the director of Inception.") are left alone. Returns the new text,
+ * or undefined when nothing changed.
+ */
+export const tidyQuestionText = (text: string): string | undefined => {
+  const m = /^\s*name the\s+(.+\?)\s*$/i.exec(text);
+  if (!m) return undefined;
+  const rest = m[1];
+  if (VERB_AFTER_NAME.test(rest)) return `What ${rest}`;
+  // Reads fine as an instruction: "Name the author of X?", "Name the artist who recorded X?"
+  // (but not "Name the type of lens is used for ...?", which has its own verb)
+  if (RELATIVE_AFTER_NOUN.test(rest) || (PREPOSITION_AFTER_NOUN.test(rest) && !AUXILIARY.test(rest))) return undefined;
+  // "Name the artist released X?" -> "Which artist released X?"
+  return `Which ${rest}`;
+};
+
+/** Applies tidyQuestionText to every question; returns how many were reworded. */
+export const tidyQuestions = (questions: ParsedQuestion[]): number => {
+  let n = 0;
+  for (const q of questions) {
+    const t = q.question ? tidyQuestionText(q.question) : undefined;
+    if (t) { q.question = t; n++; }
+  }
+  return n;
+};
+
+/* ------------------------------------------------------------------------------------------------ */
 
 /** Chooses a parser from --format, the file extension, or the content (for .txt files). */
 export const pickParser = (file: string, text: string, format?: string): Parser => {

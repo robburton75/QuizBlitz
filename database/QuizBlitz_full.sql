@@ -113,6 +113,15 @@ CREATE TABLE ref.Difficulty
 );
 GO
 
+/* Other spellings of a difficulty that may appear in question files, e.g. "Very Hard" -> Expert. */
+IF OBJECT_ID(N'ref.DifficultyAlias', N'U') IS NULL
+CREATE TABLE ref.DifficultyAlias
+(
+    Alias         nvarchar(50)  NOT NULL CONSTRAINT PK_DifficultyAlias PRIMARY KEY,
+    DifficultyId  tinyint       NOT NULL CONSTRAINT FK_DifficultyAlias_Difficulty REFERENCES ref.Difficulty (DifficultyId)
+);
+GO
+
 /* Lifecycle of a question in the bank. */
 IF OBJECT_ID(N'ref.QuestionStatus', N'U') IS NULL
 CREATE TABLE ref.QuestionStatus
@@ -1032,10 +1041,13 @@ BEGIN
             @OutExactDup     tinyint = (SELECT IngestOutcomeId FROM ref.IngestOutcome WHERE Code = 'ExactDuplicate'),
             @OutFileDup      tinyint = (SELECT IngestOutcomeId FROM ref.IngestOutcome WHERE Code = 'DuplicateInFile'),
             @OutInvalid      tinyint = (SELECT IngestOutcomeId FROM ref.IngestOutcome WHERE Code = 'Invalid'),
+            @OutNearDup      tinyint = (SELECT IngestOutcomeId FROM ref.IngestOutcome WHERE Code = 'NearDuplicate'),
             @QActive         tinyint = (SELECT QuestionStatusId FROM ref.QuestionStatus WHERE Code = 'Active'),
             @QPending        tinyint = (SELECT QuestionStatusId FROM ref.QuestionStatus WHERE Code = 'PendingReview'),
             @QRejected       tinyint = (SELECT QuestionStatusId FROM ref.QuestionStatus WHERE Code = 'Rejected'),
             @SimPending      tinyint = (SELECT SimilarityStatusId FROM ref.SimilarityStatus WHERE Code = 'Pending'),
+            @SimClosed       tinyint = (SELECT SimilarityStatusId FROM ref.SimilarityStatus WHERE Code = 'Closed'),
+            @AutoResolve     bit = CASE WHEN ref.fn_SettingDecimal('AutoResolveSimilar', 1) = 0 THEN 0 ELSE 1 END,
             @NearThreshold   decimal(18,4) = ref.fn_SettingDecimal('NearDuplicateThreshold', 0.70),
             @SameAnsThreshold decimal(18,4) = ref.fn_SettingDecimal('SameAnswerThreshold', 0.60),
             @MinShared       int = CAST(ref.fn_SettingDecimal('MinSharedTokens', 2) AS int);
@@ -1132,9 +1144,11 @@ BEGIN
             CategoryId = COALESCE(
                 (SELECT c.CategoryId FROM ref.Category AS c WHERE c.Code = sq.CategoryText OR c.Name = sq.CategoryText),
                 (SELECT a.CategoryId FROM ref.CategoryAlias AS a WHERE a.Alias = sq.CategoryText)),
-            DifficultyId = (SELECT d.DifficultyId FROM ref.Difficulty AS d
-                            WHERE d.Code = sq.DifficultyText OR d.Name = sq.DifficultyText
-                               OR CAST(d.SortOrder AS nvarchar(10)) = sq.DifficultyText),
+            DifficultyId = COALESCE(
+                (SELECT d.DifficultyId FROM ref.Difficulty AS d
+                 WHERE d.Code = sq.DifficultyText OR d.Name = sq.DifficultyText
+                    OR CAST(d.SortOrder AS nvarchar(10)) = sq.DifficultyText),
+                (SELECT a.DifficultyId FROM ref.DifficultyAlias AS a WHERE a.Alias = sq.DifficultyText)),
             NormalisedQuestion = LEFT(content.fn_NormaliseText(sq.QuestionText), 500),
             NormalisedAnswer   = LEFT(content.fn_NormaliseAnswer(sq.CorrectAnswerText), 200)
         FROM ingest.StagingQuestion AS sq
@@ -1353,7 +1367,8 @@ BEGIN
         WHERE sq.BatchId = @BatchId AND sq.IngestOutcomeId = @OutInserted;
 
         /* ---- 7. Near-duplicates: compare each new question with every older, non-rejected one ----- */
-        CREATE TABLE #Similar (QuestionId int, SimilarQuestionId int, Score decimal(5,4), MatchReason varchar(30));
+        CREATE TABLE #Similar (QuestionId int, SimilarQuestionId int, Score decimal(5,4), MatchReason varchar(30),
+                               Decision varchar(20) NULL, Note nvarchar(200) NULL);
 
         -- Same question wording, different correct answer (possible conflict, or a "which of these" question)
         INSERT #Similar (QuestionId, SimilarQuestionId, Score, MatchReason)
@@ -1391,8 +1406,66 @@ BEGIN
         WHERE (sc.Score >= @NearThreshold OR (sc.SameAnswer = 1 AND sc.Score >= @SameAnsThreshold))
           AND NOT EXISTS (SELECT 1 FROM #Similar AS x WHERE x.QuestionId = sc.QuestionId AND x.SimilarQuestionId = sc.SimilarQuestionId);
 
-        INSERT content.QuestionSimilarity (QuestionId, SimilarQuestionId, Score, MatchReason, SimilarityStatusId, DetectedBatchId)
-        SELECT QuestionId, SimilarQuestionId, Score, MatchReason, @SimPending, @BatchId FROM #Similar;
+        /* Automatic triage (setting AutoResolveSimilar = 1, the default), so people only see real doubts:
+             - same answer, and one question's significant words are all in the other
+               ("Multiply 43 by 17." / "What is 43 x 17?")                        -> Duplicate: the new one is rejected
+             - same answer, each question has words the other lacks
+               ("Main language of Lebanon?" / "... of Palestine?", both Arabic)     -> Related: kept, shared cooldown
+             - different answers that share no word
+               ("Chemical symbol Hg?" Mercury / "Chemical symbol S?" Sulfur)       -> Distinct: kept, no link
+             - everything else (same wording with a different answer, answers that overlap such as
+               "Orville Wright" / "Wright brothers")                                -> Pending: a person decides  */
+        UPDATE s SET
+            Decision = d.Decision,
+            Note = CASE d.Decision
+                       WHEN 'Duplicate' THEN N'Automatic: same answer and the same significant words'
+                       WHEN 'Related'   THEN N'Automatic: same answer, similar wording'
+                       WHEN 'Distinct'  THEN N'Automatic: similar wording, unrelated answers' END
+        FROM #Similar AS s
+        JOIN content.vQuestionAnswer AS na ON na.QuestionId = s.QuestionId
+        JOIN content.vQuestionAnswer AS oa ON oa.QuestionId = s.SimilarQuestionId
+        CROSS APPLY (SELECT Decision = CASE
+            WHEN @AutoResolve = 0 OR s.MatchReason = 'SameQuestionDifferentAnswer' THEN 'Pending'
+            WHEN s.MatchReason = 'SimilarWordingSameAnswer'
+                 AND (NOT EXISTS (SELECT 1 FROM content.QuestionToken AS a WHERE a.QuestionId = s.QuestionId
+                                  AND NOT EXISTS (SELECT 1 FROM content.QuestionToken AS b WHERE b.QuestionId = s.SimilarQuestionId AND b.Token = a.Token))
+                   OR NOT EXISTS (SELECT 1 FROM content.QuestionToken AS b WHERE b.QuestionId = s.SimilarQuestionId
+                                  AND NOT EXISTS (SELECT 1 FROM content.QuestionToken AS a WHERE a.QuestionId = s.QuestionId AND a.Token = b.Token)))
+                THEN 'Duplicate'
+            WHEN s.MatchReason = 'SimilarWordingSameAnswer' THEN 'Related'
+            WHEN NOT EXISTS (SELECT 1 FROM content.fn_Tokens(na.NormalisedAnswer) AS x
+                                             JOIN content.fn_Tokens(oa.NormalisedAnswer) AS y ON y.Token = x.Token) THEN 'Distinct'
+            ELSE 'Pending' END) AS d;
+
+        -- A question rejected as a duplicate needs no other decisions
+        UPDATE s SET Decision = 'Closed', Note = N'Automatic: closed because the question was rejected as a duplicate'
+        FROM #Similar AS s
+        WHERE s.Decision <> 'Duplicate'
+          AND EXISTS (SELECT 1 FROM #Similar AS d WHERE d.QuestionId = s.QuestionId AND d.Decision = 'Duplicate');
+
+        INSERT content.QuestionSimilarity (QuestionId, SimilarQuestionId, Score, MatchReason, SimilarityStatusId, DetectedBatchId,
+                                           ReviewedAt, ReviewedBy, ReviewNotes)
+        SELECT s.QuestionId, s.SimilarQuestionId, s.Score, s.MatchReason, ss.SimilarityStatusId, @BatchId,
+               CASE WHEN s.Decision <> 'Pending' THEN SYSUTCDATETIME() END,
+               CASE WHEN s.Decision <> 'Pending' THEN N'auto' END, s.Note
+        FROM #Similar AS s
+        JOIN ref.SimilarityStatus AS ss ON ss.Code = s.Decision;
+
+        UPDATE q SET QuestionStatusId = @QRejected, UpdatedAt = SYSUTCDATETIME(),
+               Notes = CONCAT(N'Duplicate of question ', d.SimilarQuestionId, N' (automatic)')
+        FROM content.Question AS q
+        CROSS APPLY (SELECT TOP (1) s.SimilarQuestionId FROM #Similar AS s
+                     WHERE s.QuestionId = q.QuestionId AND s.Decision = 'Duplicate' ORDER BY s.Score DESC, s.SimilarQuestionId) AS d
+        WHERE q.SourceBatchId = @BatchId;
+
+        UPDATE sq SET IngestOutcomeId = @OutNearDup, MatchedQuestionId = best.SimilarQuestionId, MatchScore = best.Score,
+               Message = CONCAT(N'near-duplicate of question ', best.SimilarQuestionId, N' (same answer and the same significant words); rejected')
+        FROM ingest.StagingQuestion AS sq
+        CROSS APPLY (SELECT TOP (1) s.SimilarQuestionId, s.Score FROM #Similar AS s
+                     WHERE s.QuestionId = sq.QuestionId AND s.Decision = 'Duplicate' ORDER BY s.Score DESC, s.SimilarQuestionId) AS best
+        WHERE sq.BatchId = @BatchId AND sq.IngestOutcomeId = @OutInserted;
+
+        DELETE #Similar WHERE Decision <> 'Pending';
 
         UPDATE q SET QuestionStatusId = @QPending
         FROM content.Question AS q
@@ -1420,7 +1493,7 @@ BEGIN
         CROSS APPLY (SELECT RowsRead      = COUNT(*),
                             RowsInserted  = SUM(CASE WHEN IngestOutcomeId = @OutInserted THEN 1 ELSE 0 END),
                             RowsForReview = SUM(CASE WHEN IngestOutcomeId = @OutForReview THEN 1 ELSE 0 END),
-                            RowsDuplicate = SUM(CASE WHEN IngestOutcomeId IN (@OutExactDup, @OutFileDup) THEN 1 ELSE 0 END),
+                            RowsDuplicate = SUM(CASE WHEN IngestOutcomeId IN (@OutExactDup, @OutFileDup, @OutNearDup) THEN 1 ELSE 0 END),
                             RowsInvalid   = SUM(CASE WHEN IngestOutcomeId = @OutInvalid THEN 1 ELSE 0 END)
                      FROM ingest.StagingQuestion WHERE BatchId = @BatchId) AS x
         WHERE b.BatchId = @BatchId;
@@ -1982,6 +2055,13 @@ WHEN MATCHED THEN UPDATE SET Code = s.Code, Name = s.Name, SortOrder = s.SortOrd
 WHEN NOT MATCHED THEN INSERT (DifficultyId, Code, Name, SortOrder) VALUES (s.Id, s.Code, s.Name, s.SortOrder);
 GO
 
+INSERT ref.DifficultyAlias (Alias, DifficultyId)
+SELECT s.Alias, s.Id
+FROM (VALUES (N'Very Easy', 1), (N'Beginner', 1), (N'Normal', 2), (N'Difficult', 3), (N'Tough', 3),
+             (N'Very Hard', 4), (N'Elite', 4), (N'Fiendish', 4)) AS s (Alias, Id)
+WHERE NOT EXISTS (SELECT 1 FROM ref.DifficultyAlias AS a WHERE a.Alias = s.Alias);
+GO
+
 MERGE ref.QuestionStatus AS t
 USING (VALUES
     (1, 'Active',        N'In the bank and available for videos', 1),
@@ -2034,7 +2114,8 @@ USING (VALUES
     (2, 'InsertedForReview', N'Added, but held back until a person decides whether it duplicates an existing question'),
     (3, 'ExactDuplicate',    N'Same question and answer already in the bank; skipped'),
     (4, 'DuplicateInFile',   N'Same question and answer appears earlier in the same file; skipped'),
-    (5, 'Invalid',           N'Failed validation; skipped (see Message)')
+    (5, 'Invalid',           N'Failed validation; skipped (see Message)'),
+    (6, 'NearDuplicate',     N'Same answer and the same significant words (plus or minus a few) as an existing question; rejected automatically')
 ) AS s (Id, Code, Description)
    ON t.IngestOutcomeId = s.Id
 WHEN MATCHED THEN UPDATE SET Code = s.Code, Description = s.Description
@@ -2084,7 +2165,15 @@ GO
 MERGE ref.Category AS t
 USING (VALUES ('GEOGRAPHY', N'Geography', 'geography'), ('HISTORY', N'History', 'history'), ('SCIENCE', N'Science', 'science'),
               ('SPORT', N'Sport', 'sport'), ('GENERAL_KNOWLEDGE', N'General Knowledge', 'generalknowledge'),
-              ('MYTHOLOGY', N'Mythology', 'history')) AS s (Code, Name, ThemeCode)
+              ('MYTHOLOGY', N'Mythology', 'history'),
+              ('MUSIC', N'Music', 'generalknowledge'), ('FILM', N'Film', 'generalknowledge'),
+              ('TELEVISION', N'Television', 'generalknowledge'), ('CELEBRITY', N'Celebrity', 'generalknowledge'),
+              ('ENTERTAINMENT', N'Entertainment', 'generalknowledge'), ('LITERATURE', N'Literature', 'history'),
+              ('LANGUAGE', N'Language', 'generalknowledge'), ('WORDPLAY', N'Wordplay', 'generalknowledge'),
+              ('ART', N'Art', 'history'), ('NATURAL_WORLD', N'Natural World', 'science'),
+              ('MATH', N'Math', 'science'), ('TECHNOLOGY', N'Technology', 'science'),
+              ('FOOD_DRINK', N'Food & Drink', 'generalknowledge'),
+              ('HOBBIES_PASTIMES', N'Hobbies & Pastimes', 'generalknowledge')) AS s (Code, Name, ThemeCode)
    ON t.Code = s.Code
 WHEN NOT MATCHED THEN INSERT (Code, Name, DefaultThemeId) VALUES (s.Code, s.Name, (SELECT ThemeId FROM ref.Theme WHERE Code = s.ThemeCode));
 GO
@@ -2092,7 +2181,10 @@ GO
 INSERT ref.CategoryAlias (Alias, CategoryId)
 SELECT s.Alias, c.CategoryId
 FROM (VALUES (N'Sports', 'SPORT'), (N'GK', 'GENERAL_KNOWLEDGE'), (N'General', 'GENERAL_KNOWLEDGE'),
-             (N'GeneralKnowledge', 'GENERAL_KNOWLEDGE'), (N'Geo', 'GEOGRAPHY')) AS s (Alias, CategoryCode)
+             (N'GeneralKnowledge', 'GENERAL_KNOWLEDGE'), (N'Geo', 'GEOGRAPHY'),
+             (N'Nature', 'NATURAL_WORLD'), (N'TV', 'TELEVISION'), (N'Films', 'FILM'), (N'Movies', 'FILM'),
+             (N'Maths', 'MATH'), (N'Mathematics', 'MATH'), (N'Food and Drink', 'FOOD_DRINK'),
+             (N'Hobbies and Pastimes', 'HOBBIES_PASTIMES'), (N'Celebrities', 'CELEBRITY')) AS s (Alias, CategoryCode)
 JOIN ref.Category AS c ON c.Code = s.CategoryCode
 WHERE NOT EXISTS (SELECT 1 FROM ref.CategoryAlias AS a WHERE a.Alias = s.Alias);
 GO
@@ -2114,6 +2206,7 @@ FROM (VALUES
     ('NearDuplicateThreshold', N'0.70', N'Word-overlap score (0-1) from which a new question is held for review'),
     ('SameAnswerThreshold',    N'0.60', N'Lower word-overlap score that is enough when the correct answer is also the same'),
     ('MinSharedTokens',        N'2',    N'Minimum number of shared significant words before two questions are compared'),
+    ('AutoResolveSimilar',     N'1',    N'1 = settle clear-cut near-duplicates automatically (see ingest.usp_IngestFile); 0 = send every match to review'),
     ('OptionsPerQuestion',     N'3',    N'Options shown per question; questions with fewer get wrong answers picked from similar questions'),
     ('DefaultThemeCode',       N'generalknowledge', N'Theme for categories created automatically by imports (--create-categories)')
 ) AS s (k, v, d)

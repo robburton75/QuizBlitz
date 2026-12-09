@@ -75,6 +75,15 @@ CREATE TABLE ref.Difficulty
 );
 GO
 
+/* Other spellings of a difficulty that may appear in question files, e.g. "Very Hard" -> Expert. */
+IF OBJECT_ID(N'ref.DifficultyAlias', N'U') IS NULL
+CREATE TABLE ref.DifficultyAlias
+(
+    Alias         nvarchar(50)  NOT NULL CONSTRAINT PK_DifficultyAlias PRIMARY KEY,
+    DifficultyId  tinyint       NOT NULL CONSTRAINT FK_DifficultyAlias_Difficulty REFERENCES ref.Difficulty (DifficultyId)
+);
+GO
+
 /* Lifecycle of a question in the bank. */
 IF OBJECT_ID(N'ref.QuestionStatus', N'U') IS NULL
 CREATE TABLE ref.QuestionStatus
