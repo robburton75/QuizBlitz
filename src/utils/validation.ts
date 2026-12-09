@@ -281,6 +281,7 @@ export const validateConfig = (input: unknown, source = 'config'): VideoConfig =
     num(issues, branding, 'logoHeight', 'config.branding', 1);
     num(issues, branding, 'logoOpacity', 'config.branding');
     str(issues, branding, 'handle', 'config.branding', true);
+    str(issues, branding, 'strapline', 'config.branding', true);
   }
 
   const animation = section(issues, input, 'animation', 'config');
