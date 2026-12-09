@@ -21,7 +21,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { connect, readSettings } from './lib/db';
-import { decodeText, pickParser } from './lib/parsers';
+import { decodeText, pickParser, tidyQuestions } from './lib/parsers';
 
 const HELP = `Usage: npm run db:ingest -- <file|folder>... [--dry-run] [--force] [--format csv|txt|json]
                          [--category <name>] [--difficulty <name>] [--create-categories]
@@ -103,6 +103,8 @@ const main = async () => {
         const { text, encoding } = decodeText(bytes);
         const parsed = pickParser(file, text, values.format)(text, name);
         if (encoding !== 'utf-8') parsed.warnings.push(`Read as ${encoding} (not UTF-8): check accented letters came through.`);
+        const tidied = tidyQuestions(parsed.questions);
+        if (tidied) parsed.warnings.push(`Reworded ${tidied} "Name the ...?" question(s) to "What/Which ...?"`);
         const result = await pool
           .request()
           .input('FileName', sql.NVarChar(260), name)

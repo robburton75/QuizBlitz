@@ -17,6 +17,13 @@ WHEN MATCHED THEN UPDATE SET Code = s.Code, Name = s.Name, SortOrder = s.SortOrd
 WHEN NOT MATCHED THEN INSERT (DifficultyId, Code, Name, SortOrder) VALUES (s.Id, s.Code, s.Name, s.SortOrder);
 GO
 
+INSERT ref.DifficultyAlias (Alias, DifficultyId)
+SELECT s.Alias, s.Id
+FROM (VALUES (N'Very Easy', 1), (N'Beginner', 1), (N'Normal', 2), (N'Difficult', 3), (N'Tough', 3),
+             (N'Very Hard', 4), (N'Elite', 4), (N'Fiendish', 4)) AS s (Alias, Id)
+WHERE NOT EXISTS (SELECT 1 FROM ref.DifficultyAlias AS a WHERE a.Alias = s.Alias);
+GO
+
 MERGE ref.QuestionStatus AS t
 USING (VALUES
     (1, 'Active',        N'In the bank and available for videos', 1),
@@ -69,7 +76,8 @@ USING (VALUES
     (2, 'InsertedForReview', N'Added, but held back until a person decides whether it duplicates an existing question'),
     (3, 'ExactDuplicate',    N'Same question and answer already in the bank; skipped'),
     (4, 'DuplicateInFile',   N'Same question and answer appears earlier in the same file; skipped'),
-    (5, 'Invalid',           N'Failed validation; skipped (see Message)')
+    (5, 'Invalid',           N'Failed validation; skipped (see Message)'),
+    (6, 'NearDuplicate',     N'Same answer and the same significant words (plus or minus a few) as an existing question; rejected automatically')
 ) AS s (Id, Code, Description)
    ON t.IngestOutcomeId = s.Id
 WHEN MATCHED THEN UPDATE SET Code = s.Code, Description = s.Description
@@ -119,7 +127,15 @@ GO
 MERGE ref.Category AS t
 USING (VALUES ('GEOGRAPHY', N'Geography', 'geography'), ('HISTORY', N'History', 'history'), ('SCIENCE', N'Science', 'science'),
               ('SPORT', N'Sport', 'sport'), ('GENERAL_KNOWLEDGE', N'General Knowledge', 'generalknowledge'),
-              ('MYTHOLOGY', N'Mythology', 'history')) AS s (Code, Name, ThemeCode)
+              ('MYTHOLOGY', N'Mythology', 'history'),
+              ('MUSIC', N'Music', 'generalknowledge'), ('FILM', N'Film', 'generalknowledge'),
+              ('TELEVISION', N'Television', 'generalknowledge'), ('CELEBRITY', N'Celebrity', 'generalknowledge'),
+              ('ENTERTAINMENT', N'Entertainment', 'generalknowledge'), ('LITERATURE', N'Literature', 'history'),
+              ('LANGUAGE', N'Language', 'generalknowledge'), ('WORDPLAY', N'Wordplay', 'generalknowledge'),
+              ('ART', N'Art', 'history'), ('NATURAL_WORLD', N'Natural World', 'science'),
+              ('MATH', N'Math', 'science'), ('TECHNOLOGY', N'Technology', 'science'),
+              ('FOOD_DRINK', N'Food & Drink', 'generalknowledge'),
+              ('HOBBIES_PASTIMES', N'Hobbies & Pastimes', 'generalknowledge')) AS s (Code, Name, ThemeCode)
    ON t.Code = s.Code
 WHEN NOT MATCHED THEN INSERT (Code, Name, DefaultThemeId) VALUES (s.Code, s.Name, (SELECT ThemeId FROM ref.Theme WHERE Code = s.ThemeCode));
 GO
@@ -127,7 +143,10 @@ GO
 INSERT ref.CategoryAlias (Alias, CategoryId)
 SELECT s.Alias, c.CategoryId
 FROM (VALUES (N'Sports', 'SPORT'), (N'GK', 'GENERAL_KNOWLEDGE'), (N'General', 'GENERAL_KNOWLEDGE'),
-             (N'GeneralKnowledge', 'GENERAL_KNOWLEDGE'), (N'Geo', 'GEOGRAPHY')) AS s (Alias, CategoryCode)
+             (N'GeneralKnowledge', 'GENERAL_KNOWLEDGE'), (N'Geo', 'GEOGRAPHY'),
+             (N'Nature', 'NATURAL_WORLD'), (N'TV', 'TELEVISION'), (N'Films', 'FILM'), (N'Movies', 'FILM'),
+             (N'Maths', 'MATH'), (N'Mathematics', 'MATH'), (N'Food and Drink', 'FOOD_DRINK'),
+             (N'Hobbies and Pastimes', 'HOBBIES_PASTIMES'), (N'Celebrities', 'CELEBRITY')) AS s (Alias, CategoryCode)
 JOIN ref.Category AS c ON c.Code = s.CategoryCode
 WHERE NOT EXISTS (SELECT 1 FROM ref.CategoryAlias AS a WHERE a.Alias = s.Alias);
 GO
@@ -149,6 +168,7 @@ FROM (VALUES
     ('NearDuplicateThreshold', N'0.70', N'Word-overlap score (0-1) from which a new question is held for review'),
     ('SameAnswerThreshold',    N'0.60', N'Lower word-overlap score that is enough when the correct answer is also the same'),
     ('MinSharedTokens',        N'2',    N'Minimum number of shared significant words before two questions are compared'),
+    ('AutoResolveSimilar',     N'1',    N'1 = settle clear-cut near-duplicates automatically (see ingest.usp_IngestFile); 0 = send every match to review'),
     ('OptionsPerQuestion',     N'3',    N'Options shown per question; questions with fewer get wrong answers picked from similar questions'),
     ('DefaultThemeCode',       N'generalknowledge', N'Theme for categories created automatically by imports (--create-categories)')
 ) AS s (k, v, d)
