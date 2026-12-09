@@ -1,0 +1,47 @@
+{
+  "id": "quiz-091",
+  "category": "Geography",
+  "difficulty": "Hard",
+  "intro": {
+    "hook": "Only Experts Pass This Geography Challenge",
+    "subHook": "Most people get at least one wrong"
+  },
+  "questions": [
+    {
+      "question": "In which country is Mount Kilimanjaro?",
+      "options": [
+        "Kenya",
+        "Uganda",
+        "Tanzania"
+      ],
+      "correctAnswer": "Tanzania",
+      "explanation": "Kilimanjaro is in north-east Tanzania, close to the Kenyan border.",
+      "funFact": "It is the highest mountain in Africa."
+    },
+    {
+      "question": "Which country has the largest population?",
+      "options": [
+        "India",
+        "United States",
+        "China"
+      ],
+      "correctAnswer": "India",
+      "explanation": "India overtook China as the most populous country in 2023, according to UN estimates."
+    },
+    {
+      "question": "Which river flows through Paris?",
+      "options": [
+        "Seine",
+        "Loire",
+        "Rhône"
+      ],
+      "correctAnswer": "Seine",
+      "explanation": "The Seine runs through the heart of Paris on its way to the English Channel."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "More Questions Coming Soon"
+  }
+}

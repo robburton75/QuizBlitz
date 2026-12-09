@@ -1,0 +1,121 @@
+{
+  "id": "quiz-076",
+  "category": "Geography",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "Think You Know Your Geography?",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "Which country has the largest population?",
+      "options": [
+        "India",
+        "United States",
+        "China"
+      ],
+      "correctAnswer": "India",
+      "explanation": "India overtook China as the most populous country in 2023, according to UN estimates."
+    },
+    {
+      "question": "Which is the longest river in South America?",
+      "options": [
+        "Amazon",
+        "Paraná",
+        "Orinoco"
+      ],
+      "correctAnswer": "Amazon",
+      "explanation": "The Amazon flows across the continent from the Andes to the Atlantic.",
+      "funFact": "It carries more water than any other river on Earth."
+    },
+    {
+      "question": "Which river flows through Paris?",
+      "options": [
+        "Rhône",
+        "Seine",
+        "Loire"
+      ],
+      "correctAnswer": "Seine",
+      "explanation": "The Seine runs through the heart of Paris on its way to the English Channel."
+    },
+    {
+      "question": "What is the capital of Egypt?",
+      "options": [
+        "Cairo",
+        "Giza",
+        "Alexandria"
+      ],
+      "correctAnswer": "Cairo",
+      "explanation": "Cairo, on the River Nile, is Egypt's capital and largest city."
+    },
+    {
+      "question": "What is the smallest country in the world?",
+      "options": [
+        "San Marino",
+        "Vatican City",
+        "Monaco"
+      ],
+      "correctAnswer": "Vatican City",
+      "explanation": "Vatican City covers just 0.44 square kilometres inside Rome.",
+      "funFact": "It is smaller than many city parks."
+    },
+    {
+      "question": "Which is the largest hot desert in the world?",
+      "options": [
+        "Sahara",
+        "Kalahari",
+        "Gobi"
+      ],
+      "correctAnswer": "Sahara",
+      "explanation": "The Sahara covers about 9 million square kilometres of North Africa.",
+      "funFact": "Antarctica is the largest desert overall, because deserts are defined by low rainfall."
+    },
+    {
+      "question": "Mount Everest sits on the border of Nepal and which other country?",
+      "options": [
+        "China",
+        "Bhutan",
+        "India"
+      ],
+      "correctAnswer": "China",
+      "explanation": "Everest lies on the border between Nepal and the Tibet region of China.",
+      "funFact": "Its summit is about 8,849 metres above sea level."
+    },
+    {
+      "question": "What is the capital of Spain?",
+      "options": [
+        "Madrid",
+        "Barcelona",
+        "Seville"
+      ],
+      "correctAnswer": "Madrid",
+      "explanation": "Madrid sits almost exactly in the centre of Spain."
+    },
+    {
+      "question": "In which country is Mount Kilimanjaro?",
+      "options": [
+        "Tanzania",
+        "Kenya",
+        "Uganda"
+      ],
+      "correctAnswer": "Tanzania",
+      "explanation": "Kilimanjaro is in north-east Tanzania, close to the Kenyan border.",
+      "funFact": "It is the highest mountain in Africa."
+    },
+    {
+      "question": "How many states are there in the USA?",
+      "options": [
+        "50",
+        "48",
+        "52"
+      ],
+      "correctAnswer": "50",
+      "explanation": "The USA has 50 states. Hawaii was the last to join, in 1959."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Let Us Know In The Comments",
+    "callToAction": "More Questions Coming Soon"
+  }
+}

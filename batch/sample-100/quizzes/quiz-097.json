@@ -1,0 +1,46 @@
+{
+  "id": "quiz-097",
+  "category": "History",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "Can You Get All 3 Correct?",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "In which year was the Great Fire of London?",
+      "options": [
+        "1566",
+        "1766",
+        "1666"
+      ],
+      "correctAnswer": "1666",
+      "explanation": "The fire began in a bakery on Pudding Lane in September 1666."
+    },
+    {
+      "question": "Which ancient civilisation built the pyramids of Giza?",
+      "options": [
+        "Romans",
+        "Egyptians",
+        "Greeks"
+      ],
+      "correctAnswer": "Egyptians",
+      "explanation": "The ancient Egyptians built them more than 4,500 years ago."
+    },
+    {
+      "question": "Who was the first woman to become UK Prime Minister?",
+      "options": [
+        "Theresa May",
+        "Liz Truss",
+        "Margaret Thatcher"
+      ],
+      "correctAnswer": "Margaret Thatcher",
+      "explanation": "Margaret Thatcher became Prime Minister in 1979."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "New Challenge Tomorrow"
+  }
+}

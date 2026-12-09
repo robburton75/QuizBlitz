@@ -1,0 +1,116 @@
+{
+  "id": "quiz-070",
+  "category": "General Knowledge",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "Can You Get All 10 Correct?",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "How many hours are there in a week?",
+      "options": [
+        "178",
+        "168",
+        "148"
+      ],
+      "correctAnswer": "168",
+      "explanation": "7 days x 24 hours = 168 hours."
+    },
+    {
+      "question": "What is the tallest animal in the world?",
+      "options": [
+        "Giraffe",
+        "Elephant",
+        "Ostrich"
+      ],
+      "correctAnswer": "Giraffe",
+      "explanation": "Giraffes can grow to around 5.5 metres tall."
+    },
+    {
+      "question": "What is the largest country in the world by area?",
+      "options": [
+        "Canada",
+        "China",
+        "Russia"
+      ],
+      "correctAnswer": "Russia",
+      "explanation": "Russia covers about 17 million square kilometres across Europe and Asia."
+    },
+    {
+      "question": "What is the currency of Japan?",
+      "options": [
+        "Yuan",
+        "Yen",
+        "Won"
+      ],
+      "correctAnswer": "Yen",
+      "explanation": "Japan's currency is the yen."
+    },
+    {
+      "question": "Which instrument usually has 88 keys?",
+      "options": [
+        "Harpsichord",
+        "Piano",
+        "Accordion"
+      ],
+      "correctAnswer": "Piano",
+      "explanation": "A standard modern piano has 88 keys: 52 white and 36 black."
+    },
+    {
+      "question": "Who wrote Romeo and Juliet?",
+      "options": [
+        "William Shakespeare",
+        "Jane Austen",
+        "Charles Dickens"
+      ],
+      "correctAnswer": "William Shakespeare",
+      "explanation": "Shakespeare wrote the play in the 1590s."
+    },
+    {
+      "question": "How many days are there in a leap year?",
+      "options": [
+        "367",
+        "366",
+        "365"
+      ],
+      "correctAnswer": "366",
+      "explanation": "A leap year adds 29 February, making 366 days."
+    },
+    {
+      "question": "How many colours are traditionally listed in a rainbow?",
+      "options": [
+        "9",
+        "5",
+        "7"
+      ],
+      "correctAnswer": "7",
+      "explanation": "Red, orange, yellow, green, blue, indigo and violet."
+    },
+    {
+      "question": "What colour do you get by mixing blue and yellow paint?",
+      "options": [
+        "Purple",
+        "Green",
+        "Orange"
+      ],
+      "correctAnswer": "Green",
+      "explanation": "Blue and yellow are primary colours that mix to make green."
+    },
+    {
+      "question": "How many sides does an octagon have?",
+      "options": [
+        "10",
+        "8",
+        "6"
+      ],
+      "correctAnswer": "8",
+      "explanation": "\"Octo\" means eight, so an octagon has eight sides."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "Follow For More Daily Quizzes"
+  }
+}

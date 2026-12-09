@@ -1,0 +1,48 @@
+{
+  "id": "quiz-052",
+  "category": "History",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "3 Questions. Zero Mistakes?",
+    "subHook": "Most people get at least one wrong"
+  },
+  "questions": [
+    {
+      "question": "In which year was the Battle of Hastings?",
+      "options": [
+        "1166",
+        "1066",
+        "1086"
+      ],
+      "correctAnswer": "1066",
+      "explanation": "William of Normandy defeated King Harold II at Hastings in 1066.",
+      "funFact": "The Bayeux Tapestry tells the story of the battle."
+    },
+    {
+      "question": "Who introduced the printing press to Europe around 1440?",
+      "options": [
+        "Galileo Galilei",
+        "Johannes Gutenberg",
+        "William Caxton"
+      ],
+      "correctAnswer": "Johannes Gutenberg",
+      "explanation": "Gutenberg's movable-type press transformed how books were made.",
+      "funFact": "The Gutenberg Bible is one of the earliest books printed this way."
+    },
+    {
+      "question": "Which ancient civilisation built the pyramids of Giza?",
+      "options": [
+        "Egyptians",
+        "Greeks",
+        "Romans"
+      ],
+      "correctAnswer": "Egyptians",
+      "explanation": "The ancient Egyptians built them more than 4,500 years ago."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "Follow For More Daily Quizzes"
+  }
+}

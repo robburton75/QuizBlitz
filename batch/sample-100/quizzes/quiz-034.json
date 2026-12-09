@@ -1,0 +1,46 @@
+{
+  "id": "quiz-034",
+  "category": "Sport",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "Test Your Sport Knowledge",
+    "subHook": "Most people get at least one wrong"
+  },
+  "questions": [
+    {
+      "question": "How long is a marathon?",
+      "options": [
+        "28.2 miles",
+        "24.2 miles",
+        "26.2 miles"
+      ],
+      "correctAnswer": "26.2 miles",
+      "explanation": "A marathon is 26.2 miles, or 42.195 kilometres."
+    },
+    {
+      "question": "How many holes are in a standard round of golf?",
+      "options": [
+        "18",
+        "27",
+        "9"
+      ],
+      "correctAnswer": "18",
+      "explanation": "A standard round of golf is played over 18 holes."
+    },
+    {
+      "question": "How many players does a rugby union team have on the field?",
+      "options": [
+        "15",
+        "13",
+        "11"
+      ],
+      "correctAnswer": "15",
+      "explanation": "Rugby union teams field 15 players. Rugby league uses 13."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "Follow For More Sport Quizzes"
+  }
+}

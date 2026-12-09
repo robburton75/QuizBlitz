@@ -1,52 +1,60 @@
 /**
- * Batch renderer.
+ * Render quiz videos from JSON.
  *
- *   npm run render                                  render every quiz in /data
- *   npm run render -- --quiz geography-quiz         render one quiz (id or file path)
- *   npm run render -- --quiz science-quiz --theme history   force a theme
- *   npm run render -- --job jobs/example-jobs.json  render jobs from a job file (automation)
- *   npm run render:stills                           render PNG stills of every scene instead
+ *   npm run render                                         every quiz in /data
+ *   npm run render -- --quiz path/to/quiz.json             one quiz from a JSON file
+ *   npm run render -- --quiz path/to/quiz.json --theme path/to/theme.json
+ *   npm run render -- --quiz geography-quiz --theme history          ids work too
+ *   npm run render -- --quiz q.json --theme t.json --config c.json   custom config file
+ *   npm run render -- --job jobs/example-jobs.json         jobs from a job file
+ *   npm run render:stills -- --quiz path/to/quiz.json      one PNG per scene instead of an MP4
+ *
+ * For hundreds of videos with resume and a report, use `npm run batch` (scripts/batch-render.ts).
  *
  * Options:
- *   --out <dir>          output directory (default: out)
- *   --config <file>      alternative global config file
- *   --concurrency <n>    parallel browser tabs (default: Remotion's choice)
- *   --stills             render one PNG per scene instead of an MP4
+ *   --quiz <file|id>       quiz JSON file path, or an id from /data
+ *   --theme <file|id>      theme JSON file path, or a theme id (default: from the quiz)
+ *   --config <file>        global config JSON file (default: config/video.config.json)
+ *   --job <file>           job file (one job or an array; paths inside are relative to the file)
+ *   --themes-dir <dir>     folder of theme JSON files used for theme ids (default: themes/)
+ *   --name <name>          output file name (without .mp4) for a single --quiz render
+ *   --out <dir>            output directory (default: out)
+ *   --concurrency <n>      parallel browser tabs per video (default: Remotion's choice)
+ *   --stills               render one PNG per scene instead of an MP4
  *
  * Environment:
  *   REMOTION_BROWSER_EXECUTABLE  path to a local Chrome / Chromium to use
  *                                (otherwise Remotion downloads Chrome Headless Shell once)
  */
-import { bundle } from '@remotion/bundler';
-import { renderMedia, renderStill, selectComposition } from '@remotion/renderer';
 import fs from 'node:fs';
 import path from 'node:path';
-import { buildTimeline } from '../src/utils/timeline';
 import {
   DEFAULT_CONFIG_PATH,
-  PROJECT_ROOT,
+  THEMES_DIR,
   loadJobFile,
   loadQuizzes,
   loadThemes,
+  resolveFile,
   resolveJob,
   type RenderJob,
   type ResolvedJob,
 } from './lib/content';
-
-const COMPOSITION_ID = 'QuizVideo';
+import { createBundle, jobDurationSeconds, renderSceneStills, renderVideo } from './lib/renderer';
 
 interface CliOptions {
   quiz?: string;
   theme?: string;
   job?: string;
+  name?: string;
   out: string;
   config: string;
+  themesDir: string;
   concurrency?: number;
   stills: boolean;
 }
 
 const parseArgs = (argv: string[]): CliOptions => {
-  const options: CliOptions = { out: 'out', config: DEFAULT_CONFIG_PATH, stills: false };
+  const options: CliOptions = { out: 'out', config: DEFAULT_CONFIG_PATH, themesDir: THEMES_DIR, stills: false };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     const next = () => {
@@ -64,11 +72,21 @@ const parseArgs = (argv: string[]): CliOptions => {
       case '--job':
         options.job = next();
         break;
+      case '--name':
+        options.name = next();
+        break;
       case '--out':
         options.out = next();
         break;
-      case '--config':
-        options.config = path.resolve(process.cwd(), next());
+      case '--config': {
+        const ref = next();
+        const file = resolveFile(ref);
+        if (!file) throw new Error(`Config file not found: ${ref}`);
+        options.config = file;
+        break;
+      }
+      case '--themes-dir':
+        options.themesDir = path.resolve(process.cwd(), next());
         break;
       case '--concurrency':
         options.concurrency = Number(next());
@@ -88,95 +106,53 @@ const parseArgs = (argv: string[]): CliOptions => {
   return options;
 };
 
-const collectJobs = (options: CliOptions): RenderJob[] => {
+const collectJobs = (options: CliOptions, themes: ReturnType<typeof loadThemes>): ResolvedJob[] => {
+  const resolveOptions = { themes, defaultConfigPath: options.config };
   if (options.job) {
-    return loadJobFile(options.job);
+    const baseDir = path.dirname(path.resolve(process.cwd(), options.job));
+    return loadJobFile(options.job).map((job) => resolveJob(job, { ...resolveOptions, baseDir }));
   }
   if (options.quiz) {
-    return [{ quiz: options.quiz, theme: options.theme }];
+    return [resolveJob({ quiz: options.quiz, theme: options.theme, outputName: options.name }, resolveOptions)];
   }
-  return loadQuizzes().map((q) => ({ quiz: q.file, theme: options.theme, outputName: q.id }));
+  return loadQuizzes().map((q) =>
+    resolveJob({ quiz: q.file, theme: options.theme, outputName: q.id } satisfies RenderJob, resolveOptions),
+  );
 };
-
-const formatSeconds = (frames: number, fps: number) => `${(frames / fps).toFixed(1)}s`;
 
 const main = async () => {
   const options = parseArgs(process.argv.slice(2));
-  const themes = loadThemes();
-  const jobs: ResolvedJob[] = collectJobs(options).map((job) => resolveJob(job, themes, options.config));
+  const themes = loadThemes(options.themesDir);
+  // Resolve and validate everything before spending time on bundling.
+  const jobs = collectJobs(options, themes);
   const outDir = path.resolve(process.cwd(), options.out);
-  fs.mkdirSync(outDir, { recursive: true });
 
-  console.log(`Bundling project...`);
-  const serveUrl = await bundle({
-    entryPoint: path.join(PROJECT_ROOT, 'src', 'index.ts'),
-    rootDir: PROJECT_ROOT,
-    publicDir: path.join(PROJECT_ROOT, 'public'),
-  });
-
-  const browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE ?? null;
+  console.log('Bundling project...');
+  const serveUrl = await createBundle();
 
   for (const [n, job] of jobs.entries()) {
-    const { props } = job;
-    const label = `[${n + 1}/${jobs.length}] ${job.name} (theme: ${props.theme.name})`;
-    const composition = await selectComposition({
-      serveUrl,
-      id: COMPOSITION_ID,
-      inputProps: props,
-      browserExecutable,
-    });
-
+    const label = `[${n + 1}/${jobs.length}] ${job.name} (theme: ${job.props.theme.name}, ${job.props.quiz.questions.length} questions)`;
     if (options.stills) {
-      const timeline = buildTimeline(props.quiz, props.theme, props.config);
-      const dir = path.join(outDir, job.name);
-      fs.mkdirSync(dir, { recursive: true });
-      console.log(`${label}: rendering ${timeline.scenes.length} stills -> ${path.relative(process.cwd(), dir)}/`);
-      for (const [i, scene] of timeline.scenes.entries()) {
-        // Pick a moment where every element of the scene has entered.
-        const offset =
-          scene.kind === 'question'
-            ? (scene.timerStartFrame ?? 0) + Math.round((scene.timerDurationInFrames ?? 0) * 0.5)
-            : Math.round(scene.durationInFrames * 0.7);
-        const frame = scene.from + offset;
-        const name = `${String(i + 1).padStart(2, '0')}-${scene.kind}${scene.questionIndex !== undefined ? scene.questionIndex + 1 : ''}.png`;
-        await renderStill({
-          composition,
-          serveUrl,
-          frame,
-          inputProps: props,
-          output: path.join(dir, name),
-          browserExecutable,
-          overwrite: true,
-        });
-      }
+      const files = await renderSceneStills(job, { serveUrl, outDir });
+      console.log(`${label}: ${files.length} stills -> ${path.relative(process.cwd(), path.dirname(files[0]))}/`);
       continue;
     }
-
-    const output = path.join(outDir, `${job.name}.mp4`);
-    console.log(`${label}: ${formatSeconds(composition.durationInFrames, composition.fps)} -> ${path.relative(process.cwd(), output)}`);
-    let lastPct = -1;
-    await renderMedia({
-      composition,
+    console.log(`${label}: ${jobDurationSeconds(job).toFixed(1)}s`);
+    let lastStep = -1;
+    const output = await renderVideo(job, {
       serveUrl,
-      codec: 'h264',
-      pixelFormat: 'yuv420p',
-      imageFormat: 'jpeg',
-      jpegQuality: 92,
-      outputLocation: output,
-      inputProps: props,
-      browserExecutable,
+      outDir,
       concurrency: options.concurrency ?? null,
-      overwrite: true,
-      onProgress: ({ progress }) => {
-        const pct = Math.floor(progress * 100);
-        if (pct % 10 === 0 && pct !== lastPct) {
-          lastPct = pct;
-          process.stdout.write(`  ${pct}%\n`);
+      onProgress: (p) => {
+        const step = Math.floor(p * 10);
+        if (step !== lastStep) {
+          lastStep = step;
+          process.stdout.write(`  ${step * 10}%\n`);
         }
       },
     });
+    console.log(`  -> ${path.relative(process.cwd(), output)}`);
   }
-
   console.log(`Done. Output in ${path.relative(process.cwd(), outDir) || '.'}/`);
 };
 

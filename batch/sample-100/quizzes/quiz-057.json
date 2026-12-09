@@ -1,0 +1,66 @@
+{
+  "id": "quiz-057",
+  "category": "History",
+  "difficulty": "Hard",
+  "intro": {
+    "hook": "95% Fail This History Quiz"
+  },
+  "questions": [
+    {
+      "question": "Who was British Prime Minister for most of the Second World War?",
+      "options": [
+        "Clement Attlee",
+        "Winston Churchill",
+        "Neville Chamberlain"
+      ],
+      "correctAnswer": "Winston Churchill",
+      "explanation": "Winston Churchill led the country from May 1940 until July 1945."
+    },
+    {
+      "question": "In which year was the Great Fire of London?",
+      "options": [
+        "1766",
+        "1566",
+        "1666"
+      ],
+      "correctAnswer": "1666",
+      "explanation": "The fire began in a bakery on Pudding Lane in September 1666."
+    },
+    {
+      "question": "Who was the first person to travel into space?",
+      "options": [
+        "Yuri Gagarin",
+        "Neil Armstrong",
+        "John Glenn"
+      ],
+      "correctAnswer": "Yuri Gagarin",
+      "explanation": "Yuri Gagarin orbited the Earth on 12 April 1961.",
+      "funFact": "His flight lasted 108 minutes."
+    },
+    {
+      "question": "In which country did the Renaissance begin?",
+      "options": [
+        "France",
+        "England",
+        "Italy"
+      ],
+      "correctAnswer": "Italy",
+      "explanation": "The Renaissance began in Italy in the 14th century, with Florence at its heart."
+    },
+    {
+      "question": "Which ancient civilisation built the pyramids of Giza?",
+      "options": [
+        "Greeks",
+        "Egyptians",
+        "Romans"
+      ],
+      "correctAnswer": "Egyptians",
+      "explanation": "The ancient Egyptians built them more than 4,500 years ago."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "Follow For More History Quizzes"
+  }
+}

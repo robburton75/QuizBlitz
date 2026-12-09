@@ -1,0 +1,46 @@
+{
+  "id": "quiz-039",
+  "category": "Sport",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "Think You Know Your Sport?",
+    "subHook": "Most people get at least one wrong"
+  },
+  "questions": [
+    {
+      "question": "How many holes are in a standard round of golf?",
+      "options": [
+        "18",
+        "27",
+        "9"
+      ],
+      "correctAnswer": "18",
+      "explanation": "A standard round of golf is played over 18 holes."
+    },
+    {
+      "question": "How many players does a basketball team have on court?",
+      "options": [
+        "6",
+        "5",
+        "7"
+      ],
+      "correctAnswer": "5",
+      "explanation": "Each team has five players on court at a time."
+    },
+    {
+      "question": "What surface is Wimbledon played on?",
+      "options": [
+        "Clay",
+        "Grass",
+        "Hard court"
+      ],
+      "correctAnswer": "Grass",
+      "explanation": "Wimbledon is the only Grand Slam still played on grass."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "New Challenge Tomorrow"
+  }
+}

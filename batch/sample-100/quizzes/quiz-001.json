@@ -1,0 +1,47 @@
+{
+  "id": "quiz-001",
+  "category": "Geography",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "3 Questions. Zero Mistakes?",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "Which country has the largest population?",
+      "options": [
+        "United States",
+        "China",
+        "India"
+      ],
+      "correctAnswer": "India",
+      "explanation": "India overtook China as the most populous country in 2023, according to UN estimates."
+    },
+    {
+      "question": "What is the capital of Egypt?",
+      "options": [
+        "Cairo",
+        "Giza",
+        "Alexandria"
+      ],
+      "correctAnswer": "Cairo",
+      "explanation": "Cairo, on the River Nile, is Egypt's capital and largest city."
+    },
+    {
+      "question": "What is the capital city of Canada?",
+      "options": [
+        "Toronto",
+        "Ottawa",
+        "Vancouver"
+      ],
+      "correctAnswer": "Ottawa",
+      "explanation": "Queen Victoria chose Ottawa, in Ontario, as the capital in 1857.",
+      "funFact": "It was seen as a compromise between Toronto and Montreal, and was further from the US border."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "Follow For More Daily Quizzes"
+  }
+}

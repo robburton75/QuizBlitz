@@ -1,0 +1,46 @@
+{
+  "id": "quiz-050",
+  "category": "General Knowledge",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "Test Your General Knowledge Knowledge",
+    "subHook": "Comment your answers as you go"
+  },
+  "questions": [
+    {
+      "question": "What is the currency of Japan?",
+      "options": [
+        "Yuan",
+        "Won",
+        "Yen"
+      ],
+      "correctAnswer": "Yen",
+      "explanation": "Japan's currency is the yen."
+    },
+    {
+      "question": "Which instrument usually has 88 keys?",
+      "options": [
+        "Harpsichord",
+        "Accordion",
+        "Piano"
+      ],
+      "correctAnswer": "Piano",
+      "explanation": "A standard modern piano has 88 keys: 52 white and 36 black."
+    },
+    {
+      "question": "How many sides does an octagon have?",
+      "options": [
+        "6",
+        "8",
+        "10"
+      ],
+      "correctAnswer": "8",
+      "explanation": "\"Octo\" means eight, so an octagon has eight sides."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Let Us Know In The Comments",
+    "callToAction": "Follow For More General Knowledge Quizzes"
+  }
+}

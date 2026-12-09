@@ -1,0 +1,46 @@
+{
+  "id": "quiz-012",
+  "category": "History",
+  "difficulty": "Hard",
+  "intro": {
+    "hook": "Think You Know Your History?",
+    "subHook": "Most people get at least one wrong"
+  },
+  "questions": [
+    {
+      "question": "In which year did the Second World War end?",
+      "options": [
+        "1946",
+        "1945",
+        "1944"
+      ],
+      "correctAnswer": "1945",
+      "explanation": "The war ended in 1945, in Europe in May and in Asia in September."
+    },
+    {
+      "question": "Who was the first President of the United States?",
+      "options": [
+        "Thomas Jefferson",
+        "John Adams",
+        "George Washington"
+      ],
+      "correctAnswer": "George Washington",
+      "explanation": "George Washington took office in 1789 and served two terms."
+    },
+    {
+      "question": "Who was British Prime Minister for most of the Second World War?",
+      "options": [
+        "Neville Chamberlain",
+        "Clement Attlee",
+        "Winston Churchill"
+      ],
+      "correctAnswer": "Winston Churchill",
+      "explanation": "Winston Churchill led the country from May 1940 until July 1945."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Which Question Did You Find Hardest?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "More Questions Coming Soon"
+  }
+}

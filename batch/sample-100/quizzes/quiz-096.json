@@ -1,0 +1,47 @@
+{
+  "id": "quiz-096",
+  "category": "Geography",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "3 Questions. Zero Mistakes?"
+  },
+  "questions": [
+    {
+      "question": "Mount Everest sits on the border of Nepal and which other country?",
+      "options": [
+        "China",
+        "India",
+        "Bhutan"
+      ],
+      "correctAnswer": "China",
+      "explanation": "Everest lies on the border between Nepal and the Tibet region of China.",
+      "funFact": "Its summit is about 8,849 metres above sea level."
+    },
+    {
+      "question": "Which is the longest river in South America?",
+      "options": [
+        "Amazon",
+        "Orinoco",
+        "Paraná"
+      ],
+      "correctAnswer": "Amazon",
+      "explanation": "The Amazon flows across the continent from the Andes to the Atlantic.",
+      "funFact": "It carries more water than any other river on Earth."
+    },
+    {
+      "question": "Which river flows through Paris?",
+      "options": [
+        "Rhône",
+        "Loire",
+        "Seine"
+      ],
+      "correctAnswer": "Seine",
+      "explanation": "The Seine runs through the heart of Paris on its way to the English Channel."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Let Us Know In The Comments",
+    "callToAction": "New Challenge Tomorrow"
+  }
+}

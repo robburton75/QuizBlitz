@@ -1,0 +1,47 @@
+{
+  "id": "quiz-053",
+  "category": "Science",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "Test Your Science Knowledge",
+    "subHook": "Most people get at least one wrong"
+  },
+  "questions": [
+    {
+      "question": "How many bones are in the adult human body?",
+      "options": [
+        "226",
+        "206",
+        "186"
+      ],
+      "correctAnswer": "206",
+      "explanation": "An adult skeleton has 206 bones.",
+      "funFact": "Babies are born with around 300, which fuse as they grow."
+    },
+    {
+      "question": "What is the chemical symbol for sodium?",
+      "options": [
+        "So",
+        "Na",
+        "Sd"
+      ],
+      "correctAnswer": "Na",
+      "explanation": "Na comes from \"natrium\", the Latin name for sodium."
+    },
+    {
+      "question": "What is the chemical formula for water?",
+      "options": [
+        "O2",
+        "CO2",
+        "H2O"
+      ],
+      "correctAnswer": "H2O",
+      "explanation": "Each water molecule has two hydrogen atoms and one oxygen atom."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "More Questions Coming Soon"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "quiz-002",
+  "category": "History",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "Test Your History Knowledge",
+    "subHook": "Most people get at least one wrong"
+  },
+  "questions": [
+    {
+      "question": "In which year was the Great Fire of London?",
+      "options": [
+        "1666",
+        "1766",
+        "1566"
+      ],
+      "correctAnswer": "1666",
+      "explanation": "The fire began in a bakery on Pudding Lane in September 1666."
+    },
+    {
+      "question": "Who was British Prime Minister for most of the Second World War?",
+      "options": [
+        "Neville Chamberlain",
+        "Clement Attlee",
+        "Winston Churchill"
+      ],
+      "correctAnswer": "Winston Churchill",
+      "explanation": "Winston Churchill led the country from May 1940 until July 1945."
+    },
+    {
+      "question": "Who introduced the printing press to Europe around 1440?",
+      "options": [
+        "Galileo Galilei",
+        "William Caxton",
+        "Johannes Gutenberg"
+      ],
+      "correctAnswer": "Johannes Gutenberg",
+      "explanation": "Gutenberg's movable-type press transformed how books were made.",
+      "funFact": "The Gutenberg Bible is one of the earliest books printed this way."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "Follow For More Daily Quizzes"
+  }
+}

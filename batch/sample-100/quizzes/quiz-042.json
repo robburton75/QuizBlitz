@@ -1,0 +1,48 @@
+{
+  "id": "quiz-042",
+  "category": "History",
+  "difficulty": "Hard",
+  "intro": {
+    "hook": "95% Fail This History Quiz",
+    "subHook": "Think fast!"
+  },
+  "questions": [
+    {
+      "question": "Who was the first person to travel into space?",
+      "options": [
+        "John Glenn",
+        "Neil Armstrong",
+        "Yuri Gagarin"
+      ],
+      "correctAnswer": "Yuri Gagarin",
+      "explanation": "Yuri Gagarin orbited the Earth on 12 April 1961.",
+      "funFact": "His flight lasted 108 minutes."
+    },
+    {
+      "question": "In which year was the Battle of Hastings?",
+      "options": [
+        "1066",
+        "1086",
+        "1166"
+      ],
+      "correctAnswer": "1066",
+      "explanation": "William of Normandy defeated King Harold II at Hastings in 1066.",
+      "funFact": "The Bayeux Tapestry tells the story of the battle."
+    },
+    {
+      "question": "Who was the first woman to become UK Prime Minister?",
+      "options": [
+        "Theresa May",
+        "Margaret Thatcher",
+        "Liz Truss"
+      ],
+      "correctAnswer": "Margaret Thatcher",
+      "explanation": "Margaret Thatcher became Prime Minister in 1979."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "Follow For More Daily Quizzes"
+  }
+}

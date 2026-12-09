@@ -1,0 +1,119 @@
+{
+  "id": "quiz-072",
+  "category": "History",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "Only Experts Pass This History Challenge",
+    "subHook": "Comment your answers as you go"
+  },
+  "questions": [
+    {
+      "question": "In which country did the Renaissance begin?",
+      "options": [
+        "France",
+        "England",
+        "Italy"
+      ],
+      "correctAnswer": "Italy",
+      "explanation": "The Renaissance began in Italy in the 14th century, with Florence at its heart."
+    },
+    {
+      "question": "Which monarch reigned the longest in British history?",
+      "options": [
+        "Elizabeth I",
+        "Victoria",
+        "Elizabeth II"
+      ],
+      "correctAnswer": "Elizabeth II",
+      "explanation": "Queen Elizabeth II reigned for 70 years, from 1952 to 2022."
+    },
+    {
+      "question": "In which year did the Second World War end?",
+      "options": [
+        "1944",
+        "1946",
+        "1945"
+      ],
+      "correctAnswer": "1945",
+      "explanation": "The war ended in 1945, in Europe in May and in Asia in September."
+    },
+    {
+      "question": "In which year was the Great Fire of London?",
+      "options": [
+        "1666",
+        "1766",
+        "1566"
+      ],
+      "correctAnswer": "1666",
+      "explanation": "The fire began in a bakery on Pudding Lane in September 1666."
+    },
+    {
+      "question": "In which year was the Battle of Hastings?",
+      "options": [
+        "1086",
+        "1166",
+        "1066"
+      ],
+      "correctAnswer": "1066",
+      "explanation": "William of Normandy defeated King Harold II at Hastings in 1066.",
+      "funFact": "The Bayeux Tapestry tells the story of the battle."
+    },
+    {
+      "question": "Which ship carried the Pilgrims to America in 1620?",
+      "options": [
+        "Mayflower",
+        "Endeavour",
+        "Santa Maria"
+      ],
+      "correctAnswer": "Mayflower",
+      "explanation": "The Mayflower sailed from Plymouth, England, and reached Cape Cod in November 1620."
+    },
+    {
+      "question": "Who introduced the printing press to Europe around 1440?",
+      "options": [
+        "William Caxton",
+        "Johannes Gutenberg",
+        "Galileo Galilei"
+      ],
+      "correctAnswer": "Johannes Gutenberg",
+      "explanation": "Gutenberg's movable-type press transformed how books were made.",
+      "funFact": "The Gutenberg Bible is one of the earliest books printed this way."
+    },
+    {
+      "question": "Which ancient civilisation built the pyramids of Giza?",
+      "options": [
+        "Greeks",
+        "Egyptians",
+        "Romans"
+      ],
+      "correctAnswer": "Egyptians",
+      "explanation": "The ancient Egyptians built them more than 4,500 years ago."
+    },
+    {
+      "question": "Who was the first President of the United States?",
+      "options": [
+        "John Adams",
+        "George Washington",
+        "Thomas Jefferson"
+      ],
+      "correctAnswer": "George Washington",
+      "explanation": "George Washington took office in 1789 and served two terms."
+    },
+    {
+      "question": "Who was the first person to travel into space?",
+      "options": [
+        "John Glenn",
+        "Neil Armstrong",
+        "Yuri Gagarin"
+      ],
+      "correctAnswer": "Yuri Gagarin",
+      "explanation": "Yuri Gagarin orbited the Earth on 12 April 1961.",
+      "funFact": "His flight lasted 108 minutes."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Which Question Did You Find Hardest?",
+    "closingSubMessage": "Let Us Know In The Comments",
+    "callToAction": "Follow For More Daily Quizzes"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "quiz-059",
+  "category": "Sport",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "3 Questions. Zero Mistakes?",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "What is the highest score possible with three darts?",
+      "options": [
+        "120",
+        "200",
+        "180"
+      ],
+      "correctAnswer": "180",
+      "explanation": "Three treble 20s score the maximum of 180."
+    },
+    {
+      "question": "How many players does a rugby union team have on the field?",
+      "options": [
+        "11",
+        "13",
+        "15"
+      ],
+      "correctAnswer": "15",
+      "explanation": "Rugby union teams field 15 players. Rugby league uses 13."
+    },
+    {
+      "question": "How long is a marathon?",
+      "options": [
+        "24.2 miles",
+        "28.2 miles",
+        "26.2 miles"
+      ],
+      "correctAnswer": "26.2 miles",
+      "explanation": "A marathon is 26.2 miles, or 42.195 kilometres."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Let Us Know In The Comments",
+    "callToAction": "Follow For More Daily Quizzes"
+  }
+}

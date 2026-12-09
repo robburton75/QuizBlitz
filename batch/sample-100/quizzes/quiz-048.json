@@ -1,0 +1,118 @@
+{
+  "id": "quiz-048",
+  "category": "Science",
+  "difficulty": "Hard",
+  "intro": {
+    "hook": "Can You Get All 10 Correct?",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "What is the largest organ of the human body?",
+      "options": [
+        "Lungs",
+        "Liver",
+        "Skin"
+      ],
+      "correctAnswer": "Skin",
+      "explanation": "Your skin is your body's largest organ by both area and weight."
+    },
+    {
+      "question": "Roughly how fast does light travel?",
+      "options": [
+        "3,000 km per second",
+        "300,000 km per second",
+        "30,000 km per second"
+      ],
+      "correctAnswer": "300,000 km per second",
+      "explanation": "Light travels at about 300,000 kilometres per second in a vacuum.",
+      "funFact": "Sunlight takes about 8 minutes to reach Earth."
+    },
+    {
+      "question": "Which part of a cell holds most of its DNA?",
+      "options": [
+        "Ribosome",
+        "Membrane",
+        "Nucleus"
+      ],
+      "correctAnswer": "Nucleus",
+      "explanation": "The nucleus stores most of a cell's genetic material."
+    },
+    {
+      "question": "Who developed the theory of general relativity?",
+      "options": [
+        "Albert Einstein",
+        "Niels Bohr",
+        "Isaac Newton"
+      ],
+      "correctAnswer": "Albert Einstein",
+      "explanation": "Einstein published general relativity in 1915."
+    },
+    {
+      "question": "What is the chemical symbol for sodium?",
+      "options": [
+        "Na",
+        "Sd",
+        "So"
+      ],
+      "correctAnswer": "Na",
+      "explanation": "Na comes from \"natrium\", the Latin name for sodium."
+    },
+    {
+      "question": "At what temperature does water boil at sea level?",
+      "options": [
+        "110°C",
+        "100°C",
+        "90°C"
+      ],
+      "correctAnswer": "100°C",
+      "explanation": "At sea level, water boils at 100°C, which is 212°F."
+    },
+    {
+      "question": "Which planet is known as the Red Planet?",
+      "options": [
+        "Mars",
+        "Venus",
+        "Jupiter"
+      ],
+      "correctAnswer": "Mars",
+      "explanation": "Iron oxide, or rust, in its soil gives Mars its red colour."
+    },
+    {
+      "question": "Which force keeps the planets in orbit around the Sun?",
+      "options": [
+        "Magnetism",
+        "Friction",
+        "Gravity"
+      ],
+      "correctAnswer": "Gravity",
+      "explanation": "The Sun's gravity holds every planet in its orbit."
+    },
+    {
+      "question": "How many bones are in the adult human body?",
+      "options": [
+        "206",
+        "186",
+        "226"
+      ],
+      "correctAnswer": "206",
+      "explanation": "An adult skeleton has 206 bones.",
+      "funFact": "Babies are born with around 300, which fuse as they grow."
+    },
+    {
+      "question": "What is the chemical formula for water?",
+      "options": [
+        "H2O",
+        "O2",
+        "CO2"
+      ],
+      "correctAnswer": "H2O",
+      "explanation": "Each water molecule has two hydrogen atoms and one oxygen atom."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Let Us Know In The Comments",
+    "callToAction": "New Challenge Tomorrow"
+  }
+}

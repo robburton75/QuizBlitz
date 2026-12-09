@@ -1,0 +1,46 @@
+{
+  "id": "quiz-098",
+  "category": "Science",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "Only Experts Pass This Science Challenge",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "Which planet is closest to the Sun?",
+      "options": [
+        "Venus",
+        "Mars",
+        "Mercury"
+      ],
+      "correctAnswer": "Mercury",
+      "explanation": "Mercury orbits the Sun once every 88 days."
+    },
+    {
+      "question": "Which force keeps the planets in orbit around the Sun?",
+      "options": [
+        "Magnetism",
+        "Gravity",
+        "Friction"
+      ],
+      "correctAnswer": "Gravity",
+      "explanation": "The Sun's gravity holds every planet in its orbit."
+    },
+    {
+      "question": "Which part of a cell holds most of its DNA?",
+      "options": [
+        "Membrane",
+        "Ribosome",
+        "Nucleus"
+      ],
+      "correctAnswer": "Nucleus",
+      "explanation": "The nucleus stores most of a cell's genetic material."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "More Questions Coming Soon"
+  }
+}

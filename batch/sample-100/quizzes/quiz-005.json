@@ -1,0 +1,66 @@
+{
+  "id": "quiz-005",
+  "category": "General Knowledge",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "Can You Get All 5 Correct?"
+  },
+  "questions": [
+    {
+      "question": "Who wrote Romeo and Juliet?",
+      "options": [
+        "Jane Austen",
+        "William Shakespeare",
+        "Charles Dickens"
+      ],
+      "correctAnswer": "William Shakespeare",
+      "explanation": "Shakespeare wrote the play in the 1590s."
+    },
+    {
+      "question": "What is the tallest animal in the world?",
+      "options": [
+        "Giraffe",
+        "Elephant",
+        "Ostrich"
+      ],
+      "correctAnswer": "Giraffe",
+      "explanation": "Giraffes can grow to around 5.5 metres tall."
+    },
+    {
+      "question": "How many days are there in a leap year?",
+      "options": [
+        "365",
+        "367",
+        "366"
+      ],
+      "correctAnswer": "366",
+      "explanation": "A leap year adds 29 February, making 366 days."
+    },
+    {
+      "question": "What is the largest mammal on Earth?",
+      "options": [
+        "Giraffe",
+        "Blue whale",
+        "African elephant"
+      ],
+      "correctAnswer": "Blue whale",
+      "explanation": "Blue whales can grow to around 30 metres long.",
+      "funFact": "They are the largest animals known to have ever lived."
+    },
+    {
+      "question": "How many sides does an octagon have?",
+      "options": [
+        "10",
+        "6",
+        "8"
+      ],
+      "correctAnswer": "8",
+      "explanation": "\"Octo\" means eight, so an octagon has eight sides."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "More Questions Coming Soon"
+  }
+}

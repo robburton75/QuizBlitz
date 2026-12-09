@@ -1,0 +1,48 @@
+{
+  "id": "quiz-011",
+  "category": "Geography",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "Only Experts Pass This Geography Challenge"
+  },
+  "questions": [
+    {
+      "question": "Which is the largest hot desert in the world?",
+      "options": [
+        "Kalahari",
+        "Gobi",
+        "Sahara"
+      ],
+      "correctAnswer": "Sahara",
+      "explanation": "The Sahara covers about 9 million square kilometres of North Africa.",
+      "funFact": "Antarctica is the largest desert overall, because deserts are defined by low rainfall."
+    },
+    {
+      "question": "What is the smallest country in the world?",
+      "options": [
+        "Monaco",
+        "San Marino",
+        "Vatican City"
+      ],
+      "correctAnswer": "Vatican City",
+      "explanation": "Vatican City covers just 0.44 square kilometres inside Rome.",
+      "funFact": "It is smaller than many city parks."
+    },
+    {
+      "question": "Which is the longest river in South America?",
+      "options": [
+        "Amazon",
+        "Orinoco",
+        "Paraná"
+      ],
+      "correctAnswer": "Amazon",
+      "explanation": "The Amazon flows across the continent from the Andes to the Atlantic.",
+      "funFact": "It carries more water than any other river on Earth."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "Follow For More Geography Quizzes"
+  }
+}

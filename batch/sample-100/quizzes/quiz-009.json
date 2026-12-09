@@ -1,0 +1,116 @@
+{
+  "id": "quiz-009",
+  "category": "Sport",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "Only Experts Pass This Sport Challenge",
+    "subHook": "Most people get at least one wrong"
+  },
+  "questions": [
+    {
+      "question": "What surface is Wimbledon played on?",
+      "options": [
+        "Clay",
+        "Grass",
+        "Hard court"
+      ],
+      "correctAnswer": "Grass",
+      "explanation": "Wimbledon is the only Grand Slam still played on grass."
+    },
+    {
+      "question": "Which city hosted the 2012 Summer Olympics?",
+      "options": [
+        "London",
+        "Rio de Janeiro",
+        "Beijing"
+      ],
+      "correctAnswer": "London",
+      "explanation": "London hosted in 2012, its third time staging the Summer Games."
+    },
+    {
+      "question": "How long is a marathon?",
+      "options": [
+        "26.2 miles",
+        "28.2 miles",
+        "24.2 miles"
+      ],
+      "correctAnswer": "26.2 miles",
+      "explanation": "A marathon is 26.2 miles, or 42.195 kilometres."
+    },
+    {
+      "question": "How long is a standard football match, before added time?",
+      "options": [
+        "90 minutes",
+        "100 minutes",
+        "80 minutes"
+      ],
+      "correctAnswer": "90 minutes",
+      "explanation": "A match is two halves of 45 minutes, plus any added time."
+    },
+    {
+      "question": "What is the highest score possible with three darts?",
+      "options": [
+        "120",
+        "200",
+        "180"
+      ],
+      "correctAnswer": "180",
+      "explanation": "Three treble 20s score the maximum of 180."
+    },
+    {
+      "question": "How many players does a rugby union team have on the field?",
+      "options": [
+        "13",
+        "15",
+        "11"
+      ],
+      "correctAnswer": "15",
+      "explanation": "Rugby union teams field 15 players. Rugby league uses 13."
+    },
+    {
+      "question": "How many players does a basketball team have on court?",
+      "options": [
+        "7",
+        "6",
+        "5"
+      ],
+      "correctAnswer": "5",
+      "explanation": "Each team has five players on court at a time."
+    },
+    {
+      "question": "How many holes are in a standard round of golf?",
+      "options": [
+        "27",
+        "9",
+        "18"
+      ],
+      "correctAnswer": "18",
+      "explanation": "A standard round of golf is played over 18 holes."
+    },
+    {
+      "question": "Where were the first modern Olympic Games held in 1896?",
+      "options": [
+        "London",
+        "Paris",
+        "Athens"
+      ],
+      "correctAnswer": "Athens",
+      "explanation": "The first modern Olympics took place in Athens, Greece, in 1896."
+    },
+    {
+      "question": "What is the standard maximum break in snooker?",
+      "options": [
+        "180",
+        "147",
+        "155"
+      ],
+      "correctAnswer": "147",
+      "explanation": "Potting all 15 reds with blacks, then all the colours, scores 147."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "Follow For More Sport Quizzes"
+  }
+}

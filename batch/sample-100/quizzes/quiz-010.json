@@ -1,0 +1,45 @@
+{
+  "id": "quiz-010",
+  "category": "General Knowledge",
+  "difficulty": "Hard",
+  "intro": {
+    "hook": "Only Experts Pass This General Knowledge Challenge"
+  },
+  "questions": [
+    {
+      "question": "How many sides does an octagon have?",
+      "options": [
+        "8",
+        "10",
+        "6"
+      ],
+      "correctAnswer": "8",
+      "explanation": "\"Octo\" means eight, so an octagon has eight sides."
+    },
+    {
+      "question": "Which instrument usually has 88 keys?",
+      "options": [
+        "Harpsichord",
+        "Accordion",
+        "Piano"
+      ],
+      "correctAnswer": "Piano",
+      "explanation": "A standard modern piano has 88 keys: 52 white and 36 black."
+    },
+    {
+      "question": "What is the currency of Japan?",
+      "options": [
+        "Yen",
+        "Yuan",
+        "Won"
+      ],
+      "correctAnswer": "Yen",
+      "explanation": "Japan's currency is the yen."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "More Questions Coming Soon"
+  }
+}

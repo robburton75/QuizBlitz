@@ -1,0 +1,46 @@
+{
+  "id": "quiz-088",
+  "category": "Science",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "Test Your Science Knowledge",
+    "subHook": "Comment your answers as you go"
+  },
+  "questions": [
+    {
+      "question": "Who developed the theory of general relativity?",
+      "options": [
+        "Isaac Newton",
+        "Niels Bohr",
+        "Albert Einstein"
+      ],
+      "correctAnswer": "Albert Einstein",
+      "explanation": "Einstein published general relativity in 1915."
+    },
+    {
+      "question": "What is the largest organ of the human body?",
+      "options": [
+        "Lungs",
+        "Skin",
+        "Liver"
+      ],
+      "correctAnswer": "Skin",
+      "explanation": "Your skin is your body's largest organ by both area and weight."
+    },
+    {
+      "question": "At what temperature does water boil at sea level?",
+      "options": [
+        "110°C",
+        "100°C",
+        "90°C"
+      ],
+      "correctAnswer": "100°C",
+      "explanation": "At sea level, water boils at 100°C, which is 212°F."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "More Questions Coming Soon"
+  }
+}

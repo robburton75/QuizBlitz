@@ -1,0 +1,46 @@
+{
+  "id": "quiz-054",
+  "category": "Sport",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "95% Fail This Sport Quiz",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "Where were the first modern Olympic Games held in 1896?",
+      "options": [
+        "Athens",
+        "London",
+        "Paris"
+      ],
+      "correctAnswer": "Athens",
+      "explanation": "The first modern Olympics took place in Athens, Greece, in 1896."
+    },
+    {
+      "question": "What is the standard maximum break in snooker?",
+      "options": [
+        "155",
+        "147",
+        "180"
+      ],
+      "correctAnswer": "147",
+      "explanation": "Potting all 15 reds with blacks, then all the colours, scores 147."
+    },
+    {
+      "question": "How long is a standard football match, before added time?",
+      "options": [
+        "100 minutes",
+        "80 minutes",
+        "90 minutes"
+      ],
+      "correctAnswer": "90 minutes",
+      "explanation": "A match is two halves of 45 minutes, plus any added time."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Let Us Know In The Comments",
+    "callToAction": "New Challenge Tomorrow"
+  }
+}

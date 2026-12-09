@@ -1,0 +1,67 @@
+{
+  "id": "quiz-087",
+  "category": "History",
+  "difficulty": "Hard",
+  "intro": {
+    "hook": "Only Experts Pass This History Challenge",
+    "subHook": "Think fast!"
+  },
+  "questions": [
+    {
+      "question": "Who was the first woman to become UK Prime Minister?",
+      "options": [
+        "Liz Truss",
+        "Theresa May",
+        "Margaret Thatcher"
+      ],
+      "correctAnswer": "Margaret Thatcher",
+      "explanation": "Margaret Thatcher became Prime Minister in 1979."
+    },
+    {
+      "question": "In which year was the Great Fire of London?",
+      "options": [
+        "1566",
+        "1766",
+        "1666"
+      ],
+      "correctAnswer": "1666",
+      "explanation": "The fire began in a bakery on Pudding Lane in September 1666."
+    },
+    {
+      "question": "Who was the first President of the United States?",
+      "options": [
+        "Thomas Jefferson",
+        "John Adams",
+        "George Washington"
+      ],
+      "correctAnswer": "George Washington",
+      "explanation": "George Washington took office in 1789 and served two terms."
+    },
+    {
+      "question": "Who introduced the printing press to Europe around 1440?",
+      "options": [
+        "William Caxton",
+        "Johannes Gutenberg",
+        "Galileo Galilei"
+      ],
+      "correctAnswer": "Johannes Gutenberg",
+      "explanation": "Gutenberg's movable-type press transformed how books were made.",
+      "funFact": "The Gutenberg Bible is one of the earliest books printed this way."
+    },
+    {
+      "question": "Who was British Prime Minister for most of the Second World War?",
+      "options": [
+        "Clement Attlee",
+        "Winston Churchill",
+        "Neville Chamberlain"
+      ],
+      "correctAnswer": "Winston Churchill",
+      "explanation": "Winston Churchill led the country from May 1940 until July 1945."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Let Us Know In The Comments",
+    "callToAction": "More Questions Coming Soon"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "quiz-004",
+  "category": "Sport",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "95% Fail This Sport Quiz",
+    "subHook": "Comment your answers as you go"
+  },
+  "questions": [
+    {
+      "question": "What is the standard maximum break in snooker?",
+      "options": [
+        "155",
+        "180",
+        "147"
+      ],
+      "correctAnswer": "147",
+      "explanation": "Potting all 15 reds with blacks, then all the colours, scores 147."
+    },
+    {
+      "question": "How long is a marathon?",
+      "options": [
+        "24.2 miles",
+        "26.2 miles",
+        "28.2 miles"
+      ],
+      "correctAnswer": "26.2 miles",
+      "explanation": "A marathon is 26.2 miles, or 42.195 kilometres."
+    },
+    {
+      "question": "How many players does a basketball team have on court?",
+      "options": [
+        "5",
+        "6",
+        "7"
+      ],
+      "correctAnswer": "5",
+      "explanation": "Each team has five players on court at a time."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "New Challenge Tomorrow"
+  }
+}

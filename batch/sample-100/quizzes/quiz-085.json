@@ -1,0 +1,47 @@
+{
+  "id": "quiz-085",
+  "category": "General Knowledge",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "95% Fail This General Knowledge Quiz",
+    "subHook": "Most people get at least one wrong"
+  },
+  "questions": [
+    {
+      "question": "What is the largest mammal on Earth?",
+      "options": [
+        "African elephant",
+        "Giraffe",
+        "Blue whale"
+      ],
+      "correctAnswer": "Blue whale",
+      "explanation": "Blue whales can grow to around 30 metres long.",
+      "funFact": "They are the largest animals known to have ever lived."
+    },
+    {
+      "question": "What is the currency of Japan?",
+      "options": [
+        "Yen",
+        "Won",
+        "Yuan"
+      ],
+      "correctAnswer": "Yen",
+      "explanation": "Japan's currency is the yen."
+    },
+    {
+      "question": "What is the largest country in the world by area?",
+      "options": [
+        "China",
+        "Russia",
+        "Canada"
+      ],
+      "correctAnswer": "Russia",
+      "explanation": "Russia covers about 17 million square kilometres across Europe and Asia."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Which Question Did You Find Hardest?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "Follow For More Daily Quizzes"
+  }
+}

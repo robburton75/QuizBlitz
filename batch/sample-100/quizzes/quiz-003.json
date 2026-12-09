@@ -1,0 +1,47 @@
+{
+  "id": "quiz-003",
+  "category": "Science",
+  "difficulty": "Hard",
+  "intro": {
+    "hook": "3 Questions. Zero Mistakes?",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "Which force keeps the planets in orbit around the Sun?",
+      "options": [
+        "Friction",
+        "Gravity",
+        "Magnetism"
+      ],
+      "correctAnswer": "Gravity",
+      "explanation": "The Sun's gravity holds every planet in its orbit."
+    },
+    {
+      "question": "Which part of a cell holds most of its DNA?",
+      "options": [
+        "Nucleus",
+        "Ribosome",
+        "Membrane"
+      ],
+      "correctAnswer": "Nucleus",
+      "explanation": "The nucleus stores most of a cell's genetic material."
+    },
+    {
+      "question": "Which gas makes up most of Earth's atmosphere?",
+      "options": [
+        "Oxygen",
+        "Carbon dioxide",
+        "Nitrogen"
+      ],
+      "correctAnswer": "Nitrogen",
+      "explanation": "Nitrogen makes up about 78% of the air we breathe.",
+      "funFact": "Oxygen is only about 21%."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "Follow For More Daily Quizzes"
+  }
+}

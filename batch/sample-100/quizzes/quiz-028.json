@@ -1,0 +1,66 @@
+{
+  "id": "quiz-028",
+  "category": "Science",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "Think You Know Your Science?",
+    "subHook": "Think fast!"
+  },
+  "questions": [
+    {
+      "question": "Which planet is closest to the Sun?",
+      "options": [
+        "Mars",
+        "Mercury",
+        "Venus"
+      ],
+      "correctAnswer": "Mercury",
+      "explanation": "Mercury orbits the Sun once every 88 days."
+    },
+    {
+      "question": "Which part of a cell holds most of its DNA?",
+      "options": [
+        "Membrane",
+        "Nucleus",
+        "Ribosome"
+      ],
+      "correctAnswer": "Nucleus",
+      "explanation": "The nucleus stores most of a cell's genetic material."
+    },
+    {
+      "question": "What is the chemical formula for water?",
+      "options": [
+        "CO2",
+        "O2",
+        "H2O"
+      ],
+      "correctAnswer": "H2O",
+      "explanation": "Each water molecule has two hydrogen atoms and one oxygen atom."
+    },
+    {
+      "question": "At what temperature does water boil at sea level?",
+      "options": [
+        "110°C",
+        "90°C",
+        "100°C"
+      ],
+      "correctAnswer": "100°C",
+      "explanation": "At sea level, water boils at 100°C, which is 212°F."
+    },
+    {
+      "question": "Which force keeps the planets in orbit around the Sun?",
+      "options": [
+        "Magnetism",
+        "Gravity",
+        "Friction"
+      ],
+      "correctAnswer": "Gravity",
+      "explanation": "The Sun's gravity holds every planet in its orbit."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Let Us Know In The Comments",
+    "callToAction": "Follow For More Science Quizzes"
+  }
+}

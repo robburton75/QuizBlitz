@@ -1,0 +1,46 @@
+{
+  "id": "quiz-100",
+  "category": "General Knowledge",
+  "difficulty": "Hard",
+  "intro": {
+    "hook": "Think You Know Your General Knowledge?",
+    "subHook": "Think fast!"
+  },
+  "questions": [
+    {
+      "question": "What is the tallest animal in the world?",
+      "options": [
+        "Ostrich",
+        "Elephant",
+        "Giraffe"
+      ],
+      "correctAnswer": "Giraffe",
+      "explanation": "Giraffes can grow to around 5.5 metres tall."
+    },
+    {
+      "question": "How many days are there in a leap year?",
+      "options": [
+        "365",
+        "366",
+        "367"
+      ],
+      "correctAnswer": "366",
+      "explanation": "A leap year adds 29 February, making 366 days."
+    },
+    {
+      "question": "How many strings does a standard guitar have?",
+      "options": [
+        "4",
+        "8",
+        "6"
+      ],
+      "correctAnswer": "6",
+      "explanation": "A standard guitar has six strings."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "Follow For More General Knowledge Quizzes"
+  }
+}

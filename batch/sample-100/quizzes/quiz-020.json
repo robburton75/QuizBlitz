@@ -1,0 +1,117 @@
+{
+  "id": "quiz-020",
+  "category": "General Knowledge",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "Test Your General Knowledge Knowledge",
+    "subHook": "Think fast!"
+  },
+  "questions": [
+    {
+      "question": "How many sides does an octagon have?",
+      "options": [
+        "6",
+        "8",
+        "10"
+      ],
+      "correctAnswer": "8",
+      "explanation": "\"Octo\" means eight, so an octagon has eight sides."
+    },
+    {
+      "question": "What is the largest mammal on Earth?",
+      "options": [
+        "Giraffe",
+        "Blue whale",
+        "African elephant"
+      ],
+      "correctAnswer": "Blue whale",
+      "explanation": "Blue whales can grow to around 30 metres long.",
+      "funFact": "They are the largest animals known to have ever lived."
+    },
+    {
+      "question": "How many hours are there in a week?",
+      "options": [
+        "148",
+        "178",
+        "168"
+      ],
+      "correctAnswer": "168",
+      "explanation": "7 days x 24 hours = 168 hours."
+    },
+    {
+      "question": "Who wrote Romeo and Juliet?",
+      "options": [
+        "Jane Austen",
+        "Charles Dickens",
+        "William Shakespeare"
+      ],
+      "correctAnswer": "William Shakespeare",
+      "explanation": "Shakespeare wrote the play in the 1590s."
+    },
+    {
+      "question": "What is the largest country in the world by area?",
+      "options": [
+        "China",
+        "Russia",
+        "Canada"
+      ],
+      "correctAnswer": "Russia",
+      "explanation": "Russia covers about 17 million square kilometres across Europe and Asia."
+    },
+    {
+      "question": "How many days are there in a leap year?",
+      "options": [
+        "366",
+        "365",
+        "367"
+      ],
+      "correctAnswer": "366",
+      "explanation": "A leap year adds 29 February, making 366 days."
+    },
+    {
+      "question": "How many colours are traditionally listed in a rainbow?",
+      "options": [
+        "7",
+        "9",
+        "5"
+      ],
+      "correctAnswer": "7",
+      "explanation": "Red, orange, yellow, green, blue, indigo and violet."
+    },
+    {
+      "question": "What is the currency of Japan?",
+      "options": [
+        "Yen",
+        "Yuan",
+        "Won"
+      ],
+      "correctAnswer": "Yen",
+      "explanation": "Japan's currency is the yen."
+    },
+    {
+      "question": "What is the tallest animal in the world?",
+      "options": [
+        "Elephant",
+        "Giraffe",
+        "Ostrich"
+      ],
+      "correctAnswer": "Giraffe",
+      "explanation": "Giraffes can grow to around 5.5 metres tall."
+    },
+    {
+      "question": "Which instrument usually has 88 keys?",
+      "options": [
+        "Piano",
+        "Harpsichord",
+        "Accordion"
+      ],
+      "correctAnswer": "Piano",
+      "explanation": "A standard modern piano has 88 keys: 52 white and 36 black."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Let Us Know In The Comments",
+    "callToAction": "Follow For More General Knowledge Quizzes"
+  }
+}

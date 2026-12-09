@@ -1,0 +1,47 @@
+{
+  "id": "quiz-078",
+  "category": "Science",
+  "difficulty": "Hard",
+  "intro": {
+    "hook": "Think You Know Your Science?",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "What is the chemical formula for water?",
+      "options": [
+        "H2O",
+        "CO2",
+        "O2"
+      ],
+      "correctAnswer": "H2O",
+      "explanation": "Each water molecule has two hydrogen atoms and one oxygen atom."
+    },
+    {
+      "question": "How many bones are in the adult human body?",
+      "options": [
+        "226",
+        "186",
+        "206"
+      ],
+      "correctAnswer": "206",
+      "explanation": "An adult skeleton has 206 bones.",
+      "funFact": "Babies are born with around 300, which fuse as they grow."
+    },
+    {
+      "question": "Which part of a cell holds most of its DNA?",
+      "options": [
+        "Nucleus",
+        "Ribosome",
+        "Membrane"
+      ],
+      "correctAnswer": "Nucleus",
+      "explanation": "The nucleus stores most of a cell's genetic material."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Which Question Did You Find Hardest?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "More Questions Coming Soon"
+  }
+}

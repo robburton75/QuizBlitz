@@ -1,0 +1,47 @@
+{
+  "id": "quiz-018",
+  "category": "Science",
+  "difficulty": "Hard",
+  "intro": {
+    "hook": "Can You Get All 3 Correct?",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "Which gas makes up most of Earth's atmosphere?",
+      "options": [
+        "Carbon dioxide",
+        "Oxygen",
+        "Nitrogen"
+      ],
+      "correctAnswer": "Nitrogen",
+      "explanation": "Nitrogen makes up about 78% of the air we breathe.",
+      "funFact": "Oxygen is only about 21%."
+    },
+    {
+      "question": "Which planet is closest to the Sun?",
+      "options": [
+        "Mercury",
+        "Venus",
+        "Mars"
+      ],
+      "correctAnswer": "Mercury",
+      "explanation": "Mercury orbits the Sun once every 88 days."
+    },
+    {
+      "question": "Which part of a cell holds most of its DNA?",
+      "options": [
+        "Ribosome",
+        "Nucleus",
+        "Membrane"
+      ],
+      "correctAnswer": "Nucleus",
+      "explanation": "The nucleus stores most of a cell's genetic material."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Let Us Know In The Comments",
+    "callToAction": "New Challenge Tomorrow"
+  }
+}

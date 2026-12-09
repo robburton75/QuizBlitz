@@ -1,0 +1,67 @@
+{
+  "id": "quiz-037",
+  "category": "History",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "5 Questions. Zero Mistakes?",
+    "subHook": "Most people get at least one wrong"
+  },
+  "questions": [
+    {
+      "question": "In which year did the Second World War end?",
+      "options": [
+        "1944",
+        "1946",
+        "1945"
+      ],
+      "correctAnswer": "1945",
+      "explanation": "The war ended in 1945, in Europe in May and in Asia in September."
+    },
+    {
+      "question": "Who was British Prime Minister for most of the Second World War?",
+      "options": [
+        "Winston Churchill",
+        "Neville Chamberlain",
+        "Clement Attlee"
+      ],
+      "correctAnswer": "Winston Churchill",
+      "explanation": "Winston Churchill led the country from May 1940 until July 1945."
+    },
+    {
+      "question": "Who was the first President of the United States?",
+      "options": [
+        "Thomas Jefferson",
+        "John Adams",
+        "George Washington"
+      ],
+      "correctAnswer": "George Washington",
+      "explanation": "George Washington took office in 1789 and served two terms."
+    },
+    {
+      "question": "Which ancient civilisation built the pyramids of Giza?",
+      "options": [
+        "Egyptians",
+        "Romans",
+        "Greeks"
+      ],
+      "correctAnswer": "Egyptians",
+      "explanation": "The ancient Egyptians built them more than 4,500 years ago."
+    },
+    {
+      "question": "In which year was the Battle of Hastings?",
+      "options": [
+        "1166",
+        "1086",
+        "1066"
+      ],
+      "correctAnswer": "1066",
+      "explanation": "William of Normandy defeated King Harold II at Hastings in 1066.",
+      "funFact": "The Bayeux Tapestry tells the story of the battle."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Which Question Did You Find Hardest?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "Follow For More History Quizzes"
+  }
+}

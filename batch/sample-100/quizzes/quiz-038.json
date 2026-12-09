@@ -1,0 +1,46 @@
+{
+  "id": "quiz-038",
+  "category": "Science",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "Think You Know Your Science?"
+  },
+  "questions": [
+    {
+      "question": "Which gas makes up most of Earth's atmosphere?",
+      "options": [
+        "Carbon dioxide",
+        "Oxygen",
+        "Nitrogen"
+      ],
+      "correctAnswer": "Nitrogen",
+      "explanation": "Nitrogen makes up about 78% of the air we breathe.",
+      "funFact": "Oxygen is only about 21%."
+    },
+    {
+      "question": "Which force keeps the planets in orbit around the Sun?",
+      "options": [
+        "Friction",
+        "Gravity",
+        "Magnetism"
+      ],
+      "correctAnswer": "Gravity",
+      "explanation": "The Sun's gravity holds every planet in its orbit."
+    },
+    {
+      "question": "What is the chemical symbol for sodium?",
+      "options": [
+        "Sd",
+        "Na",
+        "So"
+      ],
+      "correctAnswer": "Na",
+      "explanation": "Na comes from \"natrium\", the Latin name for sodium."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Let Us Know In The Comments",
+    "callToAction": "Follow For More Science Quizzes"
+  }
+}

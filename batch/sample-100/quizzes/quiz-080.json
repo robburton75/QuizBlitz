@@ -1,0 +1,46 @@
+{
+  "id": "quiz-080",
+  "category": "General Knowledge",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "Think You Know Your General Knowledge?",
+    "subHook": "Think fast!"
+  },
+  "questions": [
+    {
+      "question": "How many days are there in a leap year?",
+      "options": [
+        "366",
+        "367",
+        "365"
+      ],
+      "correctAnswer": "366",
+      "explanation": "A leap year adds 29 February, making 366 days."
+    },
+    {
+      "question": "What is the currency of Japan?",
+      "options": [
+        "Yuan",
+        "Won",
+        "Yen"
+      ],
+      "correctAnswer": "Yen",
+      "explanation": "Japan's currency is the yen."
+    },
+    {
+      "question": "Which instrument usually has 88 keys?",
+      "options": [
+        "Piano",
+        "Harpsichord",
+        "Accordion"
+      ],
+      "correctAnswer": "Piano",
+      "explanation": "A standard modern piano has 88 keys: 52 white and 36 black."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Let Us Know In The Comments",
+    "callToAction": "Follow For More Daily Quizzes"
+  }
+}

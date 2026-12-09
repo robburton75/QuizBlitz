@@ -1,0 +1,47 @@
+{
+  "id": "quiz-068",
+  "category": "Science",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "95% Fail This Science Quiz",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "Which planet is known as the Red Planet?",
+      "options": [
+        "Venus",
+        "Mars",
+        "Jupiter"
+      ],
+      "correctAnswer": "Mars",
+      "explanation": "Iron oxide, or rust, in its soil gives Mars its red colour."
+    },
+    {
+      "question": "What is the chemical symbol for sodium?",
+      "options": [
+        "Sd",
+        "Na",
+        "So"
+      ],
+      "correctAnswer": "Na",
+      "explanation": "Na comes from \"natrium\", the Latin name for sodium."
+    },
+    {
+      "question": "Roughly how fast does light travel?",
+      "options": [
+        "30,000 km per second",
+        "300,000 km per second",
+        "3,000 km per second"
+      ],
+      "correctAnswer": "300,000 km per second",
+      "explanation": "Light travels at about 300,000 kilometres per second in a vacuum.",
+      "funFact": "Sunlight takes about 8 minutes to reach Earth."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Which Question Did You Find Hardest?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "Follow For More Daily Quizzes"
+  }
+}

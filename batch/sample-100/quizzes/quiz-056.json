@@ -1,0 +1,49 @@
+{
+  "id": "quiz-056",
+  "category": "Geography",
+  "difficulty": "Hard",
+  "intro": {
+    "hook": "3 Questions. Zero Mistakes?",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "What is the smallest country in the world?",
+      "options": [
+        "Monaco",
+        "Vatican City",
+        "San Marino"
+      ],
+      "correctAnswer": "Vatican City",
+      "explanation": "Vatican City covers just 0.44 square kilometres inside Rome.",
+      "funFact": "It is smaller than many city parks."
+    },
+    {
+      "question": "In which country is Mount Kilimanjaro?",
+      "options": [
+        "Tanzania",
+        "Kenya",
+        "Uganda"
+      ],
+      "correctAnswer": "Tanzania",
+      "explanation": "Kilimanjaro is in north-east Tanzania, close to the Kenyan border.",
+      "funFact": "It is the highest mountain in Africa."
+    },
+    {
+      "question": "Which is the largest hot desert in the world?",
+      "options": [
+        "Kalahari",
+        "Sahara",
+        "Gobi"
+      ],
+      "correctAnswer": "Sahara",
+      "explanation": "The Sahara covers about 9 million square kilometres of North Africa.",
+      "funFact": "Antarctica is the largest desert overall, because deserts are defined by low rainfall."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Which Question Did You Find Hardest?",
+    "closingSubMessage": "Let Us Know In The Comments",
+    "callToAction": "More Questions Coming Soon"
+  }
+}

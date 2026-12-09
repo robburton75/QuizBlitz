@@ -1,0 +1,39 @@
+{
+  "_comment": "Engagement copy used by scripts/generate-sample-batch.ts. {category}, {categoryLower} and {count} are filled in per quiz.",
+  "difficulties": [
+    "Easy",
+    "Medium",
+    "Hard"
+  ],
+  "hooks": [
+    "Can You Get All {count} Correct?",
+    "95% Fail This {category} Quiz",
+    "Think You Know Your {category}?",
+    "Only Experts Pass This {category} Challenge",
+    "Test Your {category} Knowledge",
+    "{count} Questions. Zero Mistakes?"
+  ],
+  "subHooks": [
+    "Answer before the timer runs out",
+    "Most people get at least one wrong",
+    "Comment your answers as you go",
+    "Think fast!",
+    ""
+  ],
+  "closingMessages": [
+    "How Did You Do?",
+    "Which Question Did You Find Hardest?",
+    "Did Any Of Those Catch You Out?"
+  ],
+  "closingSubMessages": [
+    "Let Us Know In The Comments",
+    "Challenge A Friend",
+    "Think You Can Beat Tomorrow's Quiz?"
+  ],
+  "callsToAction": [
+    "Follow For More Daily Quizzes",
+    "New Challenge Tomorrow",
+    "Follow For More {category} Quizzes",
+    "More Questions Coming Soon"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "quiz-063",
+  "category": "Science",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "95% Fail This Science Quiz",
+    "subHook": "Most people get at least one wrong"
+  },
+  "questions": [
+    {
+      "question": "Which part of a cell holds most of its DNA?",
+      "options": [
+        "Membrane",
+        "Ribosome",
+        "Nucleus"
+      ],
+      "correctAnswer": "Nucleus",
+      "explanation": "The nucleus stores most of a cell's genetic material."
+    },
+    {
+      "question": "What is the chemical formula for water?",
+      "options": [
+        "CO2",
+        "H2O",
+        "O2"
+      ],
+      "correctAnswer": "H2O",
+      "explanation": "Each water molecule has two hydrogen atoms and one oxygen atom."
+    },
+    {
+      "question": "What is the chemical symbol for sodium?",
+      "options": [
+        "Na",
+        "So",
+        "Sd"
+      ],
+      "correctAnswer": "Na",
+      "explanation": "Na comes from \"natrium\", the Latin name for sodium."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "New Challenge Tomorrow"
+  }
+}

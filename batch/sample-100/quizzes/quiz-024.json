@@ -1,0 +1,46 @@
+{
+  "id": "quiz-024",
+  "category": "Sport",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "3 Questions. Zero Mistakes?",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "Which sport uses a shuttlecock?",
+      "options": [
+        "Squash",
+        "Badminton",
+        "Table tennis"
+      ],
+      "correctAnswer": "Badminton",
+      "explanation": "Badminton players hit a feathered or plastic shuttlecock over a net."
+    },
+    {
+      "question": "How long is a marathon?",
+      "options": [
+        "28.2 miles",
+        "26.2 miles",
+        "24.2 miles"
+      ],
+      "correctAnswer": "26.2 miles",
+      "explanation": "A marathon is 26.2 miles, or 42.195 kilometres."
+    },
+    {
+      "question": "How many players does a basketball team have on court?",
+      "options": [
+        "7",
+        "5",
+        "6"
+      ],
+      "correctAnswer": "5",
+      "explanation": "Each team has five players on court at a time."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Which Question Did You Find Hardest?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "More Questions Coming Soon"
+  }
+}

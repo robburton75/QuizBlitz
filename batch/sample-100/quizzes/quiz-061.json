@@ -1,0 +1,66 @@
+{
+  "id": "quiz-061",
+  "category": "Geography",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "95% Fail This Geography Quiz",
+    "subHook": "Think fast!"
+  },
+  "questions": [
+    {
+      "question": "How many states are there in the USA?",
+      "options": [
+        "52",
+        "48",
+        "50"
+      ],
+      "correctAnswer": "50",
+      "explanation": "The USA has 50 states. Hawaii was the last to join, in 1959."
+    },
+    {
+      "question": "What is the capital of Spain?",
+      "options": [
+        "Seville",
+        "Madrid",
+        "Barcelona"
+      ],
+      "correctAnswer": "Madrid",
+      "explanation": "Madrid sits almost exactly in the centre of Spain."
+    },
+    {
+      "question": "What is the capital of Egypt?",
+      "options": [
+        "Giza",
+        "Cairo",
+        "Alexandria"
+      ],
+      "correctAnswer": "Cairo",
+      "explanation": "Cairo, on the River Nile, is Egypt's capital and largest city."
+    },
+    {
+      "question": "Which ocean lies between Africa and Australia?",
+      "options": [
+        "Pacific",
+        "Atlantic",
+        "Indian"
+      ],
+      "correctAnswer": "Indian",
+      "explanation": "The Indian Ocean stretches from East Africa to Western Australia."
+    },
+    {
+      "question": "Which river flows through Paris?",
+      "options": [
+        "Loire",
+        "Rhône",
+        "Seine"
+      ],
+      "correctAnswer": "Seine",
+      "explanation": "The Seine runs through the heart of Paris on its way to the English Channel."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "Follow For More Geography Quizzes"
+  }
+}

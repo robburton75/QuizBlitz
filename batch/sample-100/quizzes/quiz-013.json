@@ -1,0 +1,46 @@
+{
+  "id": "quiz-013",
+  "category": "Science",
+  "difficulty": "Hard",
+  "intro": {
+    "hook": "Test Your Science Knowledge",
+    "subHook": "Comment your answers as you go"
+  },
+  "questions": [
+    {
+      "question": "What is the chemical formula for water?",
+      "options": [
+        "O2",
+        "H2O",
+        "CO2"
+      ],
+      "correctAnswer": "H2O",
+      "explanation": "Each water molecule has two hydrogen atoms and one oxygen atom."
+    },
+    {
+      "question": "Which planet is known as the Red Planet?",
+      "options": [
+        "Mars",
+        "Jupiter",
+        "Venus"
+      ],
+      "correctAnswer": "Mars",
+      "explanation": "Iron oxide, or rust, in its soil gives Mars its red colour."
+    },
+    {
+      "question": "What is the chemical symbol for sodium?",
+      "options": [
+        "Sd",
+        "So",
+        "Na"
+      ],
+      "correctAnswer": "Na",
+      "explanation": "Na comes from \"natrium\", the Latin name for sodium."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Which Question Did You Find Hardest?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "Follow For More Science Quizzes"
+  }
+}
