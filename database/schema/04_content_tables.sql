@@ -160,6 +160,51 @@ IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'UX_EngagementCopy')
     CREATE UNIQUE INDEX UX_EngagementCopy ON content.EngagementCopy (CopyTypeId, CategoryId, CopyText);
 GO
 
+/*
+    Fact checks: every check of a question against a reference source (or by hand) is kept here, newest last.
+    content.Question holds the current result (FactCheckStatusId, FactCheckedAt, FactCheckSource, LastFactCheckId).
+    Context: bank (npm run factcheck), build (re-check while exporting a quiz set), manual (review decision).
+*/
+IF OBJECT_ID(N'content.FactCheck', N'U') IS NULL
+CREATE TABLE content.FactCheck
+(
+    FactCheckId        int IDENTITY(1,1) NOT NULL CONSTRAINT PK_FactCheck PRIMARY KEY,
+    QuestionId         int            NOT NULL CONSTRAINT FK_FactCheck_Question REFERENCES content.Question (QuestionId),
+    FactCheckStatusId  tinyint        NOT NULL CONSTRAINT FK_FactCheck_Status REFERENCES ref.FactCheckStatus (FactCheckStatusId),
+    CheckedAt          datetime2(0)   NOT NULL CONSTRAINT DF_FactCheck_CheckedAt DEFAULT (SYSUTCDATETIME()),
+    CheckedBy          nvarchar(128)  NOT NULL CONSTRAINT DF_FactCheck_CheckedBy DEFAULT (N'auto'),
+    Context            varchar(10)    NOT NULL,
+    VideoId            int            NULL,       -- the video being built, for Context = build
+    Checker            varchar(50)    NULL,       -- which rule matched, e.g. wikidata:author
+    Source             nvarchar(100)  NULL,       -- e.g. Wikidata, MusicBrainz, Local calculation, Manual review
+    SourceUrl          nvarchar(1000) NULL,
+    CheckedAnswer      nvarchar(200)  NULL,       -- the correct answer as stored when checked
+    SourceSays         nvarchar(500)  NULL,       -- what the source gives as the answer
+    Detail             nvarchar(1000) NULL,
+    IsTimeSensitive    bit            NOT NULL CONSTRAINT DF_FactCheck_TimeSensitive DEFAULT (0),
+    Applied            bit            NOT NULL CONSTRAINT DF_FactCheck_Applied DEFAULT (1),  -- 0 = logged only (source down, or a manual decision stands)
+    CONSTRAINT CK_FactCheck_Context CHECK (Context IN ('bank', 'build', 'manual'))
+);
+GO
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_FactCheck_Question')
+    CREATE INDEX IX_FactCheck_Question ON content.FactCheck (QuestionId, CheckedAt);
+GO
+
+/* Current fact-check state on the question itself. */
+IF COL_LENGTH(N'content.Question', N'FactCheckStatusId') IS NULL
+    ALTER TABLE content.Question ADD
+        FactCheckStatusId      tinyint       NULL CONSTRAINT FK_Question_FactCheckStatus REFERENCES ref.FactCheckStatus (FactCheckStatusId),  -- NULL = never checked
+        FactCheckedAt          datetime2(0)  NULL,
+        FactCheckSource        nvarchar(100) NULL,
+        LastFactCheckId        int           NULL CONSTRAINT FK_Question_LastFactCheck REFERENCES content.FactCheck (FactCheckId),
+        IsTimeSensitive        bit           NULL,   -- set by the checks: the answer can change over time ("current", "record", "has won")
+        TimeSensitiveOverride  bit           NULL,   -- set by hand to overrule IsTimeSensitive
+        ManualVerifiedUntil    datetime2(0)  NULL;   -- a person confirmed it: automatic disagreements are logged but not applied until then
+GO
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_Question_FactCheck')
+    CREATE INDEX IX_Question_FactCheck ON content.Question (FactCheckStatusId, FactCheckedAt);
+GO
+
 /* Links from the ingestion log to the questions it created or matched (added here because Question is created after the ingest tables). */
 IF OBJECT_ID(N'ingest.FK_StagingQuestion_Question', N'F') IS NULL
     ALTER TABLE ingest.StagingQuestion ADD CONSTRAINT FK_StagingQuestion_Question

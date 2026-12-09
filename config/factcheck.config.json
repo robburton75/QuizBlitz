@@ -1,0 +1,76 @@
+{
+  "$comment": "Fact-check settings. API keys never go here: put TMDB_API_KEY, OMDB_API_KEY and RESTCOUNTRIES_API_KEY in database/db.env (git-ignored) or the environment. See database/FACTCHECK.md.",
+
+  "userAgent": "QuizBlitzFactCheck/1.0 (+https://github.com/robburton75/quizblitz)",
+  "cacheDir": "out/factcheck-cache",
+  "cacheDays": 7,
+  "timeSensitiveCacheHours": 12,
+  "requestTimeoutMs": 15000,
+  "retries": 3,
+  "circuitBreakerFailures": 5,
+  "concurrency": 4,
+
+  "sources": {
+    "wikidata":      { "enabled": true, "requestsPerSecond": 2,   "sparqlUrl": "https://query.wikidata.org/sparql" },
+    "musicbrainz":   { "enabled": true, "requestsPerSecond": 1,   "baseUrl": "https://musicbrainz.org/ws/2" },
+    "tmdb":          { "enabled": true, "requestsPerSecond": 10,  "baseUrl": "https://api.themoviedb.org/3" },
+    "omdb":          { "enabled": true, "requestsPerSecond": 2,   "baseUrl": "https://www.omdbapi.com/" },
+    "restcountries": { "enabled": true, "requestsPerSecond": 5,   "baseUrl": "https://restcountries.com/v3.1", "keyedBaseUrl": "https://api.restcountries.com/countries/v5" },
+    "jolpica":       { "enabled": true, "requestsPerSecond": 2,   "baseUrl": "https://api.jolpi.ca/ergast/f1" }
+  },
+
+  "manualCheckPatterns": [
+    "\\b(uk|us|billboard|official) (singles |albums )?charts?\\b",
+    "\\bnumber (one|1)\\b",
+    "\\bno\\.? ?1 (hit|single|album)\\b",
+    "\\bchart[- ]topp",
+    "\\bchristmas number\\b",
+    "\\bgrand national\\b",
+    "\\bcheltenham\\b",
+    "\\b(epsom )?derby winner\\b",
+    "\\broyal ascot\\b",
+    "\\b(st\\.? leger|2,?000 guineas|1,?000 guineas|king george vi)\\b",
+    "\\b(racehorse|jockey|trainer of)\\b"
+  ],
+  "manualCheckSubCategories": ["Horse Racing", "Charts", "Chart Hits", "Number Ones"],
+
+  "timeSensitivePatterns": [
+    "\\bcurrent(ly)?\\b",
+    "\\breigning\\b",
+    "\\bincumbent\\b",
+    "\\blatest\\b",
+    "\\bmost recent\\b",
+    "\\bto date\\b",
+    "\\bso far\\b",
+    "\\bas of\\b",
+    "\\bstill\\b",
+    "\\b(holds?|held) the (all-time )?record\\b",
+    "\\brecord for (the )?most\\b",
+    "\\ball-time\\b",
+    "\\b(highest|most)[- ](grossing|streamed|subscribed|followed|viewed|capped)\\b",
+    "\\bbest[- ]selling\\b",
+    "\\b(top|leading|record) (goal)?scorer\\b",
+    "\\bmost populous\\b",
+    "\\bpopulation of\\b",
+    "\\b(has|have) (won|scored|played|appeared)\\b",
+    "\\bhow many\\b.*\\b(has|have)\\b.*\\b(won|scored|played|appeared|made|taken|released)\\b",
+    "^(?!.*\\b(first|last|was|were|during|founded|in \\d{4})\\b).*\\b(president|prime minister|chancellor|monarch|king|queen|head of state|ceo|manager|captain|coach) of\\b"
+  ],
+
+  "build": {
+    "mode": "enforce",
+    "$modeHelp": "enforce = swap or drop questions that fail; warn = report only; off = no fact check at build time",
+    "onFail": "swap",
+    "$onFailHelp": "swap = replace the question with another one (checked too); skip = cancel the whole video; fail = stop the export",
+    "maxSwapsPerQuestion": 3,
+    "block": ["Disputed"],
+    "$blockHelp": "Statuses that remove a question from a video. Add Unconfirmed to be stricter.",
+    "timeSensitiveRequireVerified": true,
+    "$timeSensitiveHelp": "A time-sensitive question must be confirmed by a source (or by a person, see usp_ResolveFactCheck) at build time, or it is swapped",
+    "onSourceError": "use-last-result",
+    "$onSourceErrorHelp": "When a source is down: use-last-result = keep the question if its last successful check (within staleAfterDays) did not fail; allow = keep it; swap = replace it",
+    "staleAfterDays": 30,
+    "checkWrongOptions": true,
+    "$checkWrongOptionsHelp": "Also check that no wrong option shown is a right answer too; such options are replaced"
+  }
+}

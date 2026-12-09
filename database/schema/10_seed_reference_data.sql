@@ -36,6 +36,22 @@ WHEN MATCHED THEN UPDATE SET Code = s.Code, Description = s.Description, IsSelec
 WHEN NOT MATCHED THEN INSERT (QuestionStatusId, Code, Description, IsSelectable) VALUES (s.Id, s.Code, s.Description, s.IsSelectable);
 GO
 
+MERGE ref.FactCheckStatus AS t
+USING (VALUES
+    (1, 'Verified',    N'A reference source (or a person) confirms the correct answer', 0, 0),
+    (2, 'Disputed',    N'A reference source gives a different answer, or says a wrong option is also right. Kept out of videos until reviewed', 1, 1),
+    (3, 'Unconfirmed', N'The source has data for this question but does not list the answer; it may be incomplete. Review when convenient', 0, 1),
+    (4, 'NotFound',    N'The question was recognised but the source has no data for it', 0, 0),
+    (5, 'Unsupported', N'No automatic check covers this kind of question', 0, 0),
+    (6, 'ManualCheck', N'No open source covers this (charts, UK racing ...): check by hand', 0, 0),
+    (7, 'SourceError', N'The source could not be reached; checked again on the next run', 0, 0)
+) AS s (Id, Code, Description, BlocksUse, InReviewQueue)
+   ON t.FactCheckStatusId = s.Id
+WHEN MATCHED THEN UPDATE SET Code = s.Code, Description = s.Description, BlocksUse = s.BlocksUse, InReviewQueue = s.InReviewQueue
+WHEN NOT MATCHED THEN INSERT (FactCheckStatusId, Code, Description, BlocksUse, InReviewQueue)
+     VALUES (s.Id, s.Code, s.Description, s.BlocksUse, s.InReviewQueue);
+GO
+
 MERGE ref.CopyType AS t
 USING (VALUES
     (1, 'HOOK',                N'Hook',                1),
@@ -170,7 +186,10 @@ FROM (VALUES
     ('MinSharedTokens',        N'2',    N'Minimum number of shared significant words before two questions are compared'),
     ('AutoResolveSimilar',     N'1',    N'1 = settle clear-cut near-duplicates automatically (see ingest.usp_IngestFile); 0 = send every match to review'),
     ('OptionsPerQuestion',     N'3',    N'Options shown per question; questions with fewer get wrong answers picked from similar questions'),
-    ('DefaultThemeCode',       N'generalknowledge', N'Theme for categories created automatically by imports (--create-categories)')
+    ('DefaultThemeCode',       N'generalknowledge', N'Theme for categories created automatically by imports (--create-categories)'),
+    ('FactCheckBlockDisputed', N'1',    N'1 = questions whose fact check is Disputed are not picked for new videos until reviewed'),
+    ('FactCheckManualDays',    N'3650', N'Days a manual "this question is correct" decision overrules automatic disagreements'),
+    ('FactCheckManualDaysTimeSensitive', N'90', N'The same for time-sensitive questions, which need confirming again sooner')
 ) AS s (k, v, d)
 WHERE NOT EXISTS (SELECT 1 FROM ref.Setting AS x WHERE x.SettingKey = s.k);
 GO

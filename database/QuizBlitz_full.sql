@@ -133,6 +133,19 @@ CREATE TABLE ref.QuestionStatus
 );
 GO
 
+/* Outcome of an automatic or manual fact check (see 11_factcheck.sql). BlocksUse = keep out of new videos;
+   InReviewQueue = listed in content.vFactCheckQueue. */
+IF OBJECT_ID(N'ref.FactCheckStatus', N'U') IS NULL
+CREATE TABLE ref.FactCheckStatus
+(
+    FactCheckStatusId  tinyint       NOT NULL CONSTRAINT PK_FactCheckStatus PRIMARY KEY,
+    Code               varchar(20)   NOT NULL CONSTRAINT UQ_FactCheckStatus_Code UNIQUE,
+    Description        nvarchar(300) NOT NULL,
+    BlocksUse          bit           NOT NULL,
+    InReviewQueue      bit           NOT NULL
+);
+GO
+
 /* Kinds of engagement copy: hook, sub-hook, closing message, closing sub-message, call to action. */
 IF OBJECT_ID(N'ref.CopyType', N'U') IS NULL
 CREATE TABLE ref.CopyType
@@ -503,6 +516,51 @@ IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'UX_EngagementCopy')
     CREATE UNIQUE INDEX UX_EngagementCopy ON content.EngagementCopy (CopyTypeId, CategoryId, CopyText);
 GO
 
+/*
+    Fact checks: every check of a question against a reference source (or by hand) is kept here, newest last.
+    content.Question holds the current result (FactCheckStatusId, FactCheckedAt, FactCheckSource, LastFactCheckId).
+    Context: bank (npm run factcheck), build (re-check while exporting a quiz set), manual (review decision).
+*/
+IF OBJECT_ID(N'content.FactCheck', N'U') IS NULL
+CREATE TABLE content.FactCheck
+(
+    FactCheckId        int IDENTITY(1,1) NOT NULL CONSTRAINT PK_FactCheck PRIMARY KEY,
+    QuestionId         int            NOT NULL CONSTRAINT FK_FactCheck_Question REFERENCES content.Question (QuestionId),
+    FactCheckStatusId  tinyint        NOT NULL CONSTRAINT FK_FactCheck_Status REFERENCES ref.FactCheckStatus (FactCheckStatusId),
+    CheckedAt          datetime2(0)   NOT NULL CONSTRAINT DF_FactCheck_CheckedAt DEFAULT (SYSUTCDATETIME()),
+    CheckedBy          nvarchar(128)  NOT NULL CONSTRAINT DF_FactCheck_CheckedBy DEFAULT (N'auto'),
+    Context            varchar(10)    NOT NULL,
+    VideoId            int            NULL,       -- the video being built, for Context = build
+    Checker            varchar(50)    NULL,       -- which rule matched, e.g. wikidata:author
+    Source             nvarchar(100)  NULL,       -- e.g. Wikidata, MusicBrainz, Local calculation, Manual review
+    SourceUrl          nvarchar(1000) NULL,
+    CheckedAnswer      nvarchar(200)  NULL,       -- the correct answer as stored when checked
+    SourceSays         nvarchar(500)  NULL,       -- what the source gives as the answer
+    Detail             nvarchar(1000) NULL,
+    IsTimeSensitive    bit            NOT NULL CONSTRAINT DF_FactCheck_TimeSensitive DEFAULT (0),
+    Applied            bit            NOT NULL CONSTRAINT DF_FactCheck_Applied DEFAULT (1),  -- 0 = logged only (source down, or a manual decision stands)
+    CONSTRAINT CK_FactCheck_Context CHECK (Context IN ('bank', 'build', 'manual'))
+);
+GO
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_FactCheck_Question')
+    CREATE INDEX IX_FactCheck_Question ON content.FactCheck (QuestionId, CheckedAt);
+GO
+
+/* Current fact-check state on the question itself. */
+IF COL_LENGTH(N'content.Question', N'FactCheckStatusId') IS NULL
+    ALTER TABLE content.Question ADD
+        FactCheckStatusId      tinyint       NULL CONSTRAINT FK_Question_FactCheckStatus REFERENCES ref.FactCheckStatus (FactCheckStatusId),  -- NULL = never checked
+        FactCheckedAt          datetime2(0)  NULL,
+        FactCheckSource        nvarchar(100) NULL,
+        LastFactCheckId        int           NULL CONSTRAINT FK_Question_LastFactCheck REFERENCES content.FactCheck (FactCheckId),
+        IsTimeSensitive        bit           NULL,   -- set by the checks: the answer can change over time ("current", "record", "has won")
+        TimeSensitiveOverride  bit           NULL,   -- set by hand to overrule IsTimeSensitive
+        ManualVerifiedUntil    datetime2(0)  NULL;   -- a person confirmed it: automatic disagreements are logged but not applied until then
+GO
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_Question_FactCheck')
+    CREATE INDEX IX_Question_FactCheck ON content.Question (FactCheckStatusId, FactCheckedAt);
+GO
+
 /* Links from the ingestion log to the questions it created or matched (added here because Question is created after the ingest tables). */
 IF OBJECT_ID(N'ingest.FK_StagingQuestion_Question', N'F') IS NULL
     ALTER TABLE ingest.StagingQuestion ADD CONSTRAINT FK_StagingQuestion_Question
@@ -789,6 +847,10 @@ SELECT
                      WHERE qo.QuestionId = q.QuestionId),
     q.Explanation,
     FunFacts      = (SELECT COUNT(*) FROM content.FunFact AS f WHERE f.QuestionId = q.QuestionId AND f.IsActive = 1),
+    FactCheck     = fcs.Code,
+    q.FactCheckedAt,
+    q.FactCheckSource,
+    IsTimeSensitive = COALESCE(q.TimeSensitiveOverride, q.IsTimeSensitive),
     u.TimesUsed,
     u.LastUsedOn,
     u.NextUsedOn,
@@ -801,6 +863,7 @@ JOIN ref.Category AS c ON c.CategoryId = q.CategoryId
 JOIN ref.Difficulty AS d ON d.DifficultyId = q.DifficultyId
 JOIN ref.QuestionStatus AS s ON s.QuestionStatusId = q.QuestionStatusId
 LEFT JOIN ref.SubCategory AS sc ON sc.SubCategoryId = q.SubCategoryId
+LEFT JOIN ref.FactCheckStatus AS fcs ON fcs.FactCheckStatusId = q.FactCheckStatusId
 LEFT JOIN content.vQuestionAnswer AS qa ON qa.QuestionId = q.QuestionId
 LEFT JOIN content.vQuestionUsage AS u ON u.QuestionId = q.QuestionId
 LEFT JOIN ingest.Batch AS b ON b.BatchId = q.SourceBatchId
@@ -852,6 +915,7 @@ GO
       - neither the question nor a Related question is used within the QUESTION cooldown of @ForDate
       - its correct answer is not the correct answer of a question used within the CORRECT_ANSWER cooldown
       - it has not reached the QUESTION MaxUses cap
+      - its fact check is not Disputed (unless FactCheckBlockDisputed = 0)
     Cooldowns look both backwards and forwards, because videos are often planned ahead.
 */
 CREATE OR ALTER FUNCTION content.fn_AvailableQuestions (@ForDate date, @CategoryId int)
@@ -868,12 +932,17 @@ RETURN
     FROM content.Question AS q
     JOIN ref.QuestionStatus AS st ON st.QuestionStatusId = q.QuestionStatusId AND st.IsSelectable = 1
     JOIN content.vQuestionAnswer AS qa ON qa.QuestionId = q.QuestionId
+    LEFT JOIN ref.FactCheckStatus AS fcs ON fcs.FactCheckStatusId = q.FactCheckStatusId
+    CROSS JOIN (SELECT BlockDisputed = ISNULL(TRY_CAST((SELECT SettingValue FROM ref.Setting
+                                                        WHERE SettingKey = 'FactCheckBlockDisputed') AS int), 1)) AS fc
     CROSS APPLY (SELECT TimesUsed = COUNT(*) FROM video.VideoQuestion AS vq JOIN video.vVideoUsage AS vu ON vu.VideoId = vq.VideoId
                  WHERE vq.QuestionId = q.QuestionId) AS u
     OUTER APPLY ref.fn_CooldownRule('QUESTION', q.CategoryId) AS qr
     OUTER APPLY ref.fn_CooldownRule('CORRECT_ANSWER', q.CategoryId) AS ar
     WHERE q.CategoryId = @CategoryId
       AND (qr.MaxUses IS NULL OR u.TimesUsed < qr.MaxUses)
+      -- a reference source disagrees with the answer and nobody has reviewed it yet
+      AND (ISNULL(fcs.BlocksUse, 0) = 0 OR fc.BlockDisputed = 0)
       -- the question itself, or a question marked Related to it, used too close to @ForDate
       AND NOT EXISTS (
             SELECT 1
@@ -1652,11 +1721,99 @@ GO
     video.usp_GetVideoJson       Returns a planned video as the quiz JSON the renderer consumes.
     video.usp_SetVideoStatus     Marks a video Rendered / Failed / Cancelled (Cancelled frees its questions).
     video.usp_RecordPublication  Records where and when a video was posted.
+    video.usp_FillVideoOptions   Shows a question's options, topped up with believable wrong answers.
+    video.usp_ReplaceVideoQuestion / usp_ReplaceVideoOption   Swaps a question or a wrong option that failed a fact check.
 */
 SET ANSI_NULLS ON;
 SET QUOTED_IDENTIFIER ON;
 GO
 
+
+/*
+    Fills the options of one question in a video: the question's own options (if not there yet), topped up to
+    OptionsPerQuestion with wrong answers taken from the correct answers of other questions. Most believable
+    first: same sub-category, then same sub-category group (e.g. "Norse Mythology"), then same category; within
+    each, questions that start with the same word (who / what / which ...), then random. New options take the
+    free display slots in random order, so options already shown keep their place.
+    @Exclude: JSON array of answer texts never to offer (e.g. wrong answers a fact check found to be also right).
+*/
+CREATE OR ALTER PROCEDURE video.usp_FillVideoOptions
+    @VideoId      int,
+    @Position     tinyint,
+    @Exclude      nvarchar(max) = NULL,
+    @OptionCount  int = NULL OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DECLARE @QId int, @CategoryId int, @SubCategoryId int, @SubGroup nvarchar(150), @FirstWord nvarchar(100),
+            @QRejectedId tinyint = (SELECT QuestionStatusId FROM ref.QuestionStatus WHERE Code = 'Rejected'),
+            @OptionsPerQuestion int = CAST(ref.fn_SettingDecimal('OptionsPerQuestion', 3) AS int);
+
+    SELECT @QId = q.QuestionId, @CategoryId = v.CategoryId, @SubCategoryId = q.SubCategoryId, @SubGroup = sc.GroupName,
+           @FirstWord = LEFT(q.NormalisedText, CHARINDEX(N' ', q.NormalisedText + N' ') - 1)
+    FROM video.VideoQuestion AS vq
+    JOIN video.Video AS v ON v.VideoId = vq.VideoId
+    JOIN content.Question AS q ON q.QuestionId = vq.QuestionId
+    LEFT JOIN ref.SubCategory AS sc ON sc.SubCategoryId = q.SubCategoryId
+    WHERE vq.VideoId = @VideoId AND vq.Position = @Position;
+    IF @QId IS NULL THROW 50130, N'No question at that position of the video.', 1;
+
+    DECLARE @Excluded TABLE (NormalisedText nvarchar(200) PRIMARY KEY);
+    IF @Exclude IS NOT NULL
+        INSERT @Excluded SELECT DISTINCT LEFT(content.fn_NormaliseAnswer(j.[value]), 200) FROM OPENJSON(@Exclude) AS j
+        WHERE j.[value] IS NOT NULL;
+
+    DECLARE @Have TABLE (AnswerId int, NormalisedText nvarchar(200));
+    INSERT @Have SELECT o.AnswerId, a.NormalisedText
+    FROM video.VideoQuestionOption AS o JOIN content.Answer AS a ON a.AnswerId = o.AnswerId
+    WHERE o.VideoId = @VideoId AND o.Position = @Position;
+
+    DECLARE @New TABLE (AnswerId int, NormalisedText nvarchar(200), Shuffle uniqueidentifier DEFAULT NEWID());
+    /* The question's own options; the correct one always, wrong ones unless excluded. */
+    INSERT @New (AnswerId, NormalisedText)
+    SELECT qo.AnswerId, a.NormalisedText
+    FROM content.QuestionOption AS qo JOIN content.Answer AS a ON a.AnswerId = qo.AnswerId
+    WHERE qo.QuestionId = @QId
+      AND NOT EXISTS (SELECT 1 FROM @Have AS h WHERE h.AnswerId = qo.AnswerId OR h.NormalisedText = a.NormalisedText)
+      AND (qo.IsCorrect = 1 OR a.NormalisedText NOT IN (SELECT NormalisedText FROM @Excluded));
+
+    DECLARE @Need int = @OptionsPerQuestion - (SELECT COUNT(*) FROM @Have) - (SELECT COUNT(*) FROM @New);
+    IF @Need > 0
+        INSERT @New (AnswerId, NormalisedText)
+        SELECT TOP (@Need) c.AnswerId, c.NormalisedAnswer
+        FROM (
+            SELECT AnswerId = MIN(qa.AnswerId), qa.NormalisedAnswer,
+                   Tier = MIN(CASE WHEN q2.SubCategoryId = @SubCategoryId THEN 0
+                                   WHEN sc2.GroupName = @SubGroup THEN 1 ELSE 2 END),
+                   SameStart = MAX(CASE WHEN LEFT(q2.NormalisedText, CHARINDEX(N' ', q2.NormalisedText + N' ') - 1) = @FirstWord
+                                        THEN 1 ELSE 0 END)
+            FROM content.Question AS q2
+            JOIN content.vQuestionAnswer AS qa ON qa.QuestionId = q2.QuestionId
+            LEFT JOIN ref.SubCategory AS sc2 ON sc2.SubCategoryId = q2.SubCategoryId
+            WHERE q2.CategoryId = @CategoryId AND q2.QuestionId <> @QId AND q2.QuestionStatusId <> @QRejectedId
+              AND qa.NormalisedAnswer NOT IN (SELECT NormalisedText FROM @Have)
+              AND qa.NormalisedAnswer NOT IN (SELECT NormalisedText FROM @New)
+              AND qa.NormalisedAnswer NOT IN (SELECT NormalisedText FROM @Excluded)
+            GROUP BY qa.NormalisedAnswer) AS c
+        ORDER BY c.Tier, c.SameStart DESC, NEWID();
+
+    /* Free display slots 1..n, filled in random order. */
+    DECLARE @Total int = (SELECT COUNT(*) FROM @Have) + (SELECT COUNT(*) FROM @New);
+    WITH Slots AS (
+        SELECT TOP (@Total) Slot = CAST(ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) AS tinyint)
+        FROM sys.all_objects),
+    FreeSlots AS (
+        SELECT s.Slot, rn = ROW_NUMBER() OVER (ORDER BY s.Slot) FROM Slots AS s
+        WHERE NOT EXISTS (SELECT 1 FROM video.VideoQuestionOption AS o
+                          WHERE o.VideoId = @VideoId AND o.Position = @Position AND o.DisplayOrder = s.Slot)),
+    Picks AS (SELECT n.AnswerId, rn = ROW_NUMBER() OVER (ORDER BY n.Shuffle) FROM @New AS n)
+    INSERT video.VideoQuestionOption (VideoId, Position, DisplayOrder, AnswerId)
+    SELECT @VideoId, @Position, f.Slot, p.AnswerId
+    FROM Picks AS p JOIN FreeSlots AS f ON f.rn = p.rn;
+
+    SET @OptionCount = (SELECT COUNT(*) FROM video.VideoQuestionOption WHERE VideoId = @VideoId AND Position = @Position);
+END;
+GO
 
 CREATE OR ALTER PROCEDURE video.usp_PlanVideo
     @CategoryCode            varchar(50),
@@ -1773,57 +1930,19 @@ BEGIN
             ORDER BY (SELECT COUNT(*) FROM video.VideoQuestion AS vq WHERE vq.FunFactId = f.FunFactId), NEWID())
     FROM #Chosen AS x;
 
-    /* Options: the question's own options, topped up to OptionsPerQuestion with wrong answers taken from the
-       correct answers of other questions. Most believable first: same sub-category, then same sub-category group
-       (e.g. "Norse Mythology"), then same category; within each, questions that start with the same word
-       (who / what / which ...), then random. Then everything is shuffled. */
-    DECLARE @OptionsPerQuestion int = CAST(ref.fn_SettingDecimal('OptionsPerQuestion', 3) AS int);
-    CREATE TABLE #Opt (Position tinyint, AnswerId int, NormalisedText nvarchar(200));
-    INSERT #Opt (Position, AnswerId, NormalisedText)
-    SELECT x.Position, qo.AnswerId, a.NormalisedText
-    FROM #Chosen AS x
-    JOIN content.QuestionOption AS qo ON qo.QuestionId = x.QuestionId
-    JOIN content.Answer AS a ON a.AnswerId = qo.AnswerId;
-
-    DECLARE @Pos tinyint = 1, @Need int, @QId int, @SubCategoryId int, @SubGroup nvarchar(150), @FirstWord nvarchar(100);
+    /* Options: the question's own options, topped up to OptionsPerQuestion with believable wrong answers
+       (see video.usp_FillVideoOptions), then shuffled. */
+    DECLARE @Pos tinyint = 1, @OptionCount int;
     WHILE @Pos <= @QuestionCount
     BEGIN
-        SET @Need = @OptionsPerQuestion - (SELECT COUNT(*) FROM #Opt WHERE Position = @Pos);
-        IF @Need > 0
-        BEGIN
-            SELECT @QId = q.QuestionId, @SubCategoryId = q.SubCategoryId, @SubGroup = sc.GroupName,
-                   @FirstWord = LEFT(q.NormalisedText, CHARINDEX(N' ', q.NormalisedText + N' ') - 1)
-            FROM #Chosen AS x JOIN content.Question AS q ON q.QuestionId = x.QuestionId
-            LEFT JOIN ref.SubCategory AS sc ON sc.SubCategoryId = q.SubCategoryId
-            WHERE x.Position = @Pos;
-
-            INSERT #Opt (Position, AnswerId, NormalisedText)
-            SELECT TOP (@Need) @Pos, c.AnswerId, c.NormalisedAnswer
-            FROM (
-                SELECT AnswerId = MIN(qa.AnswerId), qa.NormalisedAnswer,
-                       Tier = MIN(CASE WHEN q2.SubCategoryId = @SubCategoryId THEN 0
-                                       WHEN sc2.GroupName = @SubGroup THEN 1 ELSE 2 END),
-                       SameStart = MAX(CASE WHEN LEFT(q2.NormalisedText, CHARINDEX(N' ', q2.NormalisedText + N' ') - 1) = @FirstWord
-                                            THEN 1 ELSE 0 END)
-                FROM content.Question AS q2
-                JOIN content.vQuestionAnswer AS qa ON qa.QuestionId = q2.QuestionId
-                LEFT JOIN ref.SubCategory AS sc2 ON sc2.SubCategoryId = q2.SubCategoryId
-                WHERE q2.CategoryId = @CategoryId AND q2.QuestionId <> @QId AND q2.QuestionStatusId <> @QRejectedId
-                  AND qa.NormalisedAnswer NOT IN (SELECT NormalisedText FROM #Opt WHERE Position = @Pos)
-                GROUP BY qa.NormalisedAnswer) AS c
-            ORDER BY c.Tier, c.SameStart DESC, NEWID();
-        END;
-        IF (SELECT COUNT(*) FROM #Opt WHERE Position = @Pos) < 2
+        EXEC video.usp_FillVideoOptions @VideoId = @VideoId, @Position = @Pos, @OptionCount = @OptionCount OUTPUT;
+        IF @OptionCount < 2
         BEGIN
             ROLLBACK TRANSACTION;
             THROW 50107, N'Could not find enough wrong answers for a question: the category needs more questions.', 1;
         END;
         SET @Pos += 1;
     END;
-
-    INSERT video.VideoQuestionOption (VideoId, Position, DisplayOrder, AnswerId)
-    SELECT @VideoId, Position, ROW_NUMBER() OVER (PARTITION BY Position ORDER BY NEWID()), AnswerId
-    FROM #Opt;
 
     /* Engagement copy: per copy type, prefer copy outside its cooldown, then least used, then random. */
     DECLARE @CopyCooldown int = ISNULL((SELECT CooldownDays FROM ref.fn_CooldownRule('ENGAGEMENT_COPY', @CategoryId)), 0);
@@ -2034,6 +2153,119 @@ BEGIN
 END;
 GO
 
+/*
+    Swaps the question at one position of a Planned video for another one, picked the way video.usp_PlanVideo
+    picks (available, out of cooldown, not Disputed, closest difficulty, least used, longest unused, random),
+    with no answer or Related question repeated inside the video. Used by the build-time fact check.
+    @ExcludeQuestionIds: JSON array of question ids not to pick (ones that already failed the check).
+    Returns NewQuestionId (NULL if nothing suitable is left; the video is then unchanged).
+*/
+CREATE OR ALTER PROCEDURE video.usp_ReplaceVideoQuestion
+    @VideoId             int,
+    @Position            tinyint,
+    @ExcludeQuestionIds  nvarchar(max) = NULL,
+    @NewQuestionId       int = NULL OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+
+    DECLARE @CategoryId int, @DifficultyOrder tinyint, @ScheduledFor date, @OldQuestionId int, @StatusCode varchar(20);
+    SELECT @CategoryId = v.CategoryId, @DifficultyOrder = d.SortOrder, @ScheduledFor = v.ScheduledFor,
+           @OldQuestionId = vq.QuestionId, @StatusCode = s.Code
+    FROM video.Video AS v
+    JOIN ref.Difficulty AS d ON d.DifficultyId = v.DifficultyId
+    JOIN ref.VideoStatus AS s ON s.VideoStatusId = v.VideoStatusId
+    JOIN video.VideoQuestion AS vq ON vq.VideoId = v.VideoId AND vq.Position = @Position
+    WHERE v.VideoId = @VideoId;
+    IF @OldQuestionId IS NULL THROW 50131, N'No question at that position of the video.', 1;
+    IF @StatusCode <> 'Planned' THROW 50132, N'Only a Planned video can have its questions changed.', 1;
+
+    BEGIN TRANSACTION;
+    EXEC sp_getapplock @Resource = N'QuizBlitz.Plan', @LockMode = 'Exclusive', @LockOwner = 'Transaction', @LockTimeout = 60000;
+
+    SET @NewQuestionId = NULL;
+    SELECT TOP (1) @NewQuestionId = a.QuestionId
+    FROM content.fn_AvailableQuestions(@ScheduledFor, @CategoryId) AS a
+    JOIN ref.Difficulty AS d ON d.DifficultyId = a.DifficultyId
+    WHERE a.QuestionId NOT IN (SELECT TRY_CAST(j.[value] AS int) FROM OPENJSON(ISNULL(@ExcludeQuestionIds, N'[]')) AS j
+                               WHERE TRY_CAST(j.[value] AS int) IS NOT NULL)
+      AND NOT EXISTS (SELECT 1 FROM video.VideoQuestion AS x JOIN content.vQuestionAnswer AS xa ON xa.QuestionId = x.QuestionId
+                      WHERE x.VideoId = @VideoId AND x.Position <> @Position
+                        AND (x.QuestionId = a.QuestionId OR xa.NormalisedAnswer = a.NormalisedAnswer))
+      AND NOT EXISTS (SELECT 1 FROM content.vRelatedQuestion AS r JOIN video.VideoQuestion AS x ON x.QuestionId = r.RelatedQuestionId
+                      WHERE r.QuestionId = a.QuestionId AND x.VideoId = @VideoId AND x.Position <> @Position)
+    ORDER BY ABS(d.SortOrder - @DifficultyOrder), a.TimesUsed, ISNULL(a.LastUsedOn, '19000101'), NEWID();
+
+    IF @NewQuestionId IS NULL
+    BEGIN
+        COMMIT TRANSACTION;
+        SELECT NewQuestionId = CAST(NULL AS int);
+        RETURN;
+    END;
+
+    DELETE video.VideoQuestionOption WHERE VideoId = @VideoId AND Position = @Position;
+    UPDATE video.VideoQuestion
+    SET QuestionId = @NewQuestionId,
+        FunFactId  = (SELECT TOP (1) f.FunFactId FROM content.FunFact AS f
+                      WHERE f.QuestionId = @NewQuestionId AND f.IsActive = 1
+                      ORDER BY (SELECT COUNT(*) FROM video.VideoQuestion AS x WHERE x.FunFactId = f.FunFactId), NEWID())
+    WHERE VideoId = @VideoId AND Position = @Position;
+
+    DECLARE @OptionCount int;
+    EXEC video.usp_FillVideoOptions @VideoId = @VideoId, @Position = @Position, @OptionCount = @OptionCount OUTPUT;
+    IF @OptionCount < 2
+    BEGIN
+        ROLLBACK TRANSACTION;
+        THROW 50107, N'Could not find enough wrong answers for a question: the category needs more questions.', 1;
+    END;
+
+    COMMIT TRANSACTION;
+    SELECT NewQuestionId = @NewQuestionId;
+END;
+GO
+
+/*
+    Replaces one wrong option shown for a question in a Planned video (e.g. a fact check found it is also a right
+    answer). @Exclude: JSON array of further answer texts not to offer. The new option takes the same place.
+*/
+CREATE OR ALTER PROCEDURE video.usp_ReplaceVideoOption
+    @VideoId     int,
+    @Position    tinyint,
+    @AnswerText  nvarchar(200),
+    @Exclude     nvarchar(max) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+    IF (SELECT s.Code FROM video.Video AS v JOIN ref.VideoStatus AS s ON s.VideoStatusId = v.VideoStatusId
+        WHERE v.VideoId = @VideoId) <> 'Planned'
+        THROW 50132, N'Only a Planned video can have its questions changed.', 1;
+
+    DECLARE @Norm nvarchar(200) = LEFT(content.fn_NormaliseAnswer(@AnswerText), 200);
+    IF EXISTS (SELECT 1 FROM video.VideoQuestion AS vq JOIN content.vQuestionAnswer AS qa ON qa.QuestionId = vq.QuestionId
+               WHERE vq.VideoId = @VideoId AND vq.Position = @Position AND qa.NormalisedAnswer = @Norm)
+        THROW 50133, N'That is the correct answer; replace the question instead.', 1;
+
+    DECLARE @All nvarchar(max) = (SELECT N'[' + STRING_AGG(N'"' + STRING_ESCAPE(t.v, 'json') + N'"', N',') + N']'
+                                  FROM (SELECT @AnswerText AS v UNION ALL SELECT j.[value] FROM OPENJSON(ISNULL(@Exclude, N'[]')) AS j) AS t);
+
+    BEGIN TRANSACTION;
+    DELETE o FROM video.VideoQuestionOption AS o JOIN content.Answer AS a ON a.AnswerId = o.AnswerId
+    WHERE o.VideoId = @VideoId AND o.Position = @Position AND a.NormalisedText = @Norm;
+
+    DECLARE @OptionCount int;
+    EXEC video.usp_FillVideoOptions @VideoId = @VideoId, @Position = @Position, @Exclude = @All, @OptionCount = @OptionCount OUTPUT;
+    IF @OptionCount < 2
+    BEGIN
+        ROLLBACK TRANSACTION;
+        THROW 50107, N'Could not find enough wrong answers for a question: the category needs more questions.', 1;
+    END;
+    COMMIT TRANSACTION;
+    SELECT OptionCount = @OptionCount;
+END;
+GO
+
 
 /* ==== 10_seed_reference_data.sql ==== */
 /*
@@ -2072,6 +2304,22 @@ USING (VALUES
    ON t.QuestionStatusId = s.Id
 WHEN MATCHED THEN UPDATE SET Code = s.Code, Description = s.Description, IsSelectable = s.IsSelectable
 WHEN NOT MATCHED THEN INSERT (QuestionStatusId, Code, Description, IsSelectable) VALUES (s.Id, s.Code, s.Description, s.IsSelectable);
+GO
+
+MERGE ref.FactCheckStatus AS t
+USING (VALUES
+    (1, 'Verified',    N'A reference source (or a person) confirms the correct answer', 0, 0),
+    (2, 'Disputed',    N'A reference source gives a different answer, or says a wrong option is also right. Kept out of videos until reviewed', 1, 1),
+    (3, 'Unconfirmed', N'The source has data for this question but does not list the answer; it may be incomplete. Review when convenient', 0, 1),
+    (4, 'NotFound',    N'The question was recognised but the source has no data for it', 0, 0),
+    (5, 'Unsupported', N'No automatic check covers this kind of question', 0, 0),
+    (6, 'ManualCheck', N'No open source covers this (charts, UK racing ...): check by hand', 0, 0),
+    (7, 'SourceError', N'The source could not be reached; checked again on the next run', 0, 0)
+) AS s (Id, Code, Description, BlocksUse, InReviewQueue)
+   ON t.FactCheckStatusId = s.Id
+WHEN MATCHED THEN UPDATE SET Code = s.Code, Description = s.Description, BlocksUse = s.BlocksUse, InReviewQueue = s.InReviewQueue
+WHEN NOT MATCHED THEN INSERT (FactCheckStatusId, Code, Description, BlocksUse, InReviewQueue)
+     VALUES (s.Id, s.Code, s.Description, s.BlocksUse, s.InReviewQueue);
 GO
 
 MERGE ref.CopyType AS t
@@ -2208,7 +2456,10 @@ FROM (VALUES
     ('MinSharedTokens',        N'2',    N'Minimum number of shared significant words before two questions are compared'),
     ('AutoResolveSimilar',     N'1',    N'1 = settle clear-cut near-duplicates automatically (see ingest.usp_IngestFile); 0 = send every match to review'),
     ('OptionsPerQuestion',     N'3',    N'Options shown per question; questions with fewer get wrong answers picked from similar questions'),
-    ('DefaultThemeCode',       N'generalknowledge', N'Theme for categories created automatically by imports (--create-categories)')
+    ('DefaultThemeCode',       N'generalknowledge', N'Theme for categories created automatically by imports (--create-categories)'),
+    ('FactCheckBlockDisputed', N'1',    N'1 = questions whose fact check is Disputed are not picked for new videos until reviewed'),
+    ('FactCheckManualDays',    N'3650', N'Days a manual "this question is correct" decision overrules automatic disagreements'),
+    ('FactCheckManualDaysTimeSensitive', N'90', N'The same for time-sensitive questions, which need confirming again sooner')
 ) AS s (k, v, d)
 WHERE NOT EXISTS (SELECT 1 FROM ref.Setting AS x WHERE x.SettingKey = s.k);
 GO
@@ -2256,4 +2507,323 @@ FROM (VALUES
 ) AS s (TypeCode, CopyText)
 JOIN ref.CopyType AS ct ON ct.Code = s.TypeCode
 WHERE NOT EXISTS (SELECT 1 FROM content.EngagementCopy AS x WHERE x.CopyTypeId = ct.CopyTypeId AND x.CategoryId IS NULL AND x.CopyText = s.CopyText);
+GO
+
+
+/* ==== 11_factcheck.sql ==== */
+/*
+    QuizBlitz question database - 11 Fact checking
+
+    Questions are checked against open reference sources (Wikidata, MusicBrainz, TMDb/OMDb, REST Countries,
+    Jolpica F1) by `npm run factcheck`, and again for every question that goes into a quiz set by `npm run db:export`.
+    The scripts do the lookups; the database keeps the results:
+
+    content.usp_RecordFactChecks   Saves a batch of check results (JSON) and updates each question's current state.
+    content.usp_ResolveFactCheck   Review decision: the question is correct / change its answer / retire it / check again.
+    content.vFactCheckQueue        Questions waiting for a review (Disputed first, then Unconfirmed).
+    content.vFactCheckSummary      Counts per category and status.
+    content.vFactCheckHistory      Every check, newest first.
+*/
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
+
+/*
+    @Checks: JSON array of
+      { "questionId": 12, "status": "Verified", "checker": "wikidata:capital", "source": "Wikidata",
+        "sourceUrl": "...", "sourceSays": "Canberra", "detail": "...", "timeSensitive": false,
+        "answer": "Canberra", "videoId": null }
+    @Context: bank | build.
+
+    A result is logged but does not change the question's current status when
+      - the source could not be reached (SourceError) and the question already has a result, or
+      - a person confirmed the question (ManualVerifiedUntil is in the future) and the result is anything but Verified.
+*/
+CREATE OR ALTER PROCEDURE content.usp_RecordFactChecks
+    @Checks     nvarchar(max),
+    @Context    varchar(10) = 'bank',
+    @CheckedBy  nvarchar(128) = N'auto'
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+    IF @Context NOT IN ('bank', 'build') THROW 50140, N'@Context must be bank or build.', 1;
+
+    DECLARE @Verified tinyint = (SELECT FactCheckStatusId FROM ref.FactCheckStatus WHERE Code = 'Verified'),
+            @SourceError tinyint = (SELECT FactCheckStatusId FROM ref.FactCheckStatus WHERE Code = 'SourceError'),
+            @Now datetime2(0) = SYSUTCDATETIME();
+
+    CREATE TABLE #In (Seq int, QuestionId int, StatusId tinyint, StatusCode varchar(20), Checker varchar(50), Source nvarchar(100),
+                      SourceUrl nvarchar(1000), SourceSays nvarchar(500), Detail nvarchar(1000), TimeSensitive bit,
+                      Answer nvarchar(200), VideoId int, Applied bit, FactCheckId int);
+    INSERT #In (Seq, QuestionId, StatusCode, StatusId, Checker, Source, SourceUrl, SourceSays, Detail, TimeSensitive, Answer, VideoId)
+    SELECT CAST(j.[key] AS int), x.questionId, x.status, s.FactCheckStatusId, LEFT(x.checker, 50), LEFT(x.source, 100),
+           LEFT(x.sourceUrl, 1000), LEFT(x.sourceSays, 500), LEFT(x.detail, 1000), ISNULL(x.timeSensitive, 0),
+           LEFT(x.answer, 200), x.videoId
+    FROM OPENJSON(@Checks) AS j
+    CROSS APPLY OPENJSON(j.[value]) WITH (
+        questionId int, status varchar(20), checker nvarchar(100), source nvarchar(200), sourceUrl nvarchar(2000),
+        sourceSays nvarchar(1000), detail nvarchar(2000), timeSensitive bit, answer nvarchar(400), videoId int) AS x
+    LEFT JOIN ref.FactCheckStatus AS s ON s.Code = x.status;
+
+    IF EXISTS (SELECT 1 FROM #In WHERE StatusId IS NULL)
+        THROW 50141, N'Unknown fact-check status in @Checks (see ref.FactCheckStatus).', 1;
+    IF EXISTS (SELECT 1 FROM #In AS i WHERE NOT EXISTS (SELECT 1 FROM content.Question AS q WHERE q.QuestionId = i.QuestionId))
+        THROW 50142, N'Unknown question id in @Checks.', 1;
+
+    UPDATE i SET Applied = CASE
+            WHEN i.StatusId = @SourceError AND q.FactCheckStatusId IS NOT NULL THEN 0
+            WHEN i.StatusId <> @Verified AND q.ManualVerifiedUntil > @Now THEN 0
+            ELSE 1 END
+    FROM #In AS i JOIN content.Question AS q ON q.QuestionId = i.QuestionId;
+
+    BEGIN TRANSACTION;
+
+    DECLARE @Ids TABLE (FactCheckId int, QuestionId int, Seq int);
+    MERGE content.FactCheck AS t
+    USING #In AS i ON 1 = 0
+    WHEN NOT MATCHED THEN
+        INSERT (QuestionId, FactCheckStatusId, CheckedAt, CheckedBy, Context, VideoId, Checker, Source, SourceUrl, CheckedAnswer,
+                SourceSays, Detail, IsTimeSensitive, Applied)
+        VALUES (i.QuestionId, i.StatusId, @Now, @CheckedBy, @Context, i.VideoId, i.Checker, i.Source, i.SourceUrl, i.Answer,
+                i.SourceSays, i.Detail, i.TimeSensitive, i.Applied)
+    OUTPUT inserted.FactCheckId, inserted.QuestionId, i.Seq INTO @Ids;
+
+    UPDATE i SET FactCheckId = x.FactCheckId FROM #In AS i JOIN @Ids AS x ON x.Seq = i.Seq;
+
+    /* The time-sensitive flag is kept up to date by every check that recognised the question. */
+    WITH Last AS (SELECT *, rn = ROW_NUMBER() OVER (PARTITION BY QuestionId ORDER BY Seq DESC) FROM #In)
+    UPDATE q SET
+        FactCheckStatusId = CASE WHEN l.Applied = 1 THEN l.StatusId ELSE q.FactCheckStatusId END,
+        FactCheckedAt     = CASE WHEN l.Applied = 1 THEN @Now ELSE q.FactCheckedAt END,
+        FactCheckSource   = CASE WHEN l.Applied = 1 THEN l.Source ELSE q.FactCheckSource END,
+        LastFactCheckId   = CASE WHEN l.Applied = 1 THEN l.FactCheckId ELSE q.LastFactCheckId END,
+        IsTimeSensitive   = CASE WHEN l.StatusId = @SourceError THEN COALESCE(q.IsTimeSensitive, l.TimeSensitive) ELSE l.TimeSensitive END,
+        UpdatedAt         = @Now
+    FROM content.Question AS q JOIN Last AS l ON l.QuestionId = q.QuestionId AND l.rn = 1;
+
+    COMMIT TRANSACTION;
+
+    SELECT i.QuestionId, Status = i.StatusCode, i.Applied, CurrentStatus = s.Code, i.FactCheckId
+    FROM #In AS i
+    JOIN content.Question AS q ON q.QuestionId = i.QuestionId
+    LEFT JOIN ref.FactCheckStatus AS s ON s.FactCheckStatusId = q.FactCheckStatusId
+    ORDER BY i.Seq;
+END;
+GO
+
+/*
+    Review decision for a question in content.vFactCheckQueue (or any question):
+      Correct       the question is right (the source is wrong or incomplete). Automatic disagreements are then logged
+                    but not applied for FactCheckManualDays (FactCheckManualDaysTimeSensitive if time-sensitive),
+                    or @ValidDays.
+      ChangeAnswer  @NewAnswer is the right answer: the question is updated and counts as verified by you. Not allowed
+                    for a question already in a rendered or published video (retire it and import a corrected one).
+                    Planned videos using it get their options refreshed.
+      Retire        never use the question again (history kept).
+      Recheck       forget the current result so the next `npm run factcheck` checks it again.
+*/
+CREATE OR ALTER PROCEDURE content.usp_ResolveFactCheck
+    @QuestionId  int,
+    @Decision    varchar(20),
+    @NewAnswer   nvarchar(200) = NULL,
+    @Notes       nvarchar(500) = NULL,
+    @ValidDays   int = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+    IF @Decision NOT IN ('Correct', 'ChangeAnswer', 'Retire', 'Recheck')
+        THROW 50150, N'@Decision must be Correct, ChangeAnswer, Retire or Recheck.', 1;
+    IF NOT EXISTS (SELECT 1 FROM content.Question WHERE QuestionId = @QuestionId) THROW 50151, N'Question not found.', 1;
+
+    DECLARE @Now datetime2(0) = SYSUTCDATETIME(), @Who nvarchar(128) = SUSER_SNAME(),
+            @Verified tinyint = (SELECT FactCheckStatusId FROM ref.FactCheckStatus WHERE Code = 'Verified'),
+            @CurrentStatus tinyint, @TimeSensitive bit, @OldAnswer nvarchar(200);
+    SELECT @CurrentStatus = q.FactCheckStatusId, @TimeSensitive = COALESCE(q.TimeSensitiveOverride, q.IsTimeSensitive, 0),
+           @OldAnswer = qa.AnswerText
+    FROM content.Question AS q LEFT JOIN content.vQuestionAnswer AS qa ON qa.QuestionId = q.QuestionId
+    WHERE q.QuestionId = @QuestionId;
+
+    IF @ValidDays IS NULL
+        SET @ValidDays = CASE WHEN @TimeSensitive = 1 THEN CAST(ref.fn_SettingDecimal('FactCheckManualDaysTimeSensitive', 90) AS int)
+                              ELSE CAST(ref.fn_SettingDecimal('FactCheckManualDays', 3650) AS int) END;
+
+    BEGIN TRANSACTION;
+
+    IF @Decision = 'ChangeAnswer'
+    BEGIN
+        IF NULLIF(LTRIM(RTRIM(@NewAnswer)), N'') IS NULL THROW 50152, N'@NewAnswer is required for ChangeAnswer.', 1;
+        SET @NewAnswer = LTRIM(RTRIM(@NewAnswer));
+        IF EXISTS (SELECT 1 FROM video.VideoQuestion AS vq JOIN video.Video AS v ON v.VideoId = vq.VideoId
+                   JOIN ref.VideoStatus AS s ON s.VideoStatusId = v.VideoStatusId
+                   WHERE vq.QuestionId = @QuestionId AND s.Code IN ('Rendered', 'Published'))
+            THROW 50153, N'This question is in a rendered or published video, so its answer cannot change. Retire it and import a corrected question.', 1;
+
+        DECLARE @NewNorm nvarchar(200) = LEFT(content.fn_NormaliseAnswer(@NewAnswer), 200),
+                @NewHash binary(32);
+        SELECT @NewHash = CAST(HASHBYTES('SHA2_256', CONCAT(q.NormalisedText, N'|', @NewNorm)) AS binary(32))
+        FROM content.Question AS q WHERE q.QuestionId = @QuestionId;
+        IF EXISTS (SELECT 1 FROM content.Question WHERE DedupHash = @NewHash AND QuestionId <> @QuestionId)
+            THROW 50154, N'Another question already has this wording with that answer. Retire this one instead.', 1;
+
+        DECLARE @AnswerId int = (SELECT AnswerId FROM content.Answer WHERE AnswerText = @NewAnswer);
+        IF @AnswerId IS NULL
+        BEGIN
+            INSERT content.Answer (AnswerText, NormalisedText) VALUES (@NewAnswer, @NewNorm);
+            SET @AnswerId = SCOPE_IDENTITY();
+        END;
+
+        IF EXISTS (SELECT 1 FROM content.QuestionOption WHERE QuestionId = @QuestionId AND AnswerId = @AnswerId)
+        BEGIN
+            /* It was one of the wrong options: the old correct answer becomes a wrong option. */
+            UPDATE content.QuestionOption SET IsCorrect = 0 WHERE QuestionId = @QuestionId AND IsCorrect = 1;
+            UPDATE content.QuestionOption SET IsCorrect = 1 WHERE QuestionId = @QuestionId AND AnswerId = @AnswerId;
+        END
+        ELSE
+            UPDATE content.QuestionOption SET AnswerId = @AnswerId WHERE QuestionId = @QuestionId AND IsCorrect = 1;
+
+        /* Same token hash as an import would give (see ingest.usp_IngestFile), with the new answer. */
+        UPDATE q SET
+            DedupHash = @NewHash,
+            TokenHash = CASE WHEN k.TokenKey IS NOT NULL THEN
+                CAST(HASHBYTES('SHA2_256', CONCAT(ctx.TopicKey, N'|', k.TokenKey, N'|', @NewNorm)) AS binary(32)) END,
+            Notes = LEFT(CONCAT(q.Notes + N' ', N'Answer changed after fact check (was: ', @OldAnswer, N').'), 500),
+            UpdatedAt = @Now
+        FROM content.Question AS q
+        JOIN ref.Category AS c ON c.CategoryId = q.CategoryId
+        LEFT JOIN ref.SubCategory AS sc ON sc.SubCategoryId = q.SubCategoryId
+        CROSS APPLY (SELECT TopicKey = content.fn_NormaliseText(CONCAT(c.Name, N' ', sc.GroupName))) AS ctx
+        CROSS APPLY (SELECT TokenKey = STRING_AGG(CAST(t.Token AS nvarchar(1000)), N' ') WITHIN GROUP (ORDER BY t.Token)
+                     FROM content.fn_Tokens(q.NormalisedText) AS t
+                     WHERE t.Token NOT IN (SELECT ct.Token FROM content.fn_Tokens(ctx.TopicKey) AS ct)) AS k
+        WHERE q.QuestionId = @QuestionId;
+
+        /* Planned videos with this question show the new answer among their options. */
+        DECLARE @V int, @P tinyint, @Count int;
+        DECLARE planned CURSOR LOCAL FAST_FORWARD FOR
+            SELECT vq.VideoId, vq.Position FROM video.VideoQuestion AS vq JOIN video.Video AS v ON v.VideoId = vq.VideoId
+            JOIN ref.VideoStatus AS s ON s.VideoStatusId = v.VideoStatusId
+            WHERE vq.QuestionId = @QuestionId AND s.Code = 'Planned';
+        OPEN planned;
+        FETCH NEXT FROM planned INTO @V, @P;
+        WHILE @@FETCH_STATUS = 0
+        BEGIN
+            DELETE video.VideoQuestionOption WHERE VideoId = @V AND Position = @P;
+            EXEC video.usp_FillVideoOptions @VideoId = @V, @Position = @P, @OptionCount = @Count OUTPUT;
+            FETCH NEXT FROM planned INTO @V, @P;
+        END;
+        CLOSE planned; DEALLOCATE planned;
+    END;
+
+    IF @Decision IN ('Correct', 'ChangeAnswer')
+    BEGIN
+        INSERT content.FactCheck (QuestionId, FactCheckStatusId, CheckedAt, CheckedBy, Context, Checker, Source, CheckedAnswer,
+                                  SourceSays, Detail, IsTimeSensitive, Applied)
+        SELECT @QuestionId, @Verified, @Now, @Who, 'manual', 'manual', N'Manual review', qa.AnswerText, NULL,
+               LEFT(CONCAT(CASE WHEN @Decision = 'ChangeAnswer' THEN CONCAT(N'Answer changed from "', @OldAnswer, N'". ') END,
+                           N'Confirmed for ', @ValidDays, N' days. ', @Notes), 1000),
+               @TimeSensitive, 1
+        FROM content.vQuestionAnswer AS qa WHERE qa.QuestionId = @QuestionId;
+
+        UPDATE content.Question
+        SET FactCheckStatusId = @Verified, FactCheckedAt = @Now, FactCheckSource = N'Manual review',
+            LastFactCheckId = (SELECT MAX(FactCheckId) FROM content.FactCheck WHERE QuestionId = @QuestionId),
+            ManualVerifiedUntil = DATEADD(day, @ValidDays, @Now), UpdatedAt = @Now
+        WHERE QuestionId = @QuestionId;
+    END
+    ELSE IF @Decision = 'Retire'
+    BEGIN
+        INSERT content.FactCheck (QuestionId, FactCheckStatusId, CheckedAt, CheckedBy, Context, Checker, Source, CheckedAnswer, Detail,
+                                  IsTimeSensitive, Applied)
+        VALUES (@QuestionId, ISNULL(@CurrentStatus, (SELECT FactCheckStatusId FROM ref.FactCheckStatus WHERE Code = 'Disputed')),
+                @Now, @Who, 'manual', 'manual', N'Manual review', @OldAnswer, LEFT(CONCAT(N'Retired. ', @Notes), 1000), @TimeSensitive, 0);
+        UPDATE content.Question
+        SET QuestionStatusId = (SELECT QuestionStatusId FROM ref.QuestionStatus WHERE Code = 'Retired'),
+            Notes = LEFT(CONCAT(Notes + N' ', N'Retired after fact check.'), 500), UpdatedAt = @Now
+        WHERE QuestionId = @QuestionId;
+    END
+    ELSE /* Recheck */
+        UPDATE content.Question
+        SET FactCheckStatusId = NULL, FactCheckedAt = NULL, FactCheckSource = NULL, LastFactCheckId = NULL,
+            ManualVerifiedUntil = NULL, UpdatedAt = @Now
+        WHERE QuestionId = @QuestionId;
+
+    COMMIT TRANSACTION;
+
+    SELECT q.QuestionId, q.QuestionText, CorrectAnswer = qa.AnswerText, Status = s.Code, FactCheck = fs.Code, q.ManualVerifiedUntil
+    FROM content.Question AS q
+    JOIN ref.QuestionStatus AS s ON s.QuestionStatusId = q.QuestionStatusId
+    LEFT JOIN ref.FactCheckStatus AS fs ON fs.FactCheckStatusId = q.FactCheckStatusId
+    LEFT JOIN content.vQuestionAnswer AS qa ON qa.QuestionId = q.QuestionId
+    WHERE q.QuestionId = @QuestionId;
+END;
+GO
+
+/* Questions waiting for a fact-check review: Disputed (kept out of videos) first, then Unconfirmed. */
+CREATE OR ALTER VIEW content.vFactCheckQueue
+AS
+SELECT
+    q.QuestionId,
+    FactCheck       = fs.Code,
+    Category        = c.Name,
+    SubCategory     = sc.Name,
+    q.QuestionText,
+    OurAnswer       = qa.AnswerText,
+    SourceSays      = fc.SourceSays,
+    fc.Detail,
+    fc.Source,
+    fc.SourceUrl,
+    fc.Checker,
+    q.FactCheckedAt,
+    IsTimeSensitive = COALESCE(q.TimeSensitiveOverride, q.IsTimeSensitive, 0),
+    QuestionStatus  = s.Code,
+    Priority        = CASE fs.Code WHEN 'Disputed' THEN 1 ELSE 2 END
+FROM content.Question AS q
+JOIN ref.FactCheckStatus AS fs ON fs.FactCheckStatusId = q.FactCheckStatusId AND fs.InReviewQueue = 1
+JOIN ref.QuestionStatus AS s ON s.QuestionStatusId = q.QuestionStatusId AND s.Code IN ('Active', 'PendingReview')
+JOIN ref.Category AS c ON c.CategoryId = q.CategoryId
+LEFT JOIN ref.SubCategory AS sc ON sc.SubCategoryId = q.SubCategoryId
+LEFT JOIN content.vQuestionAnswer AS qa ON qa.QuestionId = q.QuestionId
+LEFT JOIN content.FactCheck AS fc ON fc.FactCheckId = q.LastFactCheckId;
+GO
+
+/* How much of the bank is checked, per category. */
+CREATE OR ALTER VIEW content.vFactCheckSummary
+AS
+SELECT
+    Category       = c.Name,
+    Questions      = COUNT(*),
+    Unchecked      = SUM(CASE WHEN q.FactCheckStatusId IS NULL THEN 1 ELSE 0 END),
+    Verified       = SUM(CASE WHEN fs.Code = 'Verified' THEN 1 ELSE 0 END),
+    Disputed       = SUM(CASE WHEN fs.Code = 'Disputed' THEN 1 ELSE 0 END),
+    Unconfirmed    = SUM(CASE WHEN fs.Code = 'Unconfirmed' THEN 1 ELSE 0 END),
+    NotFound       = SUM(CASE WHEN fs.Code = 'NotFound' THEN 1 ELSE 0 END),
+    Unsupported    = SUM(CASE WHEN fs.Code = 'Unsupported' THEN 1 ELSE 0 END),
+    ManualCheck    = SUM(CASE WHEN fs.Code = 'ManualCheck' THEN 1 ELSE 0 END),
+    SourceError    = SUM(CASE WHEN fs.Code = 'SourceError' THEN 1 ELSE 0 END),
+    TimeSensitive  = SUM(CASE WHEN COALESCE(q.TimeSensitiveOverride, q.IsTimeSensitive, 0) = 1 THEN 1 ELSE 0 END),
+    LastCheckedAt  = MAX(q.FactCheckedAt)
+FROM content.Question AS q
+JOIN ref.Category AS c ON c.CategoryId = q.CategoryId
+JOIN ref.QuestionStatus AS s ON s.QuestionStatusId = q.QuestionStatusId AND s.Code IN ('Active', 'PendingReview')
+LEFT JOIN ref.FactCheckStatus AS fs ON fs.FactCheckStatusId = q.FactCheckStatusId
+GROUP BY c.Name;
+GO
+
+CREATE OR ALTER VIEW content.vFactCheckHistory
+AS
+SELECT
+    fc.FactCheckId, fc.QuestionId, q.QuestionText, fc.CheckedAnswer, Status = fs.Code, fc.Applied, fc.Context,
+    Video = v.OutputName, fc.Checker, fc.Source, fc.SourceSays, fc.Detail, fc.SourceUrl, fc.IsTimeSensitive,
+    fc.CheckedAt, fc.CheckedBy
+FROM content.FactCheck AS fc
+JOIN content.Question AS q ON q.QuestionId = fc.QuestionId
+JOIN ref.FactCheckStatus AS fs ON fs.FactCheckStatusId = fc.FactCheckStatusId
+LEFT JOIN video.Video AS v ON v.VideoId = fc.VideoId;
+GO
+
+IF OBJECT_ID(N'content.FK_FactCheck_Video', N'F') IS NULL
+    ALTER TABLE content.FactCheck ADD CONSTRAINT FK_FactCheck_Video FOREIGN KEY (VideoId) REFERENCES video.Video (VideoId);
 GO

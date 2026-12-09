@@ -23,7 +23,8 @@ const DB = values.database;
 if (!/_test$|test/i.test(DB)) throw new Error('Refusing to run: the test database name must contain "test" (it is dropped).');
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'quizdb-test-'));
-const env = { ...process.env, QUIZDB_DATABASE: DB };
+// Fact checks run offline in tests (local checks only), so results never depend on the network.
+const env = { ...process.env, QUIZDB_DATABASE: DB, FACTCHECK_OFFLINE: '1', FACTCHECK_CACHE_DIR: path.join(tmp, 'fc-cache') };
 const tsx = path.join(PROJECT_ROOT, 'node_modules', '.bin', process.platform === 'win32' ? 'tsx.cmd' : 'tsx');
 
 const cli = (script: string, args: string[]) => {
@@ -433,6 +434,131 @@ const main = async () => {
       const r = cli('export.ts', ['--videos', name, '--out', again]);
       assert.equal(r.code, 0, r.out);
       assert.equal(fs.readFileSync(path.join(again, 'quizzes', `${name}.json`), 'utf8'), first);
+    });
+
+    /* ---- Fact checking (offline: local checks decide, web sources report SourceError) ----------------- */
+    const factcheck = (args: string[], extraEnv: Record<string, string> = {}) => {
+      const r = spawnSync(tsx, [path.join(PROJECT_ROOT, 'scripts', 'factcheck', 'run.ts'), ...args], {
+        env: { ...env, ...extraEnv }, encoding: 'utf8', shell: process.platform === 'win32',
+      });
+      return { code: r.status, out: `${r.stdout}${r.stderr}` };
+    };
+    const mathRows = ['id,question,answer,category,difficulty'];
+    for (let i = 2; i <= 16; i++) mathRows.push(`m${i},What is ${i} × ${i + 3}?,${i * (i + 3)},Math,Easy`);
+    mathRows.push('bad1,What is 7 × 8?,54,Math,Easy');                                   // wrong
+    mathRows.push('ts1,Which number is currently the largest known prime exponent?,136279841,Math,Easy'); // time-sensitive, no checker
+    const mathFile = path.join(tmp, 'math.csv');
+    fs.writeFileSync(mathFile, `${mathRows.join('\n')}\n`);
+    // a question whose own wrong option is also right
+    const clashFile = writeJson('clash.json', [{ category: 'Math', difficulty: 'Easy', ...q('What is 9 × 9?', ['81', '81.0', '80'], '81') }]);
+    const qid = async (text: string) => (await one<{ id: number }>(`SELECT QuestionId AS id FROM content.Question WHERE QuestionText = N'${text.replace(/'/g, "''")}'`)).id;
+
+    await step('fact check: a file is checked before import, nothing saved', () => {
+      const r = factcheck(['--file', mathFile, '--report', path.join(tmp, 'file-report.csv')]);
+      assert.equal(r.code, 2, r.out); // 2 = something Disputed
+      const report = fs.readFileSync(path.join(tmp, 'file-report.csv'), 'utf8');
+      assert.match(report, /bad1,Disputed,What is 7 × 8\?,54,56/);
+      assert.match(report, /m2,Verified/);
+      assert.match(report, /ts1,Unsupported,.*yes/);
+    });
+
+    let videoName = '';
+    await step('fact check at build time swaps a wrong, a clashing and an unconfirmed time-sensitive question', async () => {
+      assert.equal(cli('ingest.ts', [mathFile]).code, 0);
+      assert.equal(cli('ingest.ts', [clashFile]).code, 0);
+      const plan = cli('export.ts', ['--start', '2027-06-01', '--categories', 'MATH', '--questions', '3', '--no-factcheck', '--out', path.join(tmp, 'fc-plan')]);
+      assert.equal(plan.code, 0, plan.out);
+      const v = await one<{ VideoId: number; OutputName: string }>(`SELECT TOP 1 VideoId, OutputName FROM video.Video v JOIN ref.Category c ON c.CategoryId = v.CategoryId WHERE c.Code = 'MATH' ORDER BY VideoId DESC`);
+      videoName = v.OutputName;
+      const bad = [await qid('What is 7 × 8?'), await qid('What is 9 × 9?'), await qid('Which number is currently the largest known prime exponent?')];
+      // Put the three problem questions into the planned video, as if they had been picked.
+      for (const [i, id] of bad.entries()) {
+        await pool.request().batch(`DELETE video.VideoQuestionOption WHERE VideoId = ${v.VideoId} AND Position = ${i + 1};
+          UPDATE video.VideoQuestion SET QuestionId = ${id}, FunFactId = NULL WHERE VideoId = ${v.VideoId} AND Position = ${i + 1};
+          DECLARE @n int; EXEC video.usp_FillVideoOptions @VideoId = ${v.VideoId}, @Position = ${i + 1}, @OptionCount = @n OUTPUT;`);
+      }
+      const out = path.join(tmp, 'fc-export');
+      const r = cli('export.ts', ['--videos', v.OutputName, '--out', out]);
+      assert.equal(r.code, 0, r.out);
+      const report = JSON.parse(fs.readFileSync(path.join(out, 'factcheck-report.json'), 'utf8'));
+      const swapped = report.events.filter((e: { action: string }) => e.action === 'swapped').map((e: { questionId: number }) => e.questionId);
+      assert.deepEqual(swapped.sort(), [...bad].sort(), r.out);
+      const quiz = JSON.parse(fs.readFileSync(path.join(out, 'quizzes', `${v.OutputName}.json`), 'utf8'));
+      assert.equal(quiz.questions.length, 3);
+      for (const qq of quiz.questions) {
+        assert.ok(!/7 × 8|9 × 9|prime/.test(qq.question), qq.question);
+        const [a, b] = qq.question.match(/\d+/g).map(Number);
+        assert.equal(Number(qq.correctAnswer), a * b, 'replacements are right');
+        assert.equal(qq.options.filter((o: string) => Number(o) === a * b).length, 1, 'only one right option shown');
+      }
+      const recorded = await all<{ Context: string; Status: string; VideoId: number }>(
+        `SELECT fc.Context, s.Code AS Status, fc.VideoId FROM content.FactCheck fc JOIN ref.FactCheckStatus s ON s.FactCheckStatusId = fc.FactCheckStatusId WHERE fc.QuestionId = ${bad[0]}`);
+      assert.deepEqual(recorded.map((x) => [x.Context, x.Status, x.VideoId]), [['build', 'Disputed', v.VideoId]]);
+    });
+
+    await step('fact check of the bank: statuses, review queue, Disputed kept out of planning', async () => {
+      const r = factcheck(['--only', 'all', '--category', 'MATH']);
+      assert.equal(r.code, 0, r.out);
+      const st = await all<{ QuestionText: string; FactCheck: string; IsTimeSensitive: boolean }>(
+        `SELECT QuestionText, FactCheck, IsTimeSensitive FROM content.vQuestionDetail WHERE Category = N'Math'`);
+      const status = (t: string) => st.find((x) => x.QuestionText === t)!.FactCheck;
+      assert.equal(status('What is 2 × 5?'), 'Verified');
+      assert.equal(status('What is 7 × 8?'), 'Disputed');
+      assert.equal(status('What is 9 × 9?'), 'Disputed');
+      assert.equal(status('Which number is currently the largest known prime exponent?'), 'Unsupported');
+      assert.equal(st.find((x) => x.QuestionText.includes('prime'))!.IsTimeSensitive, true);
+      const queue = await all<{ QuestionText: string; SourceSays: string }>(`SELECT * FROM content.vFactCheckQueue ORDER BY Priority`);
+      assert.deepEqual(queue.map((x) => x.QuestionText).sort(), ['What is 7 × 8?', 'What is 9 × 9?']);
+      assert.equal(queue.find((x) => x.QuestionText === 'What is 7 × 8?')!.SourceSays, '56');
+      const avail = await all<{ QuestionId: number }>(`SELECT a.QuestionId FROM content.fn_AvailableQuestions('2030-01-01', (SELECT CategoryId FROM ref.Category WHERE Code = 'MATH')) a`);
+      assert.ok(!avail.some((a) => a.QuestionId === 0));
+      const bad = await qid('What is 7 × 8?');
+      assert.ok(!avail.some((a) => a.QuestionId === bad), 'Disputed question is not available');
+      // Web sources are unreachable offline: SourceError, and a later outage never overwrites a real result.
+      const geo = await qid('What is the CAPITAL city of Canada?').catch(async () => (await one<{ id: number }>(`SELECT TOP 1 q.QuestionId AS id FROM content.Question q JOIN ref.Category c ON c.CategoryId = q.CategoryId WHERE c.Code = 'GEOGRAPHY' AND q.QuestionText LIKE N'%capital%'`)).id);
+      assert.equal(factcheck(['--ids', String(geo)]).code, 0);
+      assert.equal((await one<{ c: string }>(`SELECT s.Code AS c FROM content.Question q JOIN ref.FactCheckStatus s ON s.FactCheckStatusId = q.FactCheckStatusId WHERE q.QuestionId = ${geo}`)).c, 'SourceError');
+      assert.equal(factcheck(['--ids', String(bad)]).code, 0);
+    });
+
+    await step('review decisions: change the answer, confirm by hand (later disagreements are logged only)', async () => {
+      const bad = await qid('What is 7 × 8?');
+      const fixed = await one<{ CorrectAnswer: string; FactCheck: string }>(`EXEC content.usp_ResolveFactCheck @QuestionId = ${bad}, @Decision = 'ChangeAnswer', @NewAnswer = N'56'`);
+      assert.equal(fixed.CorrectAnswer, '56');
+      assert.equal(fixed.FactCheck, 'Verified');
+      const clash = await qid('What is 9 × 9?');
+      await pool.request().batch(`EXEC content.usp_ResolveFactCheck @QuestionId = ${clash}, @Decision = 'Correct', @Notes = N'81.0 is fine as a distractor'`);
+      assert.equal(factcheck(['--ids', `${bad},${clash}`]).code, 0);
+      const h = await all<{ QuestionId: number; Status: string; Applied: boolean; Context: string }>(
+        `SELECT QuestionId, Status, Applied, Context FROM content.vFactCheckHistory WHERE QuestionId IN (${bad}, ${clash}) ORDER BY FactCheckId`);
+      const last = (id: number) => h.filter((x) => x.QuestionId === id).slice(-1)[0];
+      assert.deepEqual([last(bad).Status, last(bad).Applied], ['Verified', true]);
+      assert.deepEqual([last(clash).Status, last(clash).Applied], ['Disputed', false]);
+      const now = await all<{ FactCheck: string }>(`SELECT FactCheck FROM content.vQuestionDetail WHERE QuestionId IN (${bad}, ${clash})`);
+      assert.deepEqual(now.map((x) => x.FactCheck), ['Verified', 'Verified']);
+      assert.equal((await all(`SELECT * FROM content.vFactCheckQueue`)).length, 0);
+      await pool.request().batch(`EXEC content.usp_ResolveFactCheck @QuestionId = ${clash}, @Decision = 'Retire'`);
+      assert.equal((await one<{ Status: string }>(`SELECT Status FROM content.vQuestionDetail WHERE QuestionId = ${clash}`)).Status, 'Retired');
+    });
+
+    await step('build onFail=fail stops the export; --factcheck warn only reports', async () => {
+      const cfg = JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, 'config', 'factcheck.config.json'), 'utf8'));
+      cfg.build.onFail = 'fail';
+      const cfgFile = path.join(tmp, 'factcheck.fail.json');
+      fs.writeFileSync(cfgFile, JSON.stringify(cfg));
+      const v = await one<{ VideoId: number }>(`SELECT VideoId FROM video.Video WHERE OutputName = '${videoName}'`);
+      const ts = await qid('Which number is currently the largest known prime exponent?');
+      await pool.request().batch(`DELETE video.VideoQuestionOption WHERE VideoId = ${v.VideoId} AND Position = 1;
+        UPDATE video.VideoQuestion SET QuestionId = ${ts}, FunFactId = NULL WHERE VideoId = ${v.VideoId} AND Position = 1;
+        DECLARE @n int; EXEC video.usp_FillVideoOptions @VideoId = ${v.VideoId}, @Position = 1, @OptionCount = @n OUTPUT;`);
+      const fail = spawnSync(tsx, [path.join(PROJECT_ROOT, 'scripts', 'db', 'export.ts'), '--videos', videoName, '--out', path.join(tmp, 'fc-fail')], {
+        env: { ...env, FACTCHECK_CONFIG: cfgFile }, encoding: 'utf8', shell: process.platform === 'win32' });
+      assert.equal(fail.status, 1, `${fail.stdout}${fail.stderr}`);
+      assert.match(`${fail.stdout}${fail.stderr}`, /time-sensitive/);
+      const warn = cli('export.ts', ['--videos', videoName, '--out', path.join(tmp, 'fc-warn'), '--factcheck', 'warn']);
+      assert.equal(warn.code, 0, warn.out);
+      const quiz = JSON.parse(fs.readFileSync(path.join(tmp, 'fc-warn', 'quizzes', `${videoName}.json`), 'utf8'));
+      assert.match(quiz.questions[0].question, /prime/, 'warn mode keeps the question');
     });
 
   } finally {

@@ -6,6 +6,9 @@ A normalised SQL Server database for the question bank. It:
 - picks questions for each video while keeping to cooldown rules, so nothing is reused too soon,
 - exports each video as the quiz JSON the renderer reads, plus a manifest for `npm run batch`,
 - keeps the full history: which file every question came from, which videos used it, and where they were posted.
+- fact-checks questions against open sources (Wikidata, MusicBrainz, TMDb/OMDb, REST Countries, Jolpica F1), keeps
+  questions a source disagrees with out of videos until reviewed, and checks every question again when a quiz set
+  is built. See [FACTCHECK.md](FACTCHECK.md).
 
 Requires SQL Server 2017 or later (Express and Developer editions are fine). Tested on SQL Server 2022.
 
@@ -34,8 +37,8 @@ Requires SQL Server 2017 or later (Express and Developer editions are fine). Tes
    The same names work as environment variables. For a SQL login on a local Express instance, enable
    "SQL Server and Windows Authentication mode" and TCP/IP in SQL Server Configuration Manager.
 
-3. **Check it works:** `npm run db:test` builds a scratch database `QuizBlitz_Test`, runs 25 end-to-end
-   checks (import, duplicates, review, planning, cooldowns, export, render sync) and drops it again.
+3. **Check it works:** `npm run db:test` builds a scratch database `QuizBlitz_Test`, runs 31 end-to-end
+   checks (import, duplicates, review, planning, cooldowns, export, render sync, fact checks) and drops it again.
 
 ## Day-to-day workflow
 
@@ -43,6 +46,8 @@ Requires SQL Server 2017 or later (Express and Developer editions are fine). Tes
 npm run db:ingest -- questions/ --dry-run                # check new files, change nothing
 npm run db:ingest -- questions/                          # import every .txt/.json file in the folder
 #   ...review anything held back (see below)...
+npm run factcheck                                        # check new questions against reference sources
+#   ...review: SELECT * FROM content.vFactCheckQueue (see FACTCHECK.md)...
 npm run db:export -- --start 2026-12-14 --days 7 --per-day 3      # plan a week, write quiz JSON + manifest
 npm run batch -- --manifest batch/db-2026-12-14/manifest.json      # render
 npm run db:sync -- out/batch/db-2026-12-14/batch-report.json       # record what rendered / failed
@@ -234,6 +239,8 @@ erDiagram
 | `ingest.StagingQuestion`, `ingest.StagingOption` | Every imported row, its outcome and the question it created or matched |
 | `video.Video`, `VideoQuestion`, `VideoQuestionOption`, `VideoCopy` | What went into each video, in order, so it can be re-exported identically |
 | `video.Publication` | Where and when each video was posted |
+| `ref.FactCheckStatus` | Verified, Disputed, Unconfirmed, NotFound, Unsupported, ManualCheck, SourceError |
+| `content.FactCheck` | Every fact check of a question: source, link, what the source says, bank or build (with the video), manual decisions |
 
 ## Files
 
@@ -249,12 +256,16 @@ database/
 │   ├── 07_views.sql            usage, availability, review queue, stock, summaries
 │   ├── 08_ingest_procedures.sql
 │   ├── 09_video_procedures.sql planning, JSON export, status, publication
-│   └── 10_seed_reference_data.sql   lookups, Mythology category, cooldowns, settings, stop words, copy
+│   ├── 10_seed_reference_data.sql   lookups, Mythology category, cooldowns, settings, stop words, copy
+│   └── 11_factcheck.sql        recording fact checks, review decisions, review queue
+├── FACTCHECK.md                fact checking: sources, statuses, review, build-time rules
 ├── QuizBlitz_full.sql          all of the above in one file for SSMS (npm run db:build -- --bundle)
 └── db.env                      your connection settings (git-ignored)
 scripts/db/
 ├── build.ts  ingest.ts  export.ts  sync.ts  test.ts
 └── lib/db.ts  lib/parsers.ts   connection, and the file parsers (CSV/TSV/text tables and JSON)
+scripts/factcheck/              npm run factcheck: rules (claims.ts), sources/, engine, build-time step (build.ts)
+config/factcheck.config.json    fact-check settings (API keys go in database/db.env)
 ```
 
 To change the schema later, edit the numbered scripts (keeping them idempotent: `IF ... IS NULL CREATE`,

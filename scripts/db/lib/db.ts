@@ -23,7 +23,7 @@ export const SCHEMA_DIR = path.join(PROJECT_ROOT, 'database', 'schema');
 const ENV_FILE = path.join(PROJECT_ROOT, 'database', 'db.env');
 
 /** Loads database/db.env into process.env (existing variables win). */
-const loadEnvFile = () => {
+export const loadEnvFile = () => {
   if (!fs.existsSync(ENV_FILE)) return;
   for (const raw of fs.readFileSync(ENV_FILE, 'utf8').split(/\r?\n/)) {
     const line = raw.trim();

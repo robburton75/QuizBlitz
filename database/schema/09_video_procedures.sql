@@ -6,11 +6,99 @@
     video.usp_GetVideoJson       Returns a planned video as the quiz JSON the renderer consumes.
     video.usp_SetVideoStatus     Marks a video Rendered / Failed / Cancelled (Cancelled frees its questions).
     video.usp_RecordPublication  Records where and when a video was posted.
+    video.usp_FillVideoOptions   Shows a question's options, topped up with believable wrong answers.
+    video.usp_ReplaceVideoQuestion / usp_ReplaceVideoOption   Swaps a question or a wrong option that failed a fact check.
 */
 SET ANSI_NULLS ON;
 SET QUOTED_IDENTIFIER ON;
 GO
 
+
+/*
+    Fills the options of one question in a video: the question's own options (if not there yet), topped up to
+    OptionsPerQuestion with wrong answers taken from the correct answers of other questions. Most believable
+    first: same sub-category, then same sub-category group (e.g. "Norse Mythology"), then same category; within
+    each, questions that start with the same word (who / what / which ...), then random. New options take the
+    free display slots in random order, so options already shown keep their place.
+    @Exclude: JSON array of answer texts never to offer (e.g. wrong answers a fact check found to be also right).
+*/
+CREATE OR ALTER PROCEDURE video.usp_FillVideoOptions
+    @VideoId      int,
+    @Position     tinyint,
+    @Exclude      nvarchar(max) = NULL,
+    @OptionCount  int = NULL OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DECLARE @QId int, @CategoryId int, @SubCategoryId int, @SubGroup nvarchar(150), @FirstWord nvarchar(100),
+            @QRejectedId tinyint = (SELECT QuestionStatusId FROM ref.QuestionStatus WHERE Code = 'Rejected'),
+            @OptionsPerQuestion int = CAST(ref.fn_SettingDecimal('OptionsPerQuestion', 3) AS int);
+
+    SELECT @QId = q.QuestionId, @CategoryId = v.CategoryId, @SubCategoryId = q.SubCategoryId, @SubGroup = sc.GroupName,
+           @FirstWord = LEFT(q.NormalisedText, CHARINDEX(N' ', q.NormalisedText + N' ') - 1)
+    FROM video.VideoQuestion AS vq
+    JOIN video.Video AS v ON v.VideoId = vq.VideoId
+    JOIN content.Question AS q ON q.QuestionId = vq.QuestionId
+    LEFT JOIN ref.SubCategory AS sc ON sc.SubCategoryId = q.SubCategoryId
+    WHERE vq.VideoId = @VideoId AND vq.Position = @Position;
+    IF @QId IS NULL THROW 50130, N'No question at that position of the video.', 1;
+
+    DECLARE @Excluded TABLE (NormalisedText nvarchar(200) PRIMARY KEY);
+    IF @Exclude IS NOT NULL
+        INSERT @Excluded SELECT DISTINCT LEFT(content.fn_NormaliseAnswer(j.[value]), 200) FROM OPENJSON(@Exclude) AS j
+        WHERE j.[value] IS NOT NULL;
+
+    DECLARE @Have TABLE (AnswerId int, NormalisedText nvarchar(200));
+    INSERT @Have SELECT o.AnswerId, a.NormalisedText
+    FROM video.VideoQuestionOption AS o JOIN content.Answer AS a ON a.AnswerId = o.AnswerId
+    WHERE o.VideoId = @VideoId AND o.Position = @Position;
+
+    DECLARE @New TABLE (AnswerId int, NormalisedText nvarchar(200), Shuffle uniqueidentifier DEFAULT NEWID());
+    /* The question's own options; the correct one always, wrong ones unless excluded. */
+    INSERT @New (AnswerId, NormalisedText)
+    SELECT qo.AnswerId, a.NormalisedText
+    FROM content.QuestionOption AS qo JOIN content.Answer AS a ON a.AnswerId = qo.AnswerId
+    WHERE qo.QuestionId = @QId
+      AND NOT EXISTS (SELECT 1 FROM @Have AS h WHERE h.AnswerId = qo.AnswerId OR h.NormalisedText = a.NormalisedText)
+      AND (qo.IsCorrect = 1 OR a.NormalisedText NOT IN (SELECT NormalisedText FROM @Excluded));
+
+    DECLARE @Need int = @OptionsPerQuestion - (SELECT COUNT(*) FROM @Have) - (SELECT COUNT(*) FROM @New);
+    IF @Need > 0
+        INSERT @New (AnswerId, NormalisedText)
+        SELECT TOP (@Need) c.AnswerId, c.NormalisedAnswer
+        FROM (
+            SELECT AnswerId = MIN(qa.AnswerId), qa.NormalisedAnswer,
+                   Tier = MIN(CASE WHEN q2.SubCategoryId = @SubCategoryId THEN 0
+                                   WHEN sc2.GroupName = @SubGroup THEN 1 ELSE 2 END),
+                   SameStart = MAX(CASE WHEN LEFT(q2.NormalisedText, CHARINDEX(N' ', q2.NormalisedText + N' ') - 1) = @FirstWord
+                                        THEN 1 ELSE 0 END)
+            FROM content.Question AS q2
+            JOIN content.vQuestionAnswer AS qa ON qa.QuestionId = q2.QuestionId
+            LEFT JOIN ref.SubCategory AS sc2 ON sc2.SubCategoryId = q2.SubCategoryId
+            WHERE q2.CategoryId = @CategoryId AND q2.QuestionId <> @QId AND q2.QuestionStatusId <> @QRejectedId
+              AND qa.NormalisedAnswer NOT IN (SELECT NormalisedText FROM @Have)
+              AND qa.NormalisedAnswer NOT IN (SELECT NormalisedText FROM @New)
+              AND qa.NormalisedAnswer NOT IN (SELECT NormalisedText FROM @Excluded)
+            GROUP BY qa.NormalisedAnswer) AS c
+        ORDER BY c.Tier, c.SameStart DESC, NEWID();
+
+    /* Free display slots 1..n, filled in random order. */
+    DECLARE @Total int = (SELECT COUNT(*) FROM @Have) + (SELECT COUNT(*) FROM @New);
+    WITH Slots AS (
+        SELECT TOP (@Total) Slot = CAST(ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) AS tinyint)
+        FROM sys.all_objects),
+    FreeSlots AS (
+        SELECT s.Slot, rn = ROW_NUMBER() OVER (ORDER BY s.Slot) FROM Slots AS s
+        WHERE NOT EXISTS (SELECT 1 FROM video.VideoQuestionOption AS o
+                          WHERE o.VideoId = @VideoId AND o.Position = @Position AND o.DisplayOrder = s.Slot)),
+    Picks AS (SELECT n.AnswerId, rn = ROW_NUMBER() OVER (ORDER BY n.Shuffle) FROM @New AS n)
+    INSERT video.VideoQuestionOption (VideoId, Position, DisplayOrder, AnswerId)
+    SELECT @VideoId, @Position, f.Slot, p.AnswerId
+    FROM Picks AS p JOIN FreeSlots AS f ON f.rn = p.rn;
+
+    SET @OptionCount = (SELECT COUNT(*) FROM video.VideoQuestionOption WHERE VideoId = @VideoId AND Position = @Position);
+END;
+GO
 
 CREATE OR ALTER PROCEDURE video.usp_PlanVideo
     @CategoryCode            varchar(50),
@@ -127,57 +215,19 @@ BEGIN
             ORDER BY (SELECT COUNT(*) FROM video.VideoQuestion AS vq WHERE vq.FunFactId = f.FunFactId), NEWID())
     FROM #Chosen AS x;
 
-    /* Options: the question's own options, topped up to OptionsPerQuestion with wrong answers taken from the
-       correct answers of other questions. Most believable first: same sub-category, then same sub-category group
-       (e.g. "Norse Mythology"), then same category; within each, questions that start with the same word
-       (who / what / which ...), then random. Then everything is shuffled. */
-    DECLARE @OptionsPerQuestion int = CAST(ref.fn_SettingDecimal('OptionsPerQuestion', 3) AS int);
-    CREATE TABLE #Opt (Position tinyint, AnswerId int, NormalisedText nvarchar(200));
-    INSERT #Opt (Position, AnswerId, NormalisedText)
-    SELECT x.Position, qo.AnswerId, a.NormalisedText
-    FROM #Chosen AS x
-    JOIN content.QuestionOption AS qo ON qo.QuestionId = x.QuestionId
-    JOIN content.Answer AS a ON a.AnswerId = qo.AnswerId;
-
-    DECLARE @Pos tinyint = 1, @Need int, @QId int, @SubCategoryId int, @SubGroup nvarchar(150), @FirstWord nvarchar(100);
+    /* Options: the question's own options, topped up to OptionsPerQuestion with believable wrong answers
+       (see video.usp_FillVideoOptions), then shuffled. */
+    DECLARE @Pos tinyint = 1, @OptionCount int;
     WHILE @Pos <= @QuestionCount
     BEGIN
-        SET @Need = @OptionsPerQuestion - (SELECT COUNT(*) FROM #Opt WHERE Position = @Pos);
-        IF @Need > 0
-        BEGIN
-            SELECT @QId = q.QuestionId, @SubCategoryId = q.SubCategoryId, @SubGroup = sc.GroupName,
-                   @FirstWord = LEFT(q.NormalisedText, CHARINDEX(N' ', q.NormalisedText + N' ') - 1)
-            FROM #Chosen AS x JOIN content.Question AS q ON q.QuestionId = x.QuestionId
-            LEFT JOIN ref.SubCategory AS sc ON sc.SubCategoryId = q.SubCategoryId
-            WHERE x.Position = @Pos;
-
-            INSERT #Opt (Position, AnswerId, NormalisedText)
-            SELECT TOP (@Need) @Pos, c.AnswerId, c.NormalisedAnswer
-            FROM (
-                SELECT AnswerId = MIN(qa.AnswerId), qa.NormalisedAnswer,
-                       Tier = MIN(CASE WHEN q2.SubCategoryId = @SubCategoryId THEN 0
-                                       WHEN sc2.GroupName = @SubGroup THEN 1 ELSE 2 END),
-                       SameStart = MAX(CASE WHEN LEFT(q2.NormalisedText, CHARINDEX(N' ', q2.NormalisedText + N' ') - 1) = @FirstWord
-                                            THEN 1 ELSE 0 END)
-                FROM content.Question AS q2
-                JOIN content.vQuestionAnswer AS qa ON qa.QuestionId = q2.QuestionId
-                LEFT JOIN ref.SubCategory AS sc2 ON sc2.SubCategoryId = q2.SubCategoryId
-                WHERE q2.CategoryId = @CategoryId AND q2.QuestionId <> @QId AND q2.QuestionStatusId <> @QRejectedId
-                  AND qa.NormalisedAnswer NOT IN (SELECT NormalisedText FROM #Opt WHERE Position = @Pos)
-                GROUP BY qa.NormalisedAnswer) AS c
-            ORDER BY c.Tier, c.SameStart DESC, NEWID();
-        END;
-        IF (SELECT COUNT(*) FROM #Opt WHERE Position = @Pos) < 2
+        EXEC video.usp_FillVideoOptions @VideoId = @VideoId, @Position = @Pos, @OptionCount = @OptionCount OUTPUT;
+        IF @OptionCount < 2
         BEGIN
             ROLLBACK TRANSACTION;
             THROW 50107, N'Could not find enough wrong answers for a question: the category needs more questions.', 1;
         END;
         SET @Pos += 1;
     END;
-
-    INSERT video.VideoQuestionOption (VideoId, Position, DisplayOrder, AnswerId)
-    SELECT @VideoId, Position, ROW_NUMBER() OVER (PARTITION BY Position ORDER BY NEWID()), AnswerId
-    FROM #Opt;
 
     /* Engagement copy: per copy type, prefer copy outside its cooldown, then least used, then random. */
     DECLARE @CopyCooldown int = ISNULL((SELECT CooldownDays FROM ref.fn_CooldownRule('ENGAGEMENT_COPY', @CategoryId)), 0);
@@ -385,5 +435,118 @@ BEGIN
     SET VideoStatusId = (SELECT VideoStatusId FROM ref.VideoStatus WHERE Code = 'Published'), StatusChangedAt = SYSUTCDATETIME()
     WHERE VideoId = @VideoId;
     COMMIT TRANSACTION;
+END;
+GO
+
+/*
+    Swaps the question at one position of a Planned video for another one, picked the way video.usp_PlanVideo
+    picks (available, out of cooldown, not Disputed, closest difficulty, least used, longest unused, random),
+    with no answer or Related question repeated inside the video. Used by the build-time fact check.
+    @ExcludeQuestionIds: JSON array of question ids not to pick (ones that already failed the check).
+    Returns NewQuestionId (NULL if nothing suitable is left; the video is then unchanged).
+*/
+CREATE OR ALTER PROCEDURE video.usp_ReplaceVideoQuestion
+    @VideoId             int,
+    @Position            tinyint,
+    @ExcludeQuestionIds  nvarchar(max) = NULL,
+    @NewQuestionId       int = NULL OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+
+    DECLARE @CategoryId int, @DifficultyOrder tinyint, @ScheduledFor date, @OldQuestionId int, @StatusCode varchar(20);
+    SELECT @CategoryId = v.CategoryId, @DifficultyOrder = d.SortOrder, @ScheduledFor = v.ScheduledFor,
+           @OldQuestionId = vq.QuestionId, @StatusCode = s.Code
+    FROM video.Video AS v
+    JOIN ref.Difficulty AS d ON d.DifficultyId = v.DifficultyId
+    JOIN ref.VideoStatus AS s ON s.VideoStatusId = v.VideoStatusId
+    JOIN video.VideoQuestion AS vq ON vq.VideoId = v.VideoId AND vq.Position = @Position
+    WHERE v.VideoId = @VideoId;
+    IF @OldQuestionId IS NULL THROW 50131, N'No question at that position of the video.', 1;
+    IF @StatusCode <> 'Planned' THROW 50132, N'Only a Planned video can have its questions changed.', 1;
+
+    BEGIN TRANSACTION;
+    EXEC sp_getapplock @Resource = N'QuizBlitz.Plan', @LockMode = 'Exclusive', @LockOwner = 'Transaction', @LockTimeout = 60000;
+
+    SET @NewQuestionId = NULL;
+    SELECT TOP (1) @NewQuestionId = a.QuestionId
+    FROM content.fn_AvailableQuestions(@ScheduledFor, @CategoryId) AS a
+    JOIN ref.Difficulty AS d ON d.DifficultyId = a.DifficultyId
+    WHERE a.QuestionId NOT IN (SELECT TRY_CAST(j.[value] AS int) FROM OPENJSON(ISNULL(@ExcludeQuestionIds, N'[]')) AS j
+                               WHERE TRY_CAST(j.[value] AS int) IS NOT NULL)
+      AND NOT EXISTS (SELECT 1 FROM video.VideoQuestion AS x JOIN content.vQuestionAnswer AS xa ON xa.QuestionId = x.QuestionId
+                      WHERE x.VideoId = @VideoId AND x.Position <> @Position
+                        AND (x.QuestionId = a.QuestionId OR xa.NormalisedAnswer = a.NormalisedAnswer))
+      AND NOT EXISTS (SELECT 1 FROM content.vRelatedQuestion AS r JOIN video.VideoQuestion AS x ON x.QuestionId = r.RelatedQuestionId
+                      WHERE r.QuestionId = a.QuestionId AND x.VideoId = @VideoId AND x.Position <> @Position)
+    ORDER BY ABS(d.SortOrder - @DifficultyOrder), a.TimesUsed, ISNULL(a.LastUsedOn, '19000101'), NEWID();
+
+    IF @NewQuestionId IS NULL
+    BEGIN
+        COMMIT TRANSACTION;
+        SELECT NewQuestionId = CAST(NULL AS int);
+        RETURN;
+    END;
+
+    DELETE video.VideoQuestionOption WHERE VideoId = @VideoId AND Position = @Position;
+    UPDATE video.VideoQuestion
+    SET QuestionId = @NewQuestionId,
+        FunFactId  = (SELECT TOP (1) f.FunFactId FROM content.FunFact AS f
+                      WHERE f.QuestionId = @NewQuestionId AND f.IsActive = 1
+                      ORDER BY (SELECT COUNT(*) FROM video.VideoQuestion AS x WHERE x.FunFactId = f.FunFactId), NEWID())
+    WHERE VideoId = @VideoId AND Position = @Position;
+
+    DECLARE @OptionCount int;
+    EXEC video.usp_FillVideoOptions @VideoId = @VideoId, @Position = @Position, @OptionCount = @OptionCount OUTPUT;
+    IF @OptionCount < 2
+    BEGIN
+        ROLLBACK TRANSACTION;
+        THROW 50107, N'Could not find enough wrong answers for a question: the category needs more questions.', 1;
+    END;
+
+    COMMIT TRANSACTION;
+    SELECT NewQuestionId = @NewQuestionId;
+END;
+GO
+
+/*
+    Replaces one wrong option shown for a question in a Planned video (e.g. a fact check found it is also a right
+    answer). @Exclude: JSON array of further answer texts not to offer. The new option takes the same place.
+*/
+CREATE OR ALTER PROCEDURE video.usp_ReplaceVideoOption
+    @VideoId     int,
+    @Position    tinyint,
+    @AnswerText  nvarchar(200),
+    @Exclude     nvarchar(max) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+    IF (SELECT s.Code FROM video.Video AS v JOIN ref.VideoStatus AS s ON s.VideoStatusId = v.VideoStatusId
+        WHERE v.VideoId = @VideoId) <> 'Planned'
+        THROW 50132, N'Only a Planned video can have its questions changed.', 1;
+
+    DECLARE @Norm nvarchar(200) = LEFT(content.fn_NormaliseAnswer(@AnswerText), 200);
+    IF EXISTS (SELECT 1 FROM video.VideoQuestion AS vq JOIN content.vQuestionAnswer AS qa ON qa.QuestionId = vq.QuestionId
+               WHERE vq.VideoId = @VideoId AND vq.Position = @Position AND qa.NormalisedAnswer = @Norm)
+        THROW 50133, N'That is the correct answer; replace the question instead.', 1;
+
+    DECLARE @All nvarchar(max) = (SELECT N'[' + STRING_AGG(N'"' + STRING_ESCAPE(t.v, 'json') + N'"', N',') + N']'
+                                  FROM (SELECT @AnswerText AS v UNION ALL SELECT j.[value] FROM OPENJSON(ISNULL(@Exclude, N'[]')) AS j) AS t);
+
+    BEGIN TRANSACTION;
+    DELETE o FROM video.VideoQuestionOption AS o JOIN content.Answer AS a ON a.AnswerId = o.AnswerId
+    WHERE o.VideoId = @VideoId AND o.Position = @Position AND a.NormalisedText = @Norm;
+
+    DECLARE @OptionCount int;
+    EXEC video.usp_FillVideoOptions @VideoId = @VideoId, @Position = @Position, @Exclude = @All, @OptionCount = @OptionCount OUTPUT;
+    IF @OptionCount < 2
+    BEGIN
+        ROLLBACK TRANSACTION;
+        THROW 50107, N'Could not find enough wrong answers for a question: the category needs more questions.', 1;
+    END;
+    COMMIT TRANSACTION;
+    SELECT OptionCount = @OptionCount;
 END;
 GO

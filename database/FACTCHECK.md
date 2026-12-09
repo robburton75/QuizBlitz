@@ -1,0 +1,137 @@
+# Fact checking
+
+Questions are checked against free, open reference sources. It happens in two places:
+
+1. **The question bank** (`npm run factcheck`): checks new questions, re-checks old ones, and lists the ones
+   a source disagrees with in a review queue.
+2. **Every quiz-set build** (`npm run db:export`): checks each question again with the options the video will
+   show, so the answer is right on the day the set is built. A question that fails is swapped for another one.
+
+## Sources
+
+| Source | Used for | Key |
+| --- | --- | --- |
+| [Wikidata](https://www.wikidata.org) | Capitals, currencies, languages, countries of cities and islands, origins of dishes and breeds, highest points, chemical symbols and atomic numbers, authors, composers, painters, directors, release and birth years, discoverers and inventors, award winners (Oscars, Nobel, Ballon d'Or, Emmys ...), event winners (World Cups, Super Bowls, Grand Slam singles), which book or series a character is in, actors' roles, song performers | none |
+| [MusicBrainz](https://musicbrainz.org) | Who recorded a song or released an album | none |
+| [TMDb](https://www.themoviedb.org/settings/api) | Who plays a character in a film or TV series | free: `TMDB_API_KEY` |
+| [OMDb](https://www.omdbapi.com/apikey.aspx) | Second opinion on film directors and release years | free: `OMDB_API_KEY` |
+| [REST Countries](https://restcountries.com) | Second opinion on capitals, currencies and languages | optional: `RESTCOUNTRIES_API_KEY` (uses API v5; without a key the key-less v3.1 API is tried) |
+| [Jolpica F1](https://github.com/jolpica/jolpica-f1) | Formula 1 champions and title counts | none |
+| Worked out locally | Arithmetic, anagrams, missing-vowel puzzles | none |
+
+Put keys in `database/db.env` (git-ignored) or the environment, never in the config file:
+
+```ini
+TMDB_API_KEY=...        # the v3 API key, or the v4 read access token
+OMDB_API_KEY=...
+RESTCOUNTRIES_API_KEY=...
+```
+
+Without TMDb and OMDb keys those questions fall back to Wikidata, which knows fewer actors' roles.
+
+**No open source** covers chart positions (UK number ones, Christmas number ones, Billboard) or UK horse racing,
+so those questions are marked `ManualCheck` (patterns and sub-categories are in `config/factcheck.config.json`).
+Questions no rule recognises (definitions, translations, mythology, quotes, lyrics ...) are `Unsupported`: they
+are used as before. In the current question files about 38% of questions are recognised; more rules can be added
+in `scripts/factcheck/claims.ts`.
+
+## Results
+
+| Status | Meaning | In videos? |
+| --- | --- | --- |
+| `Verified` | A source (or a person) confirms the answer | yes |
+| `Disputed` | A source that is complete for this fact gives a different answer, or says a wrong option is also right | **no**, until reviewed |
+| `Unconfirmed` | The source has data but doesn't list the answer, and may be incomplete (songs have covers, countries several languages) | yes, listed for review |
+| `NotFound` | Recognised, but the source has nothing on it | yes |
+| `Unsupported` | No rule covers this kind of question | yes |
+| `ManualCheck` | Charts, UK racing: check by hand | yes (unless time-sensitive) |
+| `SourceError` | The source could not be reached. Tried again next run, and never overwrites an earlier result | yes (see build rules) |
+
+Every check is kept in `content.FactCheck` (source, link, what the source says, date, which video build it was
+part of). The question itself holds the current result: `FactCheckStatusId`, `FactCheckedAt`, `FactCheckSource`.
+
+**Time-sensitive** questions are ones whose answer can change: wording such as "current", "reigning", "latest",
+"record", "all-time", "has won", "how many ... has", or "president of" (but not "first president of" or "was").
+They are re-checked more often, and must be confirmed at build time. Set `content.Question.TimeSensitiveOverride`
+to 1 or 0 to overrule the detection for one question.
+
+## Checking the bank
+
+```bash
+npm run factcheck                                    # new questions, ones not checked for 180 days, time-sensitive ones
+                                                     # not checked for 30 days, and ones whose source was down
+npm run factcheck -- --category GEOGRAPHY --limit 500
+npm run factcheck -- --only failed                   # Disputed / Unconfirmed / NotFound / SourceError again
+npm run factcheck -- --only all --report out/factcheck/all.csv
+npm run factcheck -- --ids 812,813 --dry-run         # check and print, save nothing
+npm run factcheck -- --file question-import/new.csv  # check a file before importing it (no database needed)
+```
+
+The first run over the whole bank takes a while (Wikidata is asked about 2 questions a second, MusicBrainz 1);
+answers are cached in `out/factcheck-cache` for 7 days (12 hours for time-sensitive ones), so re-runs and builds
+are quick. `--file` exits with code 2 if anything is Disputed.
+
+### Reviewing
+
+```sql
+SELECT * FROM content.vFactCheckQueue ORDER BY Priority, Category;   -- what to look at, with the source's answer and a link
+SELECT * FROM content.vFactCheckSummary;                             -- progress per category
+SELECT * FROM content.vFactCheckHistory WHERE QuestionId = 812 ORDER BY CheckedAt DESC;
+
+EXEC content.usp_ResolveFactCheck @QuestionId = 812, @Decision = 'Correct', @Notes = N'Wikidata is out of date';
+EXEC content.usp_ResolveFactCheck 813, 'ChangeAnswer', @NewAnswer = N'Canberra';
+EXEC content.usp_ResolveFactCheck 814, 'Retire';
+EXEC content.usp_ResolveFactCheck 815, 'Recheck';     -- forget the result; the next run checks it again
+```
+
+`Correct` means the question is right: later automatic disagreements are logged but not applied for 10 years, or
+90 days for a time-sensitive question (settings `FactCheckManualDays`, `FactCheckManualDaysTimeSensitive`, or
+pass `@ValidDays`). `ChangeAnswer` is refused for a question already in a rendered or published video (retire it
+instead); planned videos with the question get their options refreshed.
+
+## At build time
+
+`npm run db:export` checks every question of every video it writes, after planning and before writing the JSON:
+
+- a **Disputed** question is swapped for another question (which is checked too), up to 3 times per position;
+- a **wrong option that is also right** (for example a borrowed distractor that is a second correct answer) is
+  replaced by another wrong option;
+- a **time-sensitive** question must be `Verified` now, or confirmed by a person within the last 90 days;
+- if a **source is down**, the last result is used if it is recent (30 days) and was not a failure; a question
+  never checked is kept with a warning, unless it is time-sensitive;
+- if no replacement is left, the video is cancelled (its questions are freed) and reported.
+
+What happened is printed and saved next to the manifest as `factcheck-report.json`. Only Planned videos are
+changed; re-exporting a rendered or published video reports problems but changes nothing.
+
+```bash
+npm run db:export -- --start 2026-12-14 --days 7 --per-day 3                     # configured mode (enforce)
+npm run db:export -- --start 2026-12-14 --days 7 --per-day 3 --factcheck warn    # report only
+npm run db:export -- --start 2026-12-14 --days 7 --per-day 3 --no-factcheck
+```
+
+### Settings (`config/factcheck.config.json`)
+
+| Setting | Default | |
+| --- | --- | --- |
+| `build.mode` | `enforce` | `enforce`, `warn` (report only) or `off` |
+| `build.onFail` | `swap` | `swap` the question, `skip` (cancel the video) or `fail` (stop the export) |
+| `build.block` | `["Disputed"]` | statuses that take a question out; add `"Unconfirmed"` to be stricter |
+| `build.timeSensitiveRequireVerified` | `true` | time-sensitive questions must be confirmed at build time |
+| `build.onSourceError` | `use-last-result` | or `allow` / `swap` |
+| `build.staleAfterDays` | `30` | how old a last result may be when a source is down |
+| `build.checkWrongOptions` | `true` | replace wrong options that are also right |
+| `sources.*.enabled`, `requestsPerSecond` | | turn a source off, or slow it down |
+| `cacheDays`, `timeSensitiveCacheHours` | 7, 12 | how long answers are cached |
+| `requestTimeoutMs`, `retries`, `circuitBreakerFailures` | 15000, 3, 5 | after 5 failures in a row a source counts as down for the rest of the run, so an outage costs seconds |
+| `manualCheckPatterns`, `timeSensitivePatterns` | | regular expressions on the question text |
+
+`FACTCHECK_OFFLINE=1` (or `npm run factcheck -- --offline`) runs only the local checks; every web source reports
+`SourceError`. The database tests use it so they never depend on the network.
+
+## Tests
+
+```bash
+npm run factcheck:test     # matching, question recognition, local checks, sources against recorded responses, build rules
+npm run db:test            # includes the bank check, review decisions and build-time swaps against a real SQL Server
+```
