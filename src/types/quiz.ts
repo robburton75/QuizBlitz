@@ -19,8 +19,8 @@ export interface QuizQuestion {
   options: string[];
   /** Must exactly match one entry of `options`. */
   correctAnswer: string;
-  /** Short explanation shown on the answer-reveal screen. */
-  explanation: string;
+  /** Short explanation shown on the answer-reveal screen. Optional: without it the reveal shows just the answer. */
+  explanation?: string;
 
   // ---- Optional extensions -------------------------------------------------
   /** Optional fun fact shown under the explanation on the reveal screen. */
