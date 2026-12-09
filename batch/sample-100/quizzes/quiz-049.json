@@ -1,0 +1,46 @@
+{
+  "id": "quiz-049",
+  "category": "Sport",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "Think You Know Your Sport?",
+    "subHook": "Most people get at least one wrong"
+  },
+  "questions": [
+    {
+      "question": "How long is a standard football match, before added time?",
+      "options": [
+        "90 minutes",
+        "100 minutes",
+        "80 minutes"
+      ],
+      "correctAnswer": "90 minutes",
+      "explanation": "A match is two halves of 45 minutes, plus any added time."
+    },
+    {
+      "question": "How long is a marathon?",
+      "options": [
+        "26.2 miles",
+        "28.2 miles",
+        "24.2 miles"
+      ],
+      "correctAnswer": "26.2 miles",
+      "explanation": "A marathon is 26.2 miles, or 42.195 kilometres."
+    },
+    {
+      "question": "What is the highest score possible with three darts?",
+      "options": [
+        "120",
+        "180",
+        "200"
+      ],
+      "correctAnswer": "180",
+      "explanation": "Three treble 20s score the maximum of 180."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Let Us Know In The Comments",
+    "callToAction": "Follow For More Daily Quizzes"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "quiz-095",
+  "category": "General Knowledge",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "Test Your General Knowledge Knowledge",
+    "subHook": "Comment your answers as you go"
+  },
+  "questions": [
+    {
+      "question": "What is the largest country in the world by area?",
+      "options": [
+        "China",
+        "Russia",
+        "Canada"
+      ],
+      "correctAnswer": "Russia",
+      "explanation": "Russia covers about 17 million square kilometres across Europe and Asia."
+    },
+    {
+      "question": "What is the tallest animal in the world?",
+      "options": [
+        "Ostrich",
+        "Elephant",
+        "Giraffe"
+      ],
+      "correctAnswer": "Giraffe",
+      "explanation": "Giraffes can grow to around 5.5 metres tall."
+    },
+    {
+      "question": "How many sides does an octagon have?",
+      "options": [
+        "10",
+        "6",
+        "8"
+      ],
+      "correctAnswer": "8",
+      "explanation": "\"Octo\" means eight, so an octagon has eight sides."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "Follow For More Daily Quizzes"
+  }
+}

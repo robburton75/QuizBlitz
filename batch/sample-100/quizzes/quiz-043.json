@@ -1,0 +1,119 @@
+{
+  "id": "quiz-043",
+  "category": "Science",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "Test Your Science Knowledge",
+    "subHook": "Most people get at least one wrong"
+  },
+  "questions": [
+    {
+      "question": "Who developed the theory of general relativity?",
+      "options": [
+        "Isaac Newton",
+        "Niels Bohr",
+        "Albert Einstein"
+      ],
+      "correctAnswer": "Albert Einstein",
+      "explanation": "Einstein published general relativity in 1915."
+    },
+    {
+      "question": "Which gas makes up most of Earth's atmosphere?",
+      "options": [
+        "Nitrogen",
+        "Carbon dioxide",
+        "Oxygen"
+      ],
+      "correctAnswer": "Nitrogen",
+      "explanation": "Nitrogen makes up about 78% of the air we breathe.",
+      "funFact": "Oxygen is only about 21%."
+    },
+    {
+      "question": "Which force keeps the planets in orbit around the Sun?",
+      "options": [
+        "Gravity",
+        "Magnetism",
+        "Friction"
+      ],
+      "correctAnswer": "Gravity",
+      "explanation": "The Sun's gravity holds every planet in its orbit."
+    },
+    {
+      "question": "Which planet is known as the Red Planet?",
+      "options": [
+        "Venus",
+        "Jupiter",
+        "Mars"
+      ],
+      "correctAnswer": "Mars",
+      "explanation": "Iron oxide, or rust, in its soil gives Mars its red colour."
+    },
+    {
+      "question": "What is the chemical formula for water?",
+      "options": [
+        "H2O",
+        "CO2",
+        "O2"
+      ],
+      "correctAnswer": "H2O",
+      "explanation": "Each water molecule has two hydrogen atoms and one oxygen atom."
+    },
+    {
+      "question": "Roughly how fast does light travel?",
+      "options": [
+        "30,000 km per second",
+        "300,000 km per second",
+        "3,000 km per second"
+      ],
+      "correctAnswer": "300,000 km per second",
+      "explanation": "Light travels at about 300,000 kilometres per second in a vacuum.",
+      "funFact": "Sunlight takes about 8 minutes to reach Earth."
+    },
+    {
+      "question": "What is the largest organ of the human body?",
+      "options": [
+        "Skin",
+        "Lungs",
+        "Liver"
+      ],
+      "correctAnswer": "Skin",
+      "explanation": "Your skin is your body's largest organ by both area and weight."
+    },
+    {
+      "question": "Which part of a cell holds most of its DNA?",
+      "options": [
+        "Ribosome",
+        "Membrane",
+        "Nucleus"
+      ],
+      "correctAnswer": "Nucleus",
+      "explanation": "The nucleus stores most of a cell's genetic material."
+    },
+    {
+      "question": "How many bones are in the adult human body?",
+      "options": [
+        "226",
+        "186",
+        "206"
+      ],
+      "correctAnswer": "206",
+      "explanation": "An adult skeleton has 206 bones.",
+      "funFact": "Babies are born with around 300, which fuse as they grow."
+    },
+    {
+      "question": "What is the chemical symbol for sodium?",
+      "options": [
+        "Sd",
+        "Na",
+        "So"
+      ],
+      "correctAnswer": "Na",
+      "explanation": "Na comes from \"natrium\", the Latin name for sodium."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Which Question Did You Find Hardest?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "More Questions Coming Soon"
+  }
+}

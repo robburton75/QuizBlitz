@@ -1,0 +1,46 @@
+{
+  "id": "quiz-089",
+  "category": "Sport",
+  "difficulty": "Hard",
+  "intro": {
+    "hook": "Test Your Sport Knowledge",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "What is the highest score possible with three darts?",
+      "options": [
+        "200",
+        "180",
+        "120"
+      ],
+      "correctAnswer": "180",
+      "explanation": "Three treble 20s score the maximum of 180."
+    },
+    {
+      "question": "How many players does a rugby union team have on the field?",
+      "options": [
+        "11",
+        "15",
+        "13"
+      ],
+      "correctAnswer": "15",
+      "explanation": "Rugby union teams field 15 players. Rugby league uses 13."
+    },
+    {
+      "question": "Which sport uses a shuttlecock?",
+      "options": [
+        "Squash",
+        "Table tennis",
+        "Badminton"
+      ],
+      "correctAnswer": "Badminton",
+      "explanation": "Badminton players hit a feathered or plastic shuttlecock over a net."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "More Questions Coming Soon"
+  }
+}

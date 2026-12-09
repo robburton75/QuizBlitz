@@ -1,0 +1,46 @@
+{
+  "id": "quiz-035",
+  "category": "General Knowledge",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "Only Experts Pass This General Knowledge Challenge",
+    "subHook": "Most people get at least one wrong"
+  },
+  "questions": [
+    {
+      "question": "How many days are there in a leap year?",
+      "options": [
+        "366",
+        "365",
+        "367"
+      ],
+      "correctAnswer": "366",
+      "explanation": "A leap year adds 29 February, making 366 days."
+    },
+    {
+      "question": "Which instrument usually has 88 keys?",
+      "options": [
+        "Harpsichord",
+        "Piano",
+        "Accordion"
+      ],
+      "correctAnswer": "Piano",
+      "explanation": "A standard modern piano has 88 keys: 52 white and 36 black."
+    },
+    {
+      "question": "What is the tallest animal in the world?",
+      "options": [
+        "Giraffe",
+        "Ostrich",
+        "Elephant"
+      ],
+      "correctAnswer": "Giraffe",
+      "explanation": "Giraffes can grow to around 5.5 metres tall."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "More Questions Coming Soon"
+  }
+}

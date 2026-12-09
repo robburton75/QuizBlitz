@@ -1,0 +1,122 @@
+{
+  "id": "quiz-006",
+  "category": "Geography",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "95% Fail This Geography Quiz",
+    "subHook": "Most people get at least one wrong"
+  },
+  "questions": [
+    {
+      "question": "What is the capital of Egypt?",
+      "options": [
+        "Cairo",
+        "Giza",
+        "Alexandria"
+      ],
+      "correctAnswer": "Cairo",
+      "explanation": "Cairo, on the River Nile, is Egypt's capital and largest city."
+    },
+    {
+      "question": "What is the capital of Spain?",
+      "options": [
+        "Barcelona",
+        "Seville",
+        "Madrid"
+      ],
+      "correctAnswer": "Madrid",
+      "explanation": "Madrid sits almost exactly in the centre of Spain."
+    },
+    {
+      "question": "Mount Everest sits on the border of Nepal and which other country?",
+      "options": [
+        "China",
+        "Bhutan",
+        "India"
+      ],
+      "correctAnswer": "China",
+      "explanation": "Everest lies on the border between Nepal and the Tibet region of China.",
+      "funFact": "Its summit is about 8,849 metres above sea level."
+    },
+    {
+      "question": "What is the smallest country in the world?",
+      "options": [
+        "Vatican City",
+        "Monaco",
+        "San Marino"
+      ],
+      "correctAnswer": "Vatican City",
+      "explanation": "Vatican City covers just 0.44 square kilometres inside Rome.",
+      "funFact": "It is smaller than many city parks."
+    },
+    {
+      "question": "Which is the longest river in South America?",
+      "options": [
+        "Amazon",
+        "Paraná",
+        "Orinoco"
+      ],
+      "correctAnswer": "Amazon",
+      "explanation": "The Amazon flows across the continent from the Andes to the Atlantic.",
+      "funFact": "It carries more water than any other river on Earth."
+    },
+    {
+      "question": "How many states are there in the USA?",
+      "options": [
+        "48",
+        "52",
+        "50"
+      ],
+      "correctAnswer": "50",
+      "explanation": "The USA has 50 states. Hawaii was the last to join, in 1959."
+    },
+    {
+      "question": "In which country is Mount Kilimanjaro?",
+      "options": [
+        "Uganda",
+        "Kenya",
+        "Tanzania"
+      ],
+      "correctAnswer": "Tanzania",
+      "explanation": "Kilimanjaro is in north-east Tanzania, close to the Kenyan border.",
+      "funFact": "It is the highest mountain in Africa."
+    },
+    {
+      "question": "What is the capital city of Canada?",
+      "options": [
+        "Ottawa",
+        "Toronto",
+        "Vancouver"
+      ],
+      "correctAnswer": "Ottawa",
+      "explanation": "Queen Victoria chose Ottawa, in Ontario, as the capital in 1857.",
+      "funFact": "It was seen as a compromise between Toronto and Montreal, and was further from the US border."
+    },
+    {
+      "question": "Which is the largest hot desert in the world?",
+      "options": [
+        "Gobi",
+        "Kalahari",
+        "Sahara"
+      ],
+      "correctAnswer": "Sahara",
+      "explanation": "The Sahara covers about 9 million square kilometres of North Africa.",
+      "funFact": "Antarctica is the largest desert overall, because deserts are defined by low rainfall."
+    },
+    {
+      "question": "Which river flows through Paris?",
+      "options": [
+        "Seine",
+        "Rhône",
+        "Loire"
+      ],
+      "correctAnswer": "Seine",
+      "explanation": "The Seine runs through the heart of Paris on its way to the English Channel."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "Follow For More Daily Quizzes"
+  }
+}

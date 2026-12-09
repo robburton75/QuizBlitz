@@ -1,0 +1,120 @@
+{
+  "id": "quiz-041",
+  "category": "Geography",
+  "difficulty": "Hard",
+  "intro": {
+    "hook": "95% Fail This Geography Quiz",
+    "subHook": "Most people get at least one wrong"
+  },
+  "questions": [
+    {
+      "question": "What is the capital of Spain?",
+      "options": [
+        "Madrid",
+        "Barcelona",
+        "Seville"
+      ],
+      "correctAnswer": "Madrid",
+      "explanation": "Madrid sits almost exactly in the centre of Spain."
+    },
+    {
+      "question": "Which river flows through Paris?",
+      "options": [
+        "Loire",
+        "Seine",
+        "Rhône"
+      ],
+      "correctAnswer": "Seine",
+      "explanation": "The Seine runs through the heart of Paris on its way to the English Channel."
+    },
+    {
+      "question": "Which country has the largest population?",
+      "options": [
+        "India",
+        "United States",
+        "China"
+      ],
+      "correctAnswer": "India",
+      "explanation": "India overtook China as the most populous country in 2023, according to UN estimates."
+    },
+    {
+      "question": "What is the smallest country in the world?",
+      "options": [
+        "Monaco",
+        "Vatican City",
+        "San Marino"
+      ],
+      "correctAnswer": "Vatican City",
+      "explanation": "Vatican City covers just 0.44 square kilometres inside Rome.",
+      "funFact": "It is smaller than many city parks."
+    },
+    {
+      "question": "What is the capital of Egypt?",
+      "options": [
+        "Alexandria",
+        "Giza",
+        "Cairo"
+      ],
+      "correctAnswer": "Cairo",
+      "explanation": "Cairo, on the River Nile, is Egypt's capital and largest city."
+    },
+    {
+      "question": "Which ocean lies between Africa and Australia?",
+      "options": [
+        "Indian",
+        "Atlantic",
+        "Pacific"
+      ],
+      "correctAnswer": "Indian",
+      "explanation": "The Indian Ocean stretches from East Africa to Western Australia."
+    },
+    {
+      "question": "How many states are there in the USA?",
+      "options": [
+        "48",
+        "50",
+        "52"
+      ],
+      "correctAnswer": "50",
+      "explanation": "The USA has 50 states. Hawaii was the last to join, in 1959."
+    },
+    {
+      "question": "What is the capital city of Canada?",
+      "options": [
+        "Toronto",
+        "Vancouver",
+        "Ottawa"
+      ],
+      "correctAnswer": "Ottawa",
+      "explanation": "Queen Victoria chose Ottawa, in Ontario, as the capital in 1857.",
+      "funFact": "It was seen as a compromise between Toronto and Montreal, and was further from the US border."
+    },
+    {
+      "question": "Which is the largest hot desert in the world?",
+      "options": [
+        "Gobi",
+        "Kalahari",
+        "Sahara"
+      ],
+      "correctAnswer": "Sahara",
+      "explanation": "The Sahara covers about 9 million square kilometres of North Africa.",
+      "funFact": "Antarctica is the largest desert overall, because deserts are defined by low rainfall."
+    },
+    {
+      "question": "Mount Everest sits on the border of Nepal and which other country?",
+      "options": [
+        "China",
+        "Bhutan",
+        "India"
+      ],
+      "correctAnswer": "China",
+      "explanation": "Everest lies on the border between Nepal and the Tibet region of China.",
+      "funFact": "Its summit is about 8,849 metres above sea level."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Let Us Know In The Comments",
+    "callToAction": "More Questions Coming Soon"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "quiz-066",
+  "category": "Geography",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "Can You Get All 3 Correct?",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "What is the capital city of Canada?",
+      "options": [
+        "Toronto",
+        "Vancouver",
+        "Ottawa"
+      ],
+      "correctAnswer": "Ottawa",
+      "explanation": "Queen Victoria chose Ottawa, in Ontario, as the capital in 1857.",
+      "funFact": "It was seen as a compromise between Toronto and Montreal, and was further from the US border."
+    },
+    {
+      "question": "How many states are there in the USA?",
+      "options": [
+        "50",
+        "52",
+        "48"
+      ],
+      "correctAnswer": "50",
+      "explanation": "The USA has 50 states. Hawaii was the last to join, in 1959."
+    },
+    {
+      "question": "What is the capital of Spain?",
+      "options": [
+        "Madrid",
+        "Seville",
+        "Barcelona"
+      ],
+      "correctAnswer": "Madrid",
+      "explanation": "Madrid sits almost exactly in the centre of Spain."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "Follow For More Geography Quizzes"
+  }
+}

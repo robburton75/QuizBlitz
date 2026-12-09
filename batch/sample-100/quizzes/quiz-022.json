@@ -1,0 +1,67 @@
+{
+  "id": "quiz-022",
+  "category": "History",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "Only Experts Pass This History Challenge",
+    "subHook": "Comment your answers as you go"
+  },
+  "questions": [
+    {
+      "question": "Who was the first person to travel into space?",
+      "options": [
+        "Yuri Gagarin",
+        "John Glenn",
+        "Neil Armstrong"
+      ],
+      "correctAnswer": "Yuri Gagarin",
+      "explanation": "Yuri Gagarin orbited the Earth on 12 April 1961.",
+      "funFact": "His flight lasted 108 minutes."
+    },
+    {
+      "question": "Which monarch reigned the longest in British history?",
+      "options": [
+        "Elizabeth II",
+        "Victoria",
+        "Elizabeth I"
+      ],
+      "correctAnswer": "Elizabeth II",
+      "explanation": "Queen Elizabeth II reigned for 70 years, from 1952 to 2022."
+    },
+    {
+      "question": "Who was the first President of the United States?",
+      "options": [
+        "Thomas Jefferson",
+        "John Adams",
+        "George Washington"
+      ],
+      "correctAnswer": "George Washington",
+      "explanation": "George Washington took office in 1789 and served two terms."
+    },
+    {
+      "question": "Which ship carried the Pilgrims to America in 1620?",
+      "options": [
+        "Santa Maria",
+        "Endeavour",
+        "Mayflower"
+      ],
+      "correctAnswer": "Mayflower",
+      "explanation": "The Mayflower sailed from Plymouth, England, and reached Cape Cod in November 1620."
+    },
+    {
+      "question": "In which year was the Great Fire of London?",
+      "options": [
+        "1566",
+        "1766",
+        "1666"
+      ],
+      "correctAnswer": "1666",
+      "explanation": "The fire began in a bakery on Pudding Lane in September 1666."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Which Question Did You Find Hardest?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "Follow For More Daily Quizzes"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "quiz-062",
+  "category": "History",
+  "difficulty": "Hard",
+  "intro": {
+    "hook": "5 Questions. Zero Mistakes?",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "Which monarch reigned the longest in British history?",
+      "options": [
+        "Elizabeth II",
+        "Victoria",
+        "Elizabeth I"
+      ],
+      "correctAnswer": "Elizabeth II",
+      "explanation": "Queen Elizabeth II reigned for 70 years, from 1952 to 2022."
+    },
+    {
+      "question": "In which year was the Battle of Hastings?",
+      "options": [
+        "1086",
+        "1066",
+        "1166"
+      ],
+      "correctAnswer": "1066",
+      "explanation": "William of Normandy defeated King Harold II at Hastings in 1066.",
+      "funFact": "The Bayeux Tapestry tells the story of the battle."
+    },
+    {
+      "question": "Which ancient civilisation built the pyramids of Giza?",
+      "options": [
+        "Romans",
+        "Egyptians",
+        "Greeks"
+      ],
+      "correctAnswer": "Egyptians",
+      "explanation": "The ancient Egyptians built them more than 4,500 years ago."
+    },
+    {
+      "question": "Who was the first person to travel into space?",
+      "options": [
+        "Yuri Gagarin",
+        "Neil Armstrong",
+        "John Glenn"
+      ],
+      "correctAnswer": "Yuri Gagarin",
+      "explanation": "Yuri Gagarin orbited the Earth on 12 April 1961.",
+      "funFact": "His flight lasted 108 minutes."
+    },
+    {
+      "question": "Who introduced the printing press to Europe around 1440?",
+      "options": [
+        "Johannes Gutenberg",
+        "William Caxton",
+        "Galileo Galilei"
+      ],
+      "correctAnswer": "Johannes Gutenberg",
+      "explanation": "Gutenberg's movable-type press transformed how books were made.",
+      "funFact": "The Gutenberg Bible is one of the earliest books printed this way."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "More Questions Coming Soon"
+  }
+}

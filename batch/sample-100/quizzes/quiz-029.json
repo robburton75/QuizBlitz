@@ -1,0 +1,46 @@
+{
+  "id": "quiz-029",
+  "category": "Sport",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "Can You Get All 3 Correct?",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "What is the highest score possible with three darts?",
+      "options": [
+        "200",
+        "180",
+        "120"
+      ],
+      "correctAnswer": "180",
+      "explanation": "Three treble 20s score the maximum of 180."
+    },
+    {
+      "question": "What surface is Wimbledon played on?",
+      "options": [
+        "Grass",
+        "Hard court",
+        "Clay"
+      ],
+      "correctAnswer": "Grass",
+      "explanation": "Wimbledon is the only Grand Slam still played on grass."
+    },
+    {
+      "question": "What is the standard maximum break in snooker?",
+      "options": [
+        "180",
+        "147",
+        "155"
+      ],
+      "correctAnswer": "147",
+      "explanation": "Potting all 15 reds with blacks, then all the colours, scores 147."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Which Question Did You Find Hardest?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "New Challenge Tomorrow"
+  }
+}

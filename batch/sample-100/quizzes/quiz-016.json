@@ -1,0 +1,47 @@
+{
+  "id": "quiz-016",
+  "category": "Geography",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "3 Questions. Zero Mistakes?",
+    "subHook": "Comment your answers as you go"
+  },
+  "questions": [
+    {
+      "question": "How many states are there in the USA?",
+      "options": [
+        "52",
+        "50",
+        "48"
+      ],
+      "correctAnswer": "50",
+      "explanation": "The USA has 50 states. Hawaii was the last to join, in 1959."
+    },
+    {
+      "question": "Which country has the largest population?",
+      "options": [
+        "United States",
+        "India",
+        "China"
+      ],
+      "correctAnswer": "India",
+      "explanation": "India overtook China as the most populous country in 2023, according to UN estimates."
+    },
+    {
+      "question": "Which is the largest hot desert in the world?",
+      "options": [
+        "Gobi",
+        "Kalahari",
+        "Sahara"
+      ],
+      "correctAnswer": "Sahara",
+      "explanation": "The Sahara covers about 9 million square kilometres of North Africa.",
+      "funFact": "Antarctica is the largest desert overall, because deserts are defined by low rainfall."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Which Question Did You Find Hardest?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "Follow For More Daily Quizzes"
+  }
+}

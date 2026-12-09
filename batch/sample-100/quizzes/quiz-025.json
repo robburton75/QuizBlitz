@@ -1,0 +1,46 @@
+{
+  "id": "quiz-025",
+  "category": "General Knowledge",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "Test Your General Knowledge Knowledge",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "What is the tallest animal in the world?",
+      "options": [
+        "Giraffe",
+        "Elephant",
+        "Ostrich"
+      ],
+      "correctAnswer": "Giraffe",
+      "explanation": "Giraffes can grow to around 5.5 metres tall."
+    },
+    {
+      "question": "How many colours are traditionally listed in a rainbow?",
+      "options": [
+        "7",
+        "9",
+        "5"
+      ],
+      "correctAnswer": "7",
+      "explanation": "Red, orange, yellow, green, blue, indigo and violet."
+    },
+    {
+      "question": "Who wrote Romeo and Juliet?",
+      "options": [
+        "Jane Austen",
+        "Charles Dickens",
+        "William Shakespeare"
+      ],
+      "correctAnswer": "William Shakespeare",
+      "explanation": "Shakespeare wrote the play in the 1590s."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "Follow For More Daily Quizzes"
+  }
+}

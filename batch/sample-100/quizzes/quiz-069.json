@@ -1,0 +1,46 @@
+{
+  "id": "quiz-069",
+  "category": "Sport",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "Only Experts Pass This Sport Challenge",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "How long is a standard football match, before added time?",
+      "options": [
+        "80 minutes",
+        "100 minutes",
+        "90 minutes"
+      ],
+      "correctAnswer": "90 minutes",
+      "explanation": "A match is two halves of 45 minutes, plus any added time."
+    },
+    {
+      "question": "How many players does a basketball team have on court?",
+      "options": [
+        "5",
+        "6",
+        "7"
+      ],
+      "correctAnswer": "5",
+      "explanation": "Each team has five players on court at a time."
+    },
+    {
+      "question": "What is the highest score possible with three darts?",
+      "options": [
+        "120",
+        "200",
+        "180"
+      ],
+      "correctAnswer": "180",
+      "explanation": "Three treble 20s score the maximum of 180."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "More Questions Coming Soon"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "quiz-007",
+  "category": "History",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "Can You Get All 3 Correct?"
+  },
+  "questions": [
+    {
+      "question": "Which ancient civilisation built the pyramids of Giza?",
+      "options": [
+        "Egyptians",
+        "Romans",
+        "Greeks"
+      ],
+      "correctAnswer": "Egyptians",
+      "explanation": "The ancient Egyptians built them more than 4,500 years ago."
+    },
+    {
+      "question": "In which country did the Renaissance begin?",
+      "options": [
+        "England",
+        "Italy",
+        "France"
+      ],
+      "correctAnswer": "Italy",
+      "explanation": "The Renaissance began in Italy in the 14th century, with Florence at its heart."
+    },
+    {
+      "question": "In which year was the Great Fire of London?",
+      "options": [
+        "1566",
+        "1766",
+        "1666"
+      ],
+      "correctAnswer": "1666",
+      "explanation": "The fire began in a bakery on Pudding Lane in September 1666."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Which Question Did You Find Hardest?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "Follow For More Daily Quizzes"
+  }
+}

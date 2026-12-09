@@ -1,0 +1,46 @@
+{
+  "id": "quiz-031",
+  "category": "Geography",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "3 Questions. Zero Mistakes?"
+  },
+  "questions": [
+    {
+      "question": "Mount Everest sits on the border of Nepal and which other country?",
+      "options": [
+        "Bhutan",
+        "China",
+        "India"
+      ],
+      "correctAnswer": "China",
+      "explanation": "Everest lies on the border between Nepal and the Tibet region of China.",
+      "funFact": "Its summit is about 8,849 metres above sea level."
+    },
+    {
+      "question": "What is the capital of Egypt?",
+      "options": [
+        "Alexandria",
+        "Giza",
+        "Cairo"
+      ],
+      "correctAnswer": "Cairo",
+      "explanation": "Cairo, on the River Nile, is Egypt's capital and largest city."
+    },
+    {
+      "question": "Which river flows through Paris?",
+      "options": [
+        "Loire",
+        "Rhône",
+        "Seine"
+      ],
+      "correctAnswer": "Seine",
+      "explanation": "The Seine runs through the heart of Paris on its way to the English Channel."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Which Question Did You Find Hardest?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "More Questions Coming Soon"
+  }
+}

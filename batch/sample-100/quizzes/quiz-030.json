@@ -1,0 +1,45 @@
+{
+  "id": "quiz-030",
+  "category": "General Knowledge",
+  "difficulty": "Hard",
+  "intro": {
+    "hook": "95% Fail This General Knowledge Quiz"
+  },
+  "questions": [
+    {
+      "question": "How many hours are there in a week?",
+      "options": [
+        "148",
+        "168",
+        "178"
+      ],
+      "correctAnswer": "168",
+      "explanation": "7 days x 24 hours = 168 hours."
+    },
+    {
+      "question": "How many days are there in a leap year?",
+      "options": [
+        "366",
+        "365",
+        "367"
+      ],
+      "correctAnswer": "366",
+      "explanation": "A leap year adds 29 February, making 366 days."
+    },
+    {
+      "question": "What is the tallest animal in the world?",
+      "options": [
+        "Giraffe",
+        "Ostrich",
+        "Elephant"
+      ],
+      "correctAnswer": "Giraffe",
+      "explanation": "Giraffes can grow to around 5.5 metres tall."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Let Us Know In The Comments",
+    "callToAction": "More Questions Coming Soon"
+  }
+}

@@ -11,7 +11,10 @@
     "render:stills": "tsx scripts/render.ts --stills",
     "validate": "tsx scripts/validate.ts",
     "typecheck": "tsc --noEmit",
-    "upgrade": "remotion upgrade"
+    "upgrade": "remotion upgrade",
+    "batch": "tsx scripts/batch-render.ts",
+    "batch:generate": "tsx scripts/generate-sample-batch.ts",
+    "batch:sample": "tsx scripts/batch-render.ts --manifest batch/sample-100/manifest.json"
   },
   "engines": {
     "node": ">=18.17"

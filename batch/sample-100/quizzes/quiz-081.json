@@ -1,0 +1,46 @@
+{
+  "id": "quiz-081",
+  "category": "Geography",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "Think You Know Your Geography?"
+  },
+  "questions": [
+    {
+      "question": "Which ocean lies between Africa and Australia?",
+      "options": [
+        "Atlantic",
+        "Indian",
+        "Pacific"
+      ],
+      "correctAnswer": "Indian",
+      "explanation": "The Indian Ocean stretches from East Africa to Western Australia."
+    },
+    {
+      "question": "Which is the largest hot desert in the world?",
+      "options": [
+        "Gobi",
+        "Kalahari",
+        "Sahara"
+      ],
+      "correctAnswer": "Sahara",
+      "explanation": "The Sahara covers about 9 million square kilometres of North Africa.",
+      "funFact": "Antarctica is the largest desert overall, because deserts are defined by low rainfall."
+    },
+    {
+      "question": "Which country has the largest population?",
+      "options": [
+        "India",
+        "China",
+        "United States"
+      ],
+      "correctAnswer": "India",
+      "explanation": "India overtook China as the most populous country in 2023, according to UN estimates."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "Follow For More Daily Quizzes"
+  }
+}

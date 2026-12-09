@@ -1,0 +1,47 @@
+{
+  "id": "quiz-015",
+  "category": "General Knowledge",
+  "difficulty": "Hard",
+  "intro": {
+    "hook": "Think You Know Your General Knowledge?",
+    "subHook": "Think fast!"
+  },
+  "questions": [
+    {
+      "question": "How many sides does an octagon have?",
+      "options": [
+        "6",
+        "8",
+        "10"
+      ],
+      "correctAnswer": "8",
+      "explanation": "\"Octo\" means eight, so an octagon has eight sides."
+    },
+    {
+      "question": "What is the largest mammal on Earth?",
+      "options": [
+        "Blue whale",
+        "African elephant",
+        "Giraffe"
+      ],
+      "correctAnswer": "Blue whale",
+      "explanation": "Blue whales can grow to around 30 metres long.",
+      "funFact": "They are the largest animals known to have ever lived."
+    },
+    {
+      "question": "What is the largest country in the world by area?",
+      "options": [
+        "Russia",
+        "Canada",
+        "China"
+      ],
+      "correctAnswer": "Russia",
+      "explanation": "Russia covers about 17 million square kilometres across Europe and Asia."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "Follow For More General Knowledge Quizzes"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "quiz-092",
+  "category": "History",
+  "difficulty": "Hard",
+  "intro": {
+    "hook": "Can You Get All 3 Correct?",
+    "subHook": "Think fast!"
+  },
+  "questions": [
+    {
+      "question": "Which monarch reigned the longest in British history?",
+      "options": [
+        "Victoria",
+        "Elizabeth I",
+        "Elizabeth II"
+      ],
+      "correctAnswer": "Elizabeth II",
+      "explanation": "Queen Elizabeth II reigned for 70 years, from 1952 to 2022."
+    },
+    {
+      "question": "Who was British Prime Minister for most of the Second World War?",
+      "options": [
+        "Clement Attlee",
+        "Winston Churchill",
+        "Neville Chamberlain"
+      ],
+      "correctAnswer": "Winston Churchill",
+      "explanation": "Winston Churchill led the country from May 1940 until July 1945."
+    },
+    {
+      "question": "Who was the first person to travel into space?",
+      "options": [
+        "Yuri Gagarin",
+        "John Glenn",
+        "Neil Armstrong"
+      ],
+      "correctAnswer": "Yuri Gagarin",
+      "explanation": "Yuri Gagarin orbited the Earth on 12 April 1961.",
+      "funFact": "His flight lasted 108 minutes."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "New Challenge Tomorrow"
+  }
+}

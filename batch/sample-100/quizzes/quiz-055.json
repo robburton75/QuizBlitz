@@ -1,0 +1,66 @@
+{
+  "id": "quiz-055",
+  "category": "General Knowledge",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "Test Your General Knowledge Knowledge",
+    "subHook": "Most people get at least one wrong"
+  },
+  "questions": [
+    {
+      "question": "What colour do you get by mixing blue and yellow paint?",
+      "options": [
+        "Purple",
+        "Orange",
+        "Green"
+      ],
+      "correctAnswer": "Green",
+      "explanation": "Blue and yellow are primary colours that mix to make green."
+    },
+    {
+      "question": "What is the largest country in the world by area?",
+      "options": [
+        "Canada",
+        "China",
+        "Russia"
+      ],
+      "correctAnswer": "Russia",
+      "explanation": "Russia covers about 17 million square kilometres across Europe and Asia."
+    },
+    {
+      "question": "How many hours are there in a week?",
+      "options": [
+        "148",
+        "178",
+        "168"
+      ],
+      "correctAnswer": "168",
+      "explanation": "7 days x 24 hours = 168 hours."
+    },
+    {
+      "question": "How many strings does a standard guitar have?",
+      "options": [
+        "6",
+        "8",
+        "4"
+      ],
+      "correctAnswer": "6",
+      "explanation": "A standard guitar has six strings."
+    },
+    {
+      "question": "How many days are there in a leap year?",
+      "options": [
+        "367",
+        "366",
+        "365"
+      ],
+      "correctAnswer": "366",
+      "explanation": "A leap year adds 29 February, making 366 days."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Which Question Did You Find Hardest?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "Follow For More Daily Quizzes"
+  }
+}

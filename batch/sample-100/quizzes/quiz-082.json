@@ -1,0 +1,46 @@
+{
+  "id": "quiz-082",
+  "category": "History",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "Can You Get All 3 Correct?",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "Which monarch reigned the longest in British history?",
+      "options": [
+        "Elizabeth II",
+        "Elizabeth I",
+        "Victoria"
+      ],
+      "correctAnswer": "Elizabeth II",
+      "explanation": "Queen Elizabeth II reigned for 70 years, from 1952 to 2022."
+    },
+    {
+      "question": "Which ship carried the Pilgrims to America in 1620?",
+      "options": [
+        "Santa Maria",
+        "Mayflower",
+        "Endeavour"
+      ],
+      "correctAnswer": "Mayflower",
+      "explanation": "The Mayflower sailed from Plymouth, England, and reached Cape Cod in November 1620."
+    },
+    {
+      "question": "Who was the first woman to become UK Prime Minister?",
+      "options": [
+        "Margaret Thatcher",
+        "Theresa May",
+        "Liz Truss"
+      ],
+      "correctAnswer": "Margaret Thatcher",
+      "explanation": "Margaret Thatcher became Prime Minister in 1979."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Which Question Did You Find Hardest?",
+    "closingSubMessage": "Let Us Know In The Comments",
+    "callToAction": "Follow For More Daily Quizzes"
+  }
+}

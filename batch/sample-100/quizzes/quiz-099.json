@@ -1,0 +1,46 @@
+{
+  "id": "quiz-099",
+  "category": "Sport",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "95% Fail This Sport Quiz",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "Which sport uses a shuttlecock?",
+      "options": [
+        "Table tennis",
+        "Squash",
+        "Badminton"
+      ],
+      "correctAnswer": "Badminton",
+      "explanation": "Badminton players hit a feathered or plastic shuttlecock over a net."
+    },
+    {
+      "question": "How long is a standard football match, before added time?",
+      "options": [
+        "90 minutes",
+        "80 minutes",
+        "100 minutes"
+      ],
+      "correctAnswer": "90 minutes",
+      "explanation": "A match is two halves of 45 minutes, plus any added time."
+    },
+    {
+      "question": "Where were the first modern Olympic Games held in 1896?",
+      "options": [
+        "Athens",
+        "London",
+        "Paris"
+      ],
+      "correctAnswer": "Athens",
+      "explanation": "The first modern Olympics took place in Athens, Greece, in 1896."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "Follow For More Sport Quizzes"
+  }
+}

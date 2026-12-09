@@ -1,0 +1,47 @@
+{
+  "id": "quiz-040",
+  "category": "General Knowledge",
+  "difficulty": "Hard",
+  "intro": {
+    "hook": "Test Your General Knowledge Knowledge",
+    "subHook": "Think fast!"
+  },
+  "questions": [
+    {
+      "question": "What is the largest mammal on Earth?",
+      "options": [
+        "Blue whale",
+        "Giraffe",
+        "African elephant"
+      ],
+      "correctAnswer": "Blue whale",
+      "explanation": "Blue whales can grow to around 30 metres long.",
+      "funFact": "They are the largest animals known to have ever lived."
+    },
+    {
+      "question": "What is the tallest animal in the world?",
+      "options": [
+        "Ostrich",
+        "Elephant",
+        "Giraffe"
+      ],
+      "correctAnswer": "Giraffe",
+      "explanation": "Giraffes can grow to around 5.5 metres tall."
+    },
+    {
+      "question": "How many strings does a standard guitar have?",
+      "options": [
+        "6",
+        "8",
+        "4"
+      ],
+      "correctAnswer": "6",
+      "explanation": "A standard guitar has six strings."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "More Questions Coming Soon"
+  }
+}

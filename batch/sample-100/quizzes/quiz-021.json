@@ -1,0 +1,69 @@
+{
+  "id": "quiz-021",
+  "category": "Geography",
+  "difficulty": "Hard",
+  "intro": {
+    "hook": "Only Experts Pass This Geography Challenge",
+    "subHook": "Think fast!"
+  },
+  "questions": [
+    {
+      "question": "What is the capital of Spain?",
+      "options": [
+        "Barcelona",
+        "Seville",
+        "Madrid"
+      ],
+      "correctAnswer": "Madrid",
+      "explanation": "Madrid sits almost exactly in the centre of Spain."
+    },
+    {
+      "question": "In which country is Mount Kilimanjaro?",
+      "options": [
+        "Kenya",
+        "Uganda",
+        "Tanzania"
+      ],
+      "correctAnswer": "Tanzania",
+      "explanation": "Kilimanjaro is in north-east Tanzania, close to the Kenyan border.",
+      "funFact": "It is the highest mountain in Africa."
+    },
+    {
+      "question": "Which is the largest hot desert in the world?",
+      "options": [
+        "Sahara",
+        "Gobi",
+        "Kalahari"
+      ],
+      "correctAnswer": "Sahara",
+      "explanation": "The Sahara covers about 9 million square kilometres of North Africa.",
+      "funFact": "Antarctica is the largest desert overall, because deserts are defined by low rainfall."
+    },
+    {
+      "question": "What is the capital city of Canada?",
+      "options": [
+        "Vancouver",
+        "Toronto",
+        "Ottawa"
+      ],
+      "correctAnswer": "Ottawa",
+      "explanation": "Queen Victoria chose Ottawa, in Ontario, as the capital in 1857.",
+      "funFact": "It was seen as a compromise between Toronto and Montreal, and was further from the US border."
+    },
+    {
+      "question": "How many states are there in the USA?",
+      "options": [
+        "50",
+        "48",
+        "52"
+      ],
+      "correctAnswer": "50",
+      "explanation": "The USA has 50 states. Hawaii was the last to join, in 1959."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Which Question Did You Find Hardest?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "More Questions Coming Soon"
+  }
+}

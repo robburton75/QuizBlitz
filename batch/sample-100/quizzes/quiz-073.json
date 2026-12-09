@@ -1,0 +1,67 @@
+{
+  "id": "quiz-073",
+  "category": "Science",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "95% Fail This Science Quiz",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "Which planet is closest to the Sun?",
+      "options": [
+        "Venus",
+        "Mars",
+        "Mercury"
+      ],
+      "correctAnswer": "Mercury",
+      "explanation": "Mercury orbits the Sun once every 88 days."
+    },
+    {
+      "question": "Which gas makes up most of Earth's atmosphere?",
+      "options": [
+        "Carbon dioxide",
+        "Nitrogen",
+        "Oxygen"
+      ],
+      "correctAnswer": "Nitrogen",
+      "explanation": "Nitrogen makes up about 78% of the air we breathe.",
+      "funFact": "Oxygen is only about 21%."
+    },
+    {
+      "question": "Which planet is known as the Red Planet?",
+      "options": [
+        "Mars",
+        "Jupiter",
+        "Venus"
+      ],
+      "correctAnswer": "Mars",
+      "explanation": "Iron oxide, or rust, in its soil gives Mars its red colour."
+    },
+    {
+      "question": "What is the chemical symbol for sodium?",
+      "options": [
+        "So",
+        "Na",
+        "Sd"
+      ],
+      "correctAnswer": "Na",
+      "explanation": "Na comes from \"natrium\", the Latin name for sodium."
+    },
+    {
+      "question": "What is the largest organ of the human body?",
+      "options": [
+        "Liver",
+        "Lungs",
+        "Skin"
+      ],
+      "correctAnswer": "Skin",
+      "explanation": "Your skin is your body's largest organ by both area and weight."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "More Questions Coming Soon"
+  }
+}

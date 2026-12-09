@@ -29,7 +29,7 @@ const main = () => {
   console.log('Quizzes');
   loadQuizzes().forEach((q) =>
     check(path.relative(PROJECT_ROOT, q.file), () => {
-      const { props } = resolveJob({ quiz: q.file }, themes);
+      const { props } = resolveJob({ quiz: q.file }, { themes });
       const t = buildTimeline(props.quiz, props.theme, props.config);
       return `theme: ${props.theme.name}, ${(t.durationInFrames / props.config.video.fps).toFixed(1)}s`;
     }),
@@ -42,7 +42,7 @@ const main = () => {
       .filter((f) => f.endsWith('.json'))
       .forEach((f) =>
         check(`jobs/${f}`, () => {
-          const jobs = loadJobFile(path.join(jobsDir, f)).map((job) => resolveJob(job, themes));
+          const jobs = loadJobFile(path.join(jobsDir, f)).map((job) => resolveJob(job, { themes, baseDir: jobsDir }));
           return `${jobs.length} job(s): ${jobs.map((j) => `${j.name} [${j.props.theme.name}]`).join(', ')}`;
         }),
       );

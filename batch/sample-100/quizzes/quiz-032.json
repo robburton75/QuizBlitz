@@ -1,0 +1,67 @@
+{
+  "id": "quiz-032",
+  "category": "History",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "Only Experts Pass This History Challenge",
+    "subHook": "Think fast!"
+  },
+  "questions": [
+    {
+      "question": "Which monarch reigned the longest in British history?",
+      "options": [
+        "Victoria",
+        "Elizabeth I",
+        "Elizabeth II"
+      ],
+      "correctAnswer": "Elizabeth II",
+      "explanation": "Queen Elizabeth II reigned for 70 years, from 1952 to 2022."
+    },
+    {
+      "question": "Who was the first woman to become UK Prime Minister?",
+      "options": [
+        "Theresa May",
+        "Liz Truss",
+        "Margaret Thatcher"
+      ],
+      "correctAnswer": "Margaret Thatcher",
+      "explanation": "Margaret Thatcher became Prime Minister in 1979."
+    },
+    {
+      "question": "Who was British Prime Minister for most of the Second World War?",
+      "options": [
+        "Winston Churchill",
+        "Clement Attlee",
+        "Neville Chamberlain"
+      ],
+      "correctAnswer": "Winston Churchill",
+      "explanation": "Winston Churchill led the country from May 1940 until July 1945."
+    },
+    {
+      "question": "Who introduced the printing press to Europe around 1440?",
+      "options": [
+        "Galileo Galilei",
+        "William Caxton",
+        "Johannes Gutenberg"
+      ],
+      "correctAnswer": "Johannes Gutenberg",
+      "explanation": "Gutenberg's movable-type press transformed how books were made.",
+      "funFact": "The Gutenberg Bible is one of the earliest books printed this way."
+    },
+    {
+      "question": "Which ancient civilisation built the pyramids of Giza?",
+      "options": [
+        "Egyptians",
+        "Greeks",
+        "Romans"
+      ],
+      "correctAnswer": "Egyptians",
+      "explanation": "The ancient Egyptians built them more than 4,500 years ago."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Which Question Did You Find Hardest?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "New Challenge Tomorrow"
+  }
+}

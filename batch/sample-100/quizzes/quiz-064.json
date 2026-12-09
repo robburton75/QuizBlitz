@@ -1,0 +1,66 @@
+{
+  "id": "quiz-064",
+  "category": "Sport",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "95% Fail This Sport Quiz",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "Which city hosted the 2012 Summer Olympics?",
+      "options": [
+        "Rio de Janeiro",
+        "London",
+        "Beijing"
+      ],
+      "correctAnswer": "London",
+      "explanation": "London hosted in 2012, its third time staging the Summer Games."
+    },
+    {
+      "question": "What is the highest score possible with three darts?",
+      "options": [
+        "180",
+        "200",
+        "120"
+      ],
+      "correctAnswer": "180",
+      "explanation": "Three treble 20s score the maximum of 180."
+    },
+    {
+      "question": "Where were the first modern Olympic Games held in 1896?",
+      "options": [
+        "Athens",
+        "Paris",
+        "London"
+      ],
+      "correctAnswer": "Athens",
+      "explanation": "The first modern Olympics took place in Athens, Greece, in 1896."
+    },
+    {
+      "question": "How many holes are in a standard round of golf?",
+      "options": [
+        "9",
+        "18",
+        "27"
+      ],
+      "correctAnswer": "18",
+      "explanation": "A standard round of golf is played over 18 holes."
+    },
+    {
+      "question": "How long is a standard football match, before added time?",
+      "options": [
+        "100 minutes",
+        "80 minutes",
+        "90 minutes"
+      ],
+      "correctAnswer": "90 minutes",
+      "explanation": "A match is two halves of 45 minutes, plus any added time."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "New Challenge Tomorrow"
+  }
+}

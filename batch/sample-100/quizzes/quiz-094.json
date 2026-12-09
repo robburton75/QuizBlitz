@@ -1,0 +1,46 @@
+{
+  "id": "quiz-094",
+  "category": "Sport",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "Test Your Sport Knowledge",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "What is the highest score possible with three darts?",
+      "options": [
+        "120",
+        "180",
+        "200"
+      ],
+      "correctAnswer": "180",
+      "explanation": "Three treble 20s score the maximum of 180."
+    },
+    {
+      "question": "In cricket, how many balls are in an over?",
+      "options": [
+        "8",
+        "10",
+        "6"
+      ],
+      "correctAnswer": "6",
+      "explanation": "A standard over is six legal deliveries."
+    },
+    {
+      "question": "Where were the first modern Olympic Games held in 1896?",
+      "options": [
+        "London",
+        "Paris",
+        "Athens"
+      ],
+      "correctAnswer": "Athens",
+      "explanation": "The first modern Olympics took place in Athens, Greece, in 1896."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Which Question Did You Find Hardest?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "More Questions Coming Soon"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "quiz-071",
+  "category": "Geography",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "Can You Get All 3 Correct?",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "In which country is Mount Kilimanjaro?",
+      "options": [
+        "Tanzania",
+        "Kenya",
+        "Uganda"
+      ],
+      "correctAnswer": "Tanzania",
+      "explanation": "Kilimanjaro is in north-east Tanzania, close to the Kenyan border.",
+      "funFact": "It is the highest mountain in Africa."
+    },
+    {
+      "question": "Which country has the largest population?",
+      "options": [
+        "India",
+        "China",
+        "United States"
+      ],
+      "correctAnswer": "India",
+      "explanation": "India overtook China as the most populous country in 2023, according to UN estimates."
+    },
+    {
+      "question": "Which ocean lies between Africa and Australia?",
+      "options": [
+        "Pacific",
+        "Atlantic",
+        "Indian"
+      ],
+      "correctAnswer": "Indian",
+      "explanation": "The Indian Ocean stretches from East Africa to Western Australia."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "New Challenge Tomorrow"
+  }
+}

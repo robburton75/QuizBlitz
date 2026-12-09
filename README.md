@@ -28,22 +28,95 @@ Requires Node 18.17+. On first render Remotion downloads Chrome Headless Shell a
 | --- | --- |
 | `npm run dev` | Opens Remotion Studio. Compositions: `QuizVideo` (generic), `Quiz-<id>` (one per data file), `Theme-<id>` (first quiz in every theme) |
 | `npm run render` | Renders all quizzes in `data/` to `out/` |
-| `npm run render -- --quiz geography-quiz` | Renders one quiz (id or file path) |
-| `npm run render -- --quiz science-quiz --theme history` | Forces a theme |
-| `npm run render -- --job jobs/example-jobs.json` | Renders the jobs in a job file (the automation entry point) |
-| `npm run render -- --out dist --concurrency 2` | Output folder / parallel browser tabs |
-| `npm run render:stills` | Renders one PNG per scene for each quiz (fast visual QA / thumbnails) |
+| `npm run render -- --quiz path/to/quiz.json --theme path/to/theme.json` | Renders one quiz from JSON files |
+| `npm run render -- --job jobs/example-jobs.json` | Renders the jobs in a job file |
+| `npm run render:stills -- --quiz path/to/quiz.json` | One PNG per scene instead of an MP4 (fast visual check) |
+| `npm run batch -- --manifest path/to/manifest.json` | Batch render with resume, error handling and a report |
+| `npm run batch -- --quiz-dir path/to/folder` | Batch render every quiz JSON file in a folder |
+| `npm run batch:generate` | Generates 100 sample quizzes plus a manifest in `batch/sample-100/` |
+| `npm run batch:sample` | Renders those 100 sample videos (or `./batch/render-sample-100.sh`) |
 | `npm run validate` | Validates all config, themes, quizzes and jobs without rendering |
 | `npm run typecheck` | `tsc --noEmit` |
 
-Plain Remotion CLI works too, with any JSON produced elsewhere:
+Every script prints its full options with `--help`.
+
+## Rendering from JSON file paths
+
+Quiz data, theme data and config can all be supplied as JSON file paths. Nothing has to live inside the
+project folders:
+
+```bash
+npm run render -- --quiz /exports/2026-12-10/quiz.json \
+                  --theme /brand/themes/christmas.json \
+                  --config /brand/video.config.json \
+                  --name christmas-special --out /videos
+```
+
+| Option | Accepts |
+| --- | --- |
+| `--quiz` | A quiz JSON file path, or an id from `data/` |
+| `--theme` | A theme JSON file path, or a theme id from `themes/` (or `--themes-dir`). Omitted: picked from the quiz's `theme` or `category` |
+| `--config` | A config JSON file path (default `config/video.config.json`) |
+| `--themes-dir` | A folder of theme JSON files to look theme ids up in |
+
+A quiz file can also name its theme file directly with `"theme": "../themes/christmas.json"` (relative to
+the quiz file). Relative paths in job files and manifests resolve against the job/manifest file's folder,
+then the current folder.
+
+Plain Remotion CLI works too, with one self-contained props file:
 
 ```bash
 npx remotion render QuizVideo out/my-video.mp4 --props=./my-props.json
 # my-props.json = { "quiz": {...}, "theme": {...}, "config": {...} }
 ```
 
-### Using a local Chrome
+## Batch rendering (100+ videos)
+
+`scripts/batch-render.ts` renders a whole batch unattended:
+
+- **Validates everything first.** Invalid quizzes are listed with the exact problem and skipped, and the
+  rest still render (or use `--stop-on-error`). `--dry-run` only validates and prints the plan.
+- **Resumes.** Finished videos are skipped on the next run, so an interrupted batch picks up where it
+  stopped (`--force` re-renders). Videos are written under a temporary name and renamed when complete,
+  so a half-written file is never mistaken for a finished one.
+- **Reports.** `batch-report.json` in the output folder is updated after every video with the status,
+  source file, theme, question count, video length, render time and any error. The command exits with
+  code 1 if anything failed, for CI and schedulers.
+- **Subsets.** `--limit 5`, `--start 20`, `--only quiz-003,quiz-017`.
+
+Manifest format (paths relative to the manifest file):
+
+```json
+{
+  "name": "december-week-2",
+  "outputDir": "../../out/december-week-2",
+  "config": "../../config/video.config.json",
+  "defaults": { "configOverrides": { "branding": { "handle": "@quizblitz" } } },
+  "jobs": [
+    { "outputName": "quiz-001", "quiz": "quizzes/quiz-001.json", "theme": "../../themes/geography.json" },
+    { "outputName": "quiz-002", "quiz": { "category": "Sport", "...": "inline quiz" }, "theme": "sport" }
+  ]
+}
+```
+
+### The 100-video sample
+
+`npm run batch:generate` stands in for a future SQL export. It reads `batch/question-bank.json` (60
+questions across the 5 themes) and `batch/engagement-copy.json` (hooks, sub-hooks, closing lines and CTAs)
+and writes `batch/sample-100/quizzes/quiz-001.json` to `quiz-100.json` plus `manifest.json`. Each quiz gets
+a theme file, a question count (69 x 3, 19 x 5, 12 x 10), shuffled answer order and randomly chosen
+engagement copy. It is reproducible with `--seed`, and `--count` / `--out` make other batch sizes.
+
+The generated files are committed, so `npm run batch:sample` works straight away. All 100 videos add up
+to about 1 h 34 min of footage. Render time depends heavily on the machine and theme: on a small 4-core
+cloud machine with one browser tab, a 42-second video took 2 to 9 minutes (the blurred bokeh and parchment
+backgrounds are the slowest). A desktop with more cores, Remotion's own Headless Shell and a higher
+`--concurrency` is much faster. Run `--limit 5` first to measure your machine.
+
+To plug in a database later, replace the generator with a script that writes the same quiz JSON files
+(or one manifest with inline quizzes). The renderer needs no changes.
+
+## Using a local Chrome
 
 If the render machine cannot download Chrome Headless Shell, point Remotion at an installed Chrome:
 
@@ -102,6 +175,11 @@ The closing screen never shows scores, answer counts or performance tracking.
 │   ├── sports-quiz.json             3 questions
 │   ├── history-5-quiz.json          5 questions
 │   └── generalknowledge-10-quiz.json 10 questions
+├── batch/
+│   ├── question-bank.json       60 questions used to generate sample batches
+│   ├── engagement-copy.json     hooks, sub-hooks, closing lines and CTAs for generated quizzes
+│   ├── render-sample-100.sh     unattended wrapper: generate (if needed) + render the 100 sample
+│   └── sample-100/              generated: manifest.json + quizzes/quiz-001.json ... quiz-100.json
 ├── jobs/
 │   └── example-jobs.json        automation format: inline quizzes, theme choice, config overrides
 ├── themes/                      one JSON per theme; file name = theme id
@@ -116,8 +194,11 @@ The closing screen never shows scores, answer counts or performance tracking.
 │   ├── assets/music/            background music loops
 │   └── fonts/                   self-hosted font files (SIL Open Font License, licences included)
 ├── scripts/
-│   ├── lib/content.ts           loads + validates themes/data/config from disk, resolves render jobs
-│   ├── render.ts                batch renderer (MP4 or stills)
+│   ├── lib/content.ts           loads + validates quiz/theme/config JSON (paths, ids or inline), resolves jobs
+│   ├── lib/renderer.ts          bundles once, renders a job to MP4 or per-scene PNG stills
+│   ├── render.ts                render one quiz, a job file or all of data/
+│   ├── batch-render.ts          batch renderer: manifest or folder, resume, report, error handling
+│   ├── generate-sample-batch.ts builds N sample quizzes + manifest from the question bank
 │   └── validate.ts              content validation
 ├── src/
 │   ├── index.ts                 Remotion entry point
@@ -196,7 +277,8 @@ about 120 characters and options under about 40.
 
 ## Automation
 
-The renderer only consumes JSON, so a future pipeline (e.g. SQL to JSON) just writes a job file:
+The renderer only consumes JSON, so a future pipeline (e.g. SQL to JSON) either writes quiz JSON files
+(rendered with `--quiz <file>` or `npm run batch -- --quiz-dir <folder>`) or a job file / batch manifest:
 
 ```json
 [
@@ -210,8 +292,8 @@ The renderer only consumes JSON, so a future pipeline (e.g. SQL to JSON) just wr
 ```
 
 - `quiz` can be inline JSON, a file path or an id from `data/`.
-- `theme` can be a theme id, a full inline theme object, or omitted (picked from the category).
-- `configOverrides` is deep-merged into `config/video.config.json`.
+- `theme` can be a theme file path, a theme id, a full inline theme object, or omitted (picked from the category).
+- `config` (optional) is a config file path; `configOverrides` is deep-merged into it.
 
 Then `npm run render -- --job path/to/jobs.json`. Everything is validated before rendering, with
 messages such as `quiz.questions[1].correctAnswer "Paris" is not one of the options`.

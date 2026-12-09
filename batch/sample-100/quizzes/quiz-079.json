@@ -1,0 +1,46 @@
+{
+  "id": "quiz-079",
+  "category": "Sport",
+  "difficulty": "Hard",
+  "intro": {
+    "hook": "Test Your Sport Knowledge",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "Where were the first modern Olympic Games held in 1896?",
+      "options": [
+        "Paris",
+        "Athens",
+        "London"
+      ],
+      "correctAnswer": "Athens",
+      "explanation": "The first modern Olympics took place in Athens, Greece, in 1896."
+    },
+    {
+      "question": "Which city hosted the 2012 Summer Olympics?",
+      "options": [
+        "Beijing",
+        "London",
+        "Rio de Janeiro"
+      ],
+      "correctAnswer": "London",
+      "explanation": "London hosted in 2012, its third time staging the Summer Games."
+    },
+    {
+      "question": "How long is a marathon?",
+      "options": [
+        "26.2 miles",
+        "28.2 miles",
+        "24.2 miles"
+      ],
+      "correctAnswer": "26.2 miles",
+      "explanation": "A marathon is 26.2 miles, or 42.195 kilometres."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "New Challenge Tomorrow"
+  }
+}

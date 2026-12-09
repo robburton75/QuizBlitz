@@ -1,0 +1,47 @@
+{
+  "id": "quiz-067",
+  "category": "History",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "95% Fail This History Quiz",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "In which year was the Battle of Hastings?",
+      "options": [
+        "1066",
+        "1086",
+        "1166"
+      ],
+      "correctAnswer": "1066",
+      "explanation": "William of Normandy defeated King Harold II at Hastings in 1066.",
+      "funFact": "The Bayeux Tapestry tells the story of the battle."
+    },
+    {
+      "question": "Which ship carried the Pilgrims to America in 1620?",
+      "options": [
+        "Santa Maria",
+        "Endeavour",
+        "Mayflower"
+      ],
+      "correctAnswer": "Mayflower",
+      "explanation": "The Mayflower sailed from Plymouth, England, and reached Cape Cod in November 1620."
+    },
+    {
+      "question": "Which monarch reigned the longest in British history?",
+      "options": [
+        "Elizabeth II",
+        "Victoria",
+        "Elizabeth I"
+      ],
+      "correctAnswer": "Elizabeth II",
+      "explanation": "Queen Elizabeth II reigned for 70 years, from 1952 to 2022."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Which Question Did You Find Hardest?",
+    "closingSubMessage": "Let Us Know In The Comments",
+    "callToAction": "More Questions Coming Soon"
+  }
+}

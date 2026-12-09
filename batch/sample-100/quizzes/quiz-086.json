@@ -1,0 +1,48 @@
+{
+  "id": "quiz-086",
+  "category": "Geography",
+  "difficulty": "Hard",
+  "intro": {
+    "hook": "95% Fail This Geography Quiz",
+    "subHook": "Think fast!"
+  },
+  "questions": [
+    {
+      "question": "What is the smallest country in the world?",
+      "options": [
+        "Monaco",
+        "San Marino",
+        "Vatican City"
+      ],
+      "correctAnswer": "Vatican City",
+      "explanation": "Vatican City covers just 0.44 square kilometres inside Rome.",
+      "funFact": "It is smaller than many city parks."
+    },
+    {
+      "question": "Which is the longest river in South America?",
+      "options": [
+        "Orinoco",
+        "Paraná",
+        "Amazon"
+      ],
+      "correctAnswer": "Amazon",
+      "explanation": "The Amazon flows across the continent from the Andes to the Atlantic.",
+      "funFact": "It carries more water than any other river on Earth."
+    },
+    {
+      "question": "How many states are there in the USA?",
+      "options": [
+        "52",
+        "50",
+        "48"
+      ],
+      "correctAnswer": "50",
+      "explanation": "The USA has 50 states. Hawaii was the last to join, in 1959."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "New Challenge Tomorrow"
+  }
+}

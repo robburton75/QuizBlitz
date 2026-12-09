@@ -1,0 +1,118 @@
+{
+  "id": "quiz-017",
+  "category": "History",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "Think You Know Your History?",
+    "subHook": "Comment your answers as you go"
+  },
+  "questions": [
+    {
+      "question": "Who was British Prime Minister for most of the Second World War?",
+      "options": [
+        "Clement Attlee",
+        "Neville Chamberlain",
+        "Winston Churchill"
+      ],
+      "correctAnswer": "Winston Churchill",
+      "explanation": "Winston Churchill led the country from May 1940 until July 1945."
+    },
+    {
+      "question": "In which country did the Renaissance begin?",
+      "options": [
+        "Italy",
+        "France",
+        "England"
+      ],
+      "correctAnswer": "Italy",
+      "explanation": "The Renaissance began in Italy in the 14th century, with Florence at its heart."
+    },
+    {
+      "question": "Who introduced the printing press to Europe around 1440?",
+      "options": [
+        "Galileo Galilei",
+        "William Caxton",
+        "Johannes Gutenberg"
+      ],
+      "correctAnswer": "Johannes Gutenberg",
+      "explanation": "Gutenberg's movable-type press transformed how books were made.",
+      "funFact": "The Gutenberg Bible is one of the earliest books printed this way."
+    },
+    {
+      "question": "Who was the first woman to become UK Prime Minister?",
+      "options": [
+        "Margaret Thatcher",
+        "Liz Truss",
+        "Theresa May"
+      ],
+      "correctAnswer": "Margaret Thatcher",
+      "explanation": "Margaret Thatcher became Prime Minister in 1979."
+    },
+    {
+      "question": "Which monarch reigned the longest in British history?",
+      "options": [
+        "Victoria",
+        "Elizabeth II",
+        "Elizabeth I"
+      ],
+      "correctAnswer": "Elizabeth II",
+      "explanation": "Queen Elizabeth II reigned for 70 years, from 1952 to 2022."
+    },
+    {
+      "question": "Who was the first President of the United States?",
+      "options": [
+        "Thomas Jefferson",
+        "George Washington",
+        "John Adams"
+      ],
+      "correctAnswer": "George Washington",
+      "explanation": "George Washington took office in 1789 and served two terms."
+    },
+    {
+      "question": "Which ancient civilisation built the pyramids of Giza?",
+      "options": [
+        "Greeks",
+        "Egyptians",
+        "Romans"
+      ],
+      "correctAnswer": "Egyptians",
+      "explanation": "The ancient Egyptians built them more than 4,500 years ago."
+    },
+    {
+      "question": "Who was the first person to travel into space?",
+      "options": [
+        "Neil Armstrong",
+        "Yuri Gagarin",
+        "John Glenn"
+      ],
+      "correctAnswer": "Yuri Gagarin",
+      "explanation": "Yuri Gagarin orbited the Earth on 12 April 1961.",
+      "funFact": "His flight lasted 108 minutes."
+    },
+    {
+      "question": "Which ship carried the Pilgrims to America in 1620?",
+      "options": [
+        "Santa Maria",
+        "Endeavour",
+        "Mayflower"
+      ],
+      "correctAnswer": "Mayflower",
+      "explanation": "The Mayflower sailed from Plymouth, England, and reached Cape Cod in November 1620."
+    },
+    {
+      "question": "In which year did the Second World War end?",
+      "options": [
+        "1945",
+        "1944",
+        "1946"
+      ],
+      "correctAnswer": "1945",
+      "explanation": "The war ended in 1945, in Europe in May and in Asia in September."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "New Challenge Tomorrow"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "quiz-027",
+  "category": "History",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "95% Fail This History Quiz",
+    "subHook": "Comment your answers as you go"
+  },
+  "questions": [
+    {
+      "question": "In which country did the Renaissance begin?",
+      "options": [
+        "Italy",
+        "France",
+        "England"
+      ],
+      "correctAnswer": "Italy",
+      "explanation": "The Renaissance began in Italy in the 14th century, with Florence at its heart."
+    },
+    {
+      "question": "In which year was the Battle of Hastings?",
+      "options": [
+        "1166",
+        "1086",
+        "1066"
+      ],
+      "correctAnswer": "1066",
+      "explanation": "William of Normandy defeated King Harold II at Hastings in 1066.",
+      "funFact": "The Bayeux Tapestry tells the story of the battle."
+    },
+    {
+      "question": "Who was the first President of the United States?",
+      "options": [
+        "Thomas Jefferson",
+        "George Washington",
+        "John Adams"
+      ],
+      "correctAnswer": "George Washington",
+      "explanation": "George Washington took office in 1789 and served two terms."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Which Question Did You Find Hardest?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "Follow For More History Quizzes"
+  }
+}

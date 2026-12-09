@@ -1,0 +1,48 @@
+{
+  "id": "quiz-008",
+  "category": "Science",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "Think You Know Your Science?",
+    "subHook": "Comment your answers as you go"
+  },
+  "questions": [
+    {
+      "question": "How many bones are in the adult human body?",
+      "options": [
+        "186",
+        "206",
+        "226"
+      ],
+      "correctAnswer": "206",
+      "explanation": "An adult skeleton has 206 bones.",
+      "funFact": "Babies are born with around 300, which fuse as they grow."
+    },
+    {
+      "question": "Which gas makes up most of Earth's atmosphere?",
+      "options": [
+        "Oxygen",
+        "Nitrogen",
+        "Carbon dioxide"
+      ],
+      "correctAnswer": "Nitrogen",
+      "explanation": "Nitrogen makes up about 78% of the air we breathe.",
+      "funFact": "Oxygen is only about 21%."
+    },
+    {
+      "question": "Which planet is closest to the Sun?",
+      "options": [
+        "Venus",
+        "Mars",
+        "Mercury"
+      ],
+      "correctAnswer": "Mercury",
+      "explanation": "Mercury orbits the Sun once every 88 days."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "New Challenge Tomorrow"
+  }
+}

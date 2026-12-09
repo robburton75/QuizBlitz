@@ -1,0 +1,48 @@
+{
+  "id": "quiz-047",
+  "category": "History",
+  "difficulty": "Hard",
+  "intro": {
+    "hook": "3 Questions. Zero Mistakes?",
+    "subHook": "Comment your answers as you go"
+  },
+  "questions": [
+    {
+      "question": "In which year was the Battle of Hastings?",
+      "options": [
+        "1066",
+        "1166",
+        "1086"
+      ],
+      "correctAnswer": "1066",
+      "explanation": "William of Normandy defeated King Harold II at Hastings in 1066.",
+      "funFact": "The Bayeux Tapestry tells the story of the battle."
+    },
+    {
+      "question": "Who was the first person to travel into space?",
+      "options": [
+        "John Glenn",
+        "Neil Armstrong",
+        "Yuri Gagarin"
+      ],
+      "correctAnswer": "Yuri Gagarin",
+      "explanation": "Yuri Gagarin orbited the Earth on 12 April 1961.",
+      "funFact": "His flight lasted 108 minutes."
+    },
+    {
+      "question": "Which ship carried the Pilgrims to America in 1620?",
+      "options": [
+        "Endeavour",
+        "Mayflower",
+        "Santa Maria"
+      ],
+      "correctAnswer": "Mayflower",
+      "explanation": "The Mayflower sailed from Plymouth, England, and reached Cape Cod in November 1620."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Did Any Of Those Catch You Out?",
+    "closingSubMessage": "Let Us Know In The Comments",
+    "callToAction": "Follow For More History Quizzes"
+  }
+}

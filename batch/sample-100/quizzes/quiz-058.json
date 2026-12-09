@@ -1,0 +1,46 @@
+{
+  "id": "quiz-058",
+  "category": "Science",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "Test Your Science Knowledge",
+    "subHook": "Answer before the timer runs out"
+  },
+  "questions": [
+    {
+      "question": "At what temperature does water boil at sea level?",
+      "options": [
+        "90°C",
+        "110°C",
+        "100°C"
+      ],
+      "correctAnswer": "100°C",
+      "explanation": "At sea level, water boils at 100°C, which is 212°F."
+    },
+    {
+      "question": "What is the largest organ of the human body?",
+      "options": [
+        "Skin",
+        "Lungs",
+        "Liver"
+      ],
+      "correctAnswer": "Skin",
+      "explanation": "Your skin is your body's largest organ by both area and weight."
+    },
+    {
+      "question": "Which part of a cell holds most of its DNA?",
+      "options": [
+        "Membrane",
+        "Nucleus",
+        "Ribosome"
+      ],
+      "correctAnswer": "Nucleus",
+      "explanation": "The nucleus stores most of a cell's genetic material."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "Follow For More Daily Quizzes"
+  }
+}

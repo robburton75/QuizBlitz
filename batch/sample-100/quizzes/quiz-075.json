@@ -1,0 +1,46 @@
+{
+  "id": "quiz-075",
+  "category": "General Knowledge",
+  "difficulty": "Hard",
+  "intro": {
+    "hook": "Think You Know Your General Knowledge?",
+    "subHook": "Comment your answers as you go"
+  },
+  "questions": [
+    {
+      "question": "What is the tallest animal in the world?",
+      "options": [
+        "Ostrich",
+        "Elephant",
+        "Giraffe"
+      ],
+      "correctAnswer": "Giraffe",
+      "explanation": "Giraffes can grow to around 5.5 metres tall."
+    },
+    {
+      "question": "How many colours are traditionally listed in a rainbow?",
+      "options": [
+        "9",
+        "7",
+        "5"
+      ],
+      "correctAnswer": "7",
+      "explanation": "Red, orange, yellow, green, blue, indigo and violet."
+    },
+    {
+      "question": "What is the currency of Japan?",
+      "options": [
+        "Yuan",
+        "Yen",
+        "Won"
+      ],
+      "correctAnswer": "Yen",
+      "explanation": "Japan's currency is the yen."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Challenge A Friend",
+    "callToAction": "Follow For More Daily Quizzes"
+  }
+}
