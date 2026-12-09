@@ -1,0 +1,44 @@
+{
+  "name": "History",
+  "colors": {
+    "primary": "#D4A24C",
+    "secondary": "#5A3A1C",
+    "accent": "#F3D9A4",
+    "success": "#8FD18A",
+    "background": "#1A0F06",
+    "surface": "rgba(52, 33, 16, 0.88)",
+    "textPrimary": "#FFF6E5",
+    "textSecondary": "#E0C9A0",
+    "danger": "#E2674A"
+  },
+  "fonts": {
+    "heading": "Playfair Display",
+    "body": "Lora",
+    "headingWeight": 800,
+    "bodyWeight": 400,
+    "sources": [
+      { "family": "Playfair Display", "url": "fonts/playfair-display-latin-700-normal.woff2", "weight": "700" },
+      { "family": "Playfair Display", "url": "fonts/playfair-display-latin-800-normal.woff2", "weight": "800" },
+      { "family": "Lora", "url": "fonts/lora-latin-400-normal.woff2", "weight": "400" },
+      { "family": "Lora", "url": "fonts/lora-latin-600-normal.woff2", "weight": "600" }
+    ]
+  },
+  "animation": {
+    "transitionDuration": 0.6,
+    "countdownStyle": "circular",
+    "answerRevealStyle": "fade",
+    "entranceStyle": "fade"
+  },
+  "assets": {
+    "backgroundImage": "assets/backgrounds/history-parchment.svg",
+    "logo": "assets/logos/history.svg",
+    "music": "assets/music/ambient-pad.mp3"
+  },
+  "background": {
+    "type": "image",
+    "effect": "bokeh",
+    "overlayOpacity": 0.1,
+    "effectIntensity": 0.35
+  },
+  "shape": { "cornerRadius": 14 }
+}

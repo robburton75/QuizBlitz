@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <rect width="1080" height="1920" fill="#06243a"/>
+  <g fill="none" stroke="#2ee59d" stroke-opacity="0.13" stroke-width="3">
+    <path d="M-50 300 C 200 180, 400 420, 640 300 S 1000 160, 1150 320"/>
+    <path d="M-50 380 C 220 260, 420 500, 660 380 S 1010 240, 1150 400"/>
+    <path d="M-50 460 C 240 340, 440 580, 680 460 S 1020 320, 1150 480"/>
+    <ellipse cx="300" cy="1000" rx="220" ry="140"/>
+    <ellipse cx="300" cy="1000" rx="160" ry="96"/>
+    <ellipse cx="300" cy="1000" rx="96" ry="56"/>
+    <ellipse cx="820" cy="1250" rx="260" ry="170"/>
+    <ellipse cx="820" cy="1250" rx="190" ry="118"/>
+    <ellipse cx="820" cy="1250" rx="120" ry="70"/>
+    <ellipse cx="820" cy="1250" rx="50" ry="28"/>
+    <path d="M-50 1600 C 220 1480, 420 1720, 660 1600 S 1010 1460, 1150 1620"/>
+    <path d="M-50 1680 C 240 1560, 440 1800, 680 1680 S 1020 1540, 1150 1700"/>
+  </g>
+  <g stroke="#1fb6ff" stroke-opacity="0.07" stroke-width="2">
+    <path d="M0 240H1080M0 720H1080M0 1200H1080M0 1680H1080M180 0V1920M540 0V1920M900 0V1920"/>
+  </g>
+</svg>

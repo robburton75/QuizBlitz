@@ -1,0 +1,38 @@
+{
+  "id": "geography-quiz",
+  "category": "Geography",
+  "difficulty": "Hard",
+  "theme": "geography",
+  "intro": {
+    "hook": "95% Fail This Geography Quiz",
+    "subHook": "Can you get all 3 correct?"
+  },
+  "questions": [
+    {
+      "question": "What is the capital city of Australia?",
+      "options": ["Sydney", "Canberra", "Melbourne"],
+      "correctAnswer": "Canberra",
+      "explanation": "Canberra was chosen as a compromise between rivals Sydney and Melbourne.",
+      "funFact": "The city was designed by American architects Walter Burley Griffin and Marion Mahony Griffin."
+    },
+    {
+      "question": "Which is the longest river in Africa?",
+      "options": ["Congo", "Niger", "Nile"],
+      "correctAnswer": "Nile",
+      "explanation": "The Nile flows for roughly 6,650 km before reaching the Mediterranean Sea.",
+      "funFact": "Its basin touches 11 different countries."
+    },
+    {
+      "question": "Counting all of its overseas territories, which country spans the most time zones?",
+      "options": ["Russia", "United States", "France"],
+      "correctAnswer": "France",
+      "explanation": "Thanks to territories from the Caribbean to the Pacific, France covers 12 time zones.",
+      "funFact": "Russia holds the record for a single connected landmass, with 11 time zones."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Which Question Did You Find Hardest?",
+    "callToAction": "Follow For More Geography Quizzes"
+  }
+}

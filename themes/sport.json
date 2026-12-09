@@ -1,0 +1,43 @@
+{
+  "name": "Sport",
+  "colors": {
+    "primary": "#FF3D3D",
+    "secondary": "#2B0A0A",
+    "accent": "#FFB800",
+    "success": "#00D26A",
+    "background": "#120505",
+    "surface": "rgba(40, 12, 12, 0.85)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "#FFC9B8",
+    "danger": "#FFB800"
+  },
+  "fonts": {
+    "heading": "Bebas Neue",
+    "body": "Barlow",
+    "headingWeight": 400,
+    "bodyWeight": 400,
+    "sources": [
+      { "family": "Bebas Neue", "url": "fonts/bebas-neue-latin-400-normal.woff2", "weight": "400" },
+      { "family": "Barlow", "url": "fonts/barlow-latin-400-normal.woff2", "weight": "400" },
+      { "family": "Barlow", "url": "fonts/barlow-latin-600-normal.woff2", "weight": "600" }
+    ]
+  },
+  "animation": {
+    "transitionDuration": 0.3,
+    "countdownStyle": "numeric",
+    "answerRevealStyle": "scale",
+    "entranceStyle": "slide"
+  },
+  "assets": {
+    "logo": "assets/logos/sport.svg",
+    "music": "assets/music/upbeat-pulse.mp3"
+  },
+  "background": {
+    "type": "gradient",
+    "effect": "waves",
+    "gradientAngle": 200,
+    "gradientStops": ["#120505", "#3A0B0B", "#120505"],
+    "effectIntensity": 0.55
+  },
+  "shape": { "cornerRadius": 18 }
+}

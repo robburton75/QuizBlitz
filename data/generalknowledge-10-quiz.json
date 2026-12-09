@@ -1,0 +1,116 @@
+{
+  "id": "generalknowledge-10-quiz",
+  "category": "General Knowledge",
+  "difficulty": "Easy",
+  "intro": {
+    "hook": "10 Questions. Can You Get Them All?",
+    "subHook": "Quick-fire round: think fast"
+  },
+  "questions": [
+    {
+      "question": "How many continents are there?",
+      "options": [
+        "5",
+        "6",
+        "7"
+      ],
+      "correctAnswer": "7",
+      "explanation": "Africa, Antarctica, Asia, Australia, Europe, North America and South America."
+    },
+    {
+      "question": "What is the largest planet in our Solar System?",
+      "options": [
+        "Saturn",
+        "Jupiter",
+        "Neptune"
+      ],
+      "correctAnswer": "Jupiter",
+      "explanation": "Jupiter is more than twice as massive as all the other planets combined."
+    },
+    {
+      "question": "How many legs does a spider have?",
+      "options": [
+        "6",
+        "8",
+        "10"
+      ],
+      "correctAnswer": "8",
+      "explanation": "All spiders have eight legs. Insects have six."
+    },
+    {
+      "question": "Which gas do plants absorb from the air?",
+      "options": [
+        "Oxygen",
+        "Carbon dioxide",
+        "Nitrogen"
+      ],
+      "correctAnswer": "Carbon dioxide",
+      "explanation": "Plants use carbon dioxide, water and sunlight to make their food."
+    },
+    {
+      "question": "At what temperature does water freeze?",
+      "options": [
+        "0°C",
+        "32°C",
+        "100°C"
+      ],
+      "correctAnswer": "0°C",
+      "explanation": "Water freezes at 0°C, which is 32°F."
+    },
+    {
+      "question": "Who painted the Mona Lisa?",
+      "options": [
+        "Michelangelo",
+        "Leonardo da Vinci",
+        "Raphael"
+      ],
+      "correctAnswer": "Leonardo da Vinci",
+      "explanation": "Leonardo da Vinci painted it in the early 1500s."
+    },
+    {
+      "question": "What is the capital of Japan?",
+      "options": [
+        "Kyoto",
+        "Osaka",
+        "Tokyo"
+      ],
+      "correctAnswer": "Tokyo",
+      "explanation": "Tokyo has been Japan's capital since 1868."
+    },
+    {
+      "question": "How many minutes are there in a day?",
+      "options": [
+        "1,240",
+        "1,440",
+        "1,640"
+      ],
+      "correctAnswer": "1,440",
+      "explanation": "24 hours x 60 minutes = 1,440 minutes."
+    },
+    {
+      "question": "What is the smallest prime number?",
+      "options": [
+        "0",
+        "1",
+        "2"
+      ],
+      "correctAnswer": "2",
+      "explanation": "2 is the smallest prime and the only even one."
+    },
+    {
+      "question": "Which language has the most native speakers?",
+      "options": [
+        "English",
+        "Mandarin Chinese",
+        "Spanish"
+      ],
+      "correctAnswer": "Mandarin Chinese",
+      "explanation": "Mandarin has more native speakers than any other language."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Which Question Was The Hardest?",
+    "callToAction": "Follow For More Daily Quizzes"
+  }
+}

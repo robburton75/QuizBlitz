@@ -1,0 +1,160 @@
+{
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "timing": {
+    "introSeconds": 3.5,
+    "questionLeadInSeconds": 1.5,
+    "timerSeconds": 5,
+    "answerRevealSeconds": 4.5,
+    "outroSeconds": 5,
+    "transitionSeconds": 0.4
+  },
+  "timingByQuestionCount": {
+    "5": {
+      "questionLeadInSeconds": 1.5,
+      "timerSeconds": 5,
+      "answerRevealSeconds": 5,
+      "outroSeconds": 4.5
+    },
+    "10": {
+      "introSeconds": 3,
+      "questionLeadInSeconds": 1.2,
+      "timerSeconds": 5,
+      "answerRevealSeconds": 5,
+      "outroSeconds": 4
+    }
+  },
+  "questions": {
+    "allowedCounts": [
+      3,
+      5,
+      10
+    ]
+  },
+  "typography": {
+    "fallbackFontStack": "\"Helvetica Neue\", Arial, sans-serif",
+    "rules": {
+      "hook": {
+        "minSize": 64,
+        "maxSize": 150,
+        "maxLines": 5,
+        "lineHeight": 1.08
+      },
+      "subHook": {
+        "minSize": 36,
+        "maxSize": 54,
+        "maxLines": 3,
+        "lineHeight": 1.25
+      },
+      "question": {
+        "minSize": 46,
+        "maxSize": 96,
+        "maxLines": 6,
+        "lineHeight": 1.15
+      },
+      "option": {
+        "minSize": 32,
+        "maxSize": 58,
+        "maxLines": 2,
+        "lineHeight": 1.15
+      },
+      "answer": {
+        "minSize": 52,
+        "maxSize": 120,
+        "maxLines": 3,
+        "lineHeight": 1.08
+      },
+      "explanation": {
+        "minSize": 30,
+        "maxSize": 50,
+        "maxLines": 6,
+        "lineHeight": 1.3
+      },
+      "funFact": {
+        "minSize": 28,
+        "maxSize": 38,
+        "maxLines": 5,
+        "lineHeight": 1.3
+      },
+      "closing": {
+        "minSize": 64,
+        "maxSize": 140,
+        "maxLines": 4,
+        "lineHeight": 1.08
+      },
+      "closingSub": {
+        "minSize": 36,
+        "maxSize": 58,
+        "maxLines": 3,
+        "lineHeight": 1.2
+      },
+      "cta": {
+        "minSize": 30,
+        "maxSize": 46,
+        "maxLines": 2,
+        "lineHeight": 1.15
+      },
+      "label": {
+        "minSize": 24,
+        "maxSize": 34,
+        "maxLines": 1,
+        "lineHeight": 1.1
+      }
+    }
+  },
+  "branding": {
+    "brandName": "QuizBlitz",
+    "showLogo": true,
+    "logoPosition": "top-center",
+    "logoHeight": 84,
+    "logoOpacity": 0.95,
+    "showLogoOnIntro": true,
+    "showLogoOnOutro": true,
+    "handle": "@quizblitz"
+  },
+  "animation": {
+    "sceneTransition": "fade",
+    "easing": "ease-out",
+    "staggerSeconds": 0.12,
+    "entranceSeconds": 0.55,
+    "enableBackgroundMotion": true,
+    "enableCountdownPulse": true,
+    "pulseFinalSeconds": 3,
+    "enableCtaPulse": true
+  },
+  "audio": {
+    "enableMusic": true,
+    "musicVolume": 0.35,
+    "fadeInSeconds": 0.5,
+    "fadeOutSeconds": 1.5
+  },
+  "layout": {
+    "safeArea": {
+      "top": 150,
+      "right": 90,
+      "bottom": 330,
+      "left": 90
+    },
+    "cornerRadius": 32,
+    "gap": 36,
+    "timerSize": 230,
+    "successIconSize": 170,
+    "heroLogoHeight": 150
+  },
+  "labels": {
+    "questionCounter": "Question {current} of {total}",
+    "correctAnswer": "Correct answer",
+    "funFact": "Fun fact",
+    "optionMarkers": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "timerHint": "Lock in your answer!",
+    "difficultyPrefix": ""
+  }
+}

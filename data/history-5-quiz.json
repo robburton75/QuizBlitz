@@ -1,0 +1,69 @@
+{
+  "id": "history-5-quiz",
+  "category": "History",
+  "difficulty": "Medium",
+  "theme": "history",
+  "intro": {
+    "hook": "Can You Get All 5 Correct?",
+    "subHook": "Five moments that changed the world"
+  },
+  "questions": [
+    {
+      "question": "Who was the first person to walk on the Moon?",
+      "options": [
+        "Buzz Aldrin",
+        "Neil Armstrong",
+        "Yuri Gagarin"
+      ],
+      "correctAnswer": "Neil Armstrong",
+      "explanation": "Neil Armstrong stepped onto the Moon on 20 July 1969 during the Apollo 11 mission.",
+      "funFact": "Yuri Gagarin was the first human in space, in 1961."
+    },
+    {
+      "question": "In which year did the Titanic sink?",
+      "options": [
+        "1905",
+        "1912",
+        "1921"
+      ],
+      "correctAnswer": "1912",
+      "explanation": "The Titanic sank in April 1912 on its maiden voyage from Southampton to New York."
+    },
+    {
+      "question": "Which civilisation built Machu Picchu?",
+      "options": [
+        "Aztec",
+        "Inca",
+        "Maya"
+      ],
+      "correctAnswer": "Inca",
+      "explanation": "The Inca built Machu Picchu high in the Andes of Peru in the 15th century."
+    },
+    {
+      "question": "Who was the first woman to win a Nobel Prize?",
+      "options": [
+        "Marie Curie",
+        "Florence Nightingale",
+        "Ada Lovelace"
+      ],
+      "correctAnswer": "Marie Curie",
+      "explanation": "Marie Curie shared the 1903 Nobel Prize in Physics.",
+      "funFact": "She won again in Chemistry in 1911, the only person to win in two different sciences."
+    },
+    {
+      "question": "Which Roman city was buried by the eruption of Mount Vesuvius in AD 79?",
+      "options": [
+        "Pompeii",
+        "Athens",
+        "Carthage"
+      ],
+      "correctAnswer": "Pompeii",
+      "explanation": "Ash from Vesuvius buried Pompeii, preserving much of the city for centuries."
+    }
+  ],
+  "outro": {
+    "closingMessage": "How Did You Do?",
+    "closingSubMessage": "Which One Caught You Out?",
+    "callToAction": "Follow For More History Quizzes"
+  }
+}

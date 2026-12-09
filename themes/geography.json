@@ -1,0 +1,44 @@
+{
+  "name": "Geography",
+  "colors": {
+    "primary": "#1FB6FF",
+    "secondary": "#0B3D5C",
+    "accent": "#2EE59D",
+    "success": "#2EE59D",
+    "background": "#06243A",
+    "surface": "rgba(10, 52, 82, 0.82)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "#A9D8F5",
+    "danger": "#FF6B6B"
+  },
+  "fonts": {
+    "heading": "Montserrat",
+    "body": "Inter",
+    "headingWeight": 800,
+    "bodyWeight": 400,
+    "sources": [
+      { "family": "Montserrat", "url": "fonts/montserrat-latin-700-normal.woff2", "weight": "700" },
+      { "family": "Montserrat", "url": "fonts/montserrat-latin-800-normal.woff2", "weight": "800" },
+      { "family": "Inter", "url": "fonts/inter-latin-400-normal.woff2", "weight": "400" },
+      { "family": "Inter", "url": "fonts/inter-latin-600-normal.woff2", "weight": "600" }
+    ]
+  },
+  "animation": {
+    "transitionDuration": 0.4,
+    "countdownStyle": "progress-ring",
+    "answerRevealStyle": "slide",
+    "entranceStyle": "slide"
+  },
+  "assets": {
+    "backgroundImage": "assets/backgrounds/geography-contours.svg",
+    "logo": "assets/logos/geography.svg",
+    "music": "assets/music/upbeat-pulse.mp3"
+  },
+  "background": {
+    "type": "image",
+    "effect": "particles",
+    "overlayOpacity": 0.2,
+    "effectIntensity": 0.5
+  },
+  "shape": { "cornerRadius": 32 }
+}

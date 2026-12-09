@@ -1,0 +1,37 @@
+{
+  "id": "science-quiz",
+  "category": "Science",
+  "difficulty": "Medium",
+  "intro": {
+    "hook": "Only Experts Pass This Science Challenge",
+    "subHook": "Think fast. The clock is ticking."
+  },
+  "questions": [
+    {
+      "question": "Which planet has the most known moons?",
+      "options": ["Jupiter", "Saturn", "Neptune"],
+      "correctAnswer": "Saturn",
+      "explanation": "Saturn has over 270 confirmed moons, more than all the other planets combined.",
+      "funFact": "Many of them are only a few kilometres across."
+    },
+    {
+      "question": "What is the chemical symbol for gold?",
+      "options": ["Ag", "Au", "Gd"],
+      "correctAnswer": "Au",
+      "explanation": "Au comes from \"aurum\", the Latin word for gold.",
+      "funFact": "Ag is silver, from the Latin \"argentum\"."
+    },
+    {
+      "question": "What is the hardest naturally occurring substance?",
+      "options": ["Quartz", "Titanium", "Diamond"],
+      "correctAnswer": "Diamond",
+      "explanation": "Diamond scores a perfect 10 on the Mohs scale of mineral hardness.",
+      "funFact": "Diamond and the graphite in your pencil are both made of pure carbon."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Which Question Did You Find Hardest?",
+    "closingSubMessage": "Let Us Know In The Comments",
+    "callToAction": "Follow For More Daily Quizzes"
+  }
+}

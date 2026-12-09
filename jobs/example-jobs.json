@@ -1,0 +1,75 @@
+[
+  {
+    "outputName": "history-quiz",
+    "theme": "history",
+    "quiz": {
+      "category": "History",
+      "difficulty": "Medium",
+      "intro": { "hook": "Think You Know Your History?", "subHook": "Most people miss question 2" },
+      "questions": [
+        {
+          "question": "In which year did the Berlin Wall fall?",
+          "options": ["1987", "1989", "1991"],
+          "correctAnswer": "1989",
+          "explanation": "The border opened on the night of 9 November 1989.",
+          "funFact": "Germany was formally reunified less than a year later, in October 1990."
+        },
+        {
+          "question": "Who was the first Emperor of Rome?",
+          "options": ["Julius Caesar", "Augustus", "Nero"],
+          "correctAnswer": "Augustus",
+          "explanation": "Augustus became Rome's first emperor in 27 BC.",
+          "funFact": "Julius Caesar was a dictator, but never an emperor."
+        },
+        {
+          "question": "Which of the Seven Wonders of the Ancient World is still standing today?",
+          "options": ["Colossus of Rhodes", "Great Pyramid of Giza", "Hanging Gardens of Babylon"],
+          "correctAnswer": "Great Pyramid of Giza",
+          "explanation": "The Great Pyramid is the oldest of the wonders and the only one that survives."
+        }
+      ],
+      "outro": {
+        "closingMessage": "How Did You Do?",
+        "closingSubMessage": "Drop your answers in the comments",
+        "callToAction": "More Questions Coming Soon"
+      }
+    }
+  },
+  {
+    "outputName": "general-knowledge-quiz",
+    "quiz": {
+      "category": "General Knowledge",
+      "difficulty": "Easy",
+      "intro": { "hook": "Test Your Knowledge In 30 Seconds" },
+      "questions": [
+        {
+          "question": "How many sides does a hexagon have?",
+          "options": ["5", "6", "8"],
+          "correctAnswer": "6",
+          "explanation": "\"Hex\" comes from the Greek word for six."
+        },
+        {
+          "question": "Which is the largest ocean on Earth?",
+          "options": ["Atlantic", "Indian", "Pacific"],
+          "correctAnswer": "Pacific",
+          "explanation": "The Pacific covers around a third of the planet's surface.",
+          "funFact": "It is bigger than all of Earth's land area combined."
+        },
+        {
+          "question": "How many hearts does an octopus have?",
+          "options": ["One", "Two", "Three"],
+          "correctAnswer": "Three",
+          "explanation": "Two hearts pump blood through the gills and one pumps it around the body."
+        }
+      ],
+      "outro": {
+        "closingMessage": "Challenge A Friend",
+        "callToAction": "Follow For More Daily Quizzes"
+      }
+    },
+    "configOverrides": {
+      "animation": { "sceneTransition": "slide" },
+      "branding": { "logoPosition": "top-left" }
+    }
+  }
+]

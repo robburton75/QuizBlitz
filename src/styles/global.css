@@ -1,0 +1,294 @@
+/*
+ * Global stylesheet.
+ *
+ * Contains layout and visual structure only. Every colour, font, radius and
+ * spacing value is a CSS custom property injected by <ThemeProvider> from the
+ * active theme and config, so this file never needs to change for a new theme.
+ */
+
+.quiz-root {
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.quiz-root *,
+.quiz-root *::before,
+.quiz-root *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Scene shell ---------- */
+
+.scene {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  /* "safe" keeps the top of the content visible if it ever exceeds the box. */
+  justify-content: safe center;
+  gap: var(--gap);
+}
+
+.scene--centered {
+  align-items: center;
+  text-align: center;
+}
+
+/* Blocks never get squashed by flexbox; vertical space is budgeted in code. */
+.scene > * {
+  flex-shrink: 0;
+}
+
+/* ---------- Typography ---------- */
+
+.text-heading {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-heading);
+  color: var(--color-text-primary);
+  letter-spacing: -0.01em;
+}
+
+.text-body {
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  color: var(--color-text-secondary);
+}
+
+/* Auto-fitted text never overflows: it wraps, and is clamped as a last resort. */
+.fitted-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: manual;
+  margin: 0;
+}
+
+.text-shadow {
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.45);
+}
+
+.accent-text {
+  color: var(--color-accent);
+}
+
+/* ---------- Chips / labels ---------- */
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: center;
+}
+
+.chip {
+  padding: 14px 30px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  border: 3px solid var(--color-primary);
+  font-family: var(--font-heading);
+  font-weight: var(--weight-heading);
+  font-size: 34px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.chip--accent {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  border: 3px solid color-mix(in srgb, var(--color-primary) 55%, transparent);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Question header ---------- */
+
+.question-header {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.question-counter {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+}
+
+/* ---------- Options ---------- */
+
+.options {
+  display: flex;
+  flex-direction: column;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  border: 3px solid color-mix(in srgb, var(--color-text-primary) 18%, transparent);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+}
+
+.option__marker {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-heading);
+  font-weight: var(--weight-heading);
+  font-size: 38px;
+  line-height: 1;
+}
+
+.option__text {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-heading);
+  color: var(--color-text-primary);
+}
+
+/* ---------- Timer ---------- */
+
+.timer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  flex: 0 0 auto;
+}
+
+.timer__number {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: var(--weight-heading);
+  color: var(--color-text-primary);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer__hint {
+  text-align: center;
+  font-family: var(--font-body);
+  color: var(--color-text-secondary);
+  font-size: 32px;
+}
+
+/* ---------- Progress indicator ---------- */
+
+.progress {
+  display: flex;
+  gap: 14px;
+  width: 100%;
+}
+
+.progress__segment {
+  position: relative;
+  flex: 1;
+  height: 16px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-text-primary) 18%, transparent);
+}
+
+.progress__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+}
+
+/* ---------- Answer reveal ---------- */
+
+.reveal-label {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-success);
+}
+
+.answer-card {
+  border-color: var(--color-success);
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--color-success) 25%, transparent),
+    0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.fun-fact {
+  border-color: color-mix(in srgb, var(--color-accent) 70%, transparent);
+  border-style: dashed;
+}
+
+.fun-fact__label {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+  margin-bottom: 14px;
+}
+
+/* ---------- Closing ---------- */
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  color: var(--color-text-primary);
+  font-family: var(--font-heading);
+  font-weight: var(--weight-heading);
+  box-shadow: 0 20px 50px color-mix(in srgb, var(--color-primary) 45%, transparent);
+}
+
+.handle {
+  font-family: var(--font-body);
+  color: var(--color-text-secondary);
+  font-size: 36px;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Logo ---------- */
+
+.logo-overlay {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo-overlay img,
+.hero-logo {
+  display: block;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.35));
+}

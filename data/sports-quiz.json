@@ -1,0 +1,38 @@
+{
+  "id": "sports-quiz",
+  "category": "Sport",
+  "difficulty": "Easy",
+  "theme": "sport",
+  "intro": {
+    "hook": "Only Experts Get All 3 Right",
+    "subHook": "Prove it before the final whistle"
+  },
+  "questions": [
+    {
+      "question": "In a standard game of football (soccer), how many players does each team have on the pitch at kick-off, including the goalkeeper?",
+      "options": ["9", "10", "11"],
+      "correctAnswer": "11",
+      "explanation": "Each side starts with 11 players: one goalkeeper and ten outfield players.",
+      "funFact": "A match cannot continue if a team is reduced to fewer than seven players."
+    },
+    {
+      "question": "How many rings are on the Olympic flag?",
+      "options": ["Four", "Five", "Six"],
+      "correctAnswer": "Five",
+      "explanation": "The five interlocking rings represent the union of the five inhabited continents.",
+      "funFact": "The symbol was designed by Pierre de Coubertin in 1913."
+    },
+    {
+      "question": "In tennis, what is a score of zero called?",
+      "options": ["Nil", "Love", "Duck"],
+      "correctAnswer": "Love",
+      "explanation": "A player with no points in a game is said to have \"love\".",
+      "funFact": "A \"duck\" is cricket slang for a batter who is out without scoring."
+    }
+  ],
+  "outro": {
+    "closingMessage": "Challenge A Friend",
+    "closingSubMessage": "Think You Can Beat Tomorrow's Quiz?",
+    "callToAction": "New Challenge Tomorrow"
+  }
+}

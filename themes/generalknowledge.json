@@ -1,0 +1,44 @@
+{
+  "name": "General Knowledge",
+  "colors": {
+    "primary": "#FF4FA3",
+    "secondary": "#2D1B69",
+    "accent": "#FFD23F",
+    "success": "#2BD99F",
+    "background": "#1A1040",
+    "surface": "rgba(45, 27, 105, 0.82)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "#D9CCFF",
+    "danger": "#FF6B6B"
+  },
+  "fonts": {
+    "heading": "Poppins",
+    "body": "Nunito",
+    "headingWeight": 800,
+    "bodyWeight": 400,
+    "sources": [
+      { "family": "Poppins", "url": "fonts/poppins-latin-600-normal.woff2", "weight": "600" },
+      { "family": "Poppins", "url": "fonts/poppins-latin-800-normal.woff2", "weight": "800" },
+      { "family": "Nunito", "url": "fonts/nunito-latin-400-normal.woff2", "weight": "400" },
+      { "family": "Nunito", "url": "fonts/nunito-latin-700-normal.woff2", "weight": "700" }
+    ]
+  },
+  "animation": {
+    "transitionDuration": 0.45,
+    "countdownStyle": "circular",
+    "answerRevealStyle": "slide",
+    "entranceStyle": "scale"
+  },
+  "assets": {
+    "logo": "assets/logos/generalknowledge.svg",
+    "music": "assets/music/upbeat-pulse.mp3"
+  },
+  "background": {
+    "type": "gradient",
+    "effect": "bokeh",
+    "gradientAngle": 150,
+    "gradientStops": ["#1A1040", "#3B1A6B", "#5A1E63"],
+    "effectIntensity": 0.6
+  },
+  "shape": { "cornerRadius": 36 }
+}

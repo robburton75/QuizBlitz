@@ -1,0 +1,44 @@
+{
+  "name": "Science",
+  "colors": {
+    "primary": "#7B5CFF",
+    "secondary": "#1B1446",
+    "accent": "#00E0FF",
+    "success": "#3DFFA8",
+    "background": "#0A0820",
+    "surface": "rgba(30, 24, 80, 0.8)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "#B9B3FF",
+    "danger": "#FF4D8D"
+  },
+  "fonts": {
+    "heading": "Space Grotesk",
+    "body": "Inter",
+    "headingWeight": 700,
+    "bodyWeight": 400,
+    "sources": [
+      { "family": "Space Grotesk", "url": "fonts/space-grotesk-latin-500-normal.woff2", "weight": "500" },
+      { "family": "Space Grotesk", "url": "fonts/space-grotesk-latin-700-normal.woff2", "weight": "700" },
+      { "family": "Inter", "url": "fonts/inter-latin-400-normal.woff2", "weight": "400" },
+      { "family": "Inter", "url": "fonts/inter-latin-600-normal.woff2", "weight": "600" }
+    ]
+  },
+  "animation": {
+    "transitionDuration": 0.4,
+    "countdownStyle": "progress-ring",
+    "answerRevealStyle": "scale",
+    "entranceStyle": "scale"
+  },
+  "assets": {
+    "logo": "assets/logos/science.svg",
+    "music": "assets/music/ambient-pad.mp3"
+  },
+  "background": {
+    "type": "gradient",
+    "effect": "grid",
+    "gradientAngle": 165,
+    "gradientStops": ["#0A0820", "#1B1446", "#2A0F4D"],
+    "effectIntensity": 0.6
+  },
+  "shape": { "cornerRadius": 28 }
+}
