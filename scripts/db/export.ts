@@ -9,6 +9,10 @@
  * Then render:  npm run batch -- --manifest <out>/manifest.json
  * And record:   npm run db:sync -- <outputDir>/batch-report.json
  *
+ * Every question is fact-checked again before its JSON is written (see database/FACTCHECK.md): questions a
+ * source disagrees with are swapped for others, as set in config/factcheck.config.json. --factcheck warn|off
+ * overrides the configured mode for one run; --no-factcheck is the same as --factcheck off.
+ *
  * Planning reserves the questions (cooldowns start counting from each video's scheduled date). To give them
  * back, cancel the video: EXEC video.usp_SetVideoStatus @OutputName = '...', @StatusCode = 'Cancelled'.
  */
@@ -18,10 +22,14 @@ import { parseArgs } from 'node:util';
 import { validateQuiz } from '../../src/utils/validation';
 import { PROJECT_ROOT, THEMES_DIR } from '../lib/content';
 import { connect, readSettings } from './lib/db';
+import { factCheckVideos } from '../factcheck/build';
+import { loadFactCheckConfig } from '../factcheck/config';
+import { FactChecker } from '../factcheck/engine';
+import { tally } from '../factcheck/report';
 
 const HELP = `Usage: npm run db:export -- --start <yyyy-mm-dd> [--days 1] [--per-day 1] [--questions 3]
                          [--categories CODE,CODE] [--difficulty Easy|Medium|Hard] [--strict-difficulty]
-                         [--out <folder>] [--name <batch name>]
+                         [--out <folder>] [--name <batch name>] [--factcheck enforce|warn|off] [--no-factcheck]
        npm run db:export -- --videos <outputName,outputName> [--out <folder>]`;
 
 interface PlanRow {
@@ -56,6 +64,8 @@ const main = async () => {
       videos: { type: 'string' },
       out: { type: 'string' },
       name: { type: 'string' },
+      factcheck: { type: 'string' },
+      'no-factcheck': { type: 'boolean', default: false },
       help: { type: 'boolean', default: false },
     },
   });
@@ -105,7 +115,29 @@ const main = async () => {
       console.log(`Planned ${videoIds.length} of ${rows.length} video(s).`);
     }
 
-    /* 2. Export each video as quiz JSON, checked with the renderer's own validator. */
+    /* 2. Fact-check every question as of today; swap or drop the ones that fail. */
+    const fcConfig = loadFactCheckConfig();
+    const mode = values['no-factcheck'] ? 'off' : (values.factcheck ?? fcConfig.build.mode);
+    if (!['enforce', 'warn', 'off'].includes(mode)) throw new Error('--factcheck must be enforce, warn or off');
+    fcConfig.build.mode = mode as typeof fcConfig.build.mode;
+    let factCheckReport: unknown = { mode };
+    if (mode !== 'off' && videoIds.length) {
+      console.log(`Fact-checking ${videoIds.length} video(s) (${mode})...`);
+      const checker = new FactChecker(fcConfig);
+      const fc = await factCheckVideos(sql, pool, checker, videoIds);
+      const cancelled = new Set(fc.cancelledVideoIds);
+      failures += cancelled.size;
+      videoIds = videoIds.filter((id) => !cancelled.has(id));
+      const statuses = fc.events.map((e) => ({ status: e.status })) as Parameters<typeof tally>[0];
+      const count = (a: string) => fc.events.filter((e) => e.action === a).length;
+      console.log(`  ${fc.checked} check(s): ${tally(statuses)}`);
+      console.log(`  ${count('swapped')} question(s) swapped, ${count('options-replaced')} option set(s) fixed, ` +
+        `${count('kept-warning')} warning(s), ${cancelled.size} video(s) dropped`);
+      for (const line of checker.summary()) console.log(`  ${line}`);
+      factCheckReport = { mode, checkedAt: new Date().toISOString(), ...fc };
+    }
+
+    /* 3. Export each video as quiz JSON, checked with the renderer's own validator. */
     fs.mkdirSync(quizDir, { recursive: true });
     const jobs: Array<{ outputName: string; quiz: string; theme: string }> = [];
     for (const id of videoIds) {
@@ -123,13 +155,14 @@ const main = async () => {
       console.log(`  ${isoDate(row.ScheduledFor)}  ${row.OutputName}`);
     }
 
-    /* 3. Manifest in the format scripts/batch-render.ts reads. */
+    /* 4. Manifest in the format scripts/batch-render.ts reads. */
     const manifest = {
       name: batchName,
       outputDir: path.relative(outDir, path.join(PROJECT_ROOT, 'out', 'batch', batchName)).split(path.sep).join('/'),
       config: path.relative(outDir, path.join(PROJECT_ROOT, 'config', 'video.config.json')).split(path.sep).join('/'),
       jobs,
     };
+    fs.writeFileSync(path.join(outDir, 'factcheck-report.json'), `${JSON.stringify(factCheckReport, null, 2)}\n`);
     const manifestPath = path.join(outDir, 'manifest.json');
     fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
     console.log(`\nManifest: ${path.relative(process.cwd(), manifestPath)}`);

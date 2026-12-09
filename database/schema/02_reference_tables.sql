@@ -95,6 +95,19 @@ CREATE TABLE ref.QuestionStatus
 );
 GO
 
+/* Outcome of an automatic or manual fact check (see 11_factcheck.sql). BlocksUse = keep out of new videos;
+   InReviewQueue = listed in content.vFactCheckQueue. */
+IF OBJECT_ID(N'ref.FactCheckStatus', N'U') IS NULL
+CREATE TABLE ref.FactCheckStatus
+(
+    FactCheckStatusId  tinyint       NOT NULL CONSTRAINT PK_FactCheckStatus PRIMARY KEY,
+    Code               varchar(20)   NOT NULL CONSTRAINT UQ_FactCheckStatus_Code UNIQUE,
+    Description        nvarchar(300) NOT NULL,
+    BlocksUse          bit           NOT NULL,
+    InReviewQueue      bit           NOT NULL
+);
+GO
+
 /* Kinds of engagement copy: hook, sub-hook, closing message, closing sub-message, call to action. */
 IF OBJECT_ID(N'ref.CopyType', N'U') IS NULL
 CREATE TABLE ref.CopyType

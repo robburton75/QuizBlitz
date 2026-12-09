@@ -1,0 +1,356 @@
+/**
+ * Tests for the fact checker that need no network or database: answer matching, question recognition, the local
+ * checks, and the engine against recorded source responses (fetch is replaced by a fake).
+ *
+ *   npm run factcheck:test
+ */
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { judge } from './build';
+import { extractClaims } from './claims';
+import { loadFactCheckConfig, type FactCheckConfig } from './config';
+import { FactChecker } from './engine';
+import { arithmetic, fitsMissingVowels, isAnagram } from './sources/local';
+import { matches } from './text';
+import type { CheckInput } from './types';
+
+let passed = 0;
+const tests: Array<[string, () => Promise<void> | void]> = [];
+const test = (name: string, fn: () => Promise<void> | void) => tests.push([name, fn]);
+
+const baseConfig = (): FactCheckConfig => {
+  delete process.env.FACTCHECK_OFFLINE;
+  const cfg = loadFactCheckConfig();
+  cfg.cacheDir = fs.mkdtempSync(path.join(os.tmpdir(), 'fc-test-cache-'));
+  cfg.retries = 1;
+  cfg.offline = false;
+  cfg.keys = {};
+  for (const s of Object.values(cfg.sources)) s.requestsPerSecond = 1000;
+  return cfg;
+};
+
+type Route = (url: URL) => unknown | Response;
+/** A fake fetch: the first route whose test matches answers; anything else is a 404. */
+const fakeFetch = (routes: Array<[RegExp, Route]>, log: string[] = []) =>
+  (async (input: string | URL | Request) => {
+    const url = new URL(String(input));
+    log.push(url.toString());
+    for (const [re, route] of routes) {
+      if (re.test(url.toString())) {
+        const body = route(url);
+        if (body instanceof Response) return body;
+        return new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } });
+      }
+    }
+    return new Response('not found', { status: 404 });
+  }) as typeof fetch;
+
+const wbSearch = (hits: Record<string, Array<[string, string]>>): [RegExp, Route] => [
+  /wbsearchentities/,
+  (u) => ({ search: (hits[u.searchParams.get('search') ?? ''] ?? []).map(([id, label]) => ({ id, label })) }),
+];
+
+const uri = (id: string) => ({ type: 'uri', value: `http://www.wikidata.org/entity/${id}` });
+const literal = (value: string) => ({ type: 'literal', value, 'xml:lang': 'en' });
+
+/** SPARQL answers keyed by a property the query mentions. */
+const sparql = (byProp: Record<string, object[]>): [RegExp, Route] => [
+  /query\.wikidata\.org\/sparql/,
+  (u) => {
+    const q = u.searchParams.get('query') ?? '';
+    const prop = Object.keys(byProp).find((p) => q.includes(p));
+    return { results: { bindings: prop ? byProp[prop] : [] } };
+  },
+];
+
+/* ---- Matching ------------------------------------------------------------------------------------ */
+test('answer matching: initials, accents, "the", titles and loose surnames', () => {
+  assert.ok(matches('J.K. Rowling', [{ label: 'J. K. Rowling' }], 'strict'));
+  assert.ok(matches('Côte d’Ivoire', [{ label: "Cote d'Ivoire" }], 'strict'));
+  assert.ok(matches('The Beatles', [{ label: 'Beatles' }], 'strict'));
+  assert.ok(matches('Queen Elizabeth II', [{ label: 'Elizabeth II' }], 'strict'));
+  assert.ok(matches('Russia (Siberia)', [{ label: 'Russia' }], 'strict'));
+  assert.ok(matches('Red Bull Racing', [{ label: 'Red Bull' }], 'loose'));
+  assert.ok(matches('Rowling', [{ label: 'J. K. Rowling' }], 'loose'));
+  assert.ok(!matches('Kuwait', [{ label: 'Kuwait City' }], 'strict'));
+  assert.ok(!matches('Paul McCartney', [{ label: 'John Lennon' }], 'loose'));
+  assert.ok(matches('1818', [{ label: '1818-01-01' }], 'year'));
+  assert.ok(matches('seven', [{ label: '7' }], 'number'));
+  assert.ok(matches('Ivory Coast', [{ label: "Côte d'Ivoire", aliases: ['Ivory Coast'] }], 'strict'));
+});
+
+/* ---- Local checks -------------------------------------------------------------------------------- */
+test('arithmetic is worked out', () => {
+  assert.equal(arithmetic('What is 19 × 25'), 475);
+  assert.equal(arithmetic('What is 43 x 17'), 731);
+  assert.equal(arithmetic('Multiply 43 by 17.'), 731);
+  assert.equal(arithmetic('What is 144 ÷ 12'), 12);
+  assert.equal(arithmetic('What is the square root of 81'), 9);
+  assert.equal(arithmetic('What is 15% of 200'), 30);
+  assert.equal(arithmetic('What is the capital of France'), null);
+});
+
+test('anagrams and missing vowels', () => {
+  assert.ok(isAnagram('Mali', 'Lima'));
+  assert.ok(!isAnagram('Peru', 'Pure gold'));
+  assert.ok(fitsMissingVowels('NTHRLNDS', 'Netherlands'));
+  assert.ok(fitsMissingVowels('VNT', 'Vanuatu'));
+  assert.ok(!fitsMissingVowels('BLGR', 'Belgium'));
+});
+
+test('local checks decide without any source', async () => {
+  const cfg = baseConfig();
+  cfg.offline = true;
+  const fc = new FactChecker(cfg, fakeFetch([]));
+  assert.equal((await fc.check({ question: 'What is 19 × 25?', answer: '475' })).status, 'Verified');
+  const wrong = await fc.check({ question: 'What is 19 × 25?', answer: '465' });
+  assert.equal(wrong.status, 'Disputed');
+  assert.match(wrong.detail!, /475/);
+  const twoRight = await fc.check({ question: 'What is 6 × 7?', answer: '42', wrongOptions: ['41', '42.0'] });
+  assert.equal(twoRight.status, 'Disputed');
+  assert.deepEqual(twoRight.conflictingOptions, ['42.0']);
+  assert.equal((await fc.check({ question: "Which country is an anagram of 'LIMA'?", answer: 'Mali' })).status, 'Verified');
+  assert.equal((await fc.check({ question: 'Which country is this with its vowels removed: BLGR?', answer: 'Belgium' })).status, 'Disputed');
+});
+
+/* ---- Recognising questions ------------------------------------------------------------------------ */
+test('real question wordings are recognised by the right rule', () => {
+  const cfg = baseConfig();
+  cfg.keys = { tmdb: 'k', omdb: 'k' };
+  const fc = new FactChecker(cfg, fakeFetch([]));
+  // reach into the engine's sources through a check-free path
+  const sources = (fc as unknown as { sources: Parameters<typeof extractClaims>[1] }).sources;
+  const first = (question: string, extra: Partial<CheckInput> = {}) =>
+    extractClaims({ question, answer: 'x', ...extra }, sources).claims[0]?.checker ?? 'none';
+  const cases: Array<[string, string, Partial<CheckInput>?]> = [
+    ['What is the capital of Kuwait?', 'wikidata:capital'],
+    ['What is the capital of Gombe, Nigeria?', 'wikidata:capital'],
+    ['What currency is used in Dominica?', 'wikidata:currency'],
+    ['What is the primary language spoken in Mongolia?', 'wikidata:language'],
+    ['In which country is the city of Jeddah?', 'wikidata:country'],
+    ['To which country does the island of Corsica belong?', 'wikidata:country'],
+    ["From which country does the dish 'Sashimi' originate?", 'wikidata:origin'],
+    ['What is the highest mountain in Malaysia, on Borneo?', 'wikidata:highest-point'],
+    ['What is the chemical symbol for Gold?', 'wikidata:element-symbol'],
+    ['Which element has the chemical symbol Y?', 'wikidata:element-by-symbol'],
+    ['What is the atomic number of terbium?', 'wikidata:atomic-number'],
+    ['Which element has the atomic number 24?', 'wikidata:element-by-number'],
+    ["Who wrote 'Dracula'?", 'wikidata:author'],
+    ["Name the author of 'Moby-Dick'?", 'wikidata:author'],
+    ["Who wrote the play 'Hamlet'?", 'wikidata:author'],
+    ['Who composed Finlandia?', 'wikidata:composer'],
+    ["Which artist created the painting 'The Blue Boy'?", 'wikidata:creator'],
+    ["Who directed the 1993 film 'Philadelphia'?", 'wikidata:director'],
+    ["In which year was the film 'The Exorcist' first released?", 'wikidata:publication-year'],
+    ["Name the year was 'Brave New World' published?", 'wikidata:publication-year'],
+    ['Name the year did the Chernobyl disaster occur?', 'wikidata:event-year'],
+    ['Name the birth year of Tom Cruise born?', 'wikidata:birth-year'],
+    ['Name the scientist who discovered the neutron?', 'wikidata:discoverer'],
+    ['Who plays Sarah Connor in The Terminator?', 'tmdb:cast'],
+    ['Name the actor who plays Jack Dawson in Titanic?', 'tmdb:cast'],
+    ['Which film won the Oscar for Best Picture at the 2009 Academy Awards ceremony?', 'wikidata:oscar'],
+    ['Who won the Oscar for Best Actor at the 1993 Academy Awards ceremony?', 'wikidata:oscar'],
+    ["Who won the men's Ballon d'Or in 1956?", 'wikidata:award'],
+    ['Name the person who won the Cricket World Cup in 2011?', 'wikidata:award'],
+    ["Who won the 1989 Formula One World Drivers' Championship?", 'jolpica:drivers-champion'],
+    ["Which driver won the 2023 Formula 1 World Drivers' Championship?", 'jolpica:drivers-champion'],
+    ["Which team won the 2023 Formula 1 Constructors' Championship?", 'jolpica:constructors-champion'],
+    ["How many Formula 1 World Drivers' Championships did Michael Schumacher win??", 'jolpica:title-count'],
+    ["Which artist or band had a 2011 hit with 'Set Fire to the Rain'?", 'musicbrainz:song'],
+    ["Which artist or band released the album 'Purple Rain' in 1984?", 'musicbrainz:album'],
+    ["Who sings 'Shake It Off'?", 'musicbrainz:song'],
+    ["Who wrote 'Yesterday'?", 'musicbrainz:song', { category: 'Music' }],
+    ["Which song features the lyric 'Because I'm happy'?", 'none'],
+    ['Who is the god of the sea in Greek mythology?', 'none'],
+  ];
+  for (const [q, want, extra] of cases) assert.equal(first(q, extra), want, q);
+});
+
+test('time-sensitive wording is detected', () => {
+  const fc = new FactChecker(baseConfig(), fakeFetch([]));
+  const ts = (question: string) => fc.isTimeSensitive({ question, answer: 'x' });
+  assert.ok(ts('Who is the current Prime Minister of the UK?'));
+  assert.ok(ts('Which driver holds the all-time record for most Formula 1 race wins?'));
+  assert.ok(ts('How many Grand Slam titles has Novak Djokovic won?'));
+  assert.ok(!ts('Who was the first President of the United States?'));
+  assert.ok(!ts('Who was the King of France during the French Revolution?'));
+  assert.ok(!ts('What is the capital of Kuwait?'));
+  assert.equal(fc.isTimeSensitive({ question: 'What is the capital of Kuwait?', answer: 'x', timeSensitiveOverride: true }), true);
+});
+
+test('charts and UK racing go to a manual check', async () => {
+  const fc = new FactChecker(baseConfig(), fakeFetch([]));
+  assert.equal((await fc.check({ question: "Which artist had the UK Christmas number one in 1985?", answer: 'Shakin Stevens' })).status, 'ManualCheck');
+  assert.equal((await fc.check({ question: 'Which horse won the 2019 Grand National?', answer: 'Tiger Roll' })).status, 'ManualCheck');
+  assert.equal((await fc.check({ question: 'Who trained it?', answer: 'x', subCategory: 'Sport - Horse Racing' })).status, 'ManualCheck');
+});
+
+/* ---- Engine against recorded responses -------------------------------------------------------------- */
+const capitalRoutes = () => [
+  wbSearch({ Kuwait: [['Q817', 'Kuwait']], 'South Africa': [['Q258', 'South Africa']] }),
+  sparql({
+    P36: [
+      { item: uri('Q817'), value: uri('Q35178'), valueLabel: literal('Kuwait City'), alt: literal('Al Kuwait') },
+      { item: uri('Q258'), value: uri('Q3926'), valueLabel: literal('Pretoria') },
+      { item: uri('Q258'), value: uri('Q5465'), valueLabel: literal('Cape Town') },
+      { item: uri('Q258'), value: uri('Q37701'), valueLabel: literal('Bloemfontein') },
+    ],
+  }),
+] as Array<[RegExp, Route]>;
+
+test('Wikidata confirms, disputes, and catches a wrong option that is also right', async () => {
+  const cfg = baseConfig();
+  cfg.sources.restcountries.enabled = false;
+  const fc = new FactChecker(cfg, fakeFetch(capitalRoutes()));
+  // The fake SPARQL returns every row; the engine keeps the rows of the item the search found.
+  const ok = await fc.check({ question: 'What is the capital of Kuwait?', answer: 'Kuwait City', wrongOptions: ['Doha', 'Manama'] });
+  assert.equal(ok.status, 'Verified', ok.detail);
+  assert.equal(ok.source, 'Wikidata');
+  assert.match(ok.sourceUrl!, /Q817/);
+  const bad = await fc.check({ question: 'What is the capital of Kuwait?', answer: 'Jahra' });
+  assert.equal(bad.status, 'Disputed');
+  assert.equal(bad.sourceSays, 'Kuwait City');
+  const clash = await fc.check({ question: 'What is the capital of South Africa?', answer: 'Pretoria', wrongOptions: ['Cape Town', 'Durban'] });
+  assert.equal(clash.status, 'Disputed');
+  assert.equal(clash.answerVerified, true);
+  assert.deepEqual(clash.conflictingOptions, ['Cape Town']);
+});
+
+test('a second source can confirm what the first could not', async () => {
+  const cfg = baseConfig();
+  const fc = new FactChecker(
+    cfg,
+    fakeFetch([
+      wbSearch({}),
+      [/restcountries\.com\/v3\.1\/name\/Narnia/, () => [{ name: { common: 'Narnia', official: 'Kingdom of Narnia' }, capital: ['Cair Paravel'] }]],
+    ]),
+  );
+  const r = await fc.check({ question: 'What is the capital of Narnia?', answer: 'Cair Paravel' });
+  assert.equal(r.status, 'Verified');
+  assert.equal(r.source, 'REST Countries');
+});
+
+test('an unreachable source gives SourceError, retries, then stops asking (circuit breaker)', async () => {
+  const cfg = baseConfig();
+  cfg.circuitBreakerFailures = 2;
+  cfg.sources.restcountries.enabled = false;
+  const log: string[] = [];
+  const fc = new FactChecker(cfg, fakeFetch([[/wikidata/, () => new Response('busy', { status: 503 })]], log));
+  const r1 = await fc.check({ question: 'What is the capital of Kuwait?', answer: 'Kuwait City' });
+  assert.equal(r1.status, 'SourceError');
+  assert.equal(log.length, 2, 'one try plus one retry');
+  await fc.check({ question: 'What is the capital of Peru?', answer: 'Lima' });
+  const before = log.length;
+  const r3 = await fc.check({ question: 'What is the capital of Chile?', answer: 'Santiago' });
+  assert.equal(r3.status, 'SourceError');
+  assert.equal(log.length, before, 'no more requests once the source is marked down');
+  assert.match(r3.detail!, /failed repeatedly/);
+});
+
+test('answers are cached on disk, and API keys stay out of the cache', async () => {
+  const cfg = baseConfig();
+  cfg.sources.restcountries.enabled = false;
+  const log: string[] = [];
+  const routes = capitalRoutes();
+  await new FactChecker(cfg, fakeFetch(routes, log)).check({ question: 'What is the capital of Kuwait?', answer: 'Kuwait City' });
+  const n = log.length;
+  const again = await new FactChecker(cfg, fakeFetch(routes, log)).check({ question: 'What is the capital of Kuwait?', answer: 'Kuwait City' });
+  assert.equal(again.status, 'Verified');
+  assert.equal(log.length, n, 'second run served from the cache');
+
+  cfg.keys.omdb = 'SECRET-KEY-123';
+  await new FactChecker(cfg, fakeFetch([[/omdbapi/, () => ({ Response: 'True', Title: 'Philadelphia', Year: '1993', Director: 'Jonathan Demme' })]]))
+    .check({ question: "Who directed the 1993 film 'Philadelphia'?", answer: 'Jonathan Demme' });
+  const files = fs.readdirSync(cfg.cacheDir, { recursive: true }).map(String).filter((f) => f.endsWith('.json'));
+  for (const f of files) assert.ok(!fs.readFileSync(path.join(cfg.cacheDir, f), 'utf8').includes('SECRET-KEY-123'), f);
+});
+
+test('Jolpica: champions and title counts', async () => {
+  const standings = (season: string, given: string, family: string) => ({
+    season,
+    DriverStandings: [{ Driver: { driverId: family.toLowerCase(), givenName: given, familyName: family } }],
+  });
+  const fc = new FactChecker(
+    baseConfig(),
+    fakeFetch([
+      [/\/1989\/driverstandings\/1\.json/, () => ({ MRData: { StandingsTable: { StandingsLists: [standings('1989', 'Alain', 'Prost')] } } })],
+      [/\/f1\/driverstandings\/1\.json/, () => ({ MRData: { StandingsTable: { StandingsLists: [
+        standings('1994', 'Michael', 'Schumacher'), standings('1995', 'Michael', 'Schumacher'), standings('1996', 'Damon', 'Hill'),
+      ] } } })],
+    ]),
+  );
+  assert.equal((await fc.check({ question: "Who won the 1989 Formula One World Drivers' Championship?", answer: 'Alain Prost' })).status, 'Verified');
+  assert.equal((await fc.check({ question: "Who won the 1989 Formula One World Drivers' Championship?", answer: 'Ayrton Senna' })).status, 'Disputed');
+  const count = await fc.check({ question: "How many Formula 1 World Drivers' Championships did Michael Schumacher win?", answer: '7' });
+  assert.equal(count.status, 'Disputed', 'the fake data only has two');
+  assert.equal(count.timeSensitive, true);
+});
+
+test('MusicBrainz can confirm an artist but never disputes one', async () => {
+  const fc = new FactChecker(
+    baseConfig(),
+    fakeFetch([
+      [/musicbrainz\.org\/ws\/2\/recording/, () => ({ recordings: [
+        { title: 'Set Fire to the Rain', score: 100, 'first-release-date': '2011-01-24', 'artist-credit': [{ name: 'Adele', artist: { name: 'Adele' } }] },
+        { title: 'Set Fire to the Rain', score: 100, 'first-release-date': '2013-05-01', 'artist-credit': [{ name: 'A Cover Band', artist: { name: 'A Cover Band' } }] },
+      ] })],
+      wbSearch({}),
+    ]),
+  );
+  assert.equal((await fc.check({ question: "Which artist or band had a 2011 hit with 'Set Fire to the Rain'?", answer: 'Adele' })).status, 'Verified');
+  const other = await fc.check({ question: "Which artist or band had a 2011 hit with 'Set Fire to the Rain'?", answer: 'Duffy' });
+  assert.equal(other.status, 'Unconfirmed');
+  assert.match(other.sourceSays!, /^Adele/);
+});
+
+test('TMDb: who plays a character', async () => {
+  const cfg = baseConfig();
+  cfg.keys.tmdb = 'k';
+  const fc = new FactChecker(
+    cfg,
+    fakeFetch([
+      [/search\/movie/, () => ({ results: [{ id: 218, title: 'The Terminator', release_date: '1984-10-26' }] })],
+      [/movie\/218\/credits/, () => ({ cast: [{ name: 'Arnold Schwarzenegger', character: 'The Terminator' }, { name: 'Linda Hamilton', character: 'Sarah Connor' }] })],
+    ]),
+  );
+  assert.equal((await fc.check({ question: 'Who plays Sarah Connor in The Terminator?', answer: 'Linda Hamilton' })).status, 'Verified');
+});
+
+/* ---- Build-time rules ------------------------------------------------------------------------------- */
+test('build rules: block, time-sensitive, and source outages', () => {
+  const rules = baseConfig().build;
+  const now = new Date('2026-12-09T12:00:00Z');
+  const q = (extra: object = {}) => ({ id: 1, question: 'q', answer: 'a', status: null, checkedAt: null, manualVerifiedUntil: null, isTimeSensitive: null, ...extra });
+  const o = (status: string, extra: object = {}) => ({ status, checker: 'c', source: 's', timeSensitive: false, answerVerified: status === 'Verified', ...extra }) as never;
+
+  assert.equal(judge(o('Verified'), q(), rules, now).ok, true);
+  assert.equal(judge(o('Disputed'), q(), rules, now).ok, false);
+  assert.equal(judge(o('Disputed'), q({ manualVerifiedUntil: new Date('2027-01-01') }), rules, now).ok, true, 'a person confirmed it');
+  assert.equal(judge(o('Unsupported'), q(), rules, now).ok, true);
+  assert.equal(judge(o('Unsupported', { timeSensitive: true }), q(), rules, now).ok, false, 'time-sensitive needs confirming');
+  assert.equal(judge(o('ManualCheck', { timeSensitive: true }), q({ manualVerifiedUntil: new Date('2027-01-01') }), rules, now).ok, true);
+  // Source down: fall back on the last result
+  const recent = new Date('2026-12-01T00:00:00Z');
+  assert.equal(judge(o('SourceError'), q({ status: 'Verified', checkedAt: recent }), rules, now).ok, true);
+  assert.equal(judge(o('SourceError'), q({ status: 'Disputed', checkedAt: recent }), rules, now).ok, false);
+  assert.equal(judge(o('SourceError'), q(), rules, now).ok, true, 'never checked, not time-sensitive: keep with a warning');
+  assert.equal(judge(o('SourceError', { timeSensitive: true }), q(), rules, now).ok, false);
+  assert.equal(judge(o('SourceError'), q(), { ...rules, onSourceError: 'swap' }, now).ok, false);
+});
+
+const main = async () => {
+  for (const [name, fn] of tests) {
+    try {
+      await fn();
+      passed++;
+      console.log(`  ok   ${name}`);
+    } catch (err) {
+      console.error(`  FAIL ${name}\n${(err as Error).stack}`);
+      process.exitCode = 1;
+    }
+  }
+  console.log(`\n${passed} of ${tests.length} passed.`);
+};
+main();

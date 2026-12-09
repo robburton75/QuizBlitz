@@ -19,7 +19,9 @@
     "db:ingest": "tsx scripts/db/ingest.ts",
     "db:export": "tsx scripts/db/export.ts",
     "db:sync": "tsx scripts/db/sync.ts",
-    "db:test": "tsx scripts/db/test.ts"
+    "db:test": "tsx scripts/db/test.ts",
+    "factcheck": "tsx scripts/factcheck/run.ts",
+    "factcheck:test": "tsx scripts/factcheck/test.ts"
   },
   "engines": {
     "node": ">=18.17"

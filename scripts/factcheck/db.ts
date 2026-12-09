@@ -1,0 +1,136 @@
+/** Reading questions for a fact check and saving the results. */
+import type { Pool, Sql } from '../db/lib/db';
+import type { CheckOutcome } from './engine';
+import type { CheckInput } from './types';
+
+export interface BankQuestion extends CheckInput {
+  id: number;
+  status: string | null;
+  checkedAt: Date | null;
+  manualVerifiedUntil: Date | null;
+  isTimeSensitive: boolean | null;
+}
+
+const SELECT = `
+SELECT q.QuestionId, q.QuestionText, Answer = qa.AnswerText,
+       WrongOptions = (SELECT N'[' + STRING_AGG(N'"' + STRING_ESCAPE(a.AnswerText, 'json') + N'"', N',') + N']'
+                       FROM content.QuestionOption AS qo JOIN content.Answer AS a ON a.AnswerId = qo.AnswerId
+                       WHERE qo.QuestionId = q.QuestionId AND qo.IsCorrect = 0),
+       Category = c.Name, SubCategory = sc.Name, Status = fs.Code, q.FactCheckedAt, q.ManualVerifiedUntil,
+       q.IsTimeSensitive, q.TimeSensitiveOverride
+FROM content.Question AS q
+JOIN ref.QuestionStatus AS s ON s.QuestionStatusId = q.QuestionStatusId
+JOIN ref.Category AS c ON c.CategoryId = q.CategoryId
+JOIN content.vQuestionAnswer AS qa ON qa.QuestionId = q.QuestionId
+LEFT JOIN ref.SubCategory AS sc ON sc.SubCategoryId = q.SubCategoryId
+LEFT JOIN ref.FactCheckStatus AS fs ON fs.FactCheckStatusId = q.FactCheckStatusId`;
+
+interface Row {
+  QuestionId: number;
+  QuestionText: string;
+  Answer: string;
+  WrongOptions: string | null;
+  Category: string;
+  SubCategory: string | null;
+  Status: string | null;
+  FactCheckedAt: Date | null;
+  ManualVerifiedUntil: Date | null;
+  IsTimeSensitive: boolean | null;
+  TimeSensitiveOverride: boolean | null;
+}
+
+const toQuestion = (r: Row): BankQuestion => ({
+  id: r.QuestionId,
+  question: r.QuestionText,
+  answer: r.Answer,
+  wrongOptions: r.WrongOptions ? (JSON.parse(r.WrongOptions) as string[]) : [],
+  category: r.Category,
+  subCategory: r.SubCategory ?? undefined,
+  timeSensitiveOverride: r.TimeSensitiveOverride,
+  status: r.Status,
+  checkedAt: r.FactCheckedAt,
+  manualVerifiedUntil: r.ManualVerifiedUntil,
+  isTimeSensitive: r.IsTimeSensitive,
+});
+
+export type Selection = 'due' | 'unchecked' | 'failed' | 'all';
+
+/**
+ * Questions to check (Active and PendingReview only).
+ *   due        never checked, source was down, older than staleDays, or time-sensitive and older than timeSensitiveDays
+ *   unchecked  never checked
+ *   failed     Disputed, Unconfirmed, NotFound or SourceError
+ *   all        everything
+ */
+export const loadBankQuestions = async (
+  sql: Sql,
+  pool: Pool,
+  opts: { selection: Selection; categories?: string[]; ids?: number[]; staleDays: number; timeSensitiveDays: number; limit?: number },
+): Promise<BankQuestion[]> => {
+  const where: string[] = [`s.Code IN ('Active', 'PendingReview')`];
+  if (opts.ids?.length) where.push(`q.QuestionId IN (SELECT CAST([value] AS int) FROM OPENJSON(@ids))`);
+  if (opts.categories?.length) where.push(`(c.Code IN (SELECT [value] FROM OPENJSON(@cats)) OR c.Name IN (SELECT [value] FROM OPENJSON(@cats)))`);
+  if (!opts.ids?.length) {
+    if (opts.selection === 'unchecked') where.push('q.FactCheckStatusId IS NULL');
+    if (opts.selection === 'failed') where.push(`fs.Code IN ('Disputed', 'Unconfirmed', 'NotFound', 'SourceError')`);
+    if (opts.selection === 'due')
+      where.push(`(q.FactCheckStatusId IS NULL OR fs.Code = 'SourceError'
+                   OR q.FactCheckedAt < DATEADD(day, -@stale, SYSUTCDATETIME())
+                   OR (COALESCE(q.TimeSensitiveOverride, q.IsTimeSensitive, 0) = 1
+                       AND q.FactCheckedAt < DATEADD(day, -@tsDays, SYSUTCDATETIME())))`);
+  }
+  const top = opts.limit ? `TOP (${Math.floor(opts.limit)}) ` : '';
+  const res = await pool
+    .request()
+    .input('ids', sql.NVarChar(sql.MAX), JSON.stringify(opts.ids ?? []))
+    .input('cats', sql.NVarChar(sql.MAX), JSON.stringify(opts.categories ?? []))
+    .input('stale', sql.Int, opts.staleDays)
+    .input('tsDays', sql.Int, opts.timeSensitiveDays)
+    .query<Row>(`${SELECT.replace('SELECT q.QuestionId', `SELECT ${top}q.QuestionId`)} WHERE ${where.join(' AND ')}
+                 ORDER BY CASE WHEN q.FactCheckStatusId IS NULL THEN 0 ELSE 1 END, q.FactCheckedAt, q.QuestionId`);
+  return res.recordset.map(toQuestion);
+};
+
+/** Questions with these ids, any status. */
+export const loadQuestionsById = async (sql: Sql, pool: Pool, ids: number[]): Promise<Map<number, BankQuestion>> => {
+  const res = await pool
+    .request()
+    .input('ids', sql.NVarChar(sql.MAX), JSON.stringify(ids))
+    .query<Row>(`${SELECT} WHERE q.QuestionId IN (SELECT CAST([value] AS int) FROM OPENJSON(@ids))`);
+  return new Map(res.recordset.map((r) => [r.QuestionId, toQuestion(r)]));
+};
+
+export interface RecordedCheck {
+  questionId: number;
+  outcome: CheckOutcome;
+  answer: string;
+  videoId?: number;
+  /** Status to store when it differs from outcome.status (a build-time option conflict is not the question's fault). */
+  status?: CheckOutcome['status'];
+}
+
+/** Saves results through content.usp_RecordFactChecks, in batches. Returns the status each question has now. */
+export const recordChecks = async (sql: Sql, pool: Pool, checks: RecordedCheck[], context: 'bank' | 'build') => {
+  const current = new Map<number, { status: string; applied: boolean }>();
+  for (let i = 0; i < checks.length; i += 200) {
+    const batch = checks.slice(i, i + 200).map((c) => ({
+      questionId: c.questionId,
+      status: c.status ?? c.outcome.status,
+      checker: c.outcome.checker,
+      source: c.outcome.source,
+      sourceUrl: c.outcome.sourceUrl,
+      sourceSays: c.outcome.sourceSays,
+      detail: c.outcome.detail,
+      timeSensitive: c.outcome.timeSensitive,
+      answer: c.answer,
+      videoId: c.videoId,
+    }));
+    const res = await pool
+      .request()
+      .input('Checks', sql.NVarChar(sql.MAX), JSON.stringify(batch))
+      .input('Context', sql.VarChar(10), context)
+      .execute<{ QuestionId: number; CurrentStatus: string | null; Applied: boolean }>('content.usp_RecordFactChecks');
+    for (const r of res.recordset) current.set(r.QuestionId, { status: r.CurrentStatus ?? '', applied: r.Applied });
+  }
+  return current;
+};

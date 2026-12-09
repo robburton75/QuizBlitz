@@ -65,6 +65,10 @@ SELECT
                      WHERE qo.QuestionId = q.QuestionId),
     q.Explanation,
     FunFacts      = (SELECT COUNT(*) FROM content.FunFact AS f WHERE f.QuestionId = q.QuestionId AND f.IsActive = 1),
+    FactCheck     = fcs.Code,
+    q.FactCheckedAt,
+    q.FactCheckSource,
+    IsTimeSensitive = COALESCE(q.TimeSensitiveOverride, q.IsTimeSensitive),
     u.TimesUsed,
     u.LastUsedOn,
     u.NextUsedOn,
@@ -77,6 +81,7 @@ JOIN ref.Category AS c ON c.CategoryId = q.CategoryId
 JOIN ref.Difficulty AS d ON d.DifficultyId = q.DifficultyId
 JOIN ref.QuestionStatus AS s ON s.QuestionStatusId = q.QuestionStatusId
 LEFT JOIN ref.SubCategory AS sc ON sc.SubCategoryId = q.SubCategoryId
+LEFT JOIN ref.FactCheckStatus AS fcs ON fcs.FactCheckStatusId = q.FactCheckStatusId
 LEFT JOIN content.vQuestionAnswer AS qa ON qa.QuestionId = q.QuestionId
 LEFT JOIN content.vQuestionUsage AS u ON u.QuestionId = q.QuestionId
 LEFT JOIN ingest.Batch AS b ON b.BatchId = q.SourceBatchId
@@ -128,6 +133,7 @@ GO
       - neither the question nor a Related question is used within the QUESTION cooldown of @ForDate
       - its correct answer is not the correct answer of a question used within the CORRECT_ANSWER cooldown
       - it has not reached the QUESTION MaxUses cap
+      - its fact check is not Disputed (unless FactCheckBlockDisputed = 0)
     Cooldowns look both backwards and forwards, because videos are often planned ahead.
 */
 CREATE OR ALTER FUNCTION content.fn_AvailableQuestions (@ForDate date, @CategoryId int)
@@ -144,12 +150,17 @@ RETURN
     FROM content.Question AS q
     JOIN ref.QuestionStatus AS st ON st.QuestionStatusId = q.QuestionStatusId AND st.IsSelectable = 1
     JOIN content.vQuestionAnswer AS qa ON qa.QuestionId = q.QuestionId
+    LEFT JOIN ref.FactCheckStatus AS fcs ON fcs.FactCheckStatusId = q.FactCheckStatusId
+    CROSS JOIN (SELECT BlockDisputed = ISNULL(TRY_CAST((SELECT SettingValue FROM ref.Setting
+                                                        WHERE SettingKey = 'FactCheckBlockDisputed') AS int), 1)) AS fc
     CROSS APPLY (SELECT TimesUsed = COUNT(*) FROM video.VideoQuestion AS vq JOIN video.vVideoUsage AS vu ON vu.VideoId = vq.VideoId
                  WHERE vq.QuestionId = q.QuestionId) AS u
     OUTER APPLY ref.fn_CooldownRule('QUESTION', q.CategoryId) AS qr
     OUTER APPLY ref.fn_CooldownRule('CORRECT_ANSWER', q.CategoryId) AS ar
     WHERE q.CategoryId = @CategoryId
       AND (qr.MaxUses IS NULL OR u.TimesUsed < qr.MaxUses)
+      -- a reference source disagrees with the answer and nobody has reviewed it yet
+      AND (ISNULL(fcs.BlocksUse, 0) = 0 OR fc.BlockDisputed = 0)
       -- the question itself, or a question marked Related to it, used too close to @ForDate
       AND NOT EXISTS (
             SELECT 1
