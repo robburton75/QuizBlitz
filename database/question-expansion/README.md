@@ -1,0 +1,32 @@
+# QuizBlitz question bank expansion (to ~25k)
+
+22 CSV files in the standard import layout (`id, question, answer, category, sub_category, difficulty, question_type, is_trap, source`). The `source` column is extra: the ingest ignores it with a warning, so it is only here to keep a record of where each question came from.
+
+Load them with:
+
+```
+npm run db:ingest -- /mnt/project-files/question-import/expansion --create-categories --report expansion-report.json
+```
+
+## Result in a test database
+
+I tested this on a fresh SQL Server 2022 copy of the bank, loaded from the current project CSVs and uploads:
+
+- Before: 10,650 usable questions (Active or PendingReview)
+- After: 25,592 usable questions. 14,827 were added as Active and 115 are held in the review queue (`content.vReviewQueue`)
+- About 560 rows were rejected as exact or near duplicates of questions already in the bank. That is expected and harmless.
+
+Per-category numbers are in `category_totals.csv`.
+
+Most of the review queue is false positives. Questions built from the same template (for example "Who won the women's singles title at Wimbledon in 2002?" and the same question for 2007) look similar to the checker even though they have different answers. About ten are real near-duplicates of older questions, such as "main ingredient of polenta" and "absolute zero in Celsius". Those can be rejected in review.
+
+## Sources and licences
+
+- **Question wording is original.** I wrote every question from my own knowledge and checked it against standard reference facts. No wording was copied from quiz sites or question datasets.
+- **Periodic table data** (element names, symbols and atomic numbers in `science_expansion.csv`) came from the Bowserinator *Periodic-Table-JSON* dataset (CC BY-SA 3.0). Those rows are tagged with that source.
+- **Country data** (names, capitals, currencies and continents used in the geography, wordplay and currency questions) came from the *annexare/Countries* dataset (MIT licence).
+- I left out time-sensitive facts on purpose, such as "current champion" and "most titles so far". Year-indexed results stop at 2024/2025.
+
+## Generators
+
+This folder holds the Python scripts that produce each CSV. `qlib.py` is the shared writer. You can re-run any script from this folder, for example `python3 music.py`, after editing its tables. Set `QUIZ_EXPANSION_OUT` to write somewhere other than this folder.
