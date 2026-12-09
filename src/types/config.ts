@@ -78,6 +78,8 @@ export interface BrandingConfig {
   showLogoOnOutro: boolean;
   /** Optional social handle shown next to the corner logo and on the outro. */
   handle?: string;
+  /** Optional brand strapline shown under the logo on the closing screen (e.g. "Think fast. Answer faster."). */
+  strapline?: string;
 }
 
 export interface AnimationConfig {

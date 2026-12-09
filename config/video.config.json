@@ -113,7 +113,8 @@
     "logoOpacity": 0.95,
     "showLogoOnIntro": true,
     "showLogoOnOutro": true,
-    "handle": "@quizblitz"
+    "handle": "@quizblitz",
+    "strapline": "Think fast. Answer faster."
   },
   "animation": {
     "sceneTransition": "fade",
