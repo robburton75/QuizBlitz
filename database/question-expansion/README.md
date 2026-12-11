@@ -30,3 +30,22 @@ Most of the review queue is false positives. Questions built from the same templ
 ## Generators
 
 This folder holds the Python scripts that produce each CSV. `qlib.py` is the shared writer. You can re-run any script from this folder, for example `python3 music.py`, after editing its tables. Set `QUIZ_EXPANSION_OUT` to write somewhere other than this folder.
+
+## Mintaka (Amazon Science, CC BY 4.0)
+
+`mintaka.py` turns the [Mintaka](https://github.com/amazon-science/mintaka) question set into import CSVs:
+
+```
+git clone --depth 1 https://github.com/amazon-science/mintaka
+python3 mintaka.py mintaka/data out/mintaka
+npm run db:ingest -- out/mintaka
+```
+
+Unlike the files above, these questions use Mintaka's own (crowd-written) wording, lightly tidied. The licence
+allows that with credit: every row's `source` column names Mintaka and CC BY 4.0, and public credits should
+include a line such as "Some questions adapted from Mintaka (Amazon Science), CC BY 4.0."
+
+8,005 of the 20,000 questions are kept. Yes/no, count, "which one did NOT", multi-answer and time-sensitive
+questions are left out (the script writes `mintaka_dropped.csv` with the reason for each). Comparison questions
+keep the other name as a wrong answer. Difficulty is estimated. Mintaka has some wrong answers, so run
+`npm run factcheck` after importing.
