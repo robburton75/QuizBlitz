@@ -72,3 +72,21 @@ date, ambiguous, need the options or are too obscure. `build` rejects any rewrit
 Result: 16,283 questions in 18 categories, difficulty estimated 1-4, no wrong answers (topped up when a video is
 planned). The original questions stay only in the internal working files; the CSVs carry a ref (`otqa-<source
 category>-<hash>`) and a `source` credit. Run `npm run factcheck` after importing, as the source has some errors.
+
+## Open Trivia DB (facts only, new wording)
+
+[Open Trivia DB](https://opentdb.com) (CC BY-SA 4.0) has about 5,300 verified, user-submitted questions rated easy,
+medium or hard. It gets the same facts-only treatment as OpenTriviaQA, so the share-alike terms don't attach to the
+new questions. `opentdb.py` reuses the OpenTriviaQA screening, rewrite brief and checks:
+
+```
+python3 opentdb_download.py opentdb_all.json      # about 12 minutes; re-run to resume if it stops
+python3 opentdb.py prepare opentdb_all.json <folder with the bank's CSVs, incl. Mintaka and OpenTriviaQA> work/
+#   rewrite each work/facts_NN.tsv with Claude, following REWRITE_BRIEF.md; difficulty must stay in the source band
+python3 opentdb.py build work/ <folder with the bank's CSVs> out/opentdb <rewrite TSVs...>
+npm run db:ingest -- out/opentdb
+```
+
+Difficulty follows the source rating: easy -> 1 or 2, medium -> 2 or 3, hard -> 3 or 4. Result: 1,590 questions in
+18 categories (about a third Entertainment, mostly video games and anime). Rows carry a ref (`otdb-<hash>`) and a
+`source` credit. Run `npm run factcheck` after importing.
