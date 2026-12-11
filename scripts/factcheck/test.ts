@@ -81,6 +81,32 @@ test('answer matching: initials, accents, "the", titles and loose surnames', () 
   assert.ok(matches('Ivory Coast', [{ label: "Côte d'Ivoire", aliases: ['Ivory Coast'] }], 'strict'));
 });
 
+test('answer matching: country names, spellings, duos and teams (from the Dec 2026 bank report)', () => {
+  assert.ok(matches('China', [{ label: "People's Republic of China" }], 'strict'));
+  assert.ok(matches('Sri Jayawardenapura Kotte', [{ label: 'Sri Jayawardenepura Kotte' }], 'strict'));
+  assert.ok(matches('Billie Eilish', [{ label: 'Billie Eillish' }], 'loose'));
+  assert.ok(matches('East Caribbean Dollar', [{ label: 'Eastern Caribbean dollar' }], 'loose'));
+  assert.ok(matches('Russian rouble', [{ label: 'Russian ruble' }], 'loose'));
+  assert.ok(matches('Kwacha', [{ label: 'Zambian Kwacha' }], 'loose'));
+  assert.ok(matches('Gilbert and Sullivan', [{ label: 'Arthur Sullivan' }], 'loose'));
+  assert.ok(matches('Terry Pratchett and Neil Gaiman', [{ label: 'Neil Gaiman' }, { label: 'Terry Pratchett' }], 'loose'));
+  assert.ok(matches('Mark Ronson ft. Bruno Mars', [{ label: 'Bruno Mars' }], 'loose'));
+  assert.ok(matches('The Duffer Brothers', [{ label: 'Matt Duffer' }, { label: 'Ross Duffer' }], 'loose'));
+  assert.ok(matches('English and French', [{ label: 'French' }, { label: 'English' }], 'strict'));
+  assert.ok(!matches('English and German', [{ label: 'French' }, { label: 'English' }], 'strict'));
+  assert.ok(matches('England', [{ label: 'United Kingdom' }], 'strict'));
+  assert.ok(matches('West Germany', [{ label: "Germany men's national association football team" }], 'strict'));
+  assert.ok(matches('Australia', [{ label: 'Australia national cricket team' }], 'strict'));
+  // Not too broad.
+  assert.ok(!matches('Gambia', [{ label: 'Zambia' }], 'strict'));
+  assert.ok(!matches('Austria', [{ label: 'Australia' }], 'strict'));
+  assert.ok(!matches('Slovakia', [{ label: 'Slovenia' }], 'strict'));
+  assert.ok(!matches('Tarawa', [{ label: 'South Tarawa' }], 'strict'));
+  // The check that a wrong option is not also right stays exact.
+  assert.ok(!matches('England', [{ label: 'United Kingdom' }], 'strict', false));
+  assert.ok(!matches('Billie Eillish', [{ label: 'Billie Eilish' }], 'strict', false));
+});
+
 /* ---- Local checks -------------------------------------------------------------------------------- */
 test('arithmetic is worked out', () => {
   assert.equal(arithmetic('What is 19 × 25'), 475);
@@ -162,6 +188,10 @@ test('real question wordings are recognised by the right rule', () => {
     ["Which artist or band released the album 'Purple Rain' in 1984?", 'musicbrainz:album'],
     ["Who sings 'Shake It Off'?", 'musicbrainz:song'],
     ["Who wrote 'Yesterday'?", 'musicbrainz:song', { category: 'Music' }],
+    ['Which country won the Eurovision Song Contest in 1957?', 'wikidata:event-winner'],
+    ['Which country won the 1954 FIFA World Cup?', 'wikidata:event-winner'],
+    ['Which novel won the Pulitzer Prize in 2007?', 'wikidata:award'],
+    ['In which country is the city of Venice?', 'wikidata:country'],
     ["Which song features the lyric 'Because I'm happy'?", 'none'],
     ['Who is the god of the sea in Greek mythology?', 'none'],
   ];
@@ -316,6 +346,87 @@ test('TMDb: who plays a character', async () => {
     ]),
   );
   assert.equal((await fc.check({ question: 'Who plays Sarah Connor in The Terminator?', answer: 'Linda Hamilton' })).status, 'Verified');
+});
+
+/** A fake Wikidata with real-world crowding: several items per name, some famous, some not. */
+const wikidataWorld = (items: Record<string, { name: string; links: number; values: Array<[string, string?]>; prop: string }>, names: Record<string, [string, string?]> = {}) => {
+  const byName: Record<string, Array<[string, string]>> = {};
+  for (const [id, it] of Object.entries(items)) (byName[it.name] ??= []).push([id, it.name]);
+  // The search lists the little-known items first, as it did for "The Kiss".
+  for (const list of Object.values(byName)) list.sort((a, b) => items[a[0]].links - items[b[0]].links);
+  return [
+    wbSearch(byName),
+    [/wbgetentities/, (u: URL) => ({
+      entities: Object.fromEntries((u.searchParams.get('ids') ?? '').split('|').filter((id) => names[id]).map((id) => [id, { labels: { mul: { value: names[id][0] } } }])),
+    })],
+    [/query\.wikidata\.org\/sparql/, (u: URL) => {
+      const q = u.searchParams.get('query') ?? '';
+      const ids = [...(q.match(/VALUES \?item \{([^}]*)\}/)?.[1] ?? '').matchAll(/wd:(Q\d+)/g)].map((m) => m[1]);
+      const hits = ids.filter((id) => items[id] && q.includes(`p:${items[id].prop}`));
+      if (q.includes('wikibase:sitelinks'))
+        return { results: { bindings: hits.map((id) => ({ item: uri(id), links: { type: 'literal', value: String(items[id].links) }, name: literal(items[id].name) })) } };
+      return { results: { bindings: hits.flatMap((id) => items[id].values.map(([v, label]) => ({ item: uri(id), value: uri(v), ...(label ? { valueLabel: literal(label) } : {}) }))) } };
+    }],
+  ] as Array<[RegExp, Route]>;
+};
+
+test('Wikidata picks the best-known item of a name, and accepts a well-known namesake', async () => {
+  const fc = new FactChecker(baseConfig(), fakeFetch(wikidataWorld({
+    Q19882535: { name: 'The Kiss', links: 2, prop: 'P170', values: [['Q154', 'Max Ernst']] },
+    Q698487: { name: 'The Kiss', links: 60, prop: 'P170', values: [['Q34661', 'Gustav Klimt']] },
+    Q1124093: { name: 'The Kiss', links: 30, prop: 'P170', values: [['Q30755', 'Auguste Rodin']] },
+  })));
+  const klimt = await fc.check({ question: 'Who painted The Kiss?', answer: 'Gustav Klimt' });
+  assert.equal(klimt.status, 'Verified', klimt.detail);
+  assert.match(klimt.sourceUrl!, /Q698487/);
+  const rodin = await fc.check({ question: "Which artist created the artwork 'The Kiss'?", answer: 'Auguste Rodin' });
+  assert.equal(rodin.status, 'Verified', rodin.detail);
+  const ernst = await fc.check({ question: "Which artist created the artwork 'The Kiss'?", answer: 'Max Ernst' });
+  assert.equal(ernst.status, 'Unconfirmed', 'a little-known namesake does not confirm an answer');
+  const wrong = await fc.check({ question: 'Who painted The Kiss?', answer: 'Pablo Picasso' });
+  assert.equal(wrong.status, 'Disputed');
+  assert.equal(wrong.sourceSays, 'Gustav Klimt');
+});
+
+test('Wikidata names kept only in "mul" are looked up, not shown as Q-ids', async () => {
+  const fc = new FactChecker(baseConfig(), fakeFetch(wikidataWorld(
+    { Q25188: { name: 'Inception', links: 90, prop: 'P57', values: [['Q25191']] } },
+    { Q25191: ['Christopher Nolan'] },
+  )));
+  const r = await fc.check({ question: 'Who directed Inception?', answer: 'Christopher Nolan' });
+  assert.equal(r.status, 'Verified', r.detail);
+  assert.equal(r.sourceSays, 'Christopher Nolan');
+});
+
+test('the country of a city is not taken from a smaller namesake', async () => {
+  const cfg = baseConfig();
+  const fc = new FactChecker(cfg, fakeFetch(wikidataWorld({
+    Q773853: { name: 'Venice', links: 20, prop: 'P17', values: [['Q30', 'United States']] },
+    Q641: { name: 'Venice', links: 200, prop: 'P17', values: [['Q38', 'Italy']] },
+    Q8646: { name: 'Hong Kong', links: 250, prop: 'P17', values: [['Q148', "People's Republic of China"]] },
+  })));
+  assert.equal((await fc.check({ question: 'In which country is the city of Venice?', answer: 'Italy' })).status, 'Verified');
+  assert.equal((await fc.check({ question: 'In which country is the city of Hong Kong?', answer: 'China' })).status, 'Verified');
+});
+
+test('"Which country won" Eurovision asks for the winner\'s country, not the song', async () => {
+  const log: string[] = [];
+  const fc = new FactChecker(baseConfig(), fakeFetch(wikidataWorld({
+    Q207598: { name: 'Eurovision Song Contest 1957', links: 50, prop: 'P1346', values: [['Q55', 'Netherlands']] },
+  }), log));
+  const r = await fc.check({ question: 'Which country won the Eurovision Song Contest in 1957?', answer: 'Netherlands' });
+  assert.equal(r.status, 'Verified', r.detail);
+  assert.ok(log.some((u) => decodeURIComponent(u).includes('wdt:P495')), 'asks for the country of the winning song');
+});
+
+test('MusicBrainz looks for the answer\'s recording before the covers', async () => {
+  const fc = new FactChecker(baseConfig(), fakeFetch([
+    [/musicbrainz\.org\/ws\/2\/recording/, (u) => /artist:"Etta James"/.test(u.searchParams.get('query') ?? '')
+      ? { recordings: [{ title: 'At Last', score: 100, 'artist-credit': [{ name: 'Etta James', artist: { name: 'Etta James' } }] }] }
+      : { recordings: [{ title: 'At Last', score: 100, 'artist-credit': [{ name: 'Stevie Nicks', artist: { name: 'Stevie Nicks' } }] }] }],
+    wbSearch({}),
+  ]));
+  assert.equal((await fc.check({ question: "Which artist released 'At Last'?", answer: 'Etta James' })).status, 'Verified');
 });
 
 /* ---- Build-time rules ------------------------------------------------------------------------------- */

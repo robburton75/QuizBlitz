@@ -4,7 +4,7 @@
  */
 import type { SourceClient } from '../http';
 import type { Lookup, SourceValue } from '../types';
-import { key } from '../text';
+import { key, parts } from '../text';
 
 export const MUSICBRAINZ = 'MusicBrainz';
 
@@ -27,15 +27,25 @@ export class MusicBrainz {
     private readonly baseUrl: string,
   ) {}
 
-  /** Artists credited on recordings (songs) or release groups (albums) with this title, most frequent first. */
-  async artistsOf(title: string, kind: 'song' | 'album', year?: number): Promise<Lookup> {
+  /**
+   * Artists credited on recordings (songs) or release groups (albums) with this title, most frequent first.
+   * Famous songs have hundreds of covers, so the original can be missing from the first page of a title search:
+   * when the question's answer is given, recordings by that artist are looked for first.
+   */
+  async artistsOf(title: string, kind: 'song' | 'album', year?: number, answer?: string): Promise<Lookup> {
     const entity = kind === 'album' ? 'release-group' : 'recording';
-    const q = `${entity === 'recording' ? 'recording' : 'releasegroup'}:"${esc(title)}"`;
-    const url = `${this.baseUrl}/${entity}?fmt=json&limit=50&query=${encodeURIComponent(q)}`;
-    const res = await this.http.getJson<Record<string, Hit[]>>(url);
-    const hits = (res?.[kind === 'album' ? 'release-groups' : 'recordings'] ?? []).filter(
-      (h) => (h.score ?? 0) >= 80 && h.title && key(h.title) === key(title),
-    );
+    const field = entity === 'recording' ? 'recording' : 'releasegroup';
+    const find = async (q: string) => {
+      const url = `${this.baseUrl}/${entity}?fmt=json&limit=50&query=${encodeURIComponent(q)}`;
+      const res = await this.http.getJson<Record<string, Hit[]>>(url);
+      return (res?.[kind === 'album' ? 'release-groups' : 'recordings'] ?? []).filter(
+        (h) => (h.score ?? 0) >= 80 && h.title && key(h.title) === key(title),
+      );
+    };
+    let hits: Hit[] = [];
+    const lead = answer ? parts(answer)[0] : undefined;
+    if (lead) hits = await find(`${field}:"${esc(title)}" AND artist:"${esc(lead)}"`);
+    if (!hits.length) hits = await find(`${field}:"${esc(title)}"`);
     if (!hits.length) return { values: [], notFound: true, url: searchUrl(title, kind), note: `no ${kind} called "${title}"` };
 
     const counts = new Map<string, { v: SourceValue; n: number; yearMatch: boolean }>();

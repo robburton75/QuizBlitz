@@ -57,10 +57,12 @@ const wd = (
 const countryFact = (s: Sources, country: string, fact: 'capital' | 'currency' | 'language', prop: string): Claim[] => {
   const strictness: Pick<Claim, 'onMismatch' | 'exclusive'> =
     fact === 'capital' ? { onMismatch: 'Disputed', exclusive: true } : { onMismatch: 'Unconfirmed', exclusive: false };
+  // "Kwacha" is the "Zambian kwacha": currencies are matched like names, on their last word.
+  const match: Claim['match'] = fact === 'currency' ? 'loose' : 'strict';
   return [
-    ...wd(s, fact, { name: country, prop, types: TYPES.country, current: true }, 'strict', strictness.onMismatch, strictness.exclusive),
+    ...wd(s, fact, { name: country, prop, types: TYPES.country, current: true }, match, strictness.onMismatch, strictness.exclusive),
     ...(s.restcountries
-      ? [{ checker: `restcountries:${fact}`, source: 'REST Countries', lookup: () => s.restcountries!.fact(country, fact), match: 'strict' as const, ...strictness }]
+      ? [{ checker: `restcountries:${fact}`, source: 'REST Countries', lookup: () => s.restcountries!.fact(country, fact), match, ...strictness }]
       : []),
   ];
 };
@@ -126,9 +128,10 @@ const RULES: Rule[] = [
     return m ? countryFact(s, m[1], 'language', 'P37') : null;
   },
   (q, _i, s) => {
+    const city = q.match(/^in which country (?:is|are) (?:the )?(?:city|town|port) (?:of )?(.+)$/i);
+    if (city) return wd(s, 'country', { name: unquote(city[1]), prop: 'P17', current: true, subclassOf: TYPES.settlement }, 'strict', 'Disputed', true);
     const m =
-      q.match(/^in which country (?:is|are) (?:the )?(?:city|town|port|island|region|province) of (.+)$/i) ??
-      q.match(/^in which country (?:is|are) the (?:city|town|port) (.+)$/i) ??
+      q.match(/^in which country (?:is|are) (?:the )?(?:island|region|province) of (.+)$/i) ??
       q.match(/^to which country does (?:the )?(?:island|territory|region|archipelago)(?: of)? (.+?) belong$/i);
     return m ? wd(s, 'country', { name: unquote(m[1]), prop: 'P17', current: true }, 'strict', 'Disputed', true) : null;
   },
@@ -225,15 +228,22 @@ const RULES: Rule[] = [
       q.match(/^(?:who|which (?:team|country|nation|player|club|driver|person)|name the (?:person|team|country|player|club)(?: who| that)?) won the (\d{4}) (.+)$/i);
     if (!m || !s.wikidata) return m ? [] : null;
     const [raw, year] = /^\d{4}$/.test(m[1]) ? [m[2], Number(m[1])] : [m[1], Number(m[2])];
-    const name = raw
+    let name = raw
       .replace(/^emmy (?:award )?for /i, 'Primetime Emmy Award for ')
       .replace(/^golden globe (?:award )?for /i, 'Golden Globe Award for ')
       .replace(/^bafta (?:award )?for /i, 'BAFTA Award for ')
       .replace(/^grammy (?:award )?for /i, 'Grammy Award for ')
       .replace(/^(?:oscar|academy award) for /i, 'Academy Award for ');
+    if (/^which (?:novel|book)/i.test(q) && /^pulitzer prize$/i.test(name)) name = 'Pulitzer Prize for Fiction';
+    const editions = [`${year} ${name}`, `${name} ${year}`];
+    // "Which country won Eurovision 1957?": the edition's winner is a song (or a team): take its country.
+    // An award given to the winning song or person says nothing about the country, so it is not asked.
+    if (/^which (?:country|nation)/i.test(q))
+      return wd(s, 'event-winner', { name: editions, prop: 'P1346', expand: 'country' }, 'strict', 'Disputed', false);
+    if (/^which song/i.test(q)) return wd(s, 'event-winner', { name: editions, prop: 'P1346' }, 'strict', 'Unconfirmed', false);
     return [
       { checker: 'wikidata:award', source: 'Wikidata', lookup: () => s.wikidata!.awardWinners(name, [year]), match: 'loose', onMismatch: 'Disputed', exclusive: true },
-      ...wd(s, 'event-winner', { name: `${year} ${name}`, prop: 'P1346' }, 'loose', 'Unconfirmed', false),
+      ...wd(s, 'event-winner', { name: editions, prop: 'P1346' }, 'loose', 'Unconfirmed', false),
     ];
   },
 
@@ -241,7 +251,10 @@ const RULES: Rule[] = [
   (q, input, s) => {
     if (/music/i.test(input.category ?? '')) return null; // "Who wrote 'Yesterday'?" is about a song: see the music rule
     const m = q.match(new RegExp(`^(?:who wrote|who is the author of|who was the author of|name the author of|which author wrote|who penned) (?:the (?:novel|book|play|poem|short story|story|novella|series) )?(?:${TITLE})$`, 'i'));
-    return m ? wd(s, 'author', { name: title(m, 1), prop: 'P50' }, 'loose', 'Disputed', true) : null;
+    if (!m) return null;
+    // A TV show has writers (screenwriter P58) and creators, not an author.
+    const tv = /tele|tv/i.test(`${input.category ?? ''} ${input.subCategory ?? ''}`);
+    return wd(s, 'author', { name: title(m, 1), prop: tv ? 'P58|P170|P50' : 'P50' }, 'loose', 'Disputed', true);
   },
   (q, _i, s) => {
     const m = q.match(new RegExp(`^who composed (?:the )?(?:opera |symphony |ballet |piece |music for |work )?(?:${TITLE})$`, 'i'));
@@ -309,7 +322,7 @@ const RULES: Rule[] = [
     const name = m[3];
     const year = Number(m[1] ?? m[4] ?? m[5]) || undefined;
     return [
-      ...(s.musicbrainz ? [{ checker: `musicbrainz:${kind}`, source: 'MusicBrainz', lookup: () => s.musicbrainz!.artistsOf(name, kind, year), match: 'loose' as const, onMismatch: 'Unconfirmed' as const, exclusive: false }] : []),
+      ...(s.musicbrainz ? [{ checker: `musicbrainz:${kind}`, source: 'MusicBrainz', lookup: () => s.musicbrainz!.artistsOf(name, kind, year, input.answer), match: 'loose' as const, onMismatch: 'Unconfirmed' as const, exclusive: false }] : []),
       ...wd(s, `performer`, { name, prop: 'P175', year }, 'loose', 'Unconfirmed', false),
     ];
   },

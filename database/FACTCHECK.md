@@ -35,6 +35,14 @@ Questions no rule recognises (definitions, translations, mythology, quotes, lyri
 are used as before. In the current question files about 38% of questions are recognised; more rules can be added
 in `scripts/factcheck/claims.ts`.
 
+**Names shared by many things.** "The Kiss" is a Klimt painting, a Rodin sculpture and dozens of lesser works.
+Wikidata lookups keep only the items actually called that name which have the fact asked about, and take the best
+known one (most Wikipedia articles). An answer that fits another well-known namesake (Rodin's *The Kiss*) is
+Verified; one that only fits an obscure namesake is Unconfirmed, never Verified. Answers also match common
+country names ("China" for "People's Republic of China"), small spelling differences in long names, national
+teams ("Germany men's national football team" = "Germany") and duos ("Gilbert and Sullivan" when the source names
+Sullivan). The check that a wrong option is not also right uses exact matching only.
+
 ## Results
 
 | Status | Meaning | In videos? |
