@@ -49,3 +49,26 @@ include a line such as "Some questions adapted from Mintaka (Amazon Science), CC
 questions are left out (the script writes `mintaka_dropped.csv` with the reason for each). Comparison questions
 keep the other name as a wrong answer. Difficulty is estimated. Mintaka has some wrong answers, so run
 `npm run factcheck` after importing.
+
+## OpenTriviaQA (facts only, new wording)
+
+[OpenTriviaQA](https://github.com/uberspot/OpenTriviaQA) (CC BY-SA 4.0, also on Hugging Face as kth8/OpenTriviaQA)
+has about 49,700 multiple-choice questions, but where they originally came from is unclear. So it is used only as
+a source of facts: every question is newly written from the fact (subject and answer), and none of the original
+wording or wrong answers is kept. `opentriviaqa.py` does it in three steps:
+
+```
+git clone --depth 1 https://github.com/uberspot/OpenTriviaQA
+python3 opentriviaqa.py prepare OpenTriviaQA/categories <folder with the bank's CSVs> work/
+#   rewrite each work/facts_NN.tsv with Claude, following REWRITE_BRIEF.md -> rewrite TSVs
+python3 opentriviaqa.py build work/ <folder with the bank's CSVs> out/opentriviaqa <rewrite TSVs...>
+npm run db:ingest -- out/opentriviaqa
+```
+
+`prepare` drops true/false, "all/none of these", picture/audio, "which is NOT", count and time-sensitive items,
+long answers, and facts the bank already has (27,856 facts left). The rewrite drops facts that look wrong, out of
+date, ambiguous, need the options or are too obscure. `build` rejects any rewrite that still shares a 5-word run
+(outside names and titles) with the original or gives the answer away, and dedupes against the bank and itself.
+Result: 16,283 questions in 18 categories, difficulty estimated 1-4, no wrong answers (topped up when a video is
+planned). The original questions stay only in the internal working files; the CSVs carry a ref (`otqa-<source
+category>-<hash>`) and a `source` credit. Run `npm run factcheck` after importing, as the source has some errors.
