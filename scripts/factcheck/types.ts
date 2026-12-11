@@ -38,6 +38,11 @@ export interface Lookup {
   /** What was matched, e.g. "Kuwait (Q817)". */
   subject?: string;
   note?: string;
+  /**
+   * Other items with the same name (a painting and a song both called "The Kiss"), best known first. The answer may
+   * be about one of them. weight: how well known it is next to the main item (sitelinks, 1 = as well known).
+   */
+  alternatives?: Array<{ values: SourceValue[]; url?: string; subject?: string; weight: number }>;
 }
 
 /** A fact a question asserts, recognised from its wording. */

@@ -21,6 +21,9 @@ import { Wikidata } from './sources/wikidata';
 import { describe, matches, tidyQuestion } from './text';
 import { SourceUnavailable, type CheckInput, type CheckResult, type Claim, type FactStatus } from './types';
 
+/** An item of the same name that is at least this well known (next to the best known) can confirm an answer. */
+const ALTERNATIVE_WEIGHT = 0.2;
+
 export interface CheckOutcome extends CheckResult {
   /** The correct answer was confirmed (even if a wrong option turned out to be right too). */
   answerVerified: boolean;
@@ -129,6 +132,21 @@ export class FactChecker {
     }
     const says = describe(lookup.values);
     if (!matches(input.answer, lookup.values, claim.match)) {
+      // Another item of the same name may be the one the question means ("The Kiss" by Rodin, not by Klimt).
+      const alt = (lookup.alternatives ?? []).find((a) => matches(input.answer, a.values, claim.match));
+      if (alt) {
+        const known = alt.weight >= ALTERNATIVE_WEIGHT;
+        return {
+          ...base,
+          status: known ? 'Verified' : 'Unconfirmed',
+          sourceUrl: alt.url,
+          sourceSays: describe(alt.values),
+          detail: known
+            ? `Matches ${alt.subject}; the best-known item of that name, ${lookup.subject}, gives ${says}`
+            : `Only a little-known item of that name, ${alt.subject}, gives "${input.answer}"; the best-known, ${lookup.subject}, gives ${says}. Check the question names the right one.`,
+          answerVerified: known,
+        };
+      }
       return {
         ...base,
         status: claim.onMismatch,
@@ -141,7 +159,7 @@ export class FactChecker {
     // The answer is right. If only one answer can be right, no wrong option may match too.
     const strictMode = claim.match === 'loose' ? 'strict' : claim.match;
     const conflicts = claim.exclusive
-      ? (input.wrongOptions ?? []).filter((o) => matches(o, lookup.values, strictMode))
+      ? (input.wrongOptions ?? []).filter((o) => matches(o, lookup.values, strictMode, false))
       : [];
     if (conflicts.length) {
       return {
