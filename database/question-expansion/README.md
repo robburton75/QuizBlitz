@@ -90,3 +90,31 @@ npm run db:ingest -- out/opentdb
 Difficulty follows the source rating: easy -> 1 or 2, medium -> 2 or 3, hard -> 3 or 4. Result: 1,590 questions in
 18 categories (about a third Entertainment, mostly video games and anime). Rows carry a ref (`otdb-<hash>`) and a
 `source` credit. Run `npm run factcheck` after importing.
+
+## TV quiz clue archive (facts only, new wording, batches of 50,000)
+
+The [jwolle1/jeopardy_clue_dataset](https://github.com/jwolle1/jeopardy_clue_dataset) archive has about 544,000 clues
+from a long-running US TV quiz (seasons 1-42, kids and teen weeks included), each with its dollar value and round. The
+data belongs to the show's producers and the dataset asks not to be used for a public product, so it is used **only as a
+source of facts**: every question is written afresh, no clue wording is kept, and no show name or branding appears in
+questions or credits. `jeopardy.py` works through the archive 50,000 clues at a time:
+
+```
+git clone --depth 1 https://github.com/jwolle1/jeopardy_clue_dataset
+python3 jeopardy.py prepare jeopardy_clue_dataset/combined_season1-42.tsv <folder with every imported CSV> work/ 1
+#   rewrite each work/facts_NN.tsv with Claude, following REWRITE_BRIEF.md and then JEOPARDY_BRIEF.md
+python3 jeopardy.py build work/ <folder with every imported CSV> out/jeopardy-b01 <rewrite TSVs...>
+npm run db:ingest -- out/jeopardy-b01 --create-categories
+```
+
+The last argument of `prepare` is the batch number (batch 2 = clues 50,001-100,000, and so on). For later batches, put
+the earlier batches' CSVs in the bank folder so facts are not repeated. `prepare` drops wordplay and news categories
+(rhymes, letters, "before & after", current events...), media clues, time-sensitive and long-answer clues, duplicates and
+facts the bank already has. Each fact gets a difficulty band from its board position (row 1-2 of the first round -> 1-2,
+rows 3-5 and the first two rows of the second round -> 2-3, the rest and final clues -> 3-4, one step easier for kids and
+teen weeks); the rewrite picks a difficulty inside the band or one step easier. `build` applies the same checks as
+OpenTriviaQA (5-word run shared with the clue, answer given away, dedupe against the bank and itself) and writes
+`jeo_bNN_<category>.csv` plus `jeo_bNN_dropped.csv`.
+
+Batch 1 (episodes 1984-1989): 19,599 questions in 18 categories from 50,000 clues. Test load on top of the full bank:
+19,560 added, 35 held for review, 4 duplicates, 0 invalid. Run `npm run factcheck` after importing.
