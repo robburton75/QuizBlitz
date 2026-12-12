@@ -102,12 +102,13 @@ def parse_source(folder):
     return out
 
 
-def load_bank(folder):
-    """(question, answer) pairs from every import CSV under the folder (the project's question files)."""
+def load_bank(folder, skip=r"dropped|review|summary|totals|otqa_"):
+    """(question, answer) pairs from every import CSV under the folder (the project's question files).
+    Files whose name matches the `skip` pattern are ignored."""
     rows = []
     for dp, _, files in os.walk(folder):
         for f in files:
-            if not f.endswith(".csv") or re.search(r"dropped|review|summary|totals|otqa_", f):
+            if not f.endswith(".csv") or re.search(skip, f):
                 continue
             try:
                 raw = open(os.path.join(dp, f), "rb").read().decode("utf-8-sig", errors="replace")
