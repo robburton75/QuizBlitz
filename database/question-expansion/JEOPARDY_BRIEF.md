@@ -20,8 +20,10 @@ still applies (fresh wording, standalone, one answer, output format), with "orig
   counts, "category in quotes" games, fill-in-the-missing-word quotes where the answer is just the next words of
   a proverb that a fresh question can't ask cleanly) -> "wordplay only";
 - it is a quote completion or depends on the exact clue wording -> "needs clue wording";
-- it is about a 1980s news story, ad campaign, minor celebrity or TV moment nobody remembers now -> "too
+- it is about a 1980s or 1990s news story, ad campaign, minor celebrity or TV moment nobody remembers now -> "too
   obscure / dated";
+- only a specialist or someone who watched 1990s American TV would know it. Be strict about general-audience
+  appeal: expect to keep roughly three quarters of a chunk, not nearly all of it -> "too obscure";
 - the answer is a description or phrase rather than a name or term (e.g. "grow two back") -> "answer is a
   description".
 
