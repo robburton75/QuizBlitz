@@ -118,3 +118,6 @@ OpenTriviaQA (5-word run shared with the clue, answer given away, dedupe against
 
 Batch 1 (episodes 1984-1989): 19,599 questions in 18 categories from 50,000 clues. Test load on top of the full bank:
 19,560 added, 35 held for review, 4 duplicates, 0 invalid. Run `npm run factcheck` after importing.
+
+Batch 2 (episodes 1989-1993): 17,547 questions from the next 50,000 clues, deduped against the bank and batch 1. Test
+load on top of the full bank and batch 1: 17,498 added, 47 held for review, 2 duplicates, 0 invalid.
