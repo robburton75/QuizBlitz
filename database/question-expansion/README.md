@@ -132,3 +132,7 @@ Batch 4 (episodes 1997-2000): 9,879 questions from the next 50,000 clues, dedupe
 Batch 5 (episodes 2000-2004): 8,561 questions from the next 50,000 clues, deduped against the bank and batches 1-4
 (14,306 facts were already in the bank). Test load on top of the full bank and batches 1-4: 8,520 added, 39 held for
 review, 2 duplicates, 0 invalid.
+
+Batch 6 (episodes 2004-2008): 7,900 questions from the next 50,000 clues, deduped against the bank and batches 1-5
+(14,739 facts were already in the bank). Test load on top of the full bank and batches 1-5: 7,863 added, 36 held for
+review, 1 duplicate, 0 invalid.
