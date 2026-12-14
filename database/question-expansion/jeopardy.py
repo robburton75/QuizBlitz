@@ -195,6 +195,8 @@ def build(work, bank_folder, out, rewrite_files):
             why = "difficulty outside band"
         elif not a or len(a) > otqa.MAX_A or not q.endswith("?") or len(q) > otqa.MAX_Q:
             why = "format"
+        elif not re.search(r"\w", a):  # the importer rejects symbol-only answers such as "@"
+            why = "answer has no letters or digits"
         elif re.search(r"\b(these|the following|this clue|jeopardy)\b", q, re.I):
             why = "refers to options or the show"
         elif otqa.too_close(q, fact["q"], a):
