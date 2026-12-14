@@ -128,3 +128,7 @@ full bank and batches 1-2: 13,319 added, 41 held for review, 3 duplicates, 0 inv
 
 Batch 4 (episodes 1997-2000): 9,879 questions from the next 50,000 clues, deduped against the bank and batches 1-3
 (15,202 facts were already in the bank). Test load on top of the full bank and batches 1-3: 9,827 added, 50 held for review, 2 duplicates, 0 invalid. `build` now also drops symbol-only answers such as "@", which the importer rejects.
+
+Batch 5 (episodes 2000-2004): 8,561 questions from the next 50,000 clues, deduped against the bank and batches 1-4
+(14,306 facts were already in the bank). Test load on top of the full bank and batches 1-4: 8,520 added, 39 held for
+review, 2 duplicates, 0 invalid.
