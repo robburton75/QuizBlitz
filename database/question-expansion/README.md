@@ -140,3 +140,7 @@ review, 1 duplicate, 0 invalid.
 Batch 7 (episodes 2008-2012): 7,920 questions from the next 50,000 clues, deduped against the bank and batches 1-6
 (15,882 facts were already in the bank). Test load on top of the full bank and batches 1-6: 7,883 added, 35 held for
 review, 2 duplicates, 0 invalid.
+
+Batch 8 (episodes 2012-2015): 8,059 questions from the next 50,000 clues, deduped against the bank and batches 1-7
+(16,745 facts were already in the bank). Test load on top of the full bank and batches 1-7: 8,023 added, 34 held for
+review, 2 duplicates, 0 invalid.
