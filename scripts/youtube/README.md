@@ -1,5 +1,6 @@
 # QuizBlitz YouTube ingestion
 
+After the dependency setup, run `npm run youtube:check` before installation. It tests the connection, replays the schema twice and exercises queue limits in a rolled-back transaction. It needs DDL permissions and may briefly take schema locks. If the schema already exists it only checks readability. Keep other builds idle during the test.
 Run from the repository root in PowerShell. No paid API, credentials for YouTube or media downloads. Use only permitted captions. Python handles public metadata and captions. SQL Server tracks the queue. Question extraction is a manual ChatGPT Plus handoff. This branch does not invoke a hosted model.
 
 ## First run

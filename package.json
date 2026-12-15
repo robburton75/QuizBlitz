@@ -36,6 +36,7 @@
     "youtube:status": "tsx scripts/youtube/cli.ts status",
     "youtube:export": "tsx scripts/youtube/cli.ts export",
     "youtube:import": "tsx scripts/youtube/cli.ts import",
+    "youtube:check": "tsx scripts/youtube/check.ts",
     "youtube:test": "tsx scripts/youtube/test.ts"
   },
   "engines": {
