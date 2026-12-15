@@ -127,11 +127,11 @@ async function main() {
         .query(`UPDATE youtube.Control SET Lease=NULL,LeaseEnd=NULL,
  Failures=CASE WHEN @bad=1 THEN Failures+1 ELSE 0 END,
  PauseReason=CASE WHEN @stop=1 THEN @status WHEN @bad=1 AND Failures>=2 THEN 'Three failures' ELSE PauseReason END,
- UntilUtc=CASE WHEN @stop=1 THEN DATEADD(second,@delay,SYSUTCDATETIME()) ELSE UntilUtc END
+ UntilUtc=CASE WHEN @stop=0 THEN UntilUtc WHEN @delay>0 THEN DATEADD(second,@delay,SYSUTCDATETIME()) END
  WHERE Id=1 AND Lease=@token;
  IF @@ROWCOUNT=0 THROW 51001,'Lease expired',1;
  UPDATE youtube.RequestLog SET Outcome=@status,Detail=@detail WHERE Token=@token;
- SELECT PauseReason FROM youtube.Control;`);
+ SELECT PauseReason,UntilUtc FROM youtube.Control;`);
       if (kind === 'caption')
         await request()
           .input('id', sql.VarChar(11), job.Target)
@@ -156,12 +156,25 @@ async function main() {
         }
         await catalogue(items, id);
       }
-      return state.recordset[0].PauseReason;
+      return state.recordset[0];
     });
-    console.log(status, result.detail || '', paused || '');
+    console.log(status, result.detail || '');
+    if (paused.PauseReason) {
+      console.log('Queue paused', paused.PauseReason);
+      if (status === 'Blocked') {
+        console.log(
+          paused.UntilUtc
+            ? 'Do not resume before ' + paused.UntilUtc.toISOString()
+            : 'No usable Retry-After time received.',
+        );
+        if (kind === 'caption')
+          console.log(job.Target, 'is pending. Completed captions are available for export.');
+        console.log('No automatic restart. Check npm run youtube:status before resuming.');
+      }
+    }
     if (kind === 'scan') console.table(items);
     if (bad) process.exitCode = 1;
-    return !paused;
+    return !paused.PauseReason;
   }
   try {
     if (op === 'setup') {
@@ -194,7 +207,9 @@ async function main() {
  SELECT *, (SELECT COUNT(*) FROM youtube.RequestLog WHERE Kind='caption' AND Started>DATEADD(hour,-1,SYSUTCDATETIME())) HourUsed,
  (SELECT COUNT(*) FROM youtube.RequestLog WHERE Kind='caption' AND Started>DATEADD(day,-1,SYSUTCDATETIME())) DayUsed FROM youtube.Control;
  SELECT TOP 30 VideoId,Title,Download,Analysis,ExportId,RetryAt FROM youtube.Video ORDER BY Discovered DESC;
- SELECT TOP 10 * FROM youtube.RequestLog ORDER BY Started DESC`,
+ SELECT TOP 10 Token,Started,Kind,Target,Outcome,
+ CASE WHEN Detail LIKE '%http%://%' THEN N'URL hidden' ELSE Detail END AS Detail
+ FROM youtube.RequestLog ORDER BY Started DESC`,
       );
       for (const rows of Object.values(sets.recordsets)) console.table(rows);
       return;

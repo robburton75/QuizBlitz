@@ -1,0 +1,50 @@
+[
+  {
+    "question": "Approximately how many years after the end of the Second World War did Winston Churchill die — 20, 30 or 40?",
+    "answer": "20 years",
+    "category": "History",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Winston_Churchill",
+    "verified": true
+  },
+  {
+    "question": "Which British budget airline began offsetting carbon emissions from all its flights in November 2019?",
+    "answer": "easyJet",
+    "category": "General Knowledge",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/EasyJet",
+    "verified": true
+  },
+  {
+    "question": "Who was the first British monarch to be crowned in the 19th century?",
+    "answer": "George IV",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Coronation_of_George_IV",
+    "verified": true
+  },
+  {
+    "question": "Which US federal holiday comes latest in the calendar year — Thanksgiving Day, Juneteenth or Independence Day?",
+    "answer": "Thanksgiving Day",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+    "verified": true
+  },
+  {
+    "question": "The extinct mammal Orohippus belonged to the evolutionary lineage of which modern animal?",
+    "answer": "The horse",
+    "category": "Natural World",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Orohippus",
+    "verified": true
+  },
+  {
+    "question": "In George Orwell’s novel Nineteen Eighty-Four, how many rival superstates dominate the world?",
+    "answer": "Three",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Nineteen_Eighty-Four",
+    "verified": true
+  }
+]

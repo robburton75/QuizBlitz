@@ -12,6 +12,18 @@ class ProviderTests(unittest.TestCase):
         self.assertEqual(failure(err)['status'],'Blocked')
         self.assertEqual(failure(TimeoutError())['status'],'Deferred')
 
+    def test_http_429_without_retry_after(self):
+        err = Exception('Request failed at https://www.youtube.com/api/timedtext?key=private')
+        err.response = SimpleNamespace(status_code=429, headers={})
+        self.assertEqual(failure(err), dict(status='Blocked', detail='HTTP 429 Too Many Requests', delay=0))
+        err.response.headers['Retry-After'] = ' 3600 '
+        self.assertEqual(failure(err)['delay'], 3600)
+
+    def test_do_not_print_signed_urls(self):
+        err = Exception('429 Client Error for url: https://example.org/?secret=token')
+        self.assertEqual(failure(err)['detail'], 'HTTP 429 Too Many Requests')
+        self.assertNotIn('secret', failure(TimeoutError('https://example.org/?secret=token'))['detail'])
+
     @patch('youtube_transcript_api.YouTubeTranscriptApi.fetch')
     def test_captions(self, fetch):
         sys.argv=['','caption','7j3IMasRxJc','1','5']

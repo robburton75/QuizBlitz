@@ -39,9 +39,16 @@ def failure(e):
     name=type(e).__name__
     status='Deferred'
     delay=0
-    if blocked(name+' '+str(e)):
+    response=getattr(e,'response',None)
+    code=getattr(response,'status_code',None)
+    detail=name+' '+re.sub(r'https?://\S+', '[URL removed]', str(e), flags=re.I)[:180]
+    if code in (403,429) or blocked(name+' '+str(e)):
+        if code==429 or re.search(r'\b429\b|too many requests',detail,re.I):
+            detail='HTTP 429 Too Many Requests'
+        elif code==403:
+            detail='HTTP 403 Forbidden'
         status='Blocked'
-        value=getattr(getattr(e,'response',None),'headers',{}).get('Retry-After','')
+        value=getattr(response,'headers',{}).get('Retry-After','').strip()
         if value.isdigit(): delay=int(value)
         elif value:
             try: delay=max(0,int((parsedate_to_datetime(value)-datetime.now(timezone.utc)).total_seconds())+1)
@@ -49,7 +56,7 @@ def failure(e):
     elif name in ('NoTranscriptFound','TranscriptsDisabled'): status='NoCaptions'
     elif name in ('VideoUnavailable','VideoUnplayable'): status='Unavailable'
     elif isinstance(e,ImportError): status='SetupError'
-    return dict(status=status,detail=name+' '+str(e)[:180],delay=delay)
+    return dict(status=status,detail=detail,delay=delay)
 
 if __name__=='__main__':
     try: result=run()

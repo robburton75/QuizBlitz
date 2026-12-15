@@ -1,0 +1,50 @@
+[
+  {
+    "question": "Which US president was known as “The People’s President” — Andrew Jackson, Bill Clinton or Calvin Coolidge?",
+    "answer": "Andrew Jackson",
+    "category": "History",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/List_of_nicknames_of_presidents_of_the_United_States",
+    "verified": true
+  },
+  {
+    "question": "The inaugural Nero Awards honoured Beth Lincoln, Paul Murray, Michael Magee and Fern Brady for what type of work?",
+    "answer": "Books",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Nero_Book_Awards",
+    "verified": true
+  },
+  {
+    "question": "What is the nickname of the US state of Missouri?",
+    "answer": "The Show-Me State",
+    "category": "Geography",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Missouri",
+    "verified": true
+  },
+  {
+    "question": "Which cosmetics company founder said “I never dreamed about success. I worked for it”?",
+    "answer": "Estée Lauder",
+    "category": "Celebrity",
+    "difficulty": "Medium",
+    "source": "https://www.elcompanies.com/en/who-we-are/our-heritage/our-founder",
+    "verified": true
+  },
+  {
+    "question": "What daily drinks allowance did the Royal Navy abolish on Black Tot Day in 1970?",
+    "answer": "The rum ration",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Black_Tot_Day",
+    "verified": true
+  },
+  {
+    "question": "The palatine bones are part of which bony structure — the skull, the shoulder or the spine?",
+    "answer": "The skull",
+    "category": "Science",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Palatine_bone",
+    "verified": true
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "question": "According to an old theory, a blow from which ball contributed to the death of Frederick, Prince of Wales, in 1751 — a golf ball, a cricket ball or a croquet ball?",
+    "answer": "A cricket ball",
+    "category": "History",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Frederick,_Prince_of_Wales",
+    "verified": true
+  },
+  {
+    "question": "What is a patch of thickened skin caused by repeated friction, often on a hand or foot, called?",
+    "answer": "A callus",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Callus",
+    "verified": true
+  },
+  {
+    "question": "In physics, what term describes the reduction of oscillations as a system loses energy?",
+    "answer": "Damping",
+    "category": "Science",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Damping",
+    "verified": true
+  },
+  {
+    "question": "Which herb has a delicate aniseed flavour — chervil, lovage or sorrel?",
+    "answer": "Chervil",
+    "category": "Food & Drink",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Chervil",
+    "verified": true
+  },
+  {
+    "question": "In which film does Jim Carrey play a man whose life has been televised since birth?",
+    "answer": "The Truman Show",
+    "category": "Film",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/The_Truman_Show",
+    "verified": true
+  },
+  {
+    "question": "In December 2026, which city had the most skyscrapers taller than 150 metres — Melbourne, Macau or Miami?",
+    "answer": "Melbourne",
+    "category": "Geography",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/List_of_cities_by_number_of_skyscrapers",
+    "verified": true
+  },
+  {
+    "question": "What is the term for an irrational fear of pleasure?",
+    "answer": "Hedonophobia",
+    "category": "Language",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Hedonophobia",
+    "verified": true
+  },
+  {
+    "question": "Which singer is the younger sister of songwriter and producer Finneas O’Connell?",
+    "answer": "Billie Eilish",
+    "category": "Music",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Finneas_O%27Connell",
+    "verified": true
+  },
+  {
+    "question": "Which comedian agreed to sell Harry Styles his portrait for £6 and a Kit Kat Chunky Peanut Butter?",
+    "answer": "Joe Lycett",
+    "category": "Celebrity",
+    "difficulty": "Hard",
+    "source": "https://joelycett.com/art/harry-styles",
+    "verified": true
+  }
+]

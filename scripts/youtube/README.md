@@ -108,3 +108,9 @@ npm run factcheck -- --youtube-batch $batch --only unchecked --dry-run --report 
 ~~~
 
 The report counts each video once per linked source. InsertedPerMinute uses imported clips with known positive durations and excludes duplicates and rows held for review. Export totals count each video once across sources. The fact checker only considers active or pending-review questions created by the specified export's imports. If the export has no eligible questions, zero questions are checked. A dry run can contact reference services and write the CSV. Remove --dry-run to record the checks in SQL Server. Review unresolved results before using the questions.
+
+## If YouTube returns HTTP 429
+
+Leave the queue paused. Run `npm run youtube:status` to see PauseReason and UntilUtc without contacting YouTube. The caption job returns to Pending and the request still counts against the rolling limits. The worker saves no partial transcript for that attempt. Completed captions can still be exported and reviewed. A block stops scans as well as caption downloads.
+
+An UntilUtc value is the earliest time the app permits a manual resume. It does not guarantee access. Older versions stored the time of the block when no usable Retry-After header was available. In that case, a conservative first step is to wait at least 24 hours from the block. Respect longer waits. If access is permitted again, use `npm run youtube:resume` and try one queued item with `npm run youtube:download -- --source 3 --limit 1` for source 3. If blocked again, stop. Avoid repeated retries. No new scan or explicit retry is needed. Avoid sharing signed caption URLs. Earlier raw request details may still exist in the local SQL log.

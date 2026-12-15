@@ -1,0 +1,290 @@
+[
+  {
+    "question": "Which instrument on a car’s dashboard is often called the speedo?",
+    "answer": "Speedometer",
+    "category": "Language",
+    "difficulty": "Easy",
+    "source": "https://en.wiktionary.org/wiki/speedo",
+    "verified": true
+  },
+  {
+    "question": "Which salad is generally credited to restaurateur Caesar Cardini?",
+    "answer": "Caesar salad",
+    "category": "Food & Drink",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Caesar_salad",
+    "verified": true
+  },
+  {
+    "question": "Who won the Best Actress Oscar in 2024 for her performance in Poor Things?",
+    "answer": "Emma Stone",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://www.oscars.org/oscars/ceremonies/2024",
+    "verified": true
+  },
+  {
+    "question": "Who succeeded Edward V as King of England in 1483?",
+    "answer": "Richard III",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Edward_V",
+    "verified": true
+  },
+  {
+    "question": "Who led the UK Conservative Party when it used an Olympic flame emblem in the 1983 general election?",
+    "answer": "Margaret Thatcher",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Conservative_Party_(UK)",
+    "verified": true
+  },
+  {
+    "question": "Baywatch originally followed lifeguards patrolling the beaches of which California county?",
+    "answer": "Los Angeles County",
+    "category": "Television",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Baywatch",
+    "verified": true
+  },
+  {
+    "question": "Accordion is a variation of which one-player card game, also known as patience?",
+    "answer": "Solitaire",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Accordion_(card_game)",
+    "verified": true
+  },
+  {
+    "question": "By what nickname was tennis champion Ricardo González better known?",
+    "answer": "Pancho",
+    "category": "Sport",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Pancho_Gonzales",
+    "verified": true
+  },
+  {
+    "question": "How many piastres make up one Syrian pound?",
+    "answer": "100",
+    "category": "Geography",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Syrian_pound",
+    "verified": true
+  },
+  {
+    "question": "In which decade did Will Smith release Gettin’ Jiggy wit It?",
+    "answer": "The 1990s",
+    "category": "Music",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Gettin%27_Jiggy_wit_It",
+    "verified": true
+  },
+  {
+    "question": "By area, which is the largest African country with Portuguese as an official language?",
+    "answer": "Angola",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/List_of_African_countries_by_area",
+    "verified": true
+  },
+  {
+    "question": "Which leafy vegetable is traditionally mixed into pasta dough to make green lasagne sheets?",
+    "answer": "Spinach",
+    "category": "Food & Drink",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Lasagna",
+    "verified": true
+  },
+  {
+    "question": "In which film franchise does an orangutan named Raka help the young chimpanzee Noa?",
+    "answer": "Planet of the Apes",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Kingdom_of_the_Planet_of_the_Apes",
+    "verified": true
+  },
+  {
+    "question": "Which Christian church, led by the Pope, has more than a billion members worldwide?",
+    "answer": "The Catholic Church",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Catholic_Church",
+    "verified": true
+  },
+  {
+    "question": "Who wrote the 1922 novel The Beautiful and Damned?",
+    "answer": "F. Scott Fitzgerald",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/The_Beautiful_and_Damned",
+    "verified": true
+  },
+  {
+    "question": "Which boy band did Harry Styles join in 2010 on The X Factor?",
+    "answer": "One Direction",
+    "category": "Music",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Harry_Styles",
+    "verified": true
+  },
+  {
+    "question": "Which car safety device inflates in milliseconds to cushion an occupant during a crash?",
+    "answer": "An airbag",
+    "category": "Technology",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Airbag",
+    "verified": true
+  },
+  {
+    "question": "Which Roman goddess corresponds to the Greek goddess Demeter?",
+    "answer": "Ceres",
+    "category": "Mythology",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Demeter",
+    "verified": true
+  },
+  {
+    "question": "Ferroboron is an alloy of boron and which other element?",
+    "answer": "Iron",
+    "category": "Science",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Ferroboron",
+    "verified": true
+  },
+  {
+    "question": "Which fruit traditionally fills an English charlotte pudding made with slices of bread?",
+    "answer": "Apple",
+    "category": "Food & Drink",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Charlotte_(cake)",
+    "verified": true
+  },
+  {
+    "question": "In which fantasy television series did Charles Dance play Tywin Lannister?",
+    "answer": "Game of Thrones",
+    "category": "Television",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Tywin_Lannister",
+    "verified": true
+  },
+  {
+    "question": "Which future British king was rumoured to have had an affair with actress Sarah Bernhardt while he was Prince of Wales?",
+    "answer": "Edward VII",
+    "category": "History",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Sarah_Bernhardt",
+    "verified": true
+  },
+  {
+    "question": "Harriet Harman became acting leader of which British political party in 2015?",
+    "answer": "The Labour Party",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Harriet_Harman",
+    "verified": true
+  },
+  {
+    "question": "Who played the Tramp in the 1931 film City Lights?",
+    "answer": "Charlie Chaplin",
+    "category": "Film",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/City_Lights",
+    "verified": true
+  },
+  {
+    "question": "In which English seaside resort was the Pleasure Beach amusement park founded in 1896?",
+    "answer": "Blackpool",
+    "category": "Geography",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Blackpool_Pleasure_Beach",
+    "verified": true
+  },
+  {
+    "question": "Which American tennis player lost the US Open men’s singles finals of 1990, 1995 and 2002 to Pete Sampras?",
+    "answer": "Andre Agassi",
+    "category": "Sport",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Agassi%E2%80%93Sampras_rivalry",
+    "verified": true
+  },
+  {
+    "question": "What is 50% of two pounds in weight?",
+    "answer": "One pound",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Percentage",
+    "verified": true
+  },
+  {
+    "question": "By what nickname is Motown singer William Robinson Jr better known?",
+    "answer": "Smokey",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Smokey_Robinson",
+    "verified": true
+  },
+  {
+    "question": "Which is the smallest of Japan’s four main islands?",
+    "answer": "Shikoku",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Shikoku",
+    "verified": true
+  },
+  {
+    "question": "What drink is the Wacaco Picopresso designed to make?",
+    "answer": "Espresso",
+    "category": "Food & Drink",
+    "difficulty": "Medium",
+    "source": "https://www.wired.com/story/best-portable-espresso-makers/",
+    "verified": true
+  },
+  {
+    "question": "Who played Gertie in E.T. the Extra-Terrestrial?",
+    "answer": "Drew Barrymore",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial",
+    "verified": true
+  },
+  {
+    "question": "On which part of the face is a Hindu tilak traditionally worn?",
+    "answer": "The forehead",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Tilaka",
+    "verified": true
+  },
+  {
+    "question": "Which South African author won the Nobel Prize in Literature in 2003?",
+    "answer": "J. M. Coetzee",
+    "category": "Literature",
+    "difficulty": "Hard",
+    "source": "https://www.nobelprize.org/prizes/literature/2003/coetzee/facts/",
+    "verified": true
+  },
+  {
+    "question": "Which Australian singer topped the UK albums chart with Golden in 2018?",
+    "answer": "Kylie Minogue",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Golden_(Kylie_Minogue_album)",
+    "verified": true
+  },
+  {
+    "question": "What type of cleaning appliance is the Dyson Omni-glide?",
+    "answer": "A vacuum cleaner",
+    "category": "Technology",
+    "difficulty": "Medium",
+    "source": "https://www.dyson.com/vacuum-cleaners/cordless/omni-glide",
+    "verified": true
+  },
+  {
+    "question": "In Homer’s Iliad, the goddess of strife, Eris, is described as the sister of which Greek god of war?",
+    "answer": "Ares",
+    "category": "Mythology",
+    "difficulty": "Medium",
+    "source": "https://www.theoi.com/Daimon/Eris.html",
+    "verified": true
+  }
+]

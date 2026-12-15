@@ -1,0 +1,122 @@
+[
+  {
+    "question": "In British English, a woman who answers readers’ problems in a newspaper is an agony what?",
+    "answer": "Aunt",
+    "category": "Language",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Advice_column",
+    "verified": true
+  },
+  {
+    "question": "Which oil is commonly used in Catalan romesco sauce — sesame oil, olive oil or coconut oil?",
+    "answer": "Olive oil",
+    "category": "Food & Drink",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Romesco",
+    "verified": true
+  },
+  {
+    "question": "Which sport did physical education instructor James Naismith invent in 1891?",
+    "answer": "Basketball",
+    "category": "Sport",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/History_of_basketball",
+    "verified": true
+  },
+  {
+    "question": "The Percy Jackson novel The Lightning Thief draws on the mythology of which ancient civilisation?",
+    "answer": "Ancient Greece",
+    "category": "Literature",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/The_Lightning_Thief",
+    "verified": true
+  },
+  {
+    "question": "Who succeeded Michelle Obama as US First Lady in 2017 and Jill Biden in 2025?",
+    "answer": "Melania Trump",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Melania_Trump",
+    "verified": true
+  },
+  {
+    "question": "Which British prince became patron of the College of Paramedics in January 2025?",
+    "answer": "Prince William",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/College_of_Paramedics",
+    "verified": true
+  },
+  {
+    "question": "Which Czech car brand takes its name from the machinery and arms manufacturer that merged with Laurin & Klement in 1925?",
+    "answer": "Škoda",
+    "category": "General Knowledge",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/%C5%A0koda_Auto",
+    "verified": true
+  },
+  {
+    "question": "In the Where’s Wally? books, which colour goes with white in Wally’s signature stripes?",
+    "answer": "Red",
+    "category": "Literature",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Where%27s_Wally%3F",
+    "verified": true
+  },
+  {
+    "question": "In what type of building is Neil Simon’s play California Suite set?",
+    "answer": "A hotel",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/California_Suite",
+    "verified": true
+  },
+  {
+    "question": "The Carrousel and Richelieu entrances serve which Paris museum?",
+    "answer": "The Louvre",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://www.louvre.fr/en/visit/map-entrances-directions",
+    "verified": true
+  },
+  {
+    "question": "Which dip is traditionally served with Buffalo wings — hummus, guacamole or blue cheese dressing?",
+    "answer": "Blue cheese dressing",
+    "category": "Food & Drink",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Buffalo_wing",
+    "verified": true
+  },
+  {
+    "question": "The embalmed heart of which English king was the subject of a scientific study published in 2013?",
+    "answer": "Richard I",
+    "category": "History",
+    "difficulty": "Hard",
+    "source": "https://www.nature.com/articles/srep01296",
+    "verified": true
+  },
+  {
+    "question": "Who is the youngest of these sportsmen — Gladstone Small, Dan Biggar or Luke Littler?",
+    "answer": "Luke Littler",
+    "category": "Sport",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Luke_Littler",
+    "verified": true
+  },
+  {
+    "question": "In the traditional Japanese calendar, what are “Rotten grass becomes fireflies” and “Crickets chirp around the door” examples of?",
+    "answer": "Microseasons",
+    "category": "General Knowledge",
+    "difficulty": "Hard",
+    "source": "https://www.nippon.com/en/features/h00124/",
+    "verified": true
+  },
+  {
+    "question": "Which singer bought Eric Morecambe’s glasses and pipe at auction in 2025?",
+    "answer": "Robbie Williams",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Robbie_Williams",
+    "verified": true
+  }
+]
