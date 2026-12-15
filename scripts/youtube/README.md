@@ -1,0 +1,75 @@
+# QuizBlitz YouTube ingestion
+
+Run from the repository root in PowerShell. No paid API, credentials for YouTube or media downloads. Use only permitted captions. Python handles public metadata and captions. SQL Server tracks the queue. Question extraction is a manual ChatGPT Plus handoff. This branch does not invoke a hosted model.
+
+## First run
+
+Use a separate checkout while another import is running. Install the usual QuizBlitz dependencies and the trusted driver. Use a private Python environment in the ignored out folder. Set QUIZ_PYTHON again in each new shell or leave it unset to use python on PATH.
+
+~~~powershell
+npm ci
+npm install --no-save msnodesqlv8
+python -m venv out/yt-env
+$env:QUIZ_PYTHON = (Resolve-Path .\out\yt-env\Scripts\python.exe).Path
+& $env:QUIZ_PYTHON -m pip install -r scripts/youtube/requirements.txt
+npm run youtube:test
+& $env:QUIZ_PYTHON scripts/youtube/test_provider.py
+~~~
+
+These tests use no database or live YouTube requests. For integration testing point the existing database/db.env at a separately built QuizBlitz test database first. See [database setup](../../database/README.md) for server and ODBC settings. Use QUIZDB_TRUSTED=true without user/password. Keep that file local. Confirm the target before setup. No changes to db:build. The additive migration creates the youtube schema and objects only, and requires an existing bank and SQL Server compatibility level 130 or higher.
+
+~~~powershell
+npm run youtube:setup
+npm run youtube:setup
+npm run youtube:video:add -- "https://youtu.be/7j3IMasRxJc"
+npm run youtube:video:add -- "https://www.youtube.com/watch?v=7j3IMasRxJc"
+npm run youtube:status
+npm run youtube:download -- --limit 1
+npm run youtube:export -- --batch-size 1
+npm run youtube:status
+~~~
+
+On an empty queue expect one Pending video after both registrations, then Downloaded / AwaitingAnalysis if captions are available, then Analysing with an export UUID. Downloads take the oldest eligible queue entries globally. An unavailable episode stays visible. No audio fallback.
+
+## Discovery
+
+~~~powershell
+npm run youtube:channel:add -- "https://www.youtube.com/@ChannelName"
+npm run youtube:playlist:add -- "https://www.youtube.com/playlist?list=PLAYLIST_ID"
+npm run youtube:channel:list
+npm run youtube:preview -- 2 --limit 10
+npm run youtube:scan -- 2 --start 1 --limit 50 --min 35 --max 60 --include "Chase" --exclude "clip,highlights"
+npm run youtube:scan -- 2 --start 51 --limit 50
+npm run youtube:download -- --limit 20
+~~~
+
+Replace 2 with a registered source ID. Omit it to scan all channel and playlist sources. Preview records an attempt only. Scans add matching videos to the database queue. Repeat filters on every page. The default window is the first 50 entries per source, maximum 150. Rescan the first page to pick up new uploads. Explicit windows may overlap when channels change. Video IDs are case-sensitive and globally unique. Rescanning preserves previous download and analysis states. Filters use comma-separated title fragments (any match) and minutes. Missing duration fails a duration filter. Known live/upcoming streams are skipped. Discovery depends on the metadata supplied by YouTube.
+
+## Controls
+
+~~~powershell
+npm run youtube:pause
+npm run youtube:status
+npm run youtube:resume
+npm run youtube:retry -- 7j3IMasRxJc
+~~~
+
+Pause lets the current operation finish. Resume clears the pause when allowed. Rerun download or scan to continue. Retry explicitly requeues a terminal failure, unavailable video or missing captions. Deferred episodes become eligible after 5 then 15 minutes. Run download again when due. Three consecutive operational failures, setup errors and detected blocks pause the queue. Investigate access restrictions before resuming. Caption HTTP Retry-After is honoured when supplied. Discovery tooling may hide underlying headers.
+
+One active operation across processes, 120 second provider timeout, five minute recovery lease. Attempts including failures consume the rolling budget. Caption defaults are 30 seconds between starts, 40/hour, 150/24h and 15 minutes rest starting at every 20th reservation. Set stricter values in youtube.Control when idle. Discovery including previews has a separate 30 second interval, 10/hour and 30/day. These are application operations, not individual HTTP requests. A single operation may issue multiple requests. No guaranteed safe rate. Inspect youtube.RequestLog for history.
+
+## Review and import
+
+Upload out/youtube/<batch UUID>.txt and follow its prompt. Default five episodes per file. To recreate a file use npm run youtube:export -- --batch UUID. Find all batches with SELECT VideoId, ExportId, Analysis FROM youtube.Video. Treat generated answers as candidates. Review each URL and check the answer and wording before confirming. Keep uncertain items outside the import. Use the bank's existing categories and difficulties. Save one UTF-8 JSON array per episode in out/youtube. Example shape only, replace the placeholder reference with the actual evidence.
+
+~~~json
+[{"question":"What is the capital of Australia?","answer":"Canberra","category":"Geography","difficulty":"Easy","source":"https://example.org/replace-me","verified":true}]
+~~~
+
+~~~powershell
+npm run youtube:import -- 7j3IMasRxJc out/youtube/7j3IMasRxJc.json
+npm run youtube:import -- 7j3IMasRxJc out/youtube/7j3IMasRxJc.json --commit --confirm
+npm run factcheck
+~~~
+
+First command uses the existing ingest dry run. Only the second commits. A source URL and flag are required but cannot establish factual accuracy. Check the existing factcheck configuration before running it, as it can operate across the bank. Imports use the standard duplicate and review rules. Analysed means the reviewed file was ingested, including any duplicates or review cases. It does not establish that every question passed fact checking. The episode TXT mirrors the reviewed input, including duplicates. Use youtube.QuestionSource for provenance and the existing bank for generation. Keep the generated files and transcripts private.

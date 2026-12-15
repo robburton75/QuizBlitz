@@ -21,7 +21,22 @@
     "db:sync": "tsx scripts/db/sync.ts",
     "db:test": "tsx scripts/db/test.ts",
     "factcheck": "tsx scripts/factcheck/run.ts",
-    "factcheck:test": "tsx scripts/factcheck/test.ts"
+    "factcheck:test": "tsx scripts/factcheck/test.ts",
+    "youtube:setup": "tsx scripts/youtube/cli.ts setup",
+    "youtube:channel:add": "tsx scripts/youtube/cli.ts channel:add",
+    "youtube:channel:list": "tsx scripts/youtube/cli.ts channel:list",
+    "youtube:playlist:add": "tsx scripts/youtube/cli.ts playlist:add",
+    "youtube:video:add": "tsx scripts/youtube/cli.ts video:add",
+    "youtube:scan": "tsx scripts/youtube/cli.ts scan",
+    "youtube:preview": "tsx scripts/youtube/cli.ts preview",
+    "youtube:download": "tsx scripts/youtube/cli.ts download",
+    "youtube:pause": "tsx scripts/youtube/cli.ts pause",
+    "youtube:resume": "tsx scripts/youtube/cli.ts resume",
+    "youtube:retry": "tsx scripts/youtube/cli.ts retry",
+    "youtube:status": "tsx scripts/youtube/cli.ts status",
+    "youtube:export": "tsx scripts/youtube/cli.ts export",
+    "youtube:import": "tsx scripts/youtube/cli.ts import",
+    "youtube:test": "tsx scripts/youtube/test.ts"
   },
   "engines": {
     "node": ">=18.17"

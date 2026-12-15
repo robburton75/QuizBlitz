@@ -1,0 +1,68 @@
+export function source(kind: string, raw: string) {
+  const u = new URL(raw);
+  const path = u.pathname.replace(/\/$/, '');
+  const root = 'https://www.youtube.com';
+  if (u.protocol !== 'https:' || u.username || u.password || u.port) throw Error('Use an HTTPS YouTube URL');
+  if (['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(u.hostname)) {
+    if (
+      kind === 'channel' &&
+      /^\/(?:@[\p{L}\p{N}_.-]+|(?:channel|c|user)\/[\w.-]+)(?:\/videos)?$/u.test(decodeURIComponent(path))
+    )
+      return root + path.replace(/\/videos$/, '') + '/videos';
+    const list = u.searchParams.get('list') || '';
+    if (kind === 'playlist' && /^[\w-]+$/.test(list)) return root + '/playlist?list=' + list;
+    if (kind === 'video' && path === '/watch') return videoId(u.searchParams.get('v') || '');
+  }
+  if (kind === 'video' && u.hostname === 'youtu.be') return videoId(path.slice(1));
+  throw Error('Invalid YouTube ' + kind + ' URL');
+}
+export function videoId(s: string) {
+  if (!/^[\w-]{11}$/.test(s)) throw Error('Invalid video ID');
+  return s;
+}
+export interface Entry {
+  id: string;
+  title: string;
+  seconds?: number | null;
+  live?: string;
+}
+export function select(rows: Entry[], include = '', exclude = '', min = 0, max = 0) {
+  const matches = (s: string, k: string) =>
+    k.split(',').some((x) => x.trim() && s.toLowerCase().includes(x.trim().toLowerCase()));
+  return rows.filter(
+    (r) =>
+      /^[\w-]{11}$/.test(r.id) &&
+      !['is_live', 'is_upcoming'].includes(r.live || '') &&
+      (!include || matches(r.title, include)) &&
+      !matches(r.title, exclude) &&
+      (!min || (r.seconds ?? -1) >= min * 60) &&
+      (!max || (r.seconds ?? Infinity) <= max * 60),
+  );
+}
+export function outcome(s: string, attempt: number) {
+  if (s === 'Deferred' && attempt >= 3) return 'Failed';
+  return s;
+}
+export function review(rows: unknown) {
+  if (!Array.isArray(rows) || !rows.length) throw Error('Expected a non-empty JSON array');
+  for (const r of rows) {
+    if (
+      !r ||
+      !['question', 'answer', 'category', 'difficulty', 'source'].every(
+        (k) => typeof r[k] === 'string' && r[k].trim(),
+      ) ||
+      !/^https?:\/\//.test(r.source) ||
+      !new URL(r.source).hostname ||
+      r.verified !== true
+    )
+      throw Error('Each question needs a reviewed answer, category, difficulty, source URL and verified=true');
+  }
+  return rows.map(({ question, answer, category, difficulty, source }) => ({
+    question,
+    answer,
+    category,
+    difficulty,
+    source,
+    verified: true,
+  }));
+}
