@@ -1,0 +1,826 @@
+[
+  {
+    "question": "Which former British prime minister became foreign secretary in 2023?",
+    "answer": "David Cameron",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/David_Cameron",
+    "verified": true
+  },
+  {
+    "question": "What colour costume does Zorro usually wear?",
+    "answer": "Black",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Zorro",
+    "verified": true
+  },
+  {
+    "question": "Before becoming Duchess of Edinburgh, Sophie was known as Countess of where?",
+    "answer": "Wessex",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Sophie,_Duchess_of_Edinburgh",
+    "verified": true
+  },
+  {
+    "question": "On a standard PC keyboard with twelve function keys, which is the highest-numbered F key?",
+    "answer": "F12",
+    "category": "Technology",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Function_key",
+    "verified": true
+  },
+  {
+    "question": "What cuisine does London’s Veeraswamy restaurant serve?",
+    "answer": "Indian",
+    "category": "Food & Drink",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Veeraswamy",
+    "verified": true
+  },
+  {
+    "question": "Which rapper set a UK chart record in 2018 with nine consecutive number-one albums?",
+    "answer": "Eminem",
+    "category": "Music",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Kamikaze_(Eminem_album)",
+    "verified": true
+  },
+  {
+    "question": "Which artistic style takes its name from the French phrase for decorative arts?",
+    "answer": "Art Deco",
+    "category": "Art",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Art_Deco",
+    "verified": true
+  },
+  {
+    "question": "Which regular character in the original Star Trek series was a communications officer from Africa?",
+    "answer": "Nyota Uhura",
+    "category": "Television",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Nyota_Uhura",
+    "verified": true
+  },
+  {
+    "question": "Which Yorkshire football club did Sam Allardyce manage for 30 days in 2023?",
+    "answer": "Leeds United",
+    "category": "Sport",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Sam_Allardyce",
+    "verified": true
+  },
+  {
+    "question": "Which Oscar-winning actress was a coach on The Voice UK — Ariana DeBose, Jennifer Hudson or Emma Stone?",
+    "answer": "Jennifer Hudson",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Jennifer_Hudson",
+    "verified": true
+  },
+  {
+    "question": "Which animal provides the milk for the Nepalese cheese Flower of Rajya?",
+    "answer": "Yak",
+    "category": "Food & Drink",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/List_of_cheeses",
+    "verified": true
+  },
+  {
+    "question": "Which gas makes up most of Pluto’s atmosphere?",
+    "answer": "Nitrogen",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Atmosphere_of_Pluto",
+    "verified": true
+  },
+  {
+    "question": "In sport, what is it called when an outstretched arm knocks down a runner at neck level?",
+    "answer": "A clothesline",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Clothesline_(professional_wrestling)",
+    "verified": true
+  },
+  {
+    "question": "What was Phyllis Nelson’s UK number-one single in 1985?",
+    "answer": "Move Closer",
+    "category": "Music",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Move_Closer",
+    "verified": true
+  },
+  {
+    "question": "In the UK meteorological calendar, which season includes July?",
+    "answer": "Summer",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Summer",
+    "verified": true
+  },
+  {
+    "question": "Which annual music contest has been held in Munich, Naples and Oslo?",
+    "answer": "The Eurovision Song Contest",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Eurovision_Song_Contest",
+    "verified": true
+  },
+  {
+    "question": "Which word for a gruff voice follows “Siberian” in the name of a dog breed?",
+    "answer": "Husky",
+    "category": "Television",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Siberian_Husky",
+    "verified": true
+  },
+  {
+    "question": "What regnal number did James VII of Scotland use as king of England?",
+    "answer": "II (James II)",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/James_II_of_England",
+    "verified": true
+  },
+  {
+    "question": "Which country won its fourth men’s Rugby World Cup in 2023?",
+    "answer": "South Africa",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/2023_Rugby_World_Cup",
+    "verified": true
+  },
+  {
+    "question": "Which star of The Transporter plays Orson Fortune in Operation Fortune: Ruse de Guerre?",
+    "answer": "Jason Statham",
+    "category": "Film",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Operation_Fortune:_Ruse_de_Guerre",
+    "verified": true
+  },
+  {
+    "question": "In what type of blood vessel does a venous thromboembolism originate?",
+    "answer": "A vein",
+    "category": "Science",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Venous_thrombosis",
+    "verified": true
+  },
+  {
+    "question": "Which is the only English name of a zodiac sign ending in the letter A?",
+    "answer": "Libra",
+    "category": "Language",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Zodiac",
+    "verified": true
+  },
+  {
+    "question": "How many English weekday names come from Germanic deities with Norse counterparts?",
+    "answer": "Four",
+    "category": "Language",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Names_of_the_days_of_the_week",
+    "verified": true
+  },
+  {
+    "question": "Which US convenience store chain was founded by William A. Krause and Tony S. Gentle in 1959?",
+    "answer": "Kum & Go",
+    "category": "General Knowledge",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Kum_%26_Go",
+    "verified": true
+  },
+  {
+    "question": "Which son of a sitting US president faced federal criminal charges in 2023?",
+    "answer": "Hunter Biden",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Hunter_Biden",
+    "verified": true
+  },
+  {
+    "question": "Which island group is home to the world’s only flightless cormorant species?",
+    "answer": "The Galápagos Islands",
+    "category": "Natural World",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Flightless_cormorant",
+    "verified": true
+  },
+  {
+    "question": "Which cricketing term also means a small plastic pellet used in manufacturing?",
+    "answer": "Nurdle",
+    "category": "Sport",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Nurdle",
+    "verified": true
+  },
+  {
+    "question": "What is Gale Weathers’ profession in the Scream films?",
+    "answer": "Journalist",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Gale_Weathers",
+    "verified": true
+  },
+  {
+    "question": "Who was the father of the royals sixth and seventh in line to the British throne in 2024?",
+    "answer": "Prince Harry, Duke of Sussex",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Succession_to_the_British_throne",
+    "verified": true
+  },
+  {
+    "question": "A bat mitzvah is the female counterpart of which Jewish coming-of-age ceremony?",
+    "answer": "Bar mitzvah",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Bar_and_bat_mitzvah",
+    "verified": true
+  },
+  {
+    "question": "Which Village People hit shares its name with an organisation founded in 1844?",
+    "answer": "Y.M.C.A.",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Y.M.C.A._(song)",
+    "verified": true
+  },
+  {
+    "question": "Which city was home to about 12% of Pennsylvania’s population at the 2020 census?",
+    "answer": "Philadelphia",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Philadelphia",
+    "verified": true
+  },
+  {
+    "question": "In the modern sequence of the triple jump, what comes between the hop and the jump?",
+    "answer": "Step",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Triple_jump",
+    "verified": true
+  },
+  {
+    "question": "In which language does “piña colada” mean “strained pineapple”?",
+    "answer": "Spanish",
+    "category": "Food & Drink",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Pi%C3%B1a_colada",
+    "verified": true
+  },
+  {
+    "question": "Zara Larsson won Talang, the Swedish counterpart of which British TV show?",
+    "answer": "Britain’s Got Talent",
+    "category": "Television",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Zara_Larsson",
+    "verified": true
+  },
+  {
+    "question": "Which product did American Express advertise with “Don’t leave home without them”?",
+    "answer": "Travellers’ cheques",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/American_Express",
+    "verified": true
+  },
+  {
+    "question": "Which film monster did Haruo Nakajima play in a suit weighing over 200 pounds?",
+    "answer": "Godzilla",
+    "category": "Film",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Haruo_Nakajima",
+    "verified": true
+  },
+  {
+    "question": "In which decade did Margaret Thatcher acquire the nickname “Milk Snatcher”?",
+    "answer": "The 1970s",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Margaret_Thatcher",
+    "verified": true
+  },
+  {
+    "question": "Atropine sulphate drops can dilate the pupil of which sensory organ?",
+    "answer": "The eye",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Atropine",
+    "verified": true
+  },
+  {
+    "question": "The alpine species of which amphibian commonly has a gestation period of two to three years?",
+    "answer": "Salamander",
+    "category": "Natural World",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Alpine_salamander",
+    "verified": true
+  },
+  {
+    "question": "What happened to Joe Sugg after he cut his finger on The Great Celebrity Bake Off?",
+    "answer": "He fainted",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Joe_Sugg",
+    "verified": true
+  },
+  {
+    "question": "Which fictional detective’s first case is The Quiche of Death?",
+    "answer": "Agatha Raisin",
+    "category": "Literature",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Agatha_Raisin",
+    "verified": true
+  },
+  {
+    "question": "Who was the first man to win the World Snooker Championship at the Crucible Theatre?",
+    "answer": "John Spencer",
+    "category": "Sport",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/1977_World_Snooker_Championship",
+    "verified": true
+  },
+  {
+    "question": "What other name is given to an X-chair because of its crossed supports?",
+    "answer": "Scissors chair",
+    "category": "Art",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/X-chair",
+    "verified": true
+  },
+  {
+    "question": "In Janis Joplin’s song “Mercedes Benz”, what cars do her friends all drive?",
+    "answer": "Porsches",
+    "category": "Music",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Mercedes_Benz_(song)",
+    "verified": true
+  },
+  {
+    "question": "Which country’s cuisine inspired Taco Bell’s food?",
+    "answer": "Mexico",
+    "category": "Art",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Taco_Bell",
+    "verified": true
+  },
+  {
+    "question": "Which BBC daytime medical drama was announced as cancelled in 2023 after 23 years?",
+    "answer": "Doctors",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Doctors_(2000_TV_series)",
+    "verified": true
+  },
+  {
+    "question": "Which constructed language takes its name from a word meaning “one who hopes”?",
+    "answer": "Esperanto",
+    "category": "Language",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Esperanto",
+    "verified": true
+  },
+  {
+    "question": "A termitarium houses a colony of which insects?",
+    "answer": "Termites",
+    "category": "Natural World",
+    "difficulty": "Medium",
+    "source": "https://www.merriam-webster.com/dictionary/termitarium",
+    "verified": true
+  },
+  {
+    "question": "Which England women’s football captain wrote You Have the Power?",
+    "answer": "Leah Williamson",
+    "category": "Sport",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Leah_Williamson",
+    "verified": true
+  },
+  {
+    "question": "Which Elton John song was originally written as a tribute to Marilyn Monroe in 1973?",
+    "answer": "Candle in the Wind",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Candle_in_the_Wind",
+    "verified": true
+  },
+  {
+    "question": "Who owns Thrushcross Grange at the beginning of Wuthering Heights?",
+    "answer": "Heathcliff",
+    "category": "Literature",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Wuthering_Heights",
+    "verified": true
+  },
+  {
+    "question": "In which UK country did the Bank Holidays Act 1871 designate New Year’s Day a bank holiday?",
+    "answer": "Scotland",
+    "category": "History",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Bank_Holidays_Act_1871",
+    "verified": true
+  },
+  {
+    "question": "Scarlatina is more commonly known as scarlet what?",
+    "answer": "Fever",
+    "category": "Film",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Scarlet_fever",
+    "verified": true
+  },
+  {
+    "question": "What British media slang describes a sudden reversal of editorial policy?",
+    "answer": "A reverse ferret",
+    "category": "Language",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Reverse_ferret",
+    "verified": true
+  },
+  {
+    "question": "Which ingredient is traditionally used in beef rendang — coconut milk, tinned tomatoes or pesto?",
+    "answer": "Coconut milk",
+    "category": "Food & Drink",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Rendang",
+    "verified": true
+  },
+  {
+    "question": "What word does the abbreviation “w/” stand for?",
+    "answer": "With",
+    "category": "Language",
+    "difficulty": "Easy",
+    "source": "https://en.wiktionary.org/wiki/w/",
+    "verified": true
+  },
+  {
+    "question": "In which US state did Sheldon Cooper from The Big Bang Theory grow up?",
+    "answer": "Texas",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Sheldon_Cooper",
+    "verified": true
+  },
+  {
+    "question": "Which legendary lovers fall in love after accidentally drinking a love potion?",
+    "answer": "Tristan and Isolde",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Tristan_and_Iseult",
+    "verified": true
+  },
+  {
+    "question": "What type of transport company is AirAsia?",
+    "answer": "An airline",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/AirAsia",
+    "verified": true
+  },
+  {
+    "question": "Complete the title of the Edgar Rice Burroughs novel Tarzan, Lord of the …?",
+    "answer": "Jungle",
+    "category": "Literature",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Tarzan,_Lord_of_the_Jungle_(novel)",
+    "verified": true
+  },
+  {
+    "question": "Which US sitcom featured a romance between Daphne and Niles?",
+    "answer": "Frasier",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Niles_Crane",
+    "verified": true
+  },
+  {
+    "question": "What is the capital of the Tibet Autonomous Region?",
+    "answer": "Lhasa",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Lhasa",
+    "verified": true
+  },
+  {
+    "question": "Which UK office issues official space weather forecasts?",
+    "answer": "The Met Office",
+    "category": "Science",
+    "difficulty": "Medium",
+    "source": "https://www.metoffice.gov.uk/weather/specialist-forecasts/space-weather",
+    "verified": true
+  },
+  {
+    "question": "Which 1970s film features the line “You’re gonna need a bigger boat”?",
+    "answer": "Jaws",
+    "category": "Film",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Jaws_(film)",
+    "verified": true
+  },
+  {
+    "question": "Which Spanish playwright wrote The House of Bernarda Alba?",
+    "answer": "Federico García Lorca",
+    "category": "Literature",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/The_House_of_Bernarda_Alba",
+    "verified": true
+  },
+  {
+    "question": "Which Welsh singer had the UK’s best-selling single of 1966?",
+    "answer": "Tom Jones",
+    "category": "Music",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_singles_by_year_in_the_United_Kingdom",
+    "verified": true
+  },
+  {
+    "question": "In which sport would you attempt a fadeaway jumper?",
+    "answer": "Basketball",
+    "category": "Sport",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Fadeaway",
+    "verified": true
+  },
+  {
+    "question": "Lee Kuan Yew was the first prime minister of which country?",
+    "answer": "Singapore",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Lee_Kuan_Yew",
+    "verified": true
+  },
+  {
+    "question": "What primary colour is the frame of a classic Etch A Sketch?",
+    "answer": "Red",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Etch_A_Sketch",
+    "verified": true
+  },
+  {
+    "question": "Which film trio did Lucy Liu, Cameron Diaz and Drew Barrymore play?",
+    "answer": "Charlie’s Angels",
+    "category": "Film",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Charlie%27s_Angels_(2000_film)",
+    "verified": true
+  },
+  {
+    "question": "From which ancient language does the word “militia” come?",
+    "answer": "Latin",
+    "category": "Language",
+    "difficulty": "Medium",
+    "source": "https://www.merriam-webster.com/dictionary/militia",
+    "verified": true
+  },
+  {
+    "question": "Which George Bernard Shaw play is about Joan of Arc?",
+    "answer": "Saint Joan",
+    "category": "Literature",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Saint_Joan_(play)",
+    "verified": true
+  },
+  {
+    "question": "What does the C in the US agency CIA stand for?",
+    "answer": "Central",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Central_Intelligence_Agency",
+    "verified": true
+  },
+  {
+    "question": "In which UK capital city is Windsor Park football stadium?",
+    "answer": "Belfast",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Windsor_Park",
+    "verified": true
+  },
+  {
+    "question": "In which month did both the outbreak of the Second World War in Europe in 1939 and Japan’s formal surrender in 1945 occur?",
+    "answer": "September",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/World_War_II",
+    "verified": true
+  },
+  {
+    "question": "A Hiddlestoner is a fan of which English actor?",
+    "answer": "Tom Hiddleston",
+    "category": "Celebrity",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/List_of_fandom_names",
+    "verified": true
+  },
+  {
+    "question": "Which book of the Old Testament features Noah’s Ark?",
+    "answer": "Genesis",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Noah%27s_Ark",
+    "verified": true
+  },
+  {
+    "question": "Who narrated the original BBC series Planet Earth III?",
+    "answer": "Sir David Attenborough",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Planet_Earth_III",
+    "verified": true
+  },
+  {
+    "question": "On which continent are the Eastern and Western Ghats?",
+    "answer": "Asia",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Western_Ghats",
+    "verified": true
+  },
+  {
+    "question": "Which vehicle traditionally carries a coffin to a funeral?",
+    "answer": "A hearse",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Hearse",
+    "verified": true
+  },
+  {
+    "question": "What type of personal journal links Captain Robert Falcon Scott and Samuel Pepys?",
+    "answer": "A diary",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Samuel_Pepys",
+    "verified": true
+  },
+  {
+    "question": "Who plays the title character in Good Will Hunting?",
+    "answer": "Matt Damon",
+    "category": "Film",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Good_Will_Hunting",
+    "verified": true
+  },
+  {
+    "question": "Arrecife is the capital of which Canary Island?",
+    "answer": "Lanzarote",
+    "category": "Geography",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Arrecife",
+    "verified": true
+  },
+  {
+    "question": "Which painkiller is the active ingredient in standard Nurofen tablets?",
+    "answer": "Ibuprofen",
+    "category": "Science",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Nurofen",
+    "verified": true
+  },
+  {
+    "question": "In Family Guy, who is Stewie Griffin’s mother?",
+    "answer": "Lois Griffin",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Lois_Griffin",
+    "verified": true
+  },
+  {
+    "question": "In which century is the play Anne of the Thousand Days set?",
+    "answer": "The 16th century",
+    "category": "Literature",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Maxwell_Anderson",
+    "verified": true
+  },
+  {
+    "question": "Who co-wrote “Silly Love Songs” with Linda McCartney?",
+    "answer": "Paul McCartney",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Silly_Love_Songs",
+    "verified": true
+  },
+  {
+    "question": "Which racehorse owned by the Aga Khan was kidnapped in 1983?",
+    "answer": "Shergar",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Shergar",
+    "verified": true
+  },
+  {
+    "question": "THB is the currency code for which Asian currency?",
+    "answer": "The Thai baht",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Thai_baht",
+    "verified": true
+  },
+  {
+    "question": "In which practice is the side plank a balancing pose known as Utthita Vasisthasana?",
+    "answer": "Yoga",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Vasisthasana",
+    "verified": true
+  },
+  {
+    "question": "Mini-Me appears in which series of spy comedy films?",
+    "answer": "Austin Powers",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Mini-Me",
+    "verified": true
+  },
+  {
+    "question": "What is the second letter of the classical Greek alphabet?",
+    "answer": "Beta",
+    "category": "Language",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Greek_alphabet",
+    "verified": true
+  },
+  {
+    "question": "Which American playwright wrote Biloxi Blues?",
+    "answer": "Neil Simon",
+    "category": "Literature",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Biloxi_Blues",
+    "verified": true
+  },
+  {
+    "question": "The US presidents immediately before and after Bill Clinton shared which surname?",
+    "answer": "Bush",
+    "category": "History",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/List_of_presidents_of_the_United_States",
+    "verified": true
+  },
+  {
+    "question": "What position does footballer David de Gea play?",
+    "answer": "Goalkeeper",
+    "category": "Sport",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/David_de_Gea",
+    "verified": true
+  },
+  {
+    "question": "What nationality was the philosopher Søren Kierkegaard?",
+    "answer": "Danish",
+    "category": "History",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/S%C3%B8ren_Kierkegaard",
+    "verified": true
+  },
+  {
+    "question": "Which actor first married Elizabeth Taylor in 1964?",
+    "answer": "Richard Burton",
+    "category": "Celebrity",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Elizabeth_Taylor",
+    "verified": true
+  },
+  {
+    "question": "Which pilgrimage is traditionally listed as the fifth pillar of Sunni Islam?",
+    "answer": "Hajj",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Five_Pillars_of_Islam",
+    "verified": true
+  },
+  {
+    "question": "The barred variety of which bird of prey is typically nocturnal?",
+    "answer": "Owl",
+    "category": "Natural World",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Barred_owl",
+    "verified": true
+  },
+  {
+    "question": "Which Swiss psychiatrist founded analytical psychology?",
+    "answer": "Carl Jung",
+    "category": "Science",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Carl_Jung",
+    "verified": true
+  },
+  {
+    "question": "The Xiang River flows through Dongting Lake into which major Chinese river?",
+    "answer": "The Yangtze",
+    "category": "Geography",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Xiang_River",
+    "verified": true
+  },
+  {
+    "question": "Which first name did the American singers Cash and Nash share?",
+    "answer": "Johnny",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Johnny_Nash",
+    "verified": true
+  }
+]
