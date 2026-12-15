@@ -152,3 +152,8 @@ review, 3 duplicates, 0 invalid.
 Batch 10 (episodes 2019-2023): 8,539 questions from the next 50,000 clues, deduped against the bank and batches 1-9
 (18,290 facts were already in the bank). Recent-news facts are kept only when the question pins them to a year. Test load
 on top of the full bank and batches 1-9: 8,495 added, 41 held for review, 3 duplicates, 0 invalid.
+
+Batch 11 (episodes 2023-2026, final batch): 7,612 questions from the last 44,110 clues, deduped against the bank and
+batches 1-10 (16,934 facts were already in the bank). This completes the archive. Recent-news facts are kept only when
+the question pins them to a year. Test load on top of the full bank and batches 1-10: 7,568 added, 41 held for review,
+3 duplicates, 0 invalid.
