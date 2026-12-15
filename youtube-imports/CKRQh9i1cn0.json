@@ -1,0 +1,306 @@
+[
+  {
+    "question": "A field spaniel is a breed of which animal?",
+    "answer": "Dog",
+    "category": "Natural World",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Field_Spaniel",
+    "verified": true
+  },
+  {
+    "question": "In which US city is Stephen Sondheim’s musical Company set?",
+    "answer": "New York City",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Company_(musical)",
+    "verified": true
+  },
+  {
+    "question": "Who sang “All I Ever Need Is You” with Sonny Bono?",
+    "answer": "Cher",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/All_I_Ever_Need_Is_You_(song)",
+    "verified": true
+  },
+  {
+    "question": "Which Frenchman became FIFA president in 1921?",
+    "answer": "Jules Rimet",
+    "category": "Sport",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Jules_Rimet",
+    "verified": true
+  },
+  {
+    "question": "In which UK country is the Ring of Brodgar stone circle?",
+    "answer": "Scotland",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Ring_of_Brodgar",
+    "verified": true
+  },
+  {
+    "question": "Which toe normally lacks a middle phalanx?",
+    "answer": "The big toe",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Toe",
+    "verified": true
+  },
+  {
+    "question": "Terciles divide an ordered data set into how many equal groups?",
+    "answer": "Three",
+    "category": "Science",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Quantile",
+    "verified": true
+  },
+  {
+    "question": "Besides Italy, which country borders the Tyrrhenian Sea?",
+    "answer": "France",
+    "category": "Geography",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Tyrrhenian_Sea",
+    "verified": true
+  },
+  {
+    "question": "Rachel Woolford won which Alan Sugar television competition in 2024?",
+    "answer": "The Apprentice",
+    "category": "Television",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/The_Apprentice_(British_TV_series)_series_18",
+    "verified": true
+  },
+  {
+    "question": "Which German car manufacturer has a bowl-shaped museum in Munich?",
+    "answer": "BMW",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/BMW_Museum",
+    "verified": true
+  },
+  {
+    "question": "In which 1992 film did Woody Harrelson play a basketball hustler alongside Wesley Snipes?",
+    "answer": "White Men Can’t Jump",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/White_Men_Can%27t_Jump",
+    "verified": true
+  },
+  {
+    "question": "Which 1982 conflict is the subject of the podcast The Belgrano Diary?",
+    "answer": "The Falklands War",
+    "category": "History",
+    "difficulty": "Hard",
+    "source": "https://www.lrb.co.uk/podcasts-and-videos/podcasts/the-belgrano-diary",
+    "verified": true
+  },
+  {
+    "question": "Mary Quinn is Erin’s mother in which Northern Irish sitcom?",
+    "answer": "Derry Girls",
+    "category": "Television",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Derry_Girls",
+    "verified": true
+  },
+  {
+    "question": "Which planet completes an orbit of the Sun in about 88 Earth days, the shortest planetary year in our solar system?",
+    "answer": "Mercury",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+    "verified": true
+  },
+  {
+    "question": "What does the M in IBM stand for?",
+    "answer": "Machines",
+    "category": "Technology",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/IBM",
+    "verified": true
+  },
+  {
+    "question": "Which book of the Bible names Noah’s sons Shem, Ham and Japheth?",
+    "answer": "Genesis",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Genesis_5",
+    "verified": true
+  },
+  {
+    "question": "In darts, how many points do you score by hitting “tops”?",
+    "answer": "40",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Glossary_of_darts",
+    "verified": true
+  },
+  {
+    "question": "In which Richard Curtis film did Anna Chancellor play Henrietta?",
+    "answer": "Four Weddings and a Funeral",
+    "category": "Film",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Four_Weddings_and_a_Funeral",
+    "verified": true
+  },
+  {
+    "question": "In Greek mythology, harpies were part bird and part what?",
+    "answer": "Woman",
+    "category": "Mythology",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Harpy",
+    "verified": true
+  },
+  {
+    "question": "Which part of the body is affected by quinsy, an abscess near a tonsil?",
+    "answer": "The throat",
+    "category": "Science",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Peritonsillar_abscess",
+    "verified": true
+  },
+  {
+    "question": "What type of animal is an ashy-throated parrotbill?",
+    "answer": "A bird",
+    "category": "Natural World",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Ashy-throated_parrotbill",
+    "verified": true
+  },
+  {
+    "question": "On which part of the body would a manicurist create French tips?",
+    "answer": "Fingernails",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Manicure",
+    "verified": true
+  },
+  {
+    "question": "Which Harry Potter novel features the Battle of Hogwarts?",
+    "answer": "Harry Potter and the Deathly Hallows",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Battle_of_Hogwarts",
+    "verified": true
+  },
+  {
+    "question": "“Daydreamer” opens which 2008 Adele album?",
+    "answer": "19",
+    "category": "Music",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/19_(Adele_album)",
+    "verified": true
+  },
+  {
+    "question": "Which future British king married Elizabeth Bowes-Lyon at Westminster Abbey in 1923?",
+    "answer": "George VI",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/George_VI",
+    "verified": true
+  },
+  {
+    "question": "Which country is home to native grasses known as wallaby grasses?",
+    "answer": "Australia",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Wallaby_grass",
+    "verified": true
+  },
+  {
+    "question": "Which Roald Dahl illustrator wrote Mister Magnolia?",
+    "answer": "Quentin Blake",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Quentin_Blake",
+    "verified": true
+  },
+  {
+    "question": "Yellow bell peppers are especially rich in which vitamin also called ascorbic acid?",
+    "answer": "Vitamin C",
+    "category": "Science",
+    "difficulty": "Medium",
+    "source": "https://www.healthline.com/nutrition/vitamin-c-foods",
+    "verified": true
+  },
+  {
+    "question": "In which US state is Mount St Helens?",
+    "answer": "Washington",
+    "category": "Geography",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Mount_St._Helens",
+    "verified": true
+  },
+  {
+    "question": "In which equestrian event can a jump-off break a tie over fences?",
+    "answer": "Show jumping",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Show_jumping",
+    "verified": true
+  },
+  {
+    "question": "Which member of the Beale family was Pat Butcher’s first husband in EastEnders?",
+    "answer": "Pete Beale",
+    "category": "Television",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Pat_Butcher",
+    "verified": true
+  },
+  {
+    "question": "Which Icelandic singer staged the Cornucopia tour?",
+    "answer": "Björk",
+    "category": "Music",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Cornucopia_(concert_tour)",
+    "verified": true
+  },
+  {
+    "question": "Raymond Babbitt is the title character of which film?",
+    "answer": "Rain Man",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Rain_Man",
+    "verified": true
+  },
+  {
+    "question": "On which island did Queen Victoria die?",
+    "answer": "The Isle of Wight",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Queen_Victoria",
+    "verified": true
+  },
+  {
+    "question": "Which French artist painted The Hungry Lion Throws Itself on the Antelope?",
+    "answer": "Henri Rousseau",
+    "category": "Art",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/The_Hungry_Lion_Throws_Itself_on_the_Antelope",
+    "verified": true
+  },
+  {
+    "question": "Who plays Nick Fury in the Marvel Cinematic Universe’s Avengers films?",
+    "answer": "Samuel L. Jackson",
+    "category": "Film",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Nick_Fury_(Marvel_Cinematic_Universe)",
+    "verified": true
+  },
+  {
+    "question": "Which American car manufacturer helped popularise the 40-hour working week?",
+    "answer": "Ford",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Henry_Ford",
+    "verified": true
+  },
+  {
+    "question": "Miss Honey is a teacher in which musical with songs by Tim Minchin?",
+    "answer": "Matilda the Musical",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Matilda_the_Musical",
+    "verified": true
+  }
+]

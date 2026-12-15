@@ -1,0 +1,312 @@
+Batch 9138313e-5fb1-44f9-b5a9-f3ca16ce3913 | Sources by video and JSON row
+External references are mainly Wikipedia. Some clues were paraphrased or narrowed. Categories and difficulties are editorial estimates. The source field in the import holds the first link. No local database fact check has been run.
+
+8bgsTcbYboA
+1. What boy’s name is often shortened to Artie?  Arthur
+https://en.wikipedia.org/wiki/Artie
+2. What kind of transport was the San Francisco Chief?  A passenger train
+https://en.wikipedia.org/wiki/San_Francisco_Chief
+3. What is a female rabbit called?  A doe
+https://en.wikipedia.org/wiki/Rabbit
+4. What surname links British writers Stephen and Beatrix?  Potter
+https://en.wikipedia.org/wiki/Stephen_Potter
+https://en.wikipedia.org/wiki/Beatrix_Potter
+5. In which film did Michael Caine play an Open University tutor?  Educating Rita
+https://en.wikipedia.org/wiki/Educating_Rita_(film)
+6. In which month do the United States and France celebrate their respective national days?  July
+https://en.wikipedia.org/wiki/Bastille_Day
+https://en.wikipedia.org/wiki/Independence_Day_(United_States)
+7. Complete the name of the venomous reptile known as the Mexican beaded …?  Lizard
+https://en.wikipedia.org/wiki/Mexican_beaded_lizard
+8. In rhyming slang, being “brassic” means having little or no what?  Money
+https://en.wiktionary.org/wiki/brassic
+9. Which playwright was Maureen Lipman’s first husband?  Jack Rosenthal
+https://en.wikipedia.org/wiki/Maureen_Lipman
+https://en.wikipedia.org/wiki/Jack_Rosenthal
+10. Pineapple is particularly rich in which vitamin associated with preventing scurvy?  Vitamin C
+https://en.wikipedia.org/wiki/Pineapple
+11. In which classic maze game does eating a power pellet let you chase ghosts?  Pac-Man
+https://en.wikipedia.org/wiki/Pac-Man
+12. What sport do the Los Angeles Dodgers play?  Baseball
+https://en.wikipedia.org/wiki/Los_Angeles_Dodgers
+13. In which TV comedy did Noel Fielding play Vince Noir?  The Mighty Boosh
+https://en.wikipedia.org/wiki/Vince_Noir
+14. Which South African currency is also legal tender in Namibia?  The rand
+https://en.wikipedia.org/wiki/Namibian_dollar
+15. Which ride-hailing company started in San Francisco in 2009 as UberCab?  Uber
+https://en.wikipedia.org/wiki/Uber
+16. Which British illustrator wrote the children’s book Snuff?  Quentin Blake
+https://www.quentinblake.com/books/snuff
+https://en.wikipedia.org/wiki/Quentin_Blake
+17. Complete the title of the film for which Larry McMurtry shared a screenwriting Oscar, Brokeback …?  Mountain
+https://en.wikipedia.org/wiki/Larry_McMurtry
+18. On which Channel 4 breakfast show did Melanie Sykes work as a reporter?  The Big Breakfast
+https://en.wikipedia.org/wiki/Melanie_Sykes
+19. Molars, canines and incisors are all types of what?  Teeth
+https://en.wikipedia.org/wiki/Human_tooth
+20. In what decade did Montreal host the Summer Olympics?  The 1970s
+https://en.wikipedia.org/wiki/1976_Summer_Olympics
+21. Which Friends star married David Arquette in 1999?  Courteney Cox
+https://en.wikipedia.org/wiki/Courteney_Cox
+22. Which American musician was born Stevland Hardaway Judkins in 1950?  Stevie Wonder
+https://en.wikipedia.org/wiki/Stevie_Wonder
+23. Which lighter-than-air gas usually fills modern blimps?  Helium
+https://en.wikipedia.org/wiki/Blimp
+24. In Norse heroic literature, which god was the protector of heroes?  Odin
+https://www.britannica.com/topic/Odin-Norse-deity
+25. What type of fashion accessory is the Balenciaga Rodeo?  A handbag
+https://www.balenciaga.com/en-us/women/bags/rodeo
+26. Which New Zealand city is home to Mount Smart Stadium?  Auckland
+https://en.wikipedia.org/wiki/Mount_Smart_Stadium
+27. Which little blue characters did Belgian cartoonist Peyo create?  The Smurfs
+https://en.wikipedia.org/wiki/Peyo
+28. How is Jane Fonda related to Bridget Fonda?  She is her aunt
+https://en.wikipedia.org/wiki/Bridget_Fonda
+29. In what century did the Mongol invasion of Europe begin?  The 13th century
+https://en.wikipedia.org/wiki/Mongol_invasion_of_Europe
+30. Which Gorgon did Gian Lorenzo Bernini depict in a marble bust?  Medusa
+https://en.wikipedia.org/wiki/Medusa_(Bernini)
+31. Sky Masterson appears in which Frank Loesser musical?  Guys and Dolls
+https://en.wikipedia.org/wiki/Guys_and_Dolls
+32. When a mobile phone runs out of “juice”, which component has lost its charge?  The battery
+https://en.wiktionary.org/wiki/juice
+https://en.wikipedia.org/wiki/Mobile_phone
+33. Seth Pecksniff is a villain in which Charles Dickens novel?  Martin Chuzzlewit
+https://en.wikipedia.org/wiki/Martin_Chuzzlewit
+34. Lake Koocanusa straddles the border between the United States and which country?  Canada
+https://en.wikipedia.org/wiki/Lake_Koocanusa
+35. Ricotta salata is a salted variety of what food?  Cheese
+https://en.wikipedia.org/wiki/Ricotta
+36. In which period drama does Ruth Gemmell play Lady Violet?  Bridgerton
+https://en.wikipedia.org/wiki/Ruth_Gemmell
+37. Which 1984 film is associated with the question “Who ya gonna call?”?  Ghostbusters
+https://en.wikipedia.org/wiki/Ghostbusters
+38. In which decade was The Great Gatsby first published?  The 1920s
+https://en.wikipedia.org/wiki/The_Great_Gatsby
+39. In decorative painting, a mottler is a type of what tool?  A brush
+https://www.merriam-webster.com/dictionary/mottler
+
+CKRQh9i1cn0
+1. A field spaniel is a breed of which animal?  Dog
+https://en.wikipedia.org/wiki/Field_Spaniel
+2. In which US city is Stephen Sondheim’s musical Company set?  New York City
+https://en.wikipedia.org/wiki/Company_(musical)
+3. Who sang “All I Ever Need Is You” with Sonny Bono?  Cher
+https://en.wikipedia.org/wiki/All_I_Ever_Need_Is_You_(song)
+4. Which Frenchman became FIFA president in 1921?  Jules Rimet
+https://en.wikipedia.org/wiki/Jules_Rimet
+5. In which UK country is the Ring of Brodgar stone circle?  Scotland
+https://en.wikipedia.org/wiki/Ring_of_Brodgar
+6. Which toe normally lacks a middle phalanx?  The big toe
+https://en.wikipedia.org/wiki/Toe
+7. Terciles divide an ordered data set into how many equal groups?  Three
+https://en.wikipedia.org/wiki/Quantile
+8. Besides Italy, which country borders the Tyrrhenian Sea?  France
+https://en.wikipedia.org/wiki/Tyrrhenian_Sea
+9. Rachel Woolford won which Alan Sugar television competition in 2024?  The Apprentice
+https://en.wikipedia.org/wiki/The_Apprentice_(British_TV_series)_series_18
+10. Which German car manufacturer has a bowl-shaped museum in Munich?  BMW
+https://en.wikipedia.org/wiki/BMW_Museum
+11. In which 1992 film did Woody Harrelson play a basketball hustler alongside Wesley Snipes?  White Men Can’t Jump
+https://en.wikipedia.org/wiki/White_Men_Can%27t_Jump
+12. Which 1982 conflict is the subject of the podcast The Belgrano Diary?  The Falklands War
+https://www.lrb.co.uk/podcasts-and-videos/podcasts/the-belgrano-diary
+https://en.wikipedia.org/wiki/Sinking_of_the_ARA_General_Belgrano
+13. Mary Quinn is Erin’s mother in which Northern Irish sitcom?  Derry Girls
+https://en.wikipedia.org/wiki/Derry_Girls
+14. Which planet completes an orbit of the Sun in about 88 Earth days, the shortest planetary year in our solar system?  Mercury
+https://en.wikipedia.org/wiki/Mercury_(planet)
+15. What does the M in IBM stand for?  Machines
+https://en.wikipedia.org/wiki/IBM
+16. Which book of the Bible names Noah’s sons Shem, Ham and Japheth?  Genesis
+https://en.wikipedia.org/wiki/Genesis_5
+17. In darts, how many points do you score by hitting “tops”?  40
+https://en.wikipedia.org/wiki/Glossary_of_darts
+18. In which Richard Curtis film did Anna Chancellor play Henrietta?  Four Weddings and a Funeral
+https://en.wikipedia.org/wiki/Four_Weddings_and_a_Funeral
+19. In Greek mythology, harpies were part bird and part what?  Woman
+https://en.wikipedia.org/wiki/Harpy
+20. Which part of the body is affected by quinsy, an abscess near a tonsil?  The throat
+https://en.wikipedia.org/wiki/Peritonsillar_abscess
+21. What type of animal is an ashy-throated parrotbill?  A bird
+https://en.wikipedia.org/wiki/Ashy-throated_parrotbill
+22. On which part of the body would a manicurist create French tips?  Fingernails
+https://en.wikipedia.org/wiki/Manicure
+23. Which Harry Potter novel features the Battle of Hogwarts?  Harry Potter and the Deathly Hallows
+https://en.wikipedia.org/wiki/Battle_of_Hogwarts
+24. “Daydreamer” opens which 2008 Adele album?  19
+https://en.wikipedia.org/wiki/19_(Adele_album)
+25. Which future British king married Elizabeth Bowes-Lyon at Westminster Abbey in 1923?  George VI
+https://en.wikipedia.org/wiki/George_VI
+26. Which country is home to native grasses known as wallaby grasses?  Australia
+https://en.wikipedia.org/wiki/Wallaby_grass
+27. Which Roald Dahl illustrator wrote Mister Magnolia?  Quentin Blake
+https://en.wikipedia.org/wiki/Quentin_Blake
+28. Yellow bell peppers are especially rich in which vitamin also called ascorbic acid?  Vitamin C
+https://www.healthline.com/nutrition/vitamin-c-foods
+29. In which US state is Mount St Helens?  Washington
+https://en.wikipedia.org/wiki/Mount_St._Helens
+30. In which equestrian event can a jump-off break a tie over fences?  Show jumping
+https://en.wikipedia.org/wiki/Show_jumping
+31. Which member of the Beale family was Pat Butcher’s first husband in EastEnders?  Pete Beale
+https://en.wikipedia.org/wiki/Pat_Butcher
+32. Which Icelandic singer staged the Cornucopia tour?  Björk
+https://en.wikipedia.org/wiki/Cornucopia_(concert_tour)
+33. Raymond Babbitt is the title character of which film?  Rain Man
+https://en.wikipedia.org/wiki/Rain_Man
+34. On which island did Queen Victoria die?  The Isle of Wight
+https://en.wikipedia.org/wiki/Queen_Victoria
+35. Which French artist painted The Hungry Lion Throws Itself on the Antelope?  Henri Rousseau
+https://en.wikipedia.org/wiki/The_Hungry_Lion_Throws_Itself_on_the_Antelope
+36. Who plays Nick Fury in the Marvel Cinematic Universe’s Avengers films?  Samuel L. Jackson
+https://en.wikipedia.org/wiki/Nick_Fury_(Marvel_Cinematic_Universe)
+37. Which American car manufacturer helped popularise the 40-hour working week?  Ford
+https://en.wikipedia.org/wiki/Henry_Ford
+38. Miss Honey is a teacher in which musical with songs by Tim Minchin?  Matilda the Musical
+https://en.wikipedia.org/wiki/Matilda_the_Musical
+
+CvrKq4XWBQI
+1. In which sport is the European Golden Shoe awarded to a leading goalscorer?  Football
+https://en.wikipedia.org/wiki/European_Golden_Shoe
+2. Which former Beatle wrote the poetry and lyrics collection Blackbird Singing?  Paul McCartney
+https://en.wikipedia.org/wiki/Paul_McCartney
+3. What does the F in the British trade union name ASLEF stand for?  Firemen
+https://en.wikipedia.org/wiki/ASLEF
+4. How was sitar player Ravi Shankar related to singer Norah Jones?  He was her father
+https://en.wikipedia.org/wiki/Norah_Jones
+5. Which French leader is the central figure in George Bernard Shaw’s The Man of Destiny?  Napoleon Bonaparte
+https://en.wikipedia.org/wiki/The_Man_of_Destiny
+6. Which actress appeared in both the film Lion and the TV series Special Ops: Lioness?  Nicole Kidman
+https://en.wikipedia.org/wiki/Nicole_Kidman
+https://en.wikipedia.org/wiki/Lion_(2016_film)
+https://en.wikipedia.org/wiki/Special_Ops:_Lioness
+7. Which European national capital begins with the letter D in English?  Dublin
+https://en.wikipedia.org/wiki/List_of_sovereign_states_and_dependent_territories_in_Europe
+8. Complete the Ariana Grande song title “Break Up with Your Girlfriend, I’m …”?  Bored
+https://en.wikipedia.org/wiki/Break_Up_with_Your_Girlfriend,_I%27m_Bored
+9. Which Jewish day of rest has a Hebrew name meaning rest or cessation?  Shabbat (the Sabbath)
+https://en.wikipedia.org/wiki/Shabbat
+10. In which year did Francis Drake complete his circumnavigation of the globe?  1580
+https://en.wikipedia.org/wiki/Francis_Drake
+11. Which Disney series was set in a nightclub run by Mickey Mouse?  House of Mouse
+https://en.wikipedia.org/wiki/House_of_Mouse
+12. Which word was coined during US Prohibition for someone who continued to drink illegally?  Scofflaw
+https://en.wikipedia.org/wiki/Scofflaw
+13. What items are used to play Old Maid — dice, dominoes or cards?  Playing cards
+https://en.wikipedia.org/wiki/Old_maid_(card_game)
+14. Which actor hosted the Oscars six times in the 1990s?  Billy Crystal
+https://en.wikipedia.org/wiki/Billy_Crystal
+15. In which region of Europe did the Kalmar Union unite three kingdoms in 1397?  Scandinavia
+https://en.wikipedia.org/wiki/Kalmar_Union
+16. In computing, FTP stands for File Transfer what?  Protocol
+https://en.wikipedia.org/wiki/File_Transfer_Protocol
+
+EG8cBrtKwaw
+1. The name of which oily fish may come from the island of Sardinia?  Sardine
+https://en.wikipedia.org/wiki/Sardine
+2. Which cryptocurrency was the largest by market capitalisation at the end of 2024?  Bitcoin
+https://coinmarketcap.com/historical/20241231/
+3. Which Deadpool star played Matt Weston in Safe House?  Ryan Reynolds
+https://en.wikipedia.org/wiki/Safe_House_(2012_film)
+4. In which century was England’s Henry VIII born?  The 15th century
+https://en.wikipedia.org/wiki/Henry_VIII
+5. Which spirit board has a name trademarked by Hasbro?  Ouija
+https://en.wikipedia.org/wiki/Ouija
+6. In which soap was Little Mo married to Trevor Morgan and Billy Mitchell?  EastEnders
+https://en.wikipedia.org/wiki/Little_Mo_Mitchell
+7. Which part of an egg gets its colour from carotenoid pigments?  The yolk
+https://en.wikipedia.org/wiki/Yolk
+8. Who managed England to victory at UEFA Women’s Euro 2022?  Sarina Wiegman
+https://en.wikipedia.org/wiki/Sarina_Wiegman
+9. Which queen of France was executed in October 1793?  Marie Antoinette
+https://en.wikipedia.org/wiki/Marie_Antoinette
+10. How many imperial fluid ounces make up an imperial pint?  20
+https://en.wikipedia.org/wiki/Fluid_ounce
+11. What is the fourth letter of the English alphabet?  D
+https://en.wikipedia.org/wiki/English_alphabet
+12. Which muscle group at the back of the thigh works in opposition to the quadriceps when bending the knee?  The hamstrings
+https://en.wikipedia.org/wiki/Hamstring
+13. Which Welsh airport offers scheduled international passenger flights near the capital?  Cardiff Airport
+https://en.wikipedia.org/wiki/Cardiff_Airport
+14. Nuidis Vulko is an Atlantean adviser to which superhero?  Aquaman
+https://en.wikipedia.org/wiki/Nuidis_Vulko
+15. Classical mythology brings together the myths of the ancient Greeks and which other people?  The Romans
+https://en.wikipedia.org/wiki/Classical_mythology
+16. In which crime drama does Ashley Jensen play DI Ruth Calder?  Shetland
+https://en.wikipedia.org/wiki/Shetland_(TV_series)
+17. Which Scottish chef launched the Street Burger restaurant chain?  Gordon Ramsay
+https://en.wikipedia.org/wiki/Gordon_Ramsay
+18. Which country had won the most Summer Olympic medals in total through Paris 2024?  The United States
+https://en.wikipedia.org/wiki/All-time_Olympic_Games_medal_table
+19. In the verb “to lip-sync”, what is “sync” short for?  Synchronise
+https://www.merriam-webster.com/dictionary/sync
+https://en.wikipedia.org/wiki/Lip_sync
+20. Who wrote the cookbook Simply Jamie?  Jamie Oliver
+https://en.wikipedia.org/wiki/Jamie_Oliver
+21. How many piastres make up one Egyptian pound?  100
+https://en.wikipedia.org/wiki/Egyptian_pound
+22. Which friend of Scooby-Doo is known for saying “Zoinks!”?  Shaggy Rogers
+https://en.wikipedia.org/wiki/Shaggy_Rogers
+23. Which Tudor queen regnant married Philip of Spain?  Mary I of England
+https://en.wikipedia.org/wiki/Mary_I_of_England
+24. In the rhyme “One for Sorrow”, seeing two of which bird brings joy?  Magpies
+https://en.wikipedia.org/wiki/One_for_Sorrow_(nursery_rhyme)
+25. Which former professional wrestler starred in the 2013 film Snitch?  Dwayne Johnson (The Rock)
+https://en.wikipedia.org/wiki/Snitch_(film)
+26. Which oil is traditionally used to make spaghetti alla puttanesca?  Olive oil
+https://en.wikipedia.org/wiki/Spaghetti_alla_puttanesca
+27. In which sport has Luke Cowan-Dickie represented England?  Rugby union
+https://en.wikipedia.org/wiki/Luke_Cowan-Dickie
+28. The Yeoman Warders, nicknamed Beefeaters, guide visitors around which London landmark?  The Tower of London
+https://en.wikipedia.org/wiki/Yeomen_Warders
+29. Joni Sledge was a member of which sibling pop group?  Sister Sledge
+https://en.wikipedia.org/wiki/Sister_Sledge
+30. The metre per second squared is the SI unit of which physical quantity?  Acceleration
+https://en.wikipedia.org/wiki/Metre_per_second_squared
+31. In a British expression for something very common, it’s “ten a” what?  Penny
+https://www.merriam-webster.com/dictionary/ten%20a%20penny
+32. Which simple sugar is the body’s main source of energy?  Glucose
+https://medlineplus.gov/bloodglucose.html
+33. In which Irish city is Heuston railway station?  Dublin
+https://en.wikipedia.org/wiki/Heuston_railway_station
+34. In which James Bond film does Judi Dench’s character M die?  Skyfall
+https://en.wikipedia.org/wiki/Skyfall
+35. Which knight of the Round Table is also known as Galeas?  Sir Galahad
+https://en.wikipedia.org/wiki/Galahad
+36. Which Scottish explorer did journalist Henry Morton Stanley find in Africa in 1871?  David Livingstone
+https://en.wikipedia.org/wiki/David_Livingstone
+37. Which character did Bryan Cranston play in Breaking Bad?  Walter White
+https://en.wikipedia.org/wiki/Bryan_Cranston
+
+m-ZyAzEYjck
+1. Minor planet 4370 Dickens is named after which novelist?  Charles Dickens
+https://en.wikipedia.org/wiki/Meanings_of_minor-planet_names:_4001%E2%80%935000
+2. Pinocchio was the second animated feature from which studio, following Snow White and the Seven Dwarfs?  Walt Disney
+https://en.wikipedia.org/wiki/List_of_Walt_Disney_Animation_Studios_films
+https://en.wikipedia.org/wiki/Pinocchio_(1940_film)
+3. Which ancient medical oath is commonly associated with the maxim “First, do no harm”?  The Hippocratic Oath
+https://en.wikipedia.org/wiki/Primum_non_nocere
+4. What name did Swansea Town Football Club adopt after Swansea gained city status?  Swansea City
+https://en.wikipedia.org/wiki/Swansea_City_A.F.C.
+5. Which Amy Winehouse song mentions Ray Charles and Donny Hathaway?  Rehab
+https://en.wikipedia.org/wiki/Rehab_(Amy_Winehouse_song)
+6. Which European country consists of 16 federal states known as Länder?  Germany
+https://en.wikipedia.org/wiki/States_of_Germany
+7. In medieval Europe, an esquire was an attendant to whom?  A knight
+https://en.wikipedia.org/wiki/Esquire
+8. Which technology featured in the new immersive competition at Cannes in 2024 — virtual reality, 3D glasses or Smell-O-Vision?  Virtual reality
+https://en.wikipedia.org/wiki/2024_Cannes_Film_Festival
+9. What is the first name of Waitrose’s counterpart to Colin the Caterpillar?  Cecil
+https://en.wikipedia.org/wiki/Colin_the_Caterpillar
+10. Which event normally lasts longest — the Tour de France, the Ryder Cup or Wimbledon?  The Tour de France
+https://en.wikipedia.org/wiki/Tour_de_France
+https://en.wikipedia.org/wiki/Ryder_Cup
+https://en.wikipedia.org/wiki/Wimbledon_Championships
+11. Which future British monarch was the target of Jean-Baptiste Sipido’s attack in Brussels in 1900?  Edward VII
+https://en.wikipedia.org/wiki/Jean-Baptiste_Sipido
+12. Which region of Antarctica lies along the eastern shore of the Weddell Sea?  Coats Land
+https://en.wikipedia.org/wiki/Coats_Land
+13. Which of Islam, Buddhism and Judaism is not an Abrahamic religion?  Buddhism
+https://en.wikipedia.org/wiki/Abrahamic_religions
+14. Which band topped the UK singles chart with “Heart of Glass” in 1979 and “Maria” in 1999?  Blondie
+https://en.wikipedia.org/wiki/Blondie_discography

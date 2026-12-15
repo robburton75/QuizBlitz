@@ -1,0 +1,114 @@
+[
+  {
+    "question": "Minor planet 4370 Dickens is named after which novelist?",
+    "answer": "Charles Dickens",
+    "category": "Literature",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Meanings_of_minor-planet_names:_4001%E2%80%935000",
+    "verified": true
+  },
+  {
+    "question": "Pinocchio was the second animated feature from which studio, following Snow White and the Seven Dwarfs?",
+    "answer": "Walt Disney",
+    "category": "Film",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/List_of_Walt_Disney_Animation_Studios_films",
+    "verified": true
+  },
+  {
+    "question": "Which ancient medical oath is commonly associated with the maxim “First, do no harm”?",
+    "answer": "The Hippocratic Oath",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Primum_non_nocere",
+    "verified": true
+  },
+  {
+    "question": "What name did Swansea Town Football Club adopt after Swansea gained city status?",
+    "answer": "Swansea City",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Swansea_City_A.F.C.",
+    "verified": true
+  },
+  {
+    "question": "Which Amy Winehouse song mentions Ray Charles and Donny Hathaway?",
+    "answer": "Rehab",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Rehab_(Amy_Winehouse_song)",
+    "verified": true
+  },
+  {
+    "question": "Which European country consists of 16 federal states known as Länder?",
+    "answer": "Germany",
+    "category": "Geography",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/States_of_Germany",
+    "verified": true
+  },
+  {
+    "question": "In medieval Europe, an esquire was an attendant to whom?",
+    "answer": "A knight",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Esquire",
+    "verified": true
+  },
+  {
+    "question": "Which technology featured in the new immersive competition at Cannes in 2024 — virtual reality, 3D glasses or Smell-O-Vision?",
+    "answer": "Virtual reality",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/2024_Cannes_Film_Festival",
+    "verified": true
+  },
+  {
+    "question": "What is the first name of Waitrose’s counterpart to Colin the Caterpillar?",
+    "answer": "Cecil",
+    "category": "Food & Drink",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Colin_the_Caterpillar",
+    "verified": true
+  },
+  {
+    "question": "Which event normally lasts longest — the Tour de France, the Ryder Cup or Wimbledon?",
+    "answer": "The Tour de France",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Tour_de_France",
+    "verified": true
+  },
+  {
+    "question": "Which future British monarch was the target of Jean-Baptiste Sipido’s attack in Brussels in 1900?",
+    "answer": "Edward VII",
+    "category": "History",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Jean-Baptiste_Sipido",
+    "verified": true
+  },
+  {
+    "question": "Which region of Antarctica lies along the eastern shore of the Weddell Sea?",
+    "answer": "Coats Land",
+    "category": "Geography",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Coats_Land",
+    "verified": true
+  },
+  {
+    "question": "Which of Islam, Buddhism and Judaism is not an Abrahamic religion?",
+    "answer": "Buddhism",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Abrahamic_religions",
+    "verified": true
+  },
+  {
+    "question": "Which band topped the UK singles chart with “Heart of Glass” in 1979 and “Maria” in 1999?",
+    "answer": "Blondie",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Blondie_discography",
+    "verified": true
+  }
+]

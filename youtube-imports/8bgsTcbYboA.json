@@ -1,0 +1,314 @@
+[
+  {
+    "question": "What boy’s name is often shortened to Artie?",
+    "answer": "Arthur",
+    "category": "Language",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Artie",
+    "verified": true
+  },
+  {
+    "question": "What kind of transport was the San Francisco Chief?",
+    "answer": "A passenger train",
+    "category": "General Knowledge",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/San_Francisco_Chief",
+    "verified": true
+  },
+  {
+    "question": "What is a female rabbit called?",
+    "answer": "A doe",
+    "category": "Natural World",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Rabbit",
+    "verified": true
+  },
+  {
+    "question": "What surname links British writers Stephen and Beatrix?",
+    "answer": "Potter",
+    "category": "Literature",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Stephen_Potter",
+    "verified": true
+  },
+  {
+    "question": "In which film did Michael Caine play an Open University tutor?",
+    "answer": "Educating Rita",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Educating_Rita_(film)",
+    "verified": true
+  },
+  {
+    "question": "In which month do the United States and France celebrate their respective national days?",
+    "answer": "July",
+    "category": "History",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Bastille_Day",
+    "verified": true
+  },
+  {
+    "question": "Complete the name of the venomous reptile known as the Mexican beaded …?",
+    "answer": "Lizard",
+    "category": "Natural World",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Mexican_beaded_lizard",
+    "verified": true
+  },
+  {
+    "question": "In rhyming slang, being “brassic” means having little or no what?",
+    "answer": "Money",
+    "category": "Language",
+    "difficulty": "Medium",
+    "source": "https://en.wiktionary.org/wiki/brassic",
+    "verified": true
+  },
+  {
+    "question": "Which playwright was Maureen Lipman’s first husband?",
+    "answer": "Jack Rosenthal",
+    "category": "Literature",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Maureen_Lipman",
+    "verified": true
+  },
+  {
+    "question": "Pineapple is particularly rich in which vitamin associated with preventing scurvy?",
+    "answer": "Vitamin C",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Pineapple",
+    "verified": true
+  },
+  {
+    "question": "In which classic maze game does eating a power pellet let you chase ghosts?",
+    "answer": "Pac-Man",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Pac-Man",
+    "verified": true
+  },
+  {
+    "question": "What sport do the Los Angeles Dodgers play?",
+    "answer": "Baseball",
+    "category": "Sport",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Los_Angeles_Dodgers",
+    "verified": true
+  },
+  {
+    "question": "In which TV comedy did Noel Fielding play Vince Noir?",
+    "answer": "The Mighty Boosh",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Vince_Noir",
+    "verified": true
+  },
+  {
+    "question": "Which South African currency is also legal tender in Namibia?",
+    "answer": "The rand",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Namibian_dollar",
+    "verified": true
+  },
+  {
+    "question": "Which ride-hailing company started in San Francisco in 2009 as UberCab?",
+    "answer": "Uber",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Uber",
+    "verified": true
+  },
+  {
+    "question": "Which British illustrator wrote the children’s book Snuff?",
+    "answer": "Quentin Blake",
+    "category": "Literature",
+    "difficulty": "Hard",
+    "source": "https://www.quentinblake.com/books/snuff",
+    "verified": true
+  },
+  {
+    "question": "Complete the title of the film for which Larry McMurtry shared a screenwriting Oscar, Brokeback …?",
+    "answer": "Mountain",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Larry_McMurtry",
+    "verified": true
+  },
+  {
+    "question": "On which Channel 4 breakfast show did Melanie Sykes work as a reporter?",
+    "answer": "The Big Breakfast",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Melanie_Sykes",
+    "verified": true
+  },
+  {
+    "question": "Molars, canines and incisors are all types of what?",
+    "answer": "Teeth",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Human_tooth",
+    "verified": true
+  },
+  {
+    "question": "In what decade did Montreal host the Summer Olympics?",
+    "answer": "The 1970s",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/1976_Summer_Olympics",
+    "verified": true
+  },
+  {
+    "question": "Which Friends star married David Arquette in 1999?",
+    "answer": "Courteney Cox",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Courteney_Cox",
+    "verified": true
+  },
+  {
+    "question": "Which American musician was born Stevland Hardaway Judkins in 1950?",
+    "answer": "Stevie Wonder",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Stevie_Wonder",
+    "verified": true
+  },
+  {
+    "question": "Which lighter-than-air gas usually fills modern blimps?",
+    "answer": "Helium",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Blimp",
+    "verified": true
+  },
+  {
+    "question": "In Norse heroic literature, which god was the protector of heroes?",
+    "answer": "Odin",
+    "category": "Mythology",
+    "difficulty": "Medium",
+    "source": "https://www.britannica.com/topic/Odin-Norse-deity",
+    "verified": true
+  },
+  {
+    "question": "What type of fashion accessory is the Balenciaga Rodeo?",
+    "answer": "A handbag",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://www.balenciaga.com/en-us/women/bags/rodeo",
+    "verified": true
+  },
+  {
+    "question": "Which New Zealand city is home to Mount Smart Stadium?",
+    "answer": "Auckland",
+    "category": "Geography",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Mount_Smart_Stadium",
+    "verified": true
+  },
+  {
+    "question": "Which little blue characters did Belgian cartoonist Peyo create?",
+    "answer": "The Smurfs",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Peyo",
+    "verified": true
+  },
+  {
+    "question": "How is Jane Fonda related to Bridget Fonda?",
+    "answer": "She is her aunt",
+    "category": "Celebrity",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Bridget_Fonda",
+    "verified": true
+  },
+  {
+    "question": "In what century did the Mongol invasion of Europe begin?",
+    "answer": "The 13th century",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Mongol_invasion_of_Europe",
+    "verified": true
+  },
+  {
+    "question": "Which Gorgon did Gian Lorenzo Bernini depict in a marble bust?",
+    "answer": "Medusa",
+    "category": "Art",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Medusa_(Bernini)",
+    "verified": true
+  },
+  {
+    "question": "Sky Masterson appears in which Frank Loesser musical?",
+    "answer": "Guys and Dolls",
+    "category": "Literature",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Guys_and_Dolls",
+    "verified": true
+  },
+  {
+    "question": "When a mobile phone runs out of “juice”, which component has lost its charge?",
+    "answer": "The battery",
+    "category": "Technology",
+    "difficulty": "Easy",
+    "source": "https://en.wiktionary.org/wiki/juice",
+    "verified": true
+  },
+  {
+    "question": "Seth Pecksniff is a villain in which Charles Dickens novel?",
+    "answer": "Martin Chuzzlewit",
+    "category": "Literature",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Martin_Chuzzlewit",
+    "verified": true
+  },
+  {
+    "question": "Lake Koocanusa straddles the border between the United States and which country?",
+    "answer": "Canada",
+    "category": "Geography",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Lake_Koocanusa",
+    "verified": true
+  },
+  {
+    "question": "Ricotta salata is a salted variety of what food?",
+    "answer": "Cheese",
+    "category": "Food & Drink",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Ricotta",
+    "verified": true
+  },
+  {
+    "question": "In which period drama does Ruth Gemmell play Lady Violet?",
+    "answer": "Bridgerton",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Ruth_Gemmell",
+    "verified": true
+  },
+  {
+    "question": "Which 1984 film is associated with the question “Who ya gonna call?”?",
+    "answer": "Ghostbusters",
+    "category": "Film",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Ghostbusters",
+    "verified": true
+  },
+  {
+    "question": "In which decade was The Great Gatsby first published?",
+    "answer": "The 1920s",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/The_Great_Gatsby",
+    "verified": true
+  },
+  {
+    "question": "In decorative painting, a mottler is a type of what tool?",
+    "answer": "A brush",
+    "category": "Art",
+    "difficulty": "Hard",
+    "source": "https://www.merriam-webster.com/dictionary/mottler",
+    "verified": true
+  }
+]

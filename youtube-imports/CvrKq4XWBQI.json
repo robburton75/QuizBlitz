@@ -1,0 +1,130 @@
+[
+  {
+    "question": "In which sport is the European Golden Shoe awarded to a leading goalscorer?",
+    "answer": "Football",
+    "category": "Sport",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/European_Golden_Shoe",
+    "verified": true
+  },
+  {
+    "question": "Which former Beatle wrote the poetry and lyrics collection Blackbird Singing?",
+    "answer": "Paul McCartney",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Paul_McCartney",
+    "verified": true
+  },
+  {
+    "question": "What does the F in the British trade union name ASLEF stand for?",
+    "answer": "Firemen",
+    "category": "General Knowledge",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/ASLEF",
+    "verified": true
+  },
+  {
+    "question": "How was sitar player Ravi Shankar related to singer Norah Jones?",
+    "answer": "He was her father",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Norah_Jones",
+    "verified": true
+  },
+  {
+    "question": "Which French leader is the central figure in George Bernard Shaw’s The Man of Destiny?",
+    "answer": "Napoleon Bonaparte",
+    "category": "Literature",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/The_Man_of_Destiny",
+    "verified": true
+  },
+  {
+    "question": "Which actress appeared in both the film Lion and the TV series Special Ops: Lioness?",
+    "answer": "Nicole Kidman",
+    "category": "Celebrity",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Nicole_Kidman",
+    "verified": true
+  },
+  {
+    "question": "Which European national capital begins with the letter D in English?",
+    "answer": "Dublin",
+    "category": "Geography",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/List_of_sovereign_states_and_dependent_territories_in_Europe",
+    "verified": true
+  },
+  {
+    "question": "Complete the Ariana Grande song title “Break Up with Your Girlfriend, I’m …”?",
+    "answer": "Bored",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Break_Up_with_Your_Girlfriend,_I%27m_Bored",
+    "verified": true
+  },
+  {
+    "question": "Which Jewish day of rest has a Hebrew name meaning rest or cessation?",
+    "answer": "Shabbat (the Sabbath)",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Shabbat",
+    "verified": true
+  },
+  {
+    "question": "In which year did Francis Drake complete his circumnavigation of the globe?",
+    "answer": "1580",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Francis_Drake",
+    "verified": true
+  },
+  {
+    "question": "Which Disney series was set in a nightclub run by Mickey Mouse?",
+    "answer": "House of Mouse",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/House_of_Mouse",
+    "verified": true
+  },
+  {
+    "question": "Which word was coined during US Prohibition for someone who continued to drink illegally?",
+    "answer": "Scofflaw",
+    "category": "Language",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Scofflaw",
+    "verified": true
+  },
+  {
+    "question": "What items are used to play Old Maid — dice, dominoes or cards?",
+    "answer": "Playing cards",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Old_maid_(card_game)",
+    "verified": true
+  },
+  {
+    "question": "Which actor hosted the Oscars six times in the 1990s?",
+    "answer": "Billy Crystal",
+    "category": "Film",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Billy_Crystal",
+    "verified": true
+  },
+  {
+    "question": "In which region of Europe did the Kalmar Union unite three kingdoms in 1397?",
+    "answer": "Scandinavia",
+    "category": "History",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Kalmar_Union",
+    "verified": true
+  },
+  {
+    "question": "In computing, FTP stands for File Transfer what?",
+    "answer": "Protocol",
+    "category": "Technology",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/File_Transfer_Protocol",
+    "verified": true
+  }
+]
