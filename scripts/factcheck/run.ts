@@ -16,6 +16,7 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { connect, readSettings } from '../db/lib/db';
 import { decodeText, pickParser, tidyQuestions } from '../db/lib/parsers';
+import { batchId } from '../youtube/core';
 import { loadFactCheckConfig } from './config';
 import { loadBankQuestions, recordChecks, type Selection } from './db';
 import { FactChecker, mapLimit, type CheckOutcome } from './engine';
@@ -23,7 +24,7 @@ import { tally, writeReport, type ReportRow } from './report';
 import type { CheckInput } from './types';
 
 const HELP = `Usage: npm run factcheck -- [--only due|unchecked|failed|all] [--category CODE,CODE] [--ids 1,2]
-                         [--limit N] [--stale-days 180] [--dry-run] [--report file.csv] [--concurrency 4] [--offline]
+                         [--youtube-batch UUID] [--limit N] [--stale-days 180] [--dry-run] [--report file.csv] [--concurrency 4] [--offline]
        npm run factcheck -- --file questions.csv [--report file.csv]`;
 
 const SHOW = new Set(['Disputed', 'Unconfirmed']);
@@ -34,6 +35,7 @@ const main = async () => {
       only: { type: 'string', default: 'due' },
       category: { type: 'string' },
       ids: { type: 'string' },
+      'youtube-batch': { type: 'string' },
       limit: { type: 'string' },
       'stale-days': { type: 'string', default: '180' },
       'dry-run': { type: 'boolean', default: false },
@@ -46,6 +48,11 @@ const main = async () => {
     },
   });
   if (values.help) return console.log(HELP);
+  const youtubeBatch = values['youtube-batch'];
+  if (youtubeBatch !== undefined) {
+    batchId(youtubeBatch);
+    if (values.file || values.ids !== undefined) throw new Error('Use --youtube-batch without --file or --ids');
+  }
   if (values.offline) process.env.FACTCHECK_OFFLINE = '1';
   if (!['due', 'unchecked', 'failed', 'all'].includes(values.only!)) throw new Error('--only must be due, unchecked, failed or all');
 
@@ -108,6 +115,7 @@ const main = async () => {
   try {
     const questions = await loadBankQuestions(sql, pool, {
       selection: values.only as Selection,
+      youtubeBatch,
       categories: values.category?.split(',').map((s) => s.trim()).filter(Boolean),
       ids: values.ids?.split(',').map(Number).filter(Number.isFinite),
       staleDays: Number(values['stale-days']),

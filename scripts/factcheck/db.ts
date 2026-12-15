@@ -65,9 +65,13 @@ export type Selection = 'due' | 'unchecked' | 'failed' | 'all';
 export const loadBankQuestions = async (
   sql: Sql,
   pool: Pool,
-  opts: { selection: Selection; categories?: string[]; ids?: number[]; staleDays: number; timeSensitiveDays: number; limit?: number },
+  opts: { selection: Selection; youtubeBatch?: string; categories?: string[]; ids?: number[]; staleDays: number; timeSensitiveDays: number; limit?: number },
 ): Promise<BankQuestion[]> => {
   const where: string[] = [`s.Code IN ('Active', 'PendingReview')`];
+  // Include only questions created by imports from this export. Duplicate matches belong to earlier batches.
+  if (opts.youtubeBatch !== undefined)
+    where.push(`EXISTS (SELECT 1 FROM youtube.QuestionSource AS y
+                         WHERE y.ExportId = @youtubeBatch AND y.QuestionId = q.QuestionId AND y.ImportId = q.SourceBatchId)`);
   if (opts.ids?.length) where.push(`q.QuestionId IN (SELECT CAST([value] AS int) FROM OPENJSON(@ids))`);
   if (opts.categories?.length) where.push(`(c.Code IN (SELECT [value] FROM OPENJSON(@cats)) OR c.Name IN (SELECT [value] FROM OPENJSON(@cats)))`);
   if (!opts.ids?.length) {
@@ -83,6 +87,7 @@ export const loadBankQuestions = async (
   const res = await pool
     .request()
     .input('ids', sql.NVarChar(sql.MAX), JSON.stringify(opts.ids ?? []))
+    .input('youtubeBatch', sql.UniqueIdentifier, opts.youtubeBatch ?? null)
     .input('cats', sql.NVarChar(sql.MAX), JSON.stringify(opts.categories ?? []))
     .input('stale', sql.Int, opts.staleDays)
     .input('tsDays', sql.Int, opts.timeSensitiveDays)

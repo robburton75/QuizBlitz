@@ -14,8 +14,10 @@ UPDATE youtube.RequestLog SET Outcome='Interrupted' WHERE Outcome IS NULL;
 UPDATE youtube.Video SET Download=CASE WHEN Attempts>=3 THEN 'Failed' ELSE 'Deferred' END,
  RetryAt=DATEADD(minute,15,@now) WHERE Download='Downloading';
 IF @kind='caption' BEGIN
- SELECT TOP(1) @target=VideoId,@attempt=Attempts+1 FROM youtube.Video
- WHERE Download='Pending' OR (Download='Deferred' AND RetryAt<=@now)
+ SELECT TOP(1) @target=VideoId,@attempt=Attempts+1 FROM youtube.Video v
+ WHERE (Download='Pending' OR (Download='Deferred' AND RetryAt<=@now))
+ AND (@sourceId=0 OR EXISTS (SELECT 1 FROM youtube.VideoSource vs
+      WHERE vs.SourceId=@sourceId AND vs.VideoId=v.VideoId))
  ORDER BY Discovered,VideoId;
  IF @target IS NULL BEGIN SELECT 'No eligible episodes' AS StopReason; RETURN; END;
 END;

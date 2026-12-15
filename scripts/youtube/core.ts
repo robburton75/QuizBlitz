@@ -66,3 +66,34 @@ export function review(rows: unknown) {
     verified: true,
   }));
 }
+
+export function batchId(value: string) {
+  if (!/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(value)) throw Error('Expected batch UUID');
+  return value;
+}
+
+export function takeNew(items: Entry[], known: string[], limit: number) {
+  const seen = new Set(known);
+  const selected: Entry[] = [];
+  for (const item of items) {
+    if (seen.has(item.id)) continue;
+    seen.add(item.id);
+    selected.push(item);
+    if (selected.length === limit) break;
+  }
+  return selected;
+}
+
+export function pendingFiles(episodes: { VideoId: string; Analysis: string }[], files: string[]) {
+  if (!episodes.length) throw Error('Unknown YouTube export batch');
+  const names = new Set(files);
+  return episodes
+    .filter((row) => row.Analysis !== 'Analysed')
+    .map((row) => {
+      const id = videoId(row.VideoId);
+      if (row.Analysis !== 'Analysing') throw Error('Unexpected analysis status for ' + id);
+      const name = id + '.json';
+      if (!names.has(name)) throw Error('Missing reviewed file youtube-imports/' + name + ' (case sensitive)');
+      return { id, path: 'youtube-imports/' + name };
+    });
+}

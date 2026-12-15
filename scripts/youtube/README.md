@@ -74,3 +74,37 @@ npm run factcheck
 ~~~
 
 First command uses the existing ingest dry run. Only the second commits. A source URL and flag are required but cannot establish factual accuracy. Check the existing factcheck configuration before running it, as it can operate across the bank. Imports use the standard duplicate and review rules. Analysed means the reviewed file was ingested, including any duplicates or review cases. It does not establish that every question passed fact checking. The episode TXT mirrors the reviewed input, including duplicates. Use youtube.QuestionSource for provenance and the existing bank for generation. Keep the generated files and transcripts private.
+
+## Controlled channel runs
+
+Use the source ID shown by `npm run youtube:channel:list`. This example uses channel 3. Run the scan once per group. A second scan can add another 20 clips.
+
+~~~powershell
+npm run youtube:status -- --report
+npm run youtube:scan -- 3 --limit 50 --min 5 --max 15 --take 20
+npm run youtube:download -- --source 3 --limit 20
+npm run youtube:export -- --source 3 --batch-size 5
+~~~
+
+The scan checks up to 50 listings, filters for 5 to 15 minutes inclusive, skips known IDs across the catalogue and adds at most 20 distinct new IDs. Download works through the source's oldest eligible queue, including any earlier pending work. The limit counts attempts. Missing captions, retries and pauses can reduce the number of transcripts. All sources share the same throttle. To continue after an interruption, check status and resume downloads without rescanning.
+
+Each export takes up to five ready transcripts from that source. Repeat the export command for subsequent groups. To recreate an existing file, use `npm run youtube:export -- --batch UUID`. Omit --source when recreating. A single export can contain up to 20 episodes.
+
+## Import by export ID
+
+Copy the export UUID from the TXT filename or the report. Ensure every outstanding video has a reviewed file at `youtube-imports/<VideoId>.json`, matching case exactly.
+
+~~~powershell
+$batch = '9138313e-5fb1-44f9-b5a9-f3ca16ce3913'
+npm run youtube:import -- --batch $batch
+~~~
+
+Check the evidence and dry-run results before committing. The command checks every pending file before processing, skips completed videos, and ignores files outside the selected batch. Each episode commits separately. After a failure, fix the problem and rerun the same batch. Duplicates between files can change totals between preview and commit.
+
+~~~powershell
+npm run youtube:import -- --batch $batch --commit --confirm
+npm run youtube:status -- --report
+npm run factcheck -- --youtube-batch $batch --only unchecked --dry-run --report "out/youtube/check-$batch.csv"
+~~~
+
+The report counts each video once per linked source. InsertedPerMinute uses imported clips with known positive durations and excludes duplicates and rows held for review. Export totals count each video once across sources. The fact checker only considers active or pending-review questions created by the specified export's imports. If the export has no eligible questions, zero questions are checked. A dry run can contact reference services and write the CSV. Remove --dry-run to record the checks in SQL Server. Review unresolved results before using the questions.

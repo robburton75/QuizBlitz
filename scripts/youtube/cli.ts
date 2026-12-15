@@ -5,7 +5,7 @@ import { parseArgs, promisify } from 'node:util';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { connect, readSettings, splitBatches } from '../db/lib/db';
 import { parseJson, tidyQuestions } from '../db/lib/parsers';
-import { source, videoId, select, outcome, review, type Entry } from './core';
+import { source, videoId, batchId, takeNew, pendingFiles, select, outcome, review, type Entry } from './core';
 
 const {
   positionals: [op, arg, file],
@@ -13,6 +13,9 @@ const {
 } = parseArgs({
   allowPositionals: true,
   options: {
+    take: { type: 'string' },
+    source: { type: 'string' },
+    report: { type: 'boolean' },
     limit: { type: 'string' },
     start: { type: 'string' },
     include: { type: 'string' },
@@ -34,6 +37,21 @@ const read = (name: string) => fs.readFileSync(name, 'utf8').replace(/^\uFEFF/, 
 const claim = read('scripts/youtube/claim.sql');
 const dir = 'out/youtube';
 async function main() {
+  if (v.take !== undefined && (op !== 'scan' || !arg)) throw Error('Use --take with scan and one source ID');
+  if (v.source !== undefined && !['download', 'export'].includes(op))
+    throw Error('--source requires download or export');
+  if (v.batch !== undefined) {
+    batchId(v.batch);
+    if (
+      !['import', 'export'].includes(op) ||
+      arg !== undefined ||
+      v.source !== undefined ||
+      v['batch-size'] !== undefined
+    )
+      throw Error('Use --batch UUID alone with import or export');
+  }
+  const sourceId = number(v.source, 0, 2147483647);
+  const take = number(v.take, 0, 150);
   const { sql, pool } = await connect(readSettings());
   let current: ReturnType<typeof pool.transaction>;
   async function atomic<T>(action: () => Promise<T>) {
@@ -66,6 +84,7 @@ async function main() {
         async () =>
           (
             await request()
+              .input('sourceId', sql.Int, sourceId)
               .input('kind', sql.VarChar(12), kind)
               .input('token', sql.UniqueIdentifier, token)
               .input('url', sql.NVarChar(400), url)
@@ -95,7 +114,7 @@ async function main() {
     const status = outcome(result.status, job.Attempt);
     const bad = ['Failed', 'Deferred', 'Blocked', 'SetupError'].includes(status);
     const stop = ['Blocked', 'SetupError'].includes(status);
-    const items =
+    let items =
       kind === 'scan' ? select(result.rows || [], v.include, v.exclude, number(v.min, 0), number(v.max, 0)) : [];
     const paused = await atomic(async () => {
       const state = await request()
@@ -123,7 +142,20 @@ async function main() {
  Attempts=CASE WHEN @status='Pending' THEN Attempts-1 ELSE Attempts END,
  RetryAt=CASE WHEN @status='Deferred' THEN DATEADD(minute,CASE WHEN Attempts=1 THEN 5 ELSE 15 END,SYSUTCDATETIME()) END
  WHERE VideoId=@id`);
-      else if (status === 'Scanned' && op === 'scan') await catalogue(items, id);
+      else if (status === 'Scanned' && op === 'scan') {
+        if (take) {
+          const known = await request().input('rows', sql.NVarChar(sql.MAX), JSON.stringify(items)).query<{
+            VideoId: string;
+          }>(`SELECT v.VideoId FROM youtube.Video v WITH(UPDLOCK,HOLDLOCK)
+             JOIN OPENJSON(@rows) WITH (id varchar(11)) i ON v.VideoId=i.id COLLATE Latin1_General_100_BIN2`);
+          items = takeNew(
+            items,
+            known.recordset.map((row) => row.VideoId),
+            take,
+          );
+        }
+        await catalogue(items, id);
+      }
       return state.recordset[0].PauseReason;
     });
     console.log(status, result.detail || '', paused || '');
@@ -154,12 +186,16 @@ async function main() {
       return;
     }
     if (op === 'channel:list' || op === 'status') {
-      const sets = await pool.request().query(`SELECT * FROM youtube.Source;
+      const sets = await pool.request().query(
+        v.report
+          ? read('scripts/youtube/report.sql')
+          : `SELECT * FROM youtube.Source;
  SELECT Download,Analysis,COUNT(*) Episodes FROM youtube.Video GROUP BY Download,Analysis;
  SELECT *, (SELECT COUNT(*) FROM youtube.RequestLog WHERE Kind='caption' AND Started>DATEADD(hour,-1,SYSUTCDATETIME())) HourUsed,
  (SELECT COUNT(*) FROM youtube.RequestLog WHERE Kind='caption' AND Started>DATEADD(day,-1,SYSUTCDATETIME())) DayUsed FROM youtube.Control;
  SELECT TOP 30 VideoId,Title,Download,Analysis,ExportId,RetryAt FROM youtube.Video ORDER BY Discovered DESC;
- SELECT TOP 10 * FROM youtube.RequestLog ORDER BY Started DESC`);
+ SELECT TOP 10 * FROM youtube.RequestLog ORDER BY Started DESC`,
+      );
       for (const rows of Object.values(sets.recordsets)) console.table(rows);
       return;
     }
@@ -201,16 +237,18 @@ async function main() {
       return;
     }
     if (op === 'export') {
-      const batch = v.batch || randomUUID();
-      if (!/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(batch)) throw Error('Expected batch UUID');
+      const batch = v.batch ?? randomUUID();
       fs.mkdirSync(dir, { recursive: true });
       const rows = await atomic(async () => {
         const r = request()
           .input('batch', sql.UniqueIdentifier, batch)
+          .input('sourceId', sql.Int, sourceId)
           .input('size', sql.Int, number(v['batch-size'], 5, 20));
         if (!v.batch)
-          await r.query(`;WITH available AS (SELECT TOP (@size) * FROM youtube.Video WITH(UPDLOCK,HOLDLOCK)
- WHERE Analysis='AwaitingAnalysis' ORDER BY Discovered,VideoId)
+          await r.query(`;WITH available AS (SELECT TOP (@size) v.* FROM youtube.Video v WITH(UPDLOCK,HOLDLOCK)
+ WHERE Analysis='AwaitingAnalysis' AND (@sourceId=0 OR EXISTS
+ (SELECT 1 FROM youtube.VideoSource vs WHERE vs.SourceId=@sourceId AND vs.VideoId=v.VideoId))
+ ORDER BY Discovered,VideoId)
  UPDATE available SET Analysis='Analysing',ExportId=@batch`);
         return (
           await request()
@@ -232,62 +270,88 @@ async function main() {
       return;
     }
     if (op === 'import') {
-      const id = videoId(arg),
-        rows = review(JSON.parse(read(file)));
-      const text = JSON.stringify(rows),
-        name = 'youtube-' + id + '.json';
-      const parsed = parseJson(text, name);
-      tidyQuestions(parsed.questions);
       if (v.commit && !v.confirm) throw Error('Review the evidence first, then pass --commit --confirm');
-      const run = async () => {
-        const r = v.commit ? request() : pool.request();
-        const found = await r
-          .input('video', sql.VarChar(11), id)
-          .query(`SELECT Analysis FROM youtube.Video WITH(UPDLOCK,HOLDLOCK) WHERE VideoId=@video`);
-        if (found.recordset[0]?.Analysis !== 'Analysing')
-          throw Error('Expected an exported episode awaiting import');
-        const result = await (v.commit ? request() : pool.request())
-          .input('FileName', sql.NVarChar(260), name)
-          .input(
-            'FileHash',
-            sql.VarBinary(32),
-            createHash('sha256')
-              .update(id + '\n' + text)
-              .digest(),
-          )
-          .input('FileSizeBytes', sql.BigInt, Buffer.byteLength(text))
-          .input('QuestionsJson', sql.NVarChar(sql.MAX), JSON.stringify(parsed.questions))
-          .input('DryRun', sql.Bit, !v.commit)
-          .output('BatchId', sql.Int)
-          .execute('ingest.usp_IngestFile');
-        const summary = result.recordset[0];
-        console.table(result.recordset);
-        if (summary?.RowsInvalid) console.table(Object.values(result.recordsets)[1]);
-        if (
-          !summary ||
-          summary.RowsInvalid ||
-          summary.RowsRead !== rows.length ||
-          !['DryRun', 'Completed'].includes(summary.Status)
-        )
-          throw Error('Import rejected. Check category, difficulty and previous batches.');
-        if (v.commit)
-          await request()
-            .input('id', sql.VarChar(11), id)
-            .input('batch', sql.Int, result.output.BatchId)
-            .input('json', sql.NVarChar(sql.MAX), text)
-            .query(
-              "UPDATE youtube.Video SET Analysis='Analysed',ImportId=@batch,Evidence=@json WHERE VideoId=@id",
-            );
-      };
-      if (v.commit) await atomic(run);
-      else await run();
-      if (v.commit) {
-        fs.mkdirSync(dir, { recursive: true });
-        fs.writeFileSync(
-          dir + '/' + id + '.txt',
-          rows.map((r) => 'Q: ' + r.question + '\nA: ' + r.answer).join('\n\n') + '\n',
+      let files;
+      if (v.batch) {
+        const episodes = await pool
+          .request()
+          .input('batch', sql.UniqueIdentifier, v.batch)
+          .query<{ VideoId: string; Analysis: string }>(
+            'SELECT VideoId,Analysis FROM youtube.Video WHERE ExportId=@batch ORDER BY VideoId',
+          );
+        files = pendingFiles(
+          episodes.recordset,
+          fs.existsSync('youtube-imports') ? fs.readdirSync('youtube-imports') : [],
         );
-        console.log('Reviewed input saved. Run npm run factcheck for database checks.');
+        console.log('Already imported', episodes.recordset.length - files.length, 'Awaiting import', files.length);
+        if (!files.length) return;
+      } else {
+        if (!arg || !file) throw Error('Supply a video ID and file, or --batch UUID');
+        files = [{ id: videoId(arg), path: file }];
+      }
+      // Check every file before starting the first per-episode transaction.
+      const prepared = files.map(({ id, path }) => {
+        const rows = review(JSON.parse(read(path)));
+        const text = JSON.stringify(rows),
+          name = 'youtube-' + id + '.json';
+        const parsed = parseJson(text, name);
+        tidyQuestions(parsed.questions);
+        return { id, rows, text, name, parsed };
+      });
+      for (const { id, rows, text, name, parsed } of prepared) {
+        const run = async () => {
+          const r = v.commit ? request() : pool.request();
+          const found = await r
+            .input('video', sql.VarChar(11), id)
+            .input('exportId', sql.UniqueIdentifier, v.batch ?? null)
+            .query(
+              `SELECT Analysis FROM youtube.Video WITH(UPDLOCK,HOLDLOCK) WHERE VideoId=@video AND (@exportId IS NULL OR ExportId=@exportId)`,
+            );
+          if (found.recordset[0]?.Analysis !== 'Analysing')
+            throw Error('Expected an exported episode awaiting import');
+          const result = await (v.commit ? request() : pool.request())
+            .input('FileName', sql.NVarChar(260), name)
+            .input(
+              'FileHash',
+              sql.VarBinary(32),
+              createHash('sha256')
+                .update(id + '\n' + text)
+                .digest(),
+            )
+            .input('FileSizeBytes', sql.BigInt, Buffer.byteLength(text))
+            .input('QuestionsJson', sql.NVarChar(sql.MAX), JSON.stringify(parsed.questions))
+            .input('DryRun', sql.Bit, !v.commit)
+            .output('BatchId', sql.Int)
+            .execute('ingest.usp_IngestFile');
+          const summary = result.recordset[0];
+          console.table(result.recordset);
+          if (summary?.RowsInvalid) console.table(Object.values(result.recordsets)[1]);
+          if (
+            !summary ||
+            summary.RowsInvalid ||
+            summary.RowsRead !== rows.length ||
+            !['DryRun', 'Completed'].includes(summary.Status)
+          )
+            throw Error('Import rejected. Check category, difficulty and previous batches.');
+          if (v.commit)
+            await request()
+              .input('id', sql.VarChar(11), id)
+              .input('batch', sql.Int, result.output.BatchId)
+              .input('json', sql.NVarChar(sql.MAX), text)
+              .query(
+                "UPDATE youtube.Video SET Analysis='Analysed',ImportId=@batch,Evidence=@json WHERE VideoId=@id",
+              );
+        };
+        if (v.commit) await atomic(run);
+        else await run();
+        if (v.commit) {
+          fs.mkdirSync(dir, { recursive: true });
+          fs.writeFileSync(
+            dir + '/' + id + '.txt',
+            rows.map((r) => 'Q: ' + r.question + '\nA: ' + r.answer).join('\n\n') + '\n',
+          );
+          console.log('Reviewed input saved for', id);
+        }
       }
       return;
     }

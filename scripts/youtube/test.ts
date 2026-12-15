@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { source, select, review, outcome } from './core';
+import { source, select, review, outcome, batchId, pendingFiles, takeNew } from './core';
 import { parseJson } from '../db/lib/parsers';
 import { splitBatches } from '../db/lib/db';
 const id = '7j3IMasRxJc',
@@ -37,4 +37,22 @@ for (const invalid of [[], [{}], [{ ...q, verified: false }], [{ ...q, source: '
   assert.throws(() => review(invalid));
 assert.equal(parseJson(JSON.stringify(review([q])), 'test.json').questions[0].correctAnswer, 'Canberra');
 assert.equal(splitBatches(readFileSync('database/youtube.sql', 'utf8')).length, 2);
+const another = { ...item, id: '7J3IMasRxJc' };
+const next = { ...item, id: 'CKRQh9i1cn0' };
+assert.deepEqual(takeNew([item, another, another, next], [id], 1), [another]);
+assert.deepEqual(takeNew([item, another, another, next], [id], 20), [another, next]);
+assert.deepEqual(takeNew([item], [id], 20), []);
+const done = { VideoId: id, Analysis: 'Analysed' };
+const pending = { VideoId: another.id, Analysis: 'Analysing' };
+assert.deepEqual(pendingFiles([done], []), []);
+assert.throws(() => pendingFiles([], []));
+assert.throws(() => pendingFiles([pending], [id + '.json']));
+assert.throws(() => pendingFiles([{ ...pending, Analysis: 'Waiting' }], []));
+assert.deepEqual(pendingFiles([done, pending], [another.id + '.json', next.id + '.json']), [
+  { id: another.id, path: 'youtube-imports/' + another.id + '.json' },
+]);
+assert.throws(() => batchId(''));
+assert.throws(() => batchId('3'));
+const batch = '9138313e-5fb1-44f9-b5a9-f3ca16ce3913';
+assert.equal(batchId(batch), batch);
 console.log('YouTube offline checks passed');

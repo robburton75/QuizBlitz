@@ -44,14 +44,16 @@ async function check() {
       const existing = await query("SELECT SCHEMA_ID('youtube') AS SchemaId, DB_NAME() AS DbName");
       assert.equal(existing.recordset[0].DbName.toLowerCase(), settings.database.toLowerCase());
       if (existing.recordset[0].SchemaId != null) {
+        await query(readFileSync('scripts/youtube/report.sql', 'utf8'));
         await query('SELECT TOP 0 * FROM youtube.QuestionSource; SELECT TOP 0 * FROM youtube.Control');
         console.log('Schema already present. Views and control table readable. Queue tests skipped.');
       } else {
         const batches = splitBatches(readFileSync('database/youtube.sql', 'utf8'));
         for (let i = 0; i < 2; i++) for (const batch of batches) await tx.request().batch(batch);
-        const claim = () =>
+        const claim = (sourceId = 0) =>
           tx
             .request()
+            .input('sourceId', sql.Int, sourceId)
             .input('kind', sql.VarChar(12), 'caption')
             .input('url', sql.NVarChar(400), null)
             .input('token', sql.UniqueIdentifier, randomUUID())
@@ -59,6 +61,7 @@ async function check() {
             .then((r) => r.recordset[0]);
         assert.equal((await claim()).StopReason, 'No eligible episodes');
         await query("INSERT youtube.Video(VideoId) VALUES('7j3IMasRxJc'),('7J3IMasRxJc')");
+        assert.equal((await claim(123)).StopReason, 'No eligible episodes');
         assert.equal((await claim()).Attempt, 1);
         assert.equal((await claim()).StopReason, 'Worker already running');
         await query(
