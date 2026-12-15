@@ -17,6 +17,29 @@ async function check() {
     });
     try {
       const query = (s: string) => tx.request().query(s);
+      // Exercise the production SQL on private tables even when the schema is installed.
+      const catalogue = readFileSync('scripts/youtube/catalogue.sql', 'utf8')
+        .replaceAll('youtube.VideoSource', '@links')
+        .replaceAll('youtube.Video', '@videos')
+        .replaceAll('youtube.Source', '@sources')
+        .replaceAll('WITH(UPDLOCK,HOLDLOCK)', '');
+      const result = await query(`
+        DECLARE @id int=1, @rows nvarchar(max)=N'[
+          {"id":"7j3IMasRxJc","title":"7j3IMasRxJc"},
+          {"id":"7J3IMasRxJc","title":"New title"}]';
+        DECLARE @sources TABLE(Id int,LastScan datetime2);
+        DECLARE @videos TABLE(VideoId varchar(11) COLLATE Latin1_General_100_BIN2 PRIMARY KEY,
+          Title nvarchar(512),Seconds int);
+        DECLARE @links TABLE(SourceId int,VideoId varchar(11) COLLATE Latin1_General_100_BIN2);
+        INSERT @videos VALUES('7j3IMasRxJc',N'Original title',42);
+        ${catalogue}
+        SELECT Title FROM @videos ORDER BY VideoId;
+      `);
+      assert.deepEqual(
+        result.recordset.map((row) => row.Title),
+        ['New title', 'Original title'],
+      );
+      console.log('Catalogue registration and placeholder title check passed.');
       // Existing SQL Server schemas should not have production queues locked for testing.
       const existing = await query("SELECT SCHEMA_ID('youtube') AS SchemaId, DB_NAME() AS DbName");
       assert.equal(existing.recordset[0].DbName.toLowerCase(), settings.database.toLowerCase());
