@@ -144,3 +144,7 @@ review, 2 duplicates, 0 invalid.
 Batch 8 (episodes 2012-2015): 8,059 questions from the next 50,000 clues, deduped against the bank and batches 1-7
 (16,745 facts were already in the bank). Test load on top of the full bank and batches 1-7: 8,023 added, 34 held for
 review, 2 duplicates, 0 invalid.
+
+Batch 9 (episodes 2015-2019): 7,961 questions from the next 50,000 clues, deduped against the bank and batches 1-8
+(17,109 facts were already in the bank). Test load on top of the full bank and batches 1-8: 7,914 added, 44 held for
+review, 3 duplicates, 0 invalid.
