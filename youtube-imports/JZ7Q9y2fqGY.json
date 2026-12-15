@@ -1,0 +1,386 @@
+[
+  {
+    "question": "What form of transport runs on the South Wales Main Line?",
+    "answer": "Trains",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/South_Wales_Main_Line",
+    "verified": true
+  },
+  {
+    "question": "What type of food does Baxters sell in its Favourites range?",
+    "answer": "Soup",
+    "category": "Food & Drink",
+    "difficulty": "Easy",
+    "source": "https://www.baxters.com/our-products/soup",
+    "verified": true
+  },
+  {
+    "question": "In which decade did Muhammad Ali fight his last professional boxing match?",
+    "answer": "The 1980s",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://www.britannica.com/biography/Muhammad-Ali-boxer",
+    "verified": true
+  },
+  {
+    "question": "Who was the first American astronaut to orbit Earth?",
+    "answer": "John Glenn",
+    "category": "History",
+    "difficulty": "Easy",
+    "source": "https://www.nasa.gov/people/john-glenn/",
+    "verified": true
+  },
+  {
+    "question": "During which war is Steven Spielberg’s comedy 1941 set?",
+    "answer": "The Second World War",
+    "category": "Film",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/1941_(film)",
+    "verified": true
+  },
+  {
+    "question": "Which Australian singer had a Barbie doll made in her likeness in 2024 and sang Can’t Get You Out of My Head?",
+    "answer": "Kylie Minogue",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Kylie_Minogue",
+    "verified": true
+  },
+  {
+    "question": "Natrium is an older name for which chemical element?",
+    "answer": "Sodium",
+    "category": "Science",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Sodium",
+    "verified": true
+  },
+  {
+    "question": "Which singer topped the UK singles chart in 1992 with I Will Always Love You?",
+    "answer": "Whitney Houston",
+    "category": "Music",
+    "difficulty": "Easy",
+    "source": "https://www.officialcharts.com/songs/whitney-houston-i-will-always-love-you/",
+    "verified": true
+  },
+  {
+    "question": "At which London cricket ground would you find the Compton Stand?",
+    "answer": "Lord’s",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Lord%27s",
+    "verified": true
+  },
+  {
+    "question": "How many islands in the Maltese archipelago are inhabited?",
+    "answer": "Three",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Malta",
+    "verified": true
+  },
+  {
+    "question": "Which literary sisters published a poetry collection in 1846 under the names Currer, Ellis and Acton Bell?",
+    "answer": "The Brontë sisters",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Poems_by_Currer,_Ellis,_and_Acton_Bell",
+    "verified": true
+  },
+  {
+    "question": "In which sport do competitors race in the Tour of the Alps?",
+    "answer": "Road cycling",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Tour_of_the_Alps",
+    "verified": true
+  },
+  {
+    "question": "An undercut quiff is a style of what?",
+    "answer": "Haircut",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Quiff",
+    "verified": true
+  },
+  {
+    "question": "In which Nordic country is Hansen the most common surname — Norway, Denmark or Sweden?",
+    "answer": "Norway",
+    "category": "Geography",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/List_of_most_common_surnames_in_Europe",
+    "verified": true
+  },
+  {
+    "question": "Which conservation charity looks after Brean Down in Somerset?",
+    "answer": "The National Trust",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://www.nationaltrust.org.uk/visit/somerset/brean-down",
+    "verified": true
+  },
+  {
+    "question": "During which US ban on alcohol did George “Machine Gun” Kelly work as a bootlegger?",
+    "answer": "Prohibition",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Machine_Gun_Kelly_(gangster)",
+    "verified": true
+  },
+  {
+    "question": "The Egyptian goddess Bastet was often depicted with the head of which domestic animal?",
+    "answer": "A cat",
+    "category": "Mythology",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Bastet",
+    "verified": true
+  },
+  {
+    "question": "Which five-line comic poem shares its name with an Irish city?",
+    "answer": "A limerick",
+    "category": "Language",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Limerick_(poetry)",
+    "verified": true
+  },
+  {
+    "question": "Which British prime minister wrote the novel Henrietta Temple?",
+    "answer": "Benjamin Disraeli",
+    "category": "Literature",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Henrietta_Temple",
+    "verified": true
+  },
+  {
+    "question": "In which classical dance form would you perform a chassé alongside pliés and pirouettes?",
+    "answer": "Ballet",
+    "category": "Art",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Chass%C3%A9",
+    "verified": true
+  },
+  {
+    "question": "Which anise-flavoured Greek aperitif developed from tsipouro, a spirit traditionally linked to the monks of Mount Athos?",
+    "answer": "Ouzo",
+    "category": "Food & Drink",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Ouzo",
+    "verified": true
+  },
+  {
+    "question": "In which 1970s television drama did Nicola Pagett play Elizabeth Bellamy?",
+    "answer": "Upstairs, Downstairs",
+    "category": "Television",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Nicola_Pagett",
+    "verified": true
+  },
+  {
+    "question": "What is the usual British term for the strip of grass along the edge of a road?",
+    "answer": "A verge",
+    "category": "Language",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Road_verge",
+    "verified": true
+  },
+  {
+    "question": "What type of publication is The Philadelphia Inquirer?",
+    "answer": "A newspaper",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/The_Philadelphia_Inquirer",
+    "verified": true
+  },
+  {
+    "question": "What is one hundredth of a Gibraltar pound called?",
+    "answer": "A penny",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Gibraltar_pound",
+    "verified": true
+  },
+  {
+    "question": "Which actor shared a bank account with Matt Damon to cover travel to auditions?",
+    "answer": "Ben Affleck",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Ben_Affleck",
+    "verified": true
+  },
+  {
+    "question": "Which rapper released the 2024 hit I Had Some Help featuring Morgan Wallen?",
+    "answer": "Post Malone",
+    "category": "Music",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/I_Had_Some_Help",
+    "verified": true
+  },
+  {
+    "question": "In Roman mythology, Rhea Silvia gave birth to Romulus and which twin brother?",
+    "answer": "Remus",
+    "category": "Mythology",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Rhea_Silvia",
+    "verified": true
+  },
+  {
+    "question": "Which novel did J. D. Salinger publish in 1951?",
+    "answer": "The Catcher in the Rye",
+    "category": "Literature",
+    "difficulty": "Easy",
+    "source": "https://www.britannica.com/biography/J-D-Salinger",
+    "verified": true
+  },
+  {
+    "question": "Cornish Gilliflower is a variety of which fruit?",
+    "answer": "Apple",
+    "category": "Food & Drink",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Cornish_Gilliflower",
+    "verified": true
+  },
+  {
+    "question": "Which religion do most Hausa people in Nigeria follow?",
+    "answer": "Islam",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Hausa_people",
+    "verified": true
+  },
+  {
+    "question": "Which British zoo featured a Banksy artwork on its shutters in August 2024?",
+    "answer": "London Zoo",
+    "category": "Art",
+    "difficulty": "Medium",
+    "source": "https://www.londonzoo.org/zoo-stories/news/banksy-london-zoo",
+    "verified": true
+  },
+  {
+    "question": "In which top division of German football did Dynamo Dresden play from 1991 to 1995?",
+    "answer": "The Bundesliga",
+    "category": "Sport",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Dynamo_Dresden",
+    "verified": true
+  },
+  {
+    "question": "What is the site at Groom Lake in Nevada commonly called?",
+    "answer": "Area 51",
+    "category": "Geography",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Area_51",
+    "verified": true
+  },
+  {
+    "question": "Johnny Fartpants is a character in which British adult comic?",
+    "answer": "Viz",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Viz_(comics)",
+    "verified": true
+  },
+  {
+    "question": "Which Tudor king married Elizabeth of York?",
+    "answer": "Henry VII",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://www.britannica.com/biography/Henry-VII-king-of-England",
+    "verified": true
+  },
+  {
+    "question": "Fenty is the surname of which Barbadian singer?",
+    "answer": "Rihanna",
+    "category": "Music",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Rihanna",
+    "verified": true
+  },
+  {
+    "question": "The letters on a traditional dreidel come from which alphabet?",
+    "answer": "The Hebrew alphabet",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Dreidel",
+    "verified": true
+  },
+  {
+    "question": "What type of dance is The Blue Danube by Johann Strauss II?",
+    "answer": "A waltz",
+    "category": "Music",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/The_Blue_Danube",
+    "verified": true
+  },
+  {
+    "question": "Which BBC radio station broadcasts Pick of the Week?",
+    "answer": "BBC Radio 4",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://www.bbc.co.uk/programmes/b006qpdd",
+    "verified": true
+  },
+  {
+    "question": "In which English county is Portland Castle?",
+    "answer": "Dorset",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://www.english-heritage.org.uk/visit/places/portland-castle/",
+    "verified": true
+  },
+  {
+    "question": "At which film awards did Jack Palance famously perform one-armed press-ups?",
+    "answer": "The Academy Awards",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Jack_Palance",
+    "verified": true
+  },
+  {
+    "question": "What type of aircraft was Airwolf in the 1980s television series of that name?",
+    "answer": "A helicopter",
+    "category": "Television",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Airwolf",
+    "verified": true
+  },
+  {
+    "question": "Which cricket position is commonly abbreviated to WK?",
+    "answer": "Wicketkeeper",
+    "category": "Sport",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/2023_Cricket_World_Cup_squads",
+    "verified": true
+  },
+  {
+    "question": "In which ocean is the Peru–Chile Trench?",
+    "answer": "The Pacific Ocean",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Peru%E2%80%93Chile_Trench",
+    "verified": true
+  },
+  {
+    "question": "In which Guy Ritchie film did Stephen Graham play Tommy, the business partner of Turkish?",
+    "answer": "Snatch",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Snatch_(film)",
+    "verified": true
+  },
+  {
+    "question": "Which Versace fragrance shares its name with the Greek god of love?",
+    "answer": "Eros",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Versace",
+    "verified": true
+  },
+  {
+    "question": "How many legs does an adult cabbage white butterfly have?",
+    "answer": "Six",
+    "category": "Natural World",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Insect",
+    "verified": true
+  }
+]

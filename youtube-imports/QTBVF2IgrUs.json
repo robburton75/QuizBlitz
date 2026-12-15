@@ -1,0 +1,338 @@
+[
+  {
+    "question": "Which Italian fashion house makes the fragrance Versense?",
+    "answer": "Versace",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://www.parfumo.com/Perfumes/Versace/Versense",
+    "verified": true
+  },
+  {
+    "question": "Which chef presented the television series Fruits of the Sea?",
+    "answer": "Rick Stein",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Rick_Stein",
+    "verified": true
+  },
+  {
+    "question": "In which century was the Peninsular War fought?",
+    "answer": "The 19th century",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Peninsular_War",
+    "verified": true
+  },
+  {
+    "question": "The Lonk is a British hill breed of which farm animal?",
+    "answer": "Sheep",
+    "category": "Natural World",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Lonk",
+    "verified": true
+  },
+  {
+    "question": "In which 2021 Disney film is Antonio the cousin of Mirabel Madrigal?",
+    "answer": "Encanto",
+    "category": "Film",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Encanto",
+    "verified": true
+  },
+  {
+    "question": "Which author created the dwarf brothers Glóin and Óin?",
+    "answer": "J. R. R. Tolkien",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/List_of_The_Hobbit_characters",
+    "verified": true
+  },
+  {
+    "question": "In which Basque city is the football club Real Sociedad based?",
+    "answer": "San Sebastián",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Real_Sociedad",
+    "verified": true
+  },
+  {
+    "question": "Which table of chemical elements did Dmitri Mendeleev devise?",
+    "answer": "The periodic table",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://www.britannica.com/biography/Dmitri-Mendeleev",
+    "verified": true
+  },
+  {
+    "question": "Who co-founded the rock band The Who as its lead singer?",
+    "answer": "Roger Daltrey",
+    "category": "Music",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Roger_Daltrey",
+    "verified": true
+  },
+  {
+    "question": "Which Greek goddess of the hunt is associated with the huntress Atalanta?",
+    "answer": "Artemis",
+    "category": "Mythology",
+    "difficulty": "Medium",
+    "source": "https://www.theoi.com/Heroine/Atalanta.html",
+    "verified": true
+  },
+  {
+    "question": "Which Jewish festival is also known as the Festival of Lights?",
+    "answer": "Hanukkah",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://www.britannica.com/topic/Hanukkah",
+    "verified": true
+  },
+  {
+    "question": "In which Illinois city is the global headquarters of McDonald’s?",
+    "answer": "Chicago",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/McDonald%27s",
+    "verified": true
+  },
+  {
+    "question": "The Peacock is one of Fabergé’s famous jewelled objects in the shape of what?",
+    "answer": "An egg",
+    "category": "Art",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Peacock_(Faberg%C3%A9_egg)",
+    "verified": true
+  },
+  {
+    "question": "Who played Shona, the sister of Aisling Bea’s character, in This Way Up?",
+    "answer": "Sharon Horgan",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/This_Way_Up_(TV_series)",
+    "verified": true
+  },
+  {
+    "question": "An eSIM is an embedded version of which removable mobile phone card?",
+    "answer": "A SIM card",
+    "category": "Technology",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/ESIM",
+    "verified": true
+  },
+  {
+    "question": "What title did actress Imelda Staunton receive in the 2024 Birthday Honours?",
+    "answer": "Dame",
+    "category": "Celebrity",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Imelda_Staunton",
+    "verified": true
+  },
+  {
+    "question": "What are the monumental stone statues of Easter Island called?",
+    "answer": "Moai",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Moai",
+    "verified": true
+  },
+  {
+    "question": "Which British film and television academy awards trophies shaped like theatrical masks?",
+    "answer": "BAFTA",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/British_Academy_of_Film_and_Television_Arts",
+    "verified": true
+  },
+  {
+    "question": "From which country did Zambia gain independence in 1964?",
+    "answer": "The United Kingdom",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Zambia",
+    "verified": true
+  },
+  {
+    "question": "What does the old-fashioned farewell “cheerio” mean?",
+    "answer": "Goodbye",
+    "category": "Language",
+    "difficulty": "Easy",
+    "source": "https://en.wiktionary.org/wiki/cheerio",
+    "verified": true
+  },
+  {
+    "question": "What fashion accessories does a milliner make or sell?",
+    "answer": "Hats",
+    "category": "Language",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Hatmaking",
+    "verified": true
+  },
+  {
+    "question": "In which Pixar film is Anton Ego a restaurant critic?",
+    "answer": "Ratatouille",
+    "category": "Film",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Ratatouille_(film)",
+    "verified": true
+  },
+  {
+    "question": "Who succeeded George V as British monarch in 1936?",
+    "answer": "Edward VIII",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/George_V",
+    "verified": true
+  },
+  {
+    "question": "What is a young muntjac deer called?",
+    "answer": "A fawn",
+    "category": "Natural World",
+    "difficulty": "Easy",
+    "source": "https://www.bds.org.uk/information-advice/about-deer/deer-species/muntjac-deer/",
+    "verified": true
+  },
+  {
+    "question": "Which Alan Carr quiz show features the Super Slam?",
+    "answer": "Alan Carr’s Picture Slam",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://www.ukgameshows.com/ukgs/Picture_Slam",
+    "verified": true
+  },
+  {
+    "question": "Which playwright wrote the words “Hark, hark, the lark” for a song in Cymbeline?",
+    "answer": "William Shakespeare",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://www.folger.edu/explore/shakespeares-works/cymbeline/read/2/3/",
+    "verified": true
+  },
+  {
+    "question": "For which English county cricket club did Graham Gooch play from 1973 to 1997?",
+    "answer": "Essex",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Graham_Gooch",
+    "verified": true
+  },
+  {
+    "question": "What kind of infection-fighting medicine is minocycline?",
+    "answer": "An antibiotic",
+    "category": "Science",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Minocycline",
+    "verified": true
+  },
+  {
+    "question": "Which lead singer of The Doors died in Paris in 1971?",
+    "answer": "Jim Morrison",
+    "category": "Music",
+    "difficulty": "Easy",
+    "source": "https://www.britannica.com/biography/Jim-Morrison",
+    "verified": true
+  },
+  {
+    "question": "Which Greek god of fire was the patron of blacksmiths and other craftspeople?",
+    "answer": "Hephaestus",
+    "category": "Mythology",
+    "difficulty": "Medium",
+    "source": "https://www.theoi.com/Olympios/Hephaistos.html",
+    "verified": true
+  },
+  {
+    "question": "In the Bible, which woman betrayed Samson to the Philistines?",
+    "answer": "Delilah",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://www.britannica.com/topic/Delilah",
+    "verified": true
+  },
+  {
+    "question": "Which Scottish city is nicknamed Auld Reekie?",
+    "answer": "Edinburgh",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Edinburgh",
+    "verified": true
+  },
+  {
+    "question": "Who narrates the original British television series Come Dine with Me?",
+    "answer": "Dave Lamb",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Come_Dine_with_Me",
+    "verified": true
+  },
+  {
+    "question": "Duracell uses Baby Secure technology in which small, round power sources?",
+    "answer": "Lithium coin batteries",
+    "category": "Technology",
+    "difficulty": "Medium",
+    "source": "https://www.duracell.co.uk/technology/lithium-coin-battery-safety/",
+    "verified": true
+  },
+  {
+    "question": "Which member of Oasis married Patsy Kensit in 1997?",
+    "answer": "Liam Gallagher",
+    "category": "Music",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Patsy_Kensit",
+    "verified": true
+  },
+  {
+    "question": "Which of Belgium’s three official languages has the fewest native speakers in the country?",
+    "answer": "German",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Languages_of_Belgium",
+    "verified": true
+  },
+  {
+    "question": "Which former island prison is the setting of the Sean Connery film The Rock?",
+    "answer": "Alcatraz",
+    "category": "Film",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/The_Rock_(film)",
+    "verified": true
+  },
+  {
+    "question": "Which gas do plants absorb from the air for photosynthesis?",
+    "answer": "Carbon dioxide",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://www.britannica.com/science/photosynthesis",
+    "verified": true
+  },
+  {
+    "question": "Which British retailer takes its name from the surnames of its founders, Michael and Thomas?",
+    "answer": "Marks & Spencer",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Marks_%26_Spencer",
+    "verified": true
+  },
+  {
+    "question": "Who painted Four Inhabitants of Mexico City in 1938?",
+    "answer": "Frida Kahlo",
+    "category": "Art",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/List_of_paintings_by_Frida_Kahlo",
+    "verified": true
+  },
+  {
+    "question": "In which trilogy by Suzanne Collins does Finnick Odair appear?",
+    "answer": "The Hunger Games",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Finnick_Odair",
+    "verified": true
+  },
+  {
+    "question": "Which British band had a UK hit in 1985 with Money’s Too Tight (to Mention)?",
+    "answer": "Simply Red",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://www.officialcharts.com/songs/simply-red-moneys-too-tight-to-mention/",
+    "verified": true
+  }
+]

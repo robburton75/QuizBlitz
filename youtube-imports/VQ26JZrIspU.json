@@ -1,0 +1,98 @@
+[
+  {
+    "question": "Which mountain’s Tibetan name, Chomolungma, is sometimes translated as “Goddess of the Valley”?",
+    "answer": "Mount Everest",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://www.britannica.com/place/Mount-Everest",
+    "verified": true
+  },
+  {
+    "question": "In a 2025 film, Chiwetel Ejiofor plays a love interest of which fictional diarist?",
+    "answer": "Bridget Jones",
+    "category": "Film",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Bridget_Jones:_Mad_About_the_Boy_(film)",
+    "verified": true
+  },
+  {
+    "question": "Which French mime artist was famous for the routine Walking Against the Wind?",
+    "answer": "Marcel Marceau",
+    "category": "Art",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Marcel_Marceau",
+    "verified": true
+  },
+  {
+    "question": "Three Men on the Bummel is the sequel to which Jerome K. Jerome book?",
+    "answer": "Three Men in a Boat",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Three_Men_on_the_Bummel",
+    "verified": true
+  },
+  {
+    "question": "What colour is the Lancashire rose used on Manchester City’s club badge?",
+    "answer": "Red",
+    "category": "Sport",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Manchester_City_F.C.",
+    "verified": true
+  },
+  {
+    "question": "Which rapper joined the surviving members of Nirvana to perform Smells Like Teen Spirit at Saturday Night Live’s 50th anniversary concert?",
+    "answer": "Post Malone",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Nirvana_(band)",
+    "verified": true
+  },
+  {
+    "question": "The Great Leap Forward was a Communist campaign in which country?",
+    "answer": "China",
+    "category": "History",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Great_Leap_Forward",
+    "verified": true
+  },
+  {
+    "question": "Which BBC cooking competition welcomed Scottish chef Lorna McNee as a judge in 2025?",
+    "answer": "Great British Menu",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Great_British_Menu",
+    "verified": true
+  },
+  {
+    "question": "Which organs are primarily affected by silicosis?",
+    "answer": "The lungs",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://www.nhs.uk/conditions/silicosis/",
+    "verified": true
+  },
+  {
+    "question": "Which James Bond film features a Texas hold ’em tournament against Le Chiffre?",
+    "answer": "Casino Royale",
+    "category": "Film",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Casino_Royale_(2006_film)",
+    "verified": true
+  },
+  {
+    "question": "Which fish is called loup de mer in French — Dover sole, rainbow trout or sea bass?",
+    "answer": "Sea bass",
+    "category": "Food & Drink",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/European_seabass",
+    "verified": true
+  },
+  {
+    "question": "England signed the Treaty of Windsor in 1386 with which country?",
+    "answer": "Portugal",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Treaty_of_Windsor_(1386)",
+    "verified": true
+  }
+]

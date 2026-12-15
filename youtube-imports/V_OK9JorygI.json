@@ -1,0 +1,330 @@
+[
+  {
+    "question": "Touchscreen and driving are both types of what hand covering?",
+    "answer": "Gloves",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Glove",
+    "verified": true
+  },
+  {
+    "question": "What type of sweet was sold under the brand name Toffo?",
+    "answer": "Toffee",
+    "category": "Food & Drink",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Toffo_(toffee)",
+    "verified": true
+  },
+  {
+    "question": "Who co-hosted the BBC children’s show Live & Kicking with Zoë Ball?",
+    "answer": "Jamie Theakston",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Live_%26_Kicking",
+    "verified": true
+  },
+  {
+    "question": "Who wrote the novel Lord of the Flies?",
+    "answer": "William Golding",
+    "category": "Literature",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Lord_of_the_Flies",
+    "verified": true
+  },
+  {
+    "question": "In which sea is the island of Hispaniola located?",
+    "answer": "The Caribbean Sea",
+    "category": "Geography",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Hispaniola",
+    "verified": true
+  },
+  {
+    "question": "In which Mel Brooks film can a spaceship travel at “ludicrous speed”?",
+    "answer": "Spaceballs",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Spaceballs",
+    "verified": true
+  },
+  {
+    "question": "Which Neapolitan song has a title that translates as “My Sun”?",
+    "answer": "’O sole mio",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/%27O_sole_mio",
+    "verified": true
+  },
+  {
+    "question": "Which chemical element has the symbol Cf?",
+    "answer": "Californium",
+    "category": "Science",
+    "difficulty": "Medium",
+    "source": "https://periodic-table.rsc.org/element/98/californium",
+    "verified": true
+  },
+  {
+    "question": "What kind of animal is a white-browed fantail?",
+    "answer": "A bird",
+    "category": "Natural World",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/White-browed_fantail",
+    "verified": true
+  },
+  {
+    "question": "Which Welsh rock band is sometimes abbreviated to MSP?",
+    "answer": "Manic Street Preachers",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Manic_Street_Preachers",
+    "verified": true
+  },
+  {
+    "question": "What six-letter Japanese word describes someone who practises judo?",
+    "answer": "Judoka",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Judo",
+    "verified": true
+  },
+  {
+    "question": "In which testament of the Christian Bible is the Book of Haggai?",
+    "answer": "The Old Testament",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Book_of_Haggai",
+    "verified": true
+  },
+  {
+    "question": "Which protein in red blood cells carries some of the body’s carbon dioxide back to the lungs?",
+    "answer": "Haemoglobin",
+    "category": "Science",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Carbaminohemoglobin",
+    "verified": true
+  },
+  {
+    "question": "Which airport named after a member of the Beatles benefits from improved access via the Mersey Gateway?",
+    "answer": "Liverpool John Lennon Airport",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://merseygateway.co.uk/the-project/benefits/",
+    "verified": true
+  },
+  {
+    "question": "Who played drag racer Bob Falfa in American Graffiti?",
+    "answer": "Harrison Ford",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/American_Graffiti",
+    "verified": true
+  },
+  {
+    "question": "In which underground systems do fatbergs form?",
+    "answer": "Sewers",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Fatberg",
+    "verified": true
+  },
+  {
+    "question": "Which Norman ruler ordered the construction of Hastings Castle after landing in England in 1066?",
+    "answer": "William the Conqueror",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Hastings_Castle",
+    "verified": true
+  },
+  {
+    "question": "In which animated television series does George work for Mr Spacely?",
+    "answer": "The Jetsons",
+    "category": "Television",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/The_Jetsons",
+    "verified": true
+  },
+  {
+    "question": "Which banking group trades on the London Stock Exchange under the ticker HSBA?",
+    "answer": "HSBC",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/HSBC",
+    "verified": true
+  },
+  {
+    "question": "The expression “ten-gallon” describes which item of a cowboy’s clothing?",
+    "answer": "Hat",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Cowboy_hat",
+    "verified": true
+  },
+  {
+    "question": "What product is sold in a granulated variety by Silver Spoon?",
+    "answer": "Sugar",
+    "category": "Food & Drink",
+    "difficulty": "Easy",
+    "source": "https://www.silverspoon.co.uk/",
+    "verified": true
+  },
+  {
+    "question": "For which film genre was director Wes Craven particularly famous?",
+    "answer": "Horror",
+    "category": "Film",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Wes_Craven",
+    "verified": true
+  },
+  {
+    "question": "In which novel did George Orwell introduce the term “thoughtcrime”?",
+    "answer": "Nineteen Eighty-Four",
+    "category": "Literature",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Thoughtcrime",
+    "verified": true
+  },
+  {
+    "question": "Which city is the principal port of Hawaii?",
+    "answer": "Honolulu",
+    "category": "Geography",
+    "difficulty": "Easy",
+    "source": "https://www.britannica.com/place/Honolulu",
+    "verified": true
+  },
+  {
+    "question": "In which British science fiction series did the villain Sutekh appear in Pyramids of Mars?",
+    "answer": "Doctor Who",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Pyramids_of_Mars",
+    "verified": true
+  },
+  {
+    "question": "Which instrument traditionally provides the music as the haggis is brought in at a Burns supper?",
+    "answer": "Bagpipes",
+    "category": "Music",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Burns_supper",
+    "verified": true
+  },
+  {
+    "question": "In which century did Isaac Newton publish his three laws of motion?",
+    "answer": "The 17th century",
+    "category": "Science",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Newton%27s_laws_of_motion",
+    "verified": true
+  },
+  {
+    "question": "A uniflorous plant bears just one what?",
+    "answer": "Flower",
+    "category": "Language",
+    "difficulty": "Medium",
+    "source": "https://en.wiktionary.org/wiki/uniflorous",
+    "verified": true
+  },
+  {
+    "question": "Complete the title of Liquid Gold’s 1980 hit Dance Yourself …?",
+    "answer": "Dizzy",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Liquid_Gold",
+    "verified": true
+  },
+  {
+    "question": "What is the nickname of Kansas City’s NFL team?",
+    "answer": "Chiefs",
+    "category": "Sport",
+    "difficulty": "Easy",
+    "source": "https://www.nfl.com/teams/kansas-city-chiefs/",
+    "verified": true
+  },
+  {
+    "question": "To which Christian denomination do most Christians in Portugal belong?",
+    "answer": "Roman Catholicism",
+    "category": "Geography",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Religion_in_Portugal",
+    "verified": true
+  },
+  {
+    "question": "Bilirubin is a pigment in which digestive fluid produced by the liver?",
+    "answer": "Bile",
+    "category": "Science",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Bilirubin",
+    "verified": true
+  },
+  {
+    "question": "Which part of a car uses discs that can be made of carbon ceramic material?",
+    "answer": "The brakes",
+    "category": "Technology",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Disc_brake",
+    "verified": true
+  },
+  {
+    "question": "Who played Vicki Vale in the 1989 film Batman?",
+    "answer": "Kim Basinger",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Batman_(1989_film)",
+    "verified": true
+  },
+  {
+    "question": "Which hanging bed is available in a spreader-bar design?",
+    "answer": "A hammock",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Hammock",
+    "verified": true
+  },
+  {
+    "question": "What royal title does the Swedish word “drottning” mean?",
+    "answer": "Queen",
+    "category": "Language",
+    "difficulty": "Medium",
+    "source": "https://en.wiktionary.org/wiki/drottning",
+    "verified": true
+  },
+  {
+    "question": "In which decade was the British quiz show Mastermind first broadcast?",
+    "answer": "The 1970s",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Mastermind_(British_game_show)",
+    "verified": true
+  },
+  {
+    "question": "In the savings abbreviation AER, what does the A stand for?",
+    "answer": "Annual",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Annual_equivalent_rate",
+    "verified": true
+  },
+  {
+    "question": "Which band topped the UK albums chart in 1980 with the compilation Deepest Purple?",
+    "answer": "Deep Purple",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://www.officialcharts.com/albums/deep-purple-deepest-purple/",
+    "verified": true
+  },
+  {
+    "question": "What type of root vegetable is Aldi’s Christmas mascot Kevin?",
+    "answer": "A carrot",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Aldi",
+    "verified": true
+  },
+  {
+    "question": "Which French sculptor created Torso of Adèle?",
+    "answer": "Auguste Rodin",
+    "category": "Art",
+    "difficulty": "Hard",
+    "source": "https://www.musee-rodin.fr/en/musee/collections/oeuvres/torso-adele",
+    "verified": true
+  }
+]

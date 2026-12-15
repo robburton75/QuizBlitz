@@ -1,0 +1,114 @@
+[
+  {
+    "question": "Jupiter’s four Galilean moons are named after which Italian scientist?",
+    "answer": "Galileo Galilei",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Galilean_moons",
+    "verified": true
+  },
+  {
+    "question": "What was the highest UK singles chart position reached by RAYE and 070 Shake’s Escapism?",
+    "answer": "Number one",
+    "category": "Music",
+    "difficulty": "Easy",
+    "source": "https://www.officialcharts.com/songs/raye-ft-070-shake-escapism/",
+    "verified": true
+  },
+  {
+    "question": "Which British shopping centres took their name from a combination of “Arnold” and “Chippendale”?",
+    "answer": "Arndale Centres",
+    "category": "General Knowledge",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Arndale_Centre",
+    "verified": true
+  },
+  {
+    "question": "Which English club faced Real Madrid in the European Cup or Champions League finals of 1981, 2018 and 2022?",
+    "answer": "Liverpool",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/2022_UEFA_Champions_League_final",
+    "verified": true
+  },
+  {
+    "question": "In the film based on John Grogan’s Marley & Me, which Jamaican musician inspired the dog’s name?",
+    "answer": "Bob Marley",
+    "category": "Literature",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Marley_%26_Me_(film)",
+    "verified": true
+  },
+  {
+    "question": "In which Oscar-winning film is Sam Mussabini portrayed as an athletics coach?",
+    "answer": "Chariots of Fire",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Chariots_of_Fire",
+    "verified": true
+  },
+  {
+    "question": "Which street in New York’s financial district takes its name from a barrier built by Dutch settlers in 1653?",
+    "answer": "Wall Street",
+    "category": "History",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Wall_Street",
+    "verified": true
+  },
+  {
+    "question": "Which Nestlé mint is famous for the hole in its centre?",
+    "answer": "Polo",
+    "category": "Food & Drink",
+    "difficulty": "Easy",
+    "source": "https://www.nestle-confectionery.co.uk/brands/polo",
+    "verified": true
+  },
+  {
+    "question": "Which physicist published On the Electrodynamics of Moving Bodies in 1905?",
+    "answer": "Albert Einstein",
+    "category": "Science",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Annus_mirabilis_papers",
+    "verified": true
+  },
+  {
+    "question": "How many NATO officer grades above a British Army captain is a Royal Navy captain?",
+    "answer": "Three",
+    "category": "General Knowledge",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Comparison_of_United_Kingdom_and_United_States_military_ranks",
+    "verified": true
+  },
+  {
+    "question": "What are the fabric organisers called that separate clothes into compartments inside a suitcase?",
+    "answer": "Packing cubes",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Packing_cube",
+    "verified": true
+  },
+  {
+    "question": "Which big cat found in the Amazon is a strong swimmer and can climb trees — the cheetah, the lion or the jaguar?",
+    "answer": "The jaguar",
+    "category": "Natural World",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Jaguar",
+    "verified": true
+  },
+  {
+    "question": "Charlottetown is the capital of which Canadian province?",
+    "answer": "Prince Edward Island",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Charlottetown",
+    "verified": true
+  },
+  {
+    "question": "On a French playground, what piece of equipment is called a toboggan?",
+    "answer": "A slide",
+    "category": "Language",
+    "difficulty": "Medium",
+    "source": "https://www.larousse.fr/dictionnaires/francais-anglais/toboggan",
+    "verified": true
+  }
+]

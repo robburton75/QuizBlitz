@@ -1,0 +1,114 @@
+[
+  {
+    "question": "A fortune-teller known as an asparamancer uses which vegetable to make predictions?",
+    "answer": "Asparagus",
+    "category": "General Knowledge",
+    "difficulty": "Hard",
+    "source": "https://www.odditycentral.com/news/the-asparamancer-woman-claims-to-predict-the-future-using-asparagus.html",
+    "verified": true
+  },
+  {
+    "question": "In England, until what age must young people stay in education or training?",
+    "answer": "18",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://www.gov.uk/know-when-you-can-leave-school",
+    "verified": true
+  },
+  {
+    "question": "Which type of restaurant takes its name from the French word for a brewery?",
+    "answer": "A brasserie",
+    "category": "Language",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Brasserie",
+    "verified": true
+  },
+  {
+    "question": "What do retailers call the Monday after Black Friday?",
+    "answer": "Cyber Monday",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Cyber_Monday",
+    "verified": true
+  },
+  {
+    "question": "Which title character in an Andrew Lloyd Webber musical writes the opera Don Juan Triumphant?",
+    "answer": "The Phantom of the Opera",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/The_Phantom_of_the_Opera_(1986_musical)",
+    "verified": true
+  },
+  {
+    "question": "The Edible Woman was the debut novel of which Canadian writer?",
+    "answer": "Margaret Atwood",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/The_Edible_Woman",
+    "verified": true
+  },
+  {
+    "question": "Which Scottish tennis player was the subject of the BBC documentary Will to Win?",
+    "answer": "Andy Murray",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://www.bbc.co.uk/mediacentre/proginfo/2024/26/andy-murray-will-to-win",
+    "verified": true
+  },
+  {
+    "question": "In the Bible, who was Jacob’s twin brother?",
+    "answer": "Esau",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Esau",
+    "verified": true
+  },
+  {
+    "question": "Which airline was founded in Winton, Queensland, in 1920?",
+    "answer": "Qantas",
+    "category": "General Knowledge",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Qantas",
+    "verified": true
+  },
+  {
+    "question": "Which of the eight planets in our solar system has no movement named after it in Gustav Holst’s suite The Planets?",
+    "answer": "Earth",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/The_Planets",
+    "verified": true
+  },
+  {
+    "question": "Who co-created both Glee and American Horror Story — Shonda Rhimes, Ryan Murphy or Chuck Lorre?",
+    "answer": "Ryan Murphy",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Ryan_Murphy_(producer)",
+    "verified": true
+  },
+  {
+    "question": "Which US state lies in the Eastern Time Zone — Nebraska, North Dakota or New Jersey?",
+    "answer": "New Jersey",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Eastern_Time_Zone",
+    "verified": true
+  },
+  {
+    "question": "Which flower name is also an anatomical term for the central part of the sternum — gardenia, gladiolus or geranium?",
+    "answer": "Gladiolus",
+    "category": "Science",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Sternum",
+    "verified": true
+  },
+  {
+    "question": "Which traditional champagne bottle size takes its name from a son of King Solomon?",
+    "answer": "Rehoboam",
+    "category": "Food & Drink",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Wine_bottle",
+    "verified": true
+  }
+]
