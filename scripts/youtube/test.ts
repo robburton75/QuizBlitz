@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { source, select, review, outcome, batchId, pendingFiles, takeNew } from './core';
+import { blockDelay, tighten } from './throttle';
 import { parseJson } from '../db/lib/parsers';
 import { splitBatches } from '../db/lib/db';
 const id = '7j3IMasRxJc',
@@ -55,4 +56,14 @@ assert.throws(() => batchId(''));
 assert.throws(() => batchId('3'));
 const batch = '9138313e-5fb1-44f9-b5a9-f3ca16ce3913';
 assert.equal(batchId(batch), batch);
+const defaults = { GapSeconds: 30, HourCap: 40, DayCap: 150, BatchSize: 20, RestMinutes: 15 };
+const limits = tighten(defaults);
+assert.deepEqual(limits, { GapSeconds: 180, HourCap: 10, DayCap: 40, BatchSize: 5, RestMinutes: 30 });
+const strict = { GapSeconds: 360, HourCap: 4, DayCap: 15, BatchSize: 2, RestMinutes: 60 };
+assert.deepEqual(tighten(strict), strict);
+assert.deepEqual(tighten(limits), limits);
+assert.equal(blockDelay(defaults, 600), 600);
+assert.equal(blockDelay(limits, 0), 86400);
+assert.equal(blockDelay(limits, 600), 86400);
+assert.equal(blockDelay(strict, 120000), 120000);
 console.log('YouTube offline checks passed');

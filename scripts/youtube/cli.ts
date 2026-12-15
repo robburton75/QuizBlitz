@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { parseArgs, promisify } from 'node:util';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { connect, readSettings, splitBatches } from '../db/lib/db';
+import { blockDelay, blockSeconds, tighten, type Limits } from './throttle';
 import { parseJson, tidyQuestions } from '../db/lib/parsers';
 import { source, videoId, batchId, takeNew, pendingFiles, select, outcome, review, type Entry } from './core';
 
@@ -13,6 +14,7 @@ const {
 } = parseArgs({
   allowPositionals: true,
   options: {
+    throttle: { type: 'string' },
     take: { type: 'string' },
     source: { type: 'string' },
     report: { type: 'boolean' },
@@ -37,6 +39,14 @@ const read = (name: string) => fs.readFileSync(name, 'utf8').replace(/^\uFEFF/, 
 const claim = read('scripts/youtube/claim.sql');
 const dir = 'out/youtube';
 async function main() {
+  if (
+    v.throttle !== undefined &&
+    (op !== 'setup' ||
+      v.throttle !== 'cautious' ||
+      arg !== undefined ||
+      Object.keys(v).some((k) => !['throttle', 'confirm'].includes(k)))
+  )
+    throw Error('Use npm run youtube:setup -- --throttle cautious [--confirm]');
   if (v.take !== undefined && (op !== 'scan' || !arg)) throw Error('Use --take with scan and one source ID');
   if (v.source !== undefined && !['download', 'export'].includes(op))
     throw Error('--source requires download or export');
@@ -68,6 +78,13 @@ async function main() {
     }
   }
   const request = () => current.request();
+  async function controls() {
+    const { recordset } = await request().query<Limits>(
+      'SELECT * FROM youtube.Control WITH(UPDLOCK,HOLDLOCK) WHERE Id=1',
+    );
+    if (!recordset.length) throw Error('Missing YouTube control row');
+    return recordset[0];
+  }
   async function catalogue(rows: Entry[], id: number) {
     await request()
       .input('rows', sql.NVarChar(sql.MAX), JSON.stringify(rows))
@@ -117,11 +134,13 @@ async function main() {
     let items =
       kind === 'scan' ? select(result.rows || [], v.include, v.exclude, number(v.min, 0), number(v.max, 0)) : [];
     const paused = await atomic(async () => {
+      const retryAfter = Math.min(2147483647, result.delay || 0);
+      const delay = status === 'Blocked' ? blockDelay(await controls(), retryAfter) : retryAfter;
       const state = await request()
         .input('token', sql.UniqueIdentifier, token)
         .input('bad', sql.Bit, bad)
         .input('stop', sql.Bit, stop)
-        .input('delay', sql.Int, Math.min(2147483647, result.delay || 0))
+        .input('delay', sql.Int, delay)
         .input('status', sql.VarChar(30), status)
         .input('detail', sql.NVarChar(500), result.detail ?? null)
         .query(`UPDATE youtube.Control SET Lease=NULL,LeaseEnd=NULL,
@@ -177,6 +196,29 @@ async function main() {
     return !paused.PauseReason;
   }
   try {
+    if (op === 'setup' && v.throttle === 'cautious') {
+      const plan = await atomic(async () => {
+        const current = await controls();
+        const target = tighten(current);
+        const result = await request()
+          .input('apply', sql.Bit, !!v.confirm)
+          .input('gapSeconds', sql.Int, target.GapSeconds)
+          .input('hourCap', sql.Int, target.HourCap)
+          .input('dayCap', sql.Int, target.DayCap)
+          .input('batchSize', sql.Int, target.BatchSize)
+          .input('restMinutes', sql.Int, target.RestMinutes)
+          .input('cooldown', sql.Int, blockSeconds)
+          .query(read('scripts/youtube/throttle.sql'));
+        return result.recordset;
+      });
+      console.log(
+        v.confirm
+          ? 'Caption limits applied. Pause state preserved.'
+          : 'Preview only. Run again with --confirm to apply.',
+      );
+      console.table(plan);
+      return;
+    }
     if (op === 'setup') {
       for (const batch of splitBatches(read('database/youtube.sql'))) await pool.request().batch(batch);
       console.log('YouTube schema ready');
@@ -237,7 +279,7 @@ async function main() {
         .query(
           op === 'pause'
             ? "UPDATE youtube.Control SET PauseReason=COALESCE(PauseReason,'Manual') WHERE Id=1"
-            : "UPDATE youtube.Control SET PauseReason=NULL,Failures=0,UntilUtc=NULL WHERE Id=1 AND (UntilUtc IS NULL OR UntilUtc<=SYSUTCDATETIME()); IF @@ROWCOUNT=0 THROW 51002,'Retry-After still active',1;",
+            : "UPDATE youtube.Control SET PauseReason=NULL,Failures=0,UntilUtc=NULL WHERE Id=1 AND (UntilUtc IS NULL OR UntilUtc<=SYSUTCDATETIME()); IF @@ROWCOUNT=0 THROW 51002,'Cooldown or Retry-After still active',1;",
         );
       return;
     }

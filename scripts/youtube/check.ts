@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { cautious, blockSeconds } from './throttle';
 import { connect, readSettings, splitBatches } from '../db/lib/db';
 
 async function check() {
@@ -40,6 +41,39 @@ async function check() {
         ['New title', 'Original title'],
       );
       console.log('Catalogue registration and placeholder title check passed.');
+      // Replay a blocked queue using private rows, even on an installed database.
+      const throttle = readFileSync('scripts/youtube/throttle.sql', 'utf8')
+        .replaceAll('youtube.Control', '@testControl')
+        .replaceAll('youtube.RequestLog', '@testLog');
+      const simulate = async (apply: boolean, longer: boolean) => {
+        const result = await query(`
+        DECLARE @testControl TABLE (Id int, GapSeconds int, HourCap int, DayCap int, BatchSize int,
+          RestMinutes int, BatchCount int, PauseReason nvarchar(200), UntilUtc datetime2,
+          LeaseEnd datetime2, RestUntil datetime2);
+        DECLARE @testLog TABLE (Kind varchar(12), Started datetime2, Outcome varchar(30));
+        DECLARE @started datetime2=DATEADD(minute,-5,SYSUTCDATETIME()),
+          @apply bit=${apply ? 1 : 0}, @gapSeconds int=${cautious.GapSeconds}, @hourCap int=${cautious.HourCap},
+          @dayCap int=${cautious.DayCap}, @batchSize int=${cautious.BatchSize},
+          @restMinutes int=${cautious.RestMinutes}, @cooldown int=${blockSeconds};
+        INSERT @testLog VALUES ('caption',@started,'Blocked');
+        INSERT @testControl VALUES(1,30,40,150,20,15,18,'Blocked',DATEADD(second,${longer ? 120000 : 2},@started),NULL,NULL);
+        ${throttle}
+        SELECT GapSeconds, BatchCount, PauseReason, DATEDIFF(second,@started,UntilUtc) AS DelaySeconds,
+          DATEDIFF(minute,@started,RestUntil) AS Rest FROM @testControl;
+        `);
+        const sets = Object.values(result.recordsets);
+        assert.equal(sets[0][0].BatchCount, 0);
+        const saved = sets[1][0];
+        assert.equal(saved.GapSeconds, apply ? 180 : 30);
+        assert.equal(saved.BatchCount, apply ? 0 : 18);
+        assert.equal(saved.PauseReason, 'Blocked');
+        assert.equal(saved.DelaySeconds, longer ? 120000 : apply ? 86402 : 2);
+        assert.equal(saved.Rest, apply ? 30 : null);
+      };
+      await simulate(false, false);
+      await simulate(true, false);
+      await simulate(true, true);
+      console.log('Throttle preview, rest, existing block and longer Retry-After checks passed.');
       // Existing SQL Server schemas should not have production queues locked for testing.
       const existing = await query("SELECT SCHEMA_ID('youtube') AS SchemaId, DB_NAME() AS DbName");
       assert.equal(existing.recordset[0].DbName.toLowerCase(), settings.database.toLowerCase());

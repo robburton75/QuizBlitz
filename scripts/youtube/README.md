@@ -1,6 +1,6 @@
 # QuizBlitz YouTube ingestion
 
-After the dependency setup, run `npm run youtube:check` before installation. It tests the connection, replays the schema twice and exercises queue limits in a rolled-back transaction. It needs DDL permissions and may briefly take schema locks. If the schema already exists it only checks readability. Keep other builds idle during the test.
+After the dependency setup, run `npm run youtube:check` before installation. It tests the connection, replays the schema twice and exercises queue limits in a rolled-back transaction. It needs DDL permissions and may briefly take schema locks. With an installed schema it checks readability and tests catalogue and throttle SQL on private table variables. Keep other builds idle during the test.
 Run from the repository root in PowerShell. No paid API, credentials for YouTube or media downloads. Use only permitted captions. Python handles public metadata and captions. SQL Server tracks the queue. Question extraction is a manual ChatGPT Plus handoff. This branch does not invoke a hosted model.
 
 ## First run
@@ -114,3 +114,26 @@ The report counts each video once per linked source. InsertedPerMinute uses impo
 Leave the queue paused. Run `npm run youtube:status` to see PauseReason and UntilUtc without contacting YouTube. The caption job returns to Pending and the request still counts against the rolling limits. The worker saves no partial transcript for that attempt. Completed captions can still be exported and reviewed. A block stops scans as well as caption downloads.
 
 An UntilUtc value is the earliest time the app permits a manual resume. It does not guarantee access. Older versions stored the time of the block when no usable Retry-After header was available. In that case, a conservative first step is to wait at least 24 hours from the block. Respect longer waits. If access is permitted again, use `npm run youtube:resume` and try one queued item with `npm run youtube:download -- --source 3 --limit 1` for source 3. If blocked again, stop. Avoid repeated retries. No new scan or explicit retry is needed. Avoid sharing signed caption URLs. Earlier raw request details may still exist in the local SQL log.
+
+## Optional cautious caption limits
+
+For an existing installation, run the check and preview first. These commands never contact YouTube.
+
+~~~powershell
+npm run youtube:check
+npm run youtube:setup -- --throttle cautious
+~~~
+
+To apply the preview, run the following from the same checkout when no request is running.
+
+~~~powershell
+npm run youtube:setup -- --throttle cautious --confirm
+npm run youtube:status
+~~~
+
+This form of setup changes only the existing youtube.Control row. It keeps stricter settings, all request history, and any pause. It leaves the current video queue alone. There is no new database schema or installation step.
+
+- Allow at least 180 seconds between caption attempts, at most 10 per rolling hour and 40 per rolling 24 hours.
+- Rest for at least 30 minutes from the start of every fifth caption attempt. If the existing batch counter already meets the new threshold, the batch closes and any remaining rest runs from the last caption attempt. The rolling totals stay intact.
+- With all five settings at these values or stricter, any new Blocked result, including HTTP 429, pauses all YouTube work for at least 24 hours. A longer Retry-After takes precedence. Applying the profile during a block also sets a minimum wait based on the most recent logged block. Running the preview again does not restart the clock.
+- The pause stays in place until you explicitly resume it. Check UntilUtc and any restrictions before considering a single permitted test. The limits reduce request frequency and cannot guarantee access. Discovery limits and the number of transcripts per export are unchanged.
