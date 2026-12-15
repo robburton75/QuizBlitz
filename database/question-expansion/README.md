@@ -148,3 +148,7 @@ review, 2 duplicates, 0 invalid.
 Batch 9 (episodes 2015-2019): 7,961 questions from the next 50,000 clues, deduped against the bank and batches 1-8
 (17,109 facts were already in the bank). Test load on top of the full bank and batches 1-8: 7,914 added, 44 held for
 review, 3 duplicates, 0 invalid.
+
+Batch 10 (episodes 2019-2023): 8,539 questions from the next 50,000 clues, deduped against the bank and batches 1-9
+(18,290 facts were already in the bank). Recent-news facts are kept only when the question pins them to a year. Test load
+on top of the full bank and batches 1-9: 8,495 added, 41 held for review, 3 duplicates, 0 invalid.
