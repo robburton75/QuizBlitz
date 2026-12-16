@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { bookCandidate, bookSearch } from './book-search';
 import { loadBankQuestions } from './db';
 import { writeReport } from './report';
 import { remainingFilmReview, remainingHolds, supportingLink } from './film-remaining';
@@ -373,6 +374,38 @@ const wikidataWorld = (items: Record<string, { name: string; links: number; valu
     }],
   ] as Array<[RegExp, Route]>;
 };
+
+test('book preview ranks plot clues before comparing the stored title and respects author and year', () => {
+  const book = { page: '12', title: 'Winter Tides', author: 'Alice Jones', date: '1893-05', plot: 'Meredith hunts a stolen ruby in Leeds.' };
+  const other = { ...book, page: '13', title: 'City Lights', author: 'Robin Green', plot: 'Meredith hunts a stolen ruby in York.' };
+  const filler = Array.from({ length: 100 }, (_, i) => ({ ...other, title: 'Book ' + i, plot: 'Travel.' }));
+  const search = bookSearch([book, other, ...filler]);
+  const input = { question: 'Which 1893 Alice Jones novel follows Meredith as she hunts a stolen ruby?', answer: book.title };
+  const hit = bookCandidate(input, search);
+  assert.equal(hit?.kind, 'Title');
+  assert.equal(hit?.sources[0].url, 'https://en.wikipedia.org/?curid=12');
+  assert.ok(hit?.matched?.includes('ruby'));
+  assert.equal(bookCandidate({ ...input, answer: other.title }, search), undefined);
+  assert.equal(bookCandidate({ ...input, wrongOptions: ['The Winter Tides'] }, search), undefined);
+  assert.equal(search(input.question.replace('1893', '1894')), undefined);
+  assert.equal(search(input.question.replace('Alice Jones ', '')), undefined);
+  assert.equal(search(input.question.replace('hunts', 'never hunts')), undefined);
+  assert.equal(search('Which Alice Jones novel was published first?'), undefined);
+});
+
+test('book preview checks named works for a common author and refuses ambiguous or conflicting credits', () => {
+  const a = { page: '101', title: 'The Lost Harbour: A Voyage', author: 'Alex Stone', date: '', plot: '' };
+  const b = { ...a, page: '102', title: 'New Horizons' };
+  const input = { question: 'Which novelist wrote The Lost Harbour and New Horizons?', answer: 'Alex Stone' };
+  const search = bookSearch([a, b]);
+  assert.equal(bookCandidate(input, search)?.sources.length, 2);
+  assert.equal(bookCandidate({ ...input, answer: 'Stone' }, search), undefined);
+  assert.equal(bookCandidate({ ...input, wrongOptions: ['Alex Stone'] }, search), undefined);
+  assert.equal(search('Who wrote Harbour?'), undefined);
+  assert.equal(bookSearch([a, { ...b, author: 'John Smith' }])(input.question), undefined);
+  assert.equal(bookSearch([a, { ...b, author: '' }])(input.question), undefined);
+  assert.equal(bookSearch([a, b, { ...b, title: 'The Lost Harbour' }])(input.question), undefined);
+});
 
 test('film preview finds a title from clues alone and rejects ties, conflicting options and changed answers', () => {
   const film = {

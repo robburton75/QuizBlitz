@@ -255,6 +255,41 @@ A mismatch or a failed save rolls back the batch. Each approval uses the existin
 review procedure and expiry period. The preview and commit work offline apart from the SQL
 connection. No new schema or API keys are needed.
 
+### Books & Authors evidence preview
+
+Run this from the repository root. It works independently of the film reviews.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/book-preview.ts
+```
+
+The first run downloads the [CMU Book Summary Dataset](https://www.cs.cmu.edu/~dbamman/booksummaries.html)
+once (17 MB) and verifies its SHA-256 checksum. Later runs reuse
+`out/factcheck/booksummaries-25935561.tar.gz` locally. If a proxy blocks Node, you can save
+[the same archive](https://www.cs.cmu.edu/~dbamman/data/booksummaries.tar.gz) at that path.
+No API key or new package is needed. The scanner sends no questions or answers to web services.
+
+The script reads active, selectable, Unsupported Literature questions in **Books & Authors**.
+It skips manual checks, time-sensitive questions and those now covered by fixed reference rules.
+The table shows how many were scanned, how many were skipped by those checks and how many
+candidates were found by title or author. Unmatched rows are omitted.
+
+The local `out/factcheck/book-review.json` contains all candidates, including question IDs,
+wording, stored answers and options, catalogue metadata and article links. Keep the file
+for review. Running the preview again replaces it. There is no approval switch or SQL write.
+
+- Title searches use plot words, author clues and any recognised publication year.
+  The `matched` list shows words from the plot. Common words have less weight.
+- Author searches look for named works. The `sources` list includes only the works found.
+  A question can mention additional works that still need checking.
+- The stored answer must agree with the candidate after normalisation. Close title scores,
+  conflicting author credits and matching distractors are excluded.
+
+Check every clue, attribution, date and option before approving a question. A candidate can be
+wrong even when its title matches. The 16,559 summaries come from a November 2012 Wikipedia
+snapshot with Freebase metadata (CC BY-SA 3.0). Some entries lack publication dates or authors.
+The links lead to current Wikipedia pages, which may have changed since the snapshot.
+
 ### YouTube batch reports
 
 Run `npm run factcheck -- --youtube-batch <export-uuid> --only unchecked --dry-run --report out/youtube/check.csv`
