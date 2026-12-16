@@ -111,7 +111,7 @@ const detectDelimiter = (headerLine: string): string => {
 const splitCsvLine = (line: string, d: string) => parseCsv(line, d)[0]?.cells ?? [];
 
 /** RFC 4180 CSV: quoted fields, doubled quotes, delimiters and line breaks inside quotes. */
-const parseCsv = (text: string, d: string): Array<{ line: number; cells: string[] }> => {
+export const parseCsv = (text: string, d: string): Array<{ line: number; cells: string[] }> => {
   const rows: Array<{ line: number; cells: string[] }> = [];
   let cells: string[] = [];
   let cell = '';

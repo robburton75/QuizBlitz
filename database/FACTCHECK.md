@@ -115,6 +115,28 @@ to run the checks again and save their results. That command records every outco
 The same local rules run on ordinary bank checks and during video export. Confirm the resulting
 counts with `npm run db:export -- --stock`.
 
+### Releasing the first reviewed batch and sampling four topics
+
+Run from the project root with the original `out/factcheck/unsupported-preview.csv` in place.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/reviewed.ts --commit
+npm run db:export -- --stock
+```
+
+Omit `--commit` to preview. This command is specific to the 181 approved questions. It checks a
+fingerprint of the reviewed IDs, questions, answers and rules. The 17 periodic table questions with
+options in the wording are excluded. Already verified and ready entries are skipped. Each remaining
+entry must still be held as Unsupported and pass the same local check with its current options.
+All new results are saved together through the usual fact-check history procedure. If a check fails,
+the batch is rolled back. Rerunning after a successful save skips the saved rows.
+
+After a successful preview or release, the script writes `out/factcheck/topic-sample.json` locally.
+Use `--sample-only` on its own to refresh that file without the CSV or any database changes.
+The sample takes up to 25 held Unsupported questions each from Books & Authors, Songs & Artists,
+Films and TV Shows & Series. Its ordering is repeatable for an unchanged bank. Sampling never
+changes verification. Keep both local files out of Git.
+
 ### YouTube batch reports
 
 Run `npm run factcheck -- --youtube-batch <export-uuid> --only unchecked --dry-run --report out/youtube/check.csv`

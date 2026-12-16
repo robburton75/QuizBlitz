@@ -113,7 +113,7 @@ export const loadBankQuestions = async (
 };
 
 /** Questions with these ids, any status. */
-export const loadQuestionsById = async (sql: Sql, pool: Pool, ids: number[]): Promise<Map<number, BankQuestion>> => {
+export const loadQuestionsById = async (sql: Sql, pool: Pick<Pool, 'request'>, ids: number[]): Promise<Map<number, BankQuestion>> => {
   const res = await pool
     .request()
     .input('ids', sql.NVarChar(sql.MAX), JSON.stringify(ids))
@@ -131,7 +131,7 @@ export interface RecordedCheck {
 }
 
 /** Saves results through content.usp_RecordFactChecks, in batches. Returns the status each question has now. */
-export const recordChecks = async (sql: Sql, pool: Pool, checks: RecordedCheck[], context: 'bank' | 'build') => {
+export const recordChecks = async (sql: Sql, pool: Pick<Pool, 'request'>, checks: RecordedCheck[], context: 'bank' | 'build') => {
   const current = new Map<number, { status: string; applied: boolean }>();
   for (let i = 0; i < checks.length; i += 200) {
     const batch = checks.slice(i, i + 200).map((c) => ({
