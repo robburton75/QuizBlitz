@@ -133,7 +133,8 @@ const main = async () => {
       const o = await checker.check(q);
       progress(questions.length);
       printLine(q.id, q, o);
-      rows.push({ id: q.id, question: q.question, answer: q.answer, category: q.category, outcome: o });
+      rows.push({ id: q.id, question: q.question, answer: q.answer, category: q.category, outcome: o,
+        videoId: q.videoId, importSourceUrl: q.importSourceUrl });
       pending.push({ questionId: q.id, outcome: o, answer: q.answer });
       if (pending.length >= 200) await flush();
       return o;
@@ -144,7 +145,7 @@ const main = async () => {
     console.log(`\n${tally(outcomes)}  (${Math.round((Date.now() - started) / 1000)}s)`);
     for (const line of checker.summary()) console.log(`  ${line}`);
     if (values.report) {
-      writeReport(values.report, rows);
+      writeReport(values.report, rows, youtubeBatch !== undefined);
       console.log(`Report: ${values.report}`);
     }
     const toReview = outcomes.filter((o) => SHOW.has(o.status)).length;

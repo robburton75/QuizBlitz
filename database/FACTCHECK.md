@@ -79,6 +79,17 @@ The first run over the whole bank takes a while (Wikidata is asked about 2 quest
 answers are cached in `out/factcheck-cache` for 7 days (12 hours for time-sensitive ones), so re-runs and builds
 are quick. `--file` exits with code 2 if anything is Disputed.
 
+### YouTube batch reports
+
+Run `npm run factcheck -- --youtube-batch <export-uuid> --only unchecked --dry-run --report out/youtube/check.csv`
+with the export UUID from `npm run youtube:status -- --report`. This selects only questions inserted by that
+export. It skips duplicates that matched an earlier import. The dry run leaves SQL unchanged.
+
+The extra `video_id` and `import_source_url` columns identify the original video and the reference supplied
+at import. A reviewer can follow that reference even for an Unsupported question. The checker does not fetch
+or score the imported link. Its own result is in `status` and its evidence link, if available, is in `source_url`.
+A missing cast credit can mean the source has incomplete role data. Check the credits before editing an answer.
+
 ### Reviewing
 
 ```sql

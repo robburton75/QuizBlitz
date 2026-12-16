@@ -15,13 +15,17 @@ export interface ReportRow {
   category?: string;
   outcome: CheckOutcome;
   note?: string;
+  videoId?: string;
+  importSourceUrl?: string;
 }
 
-export const writeReport = (file: string, rows: ReportRow[]) => {
+export const writeReport = (file: string, rows: ReportRow[], youtube = false) => {
   const header = ['id', 'status', 'question', 'answer', 'source_says', 'source', 'checker', 'detail', 'time_sensitive', 'source_url', 'category', 'note'];
+  if (youtube) header.push('video_id', 'import_source_url');
   const lines = rows.map((r) =>
     [r.id, r.outcome.status, r.question, r.answer, r.outcome.sourceSays, r.outcome.source, r.outcome.checker, r.outcome.detail,
-      r.outcome.timeSensitive ? 'yes' : '', r.outcome.sourceUrl, r.category, r.note].map(cell).join(','),
+      r.outcome.timeSensitive ? 'yes' : '', r.outcome.sourceUrl, r.category, r.note,
+      ...(youtube ? [r.videoId, r.importSourceUrl] : [])].map(cell).join(','),
   );
   fs.mkdirSync(path.dirname(path.resolve(file)), { recursive: true });
   fs.writeFileSync(file, `﻿${[header.join(','), ...lines].join('\r\n')}\r\n`);

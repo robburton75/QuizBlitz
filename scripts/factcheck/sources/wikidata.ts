@@ -125,6 +125,7 @@ export class Wikidata {
     subclassOf?: string[];
     within?: string;
     year?: number;
+    createdIn?: number;
     current?: boolean;
     timeSensitive?: boolean;
     expand?: 'country';
@@ -163,6 +164,7 @@ SELECT ?item ?links ?name ?when WHERE {
   ${typeFilter}
   ${subclassFilter}
   ${withinFilter}
+  ${opts.createdIn ? `FILTER EXISTS { ?item wdt:P571 ?created . FILTER(YEAR(?created) = ${opts.createdIn}) }` : ''}
   OPTIONAL { ?item wikibase:sitelinks ?links . }
   OPTIONAL { ?item rdfs:label|skos:altLabel ?name . FILTER(LANG(?name) IN ("en", "mul")) }
   ${opts.year ? 'OPTIONAL { ?item wdt:P577|wdt:P571|wdt:P580|wdt:P585 ?when . }' : ''}
@@ -181,11 +183,13 @@ SELECT ?item ?links ?name ?when WHERE {
     }
     let eligible = candidates.filter((c) => info.has(c.id));
     if (!eligible.length)
-      return { values: [], notFound: true, url: itemUrl(candidates[0].id), note: `no Wikidata item called "${names[0]}" has ${opts.prop}` };
+      return { values: [], notFound: true, note: `no matching Wikidata item for "${names[0]}"${opts.createdIn ? ' in ' + opts.createdIn : ''} with ${opts.prop}` };
 
     // Only items really called this (label or other name), when there are any.
     const wanted = new Set(names.flatMap((n) => [key(n), key(n.replace(/\s*\([^)]*\)\s*$/, ''))]));
     const calledThis = eligible.filter((c) => [c.label, ...info.get(c.id)!.names].some((n) => wanted.has(key(n))));
+    if (opts.createdIn && !calledThis.length)
+      return { values: [], notFound: true, note: `no title match for "${names[0]}" in ${opts.createdIn}` };
     if (calledThis.length) eligible = calledThis;
 
     const links = (id: string) => info.get(id)!.links;
@@ -264,21 +268,22 @@ SELECT DISTINCT ?item ?itemLabel ?alt WHERE {
   }
 
   /** Actors credited as `character` (cast member P161 or voice actor P725 with "character role" P453) in `work`. */
-  async castFor(character: string, work: string): Promise<Lookup> {
-    const candidates = await this.search(work);
+  async castFor(character: string, work: string, year?: number): Promise<Lookup> {
+    const candidates = await this.search(work, 20);
     if (!candidates.length) return { values: [], notFound: true, note: `no Wikidata item called "${work}"` };
     const query = `
 SELECT ?item ?actor ?actorLabel ?alt ?roleName WHERE {
   VALUES ?item { ${candidates.map((c) => `wd:${c.id}`).join(' ')} }
+  ${year ? `FILTER EXISTS { ?item wdt:P577 ?released . FILTER(YEAR(?released) = ${year}) }` : ''}
   ?item p:P161|p:P725 ?st . ?st ps:P161|ps:P725 ?actor .
-  { ?st pq:P453 ?role . ?role rdfs:label ?roleName . FILTER(LANG(?roleName) = "en") }
+  { ?st pq:P453 ?role . ?role rdfs:label ?roleName . FILTER(LANG(?roleName) IN ("en", "mul")) }
   UNION { ?st pq:P4633 ?roleName . }
-  FILTER(CONTAINS(LCASE(STR(?roleName)), ${lit(character.toLowerCase())}))
+  FILTER(LCASE(STR(?roleName)) = ${lit(character.toLowerCase())})
   ${labelOf('actor')}
 }`;
     const rows = await this.sparql(query);
     const first = candidates.find((c) => rows.some((r) => qid(r.item!.value) === c.id));
-    if (!first) return { values: [], notFound: true, url: itemUrl(candidates[0].id), note: `no cast member credited as "${character}"` };
+    if (!first) return { values: [], notFound: true, note: `no matching role credit for "${character}" in "${work}"${year ? ' (' + year + ')' : ''}` };
     const actors = new Map<string, SourceValue>();
     for (const r of rows.filter((x) => qid(x.item!.value) === first.id)) {
       const id = qid(r.actor!.value);

@@ -261,8 +261,8 @@ const RULES: Rule[] = [
     return m ? wd(s, 'composer', { name: title(m, 1), prop: 'P86' }, 'loose', 'Disputed', true) : null;
   },
   (q, _i, s) => {
-    const m = q.match(new RegExp(`^(?:which artist|who|which painter|name the artist who) (?:created|painted|sculpted|made) (?:the (?:painting|artwork|sculpture|work|mural|fresco) )?(?:${TITLE})$`, 'i'));
-    return m ? wd(s, 'creator', { name: title(m, 1), prop: 'P170' }, 'loose', 'Disputed', true) : null;
+    const m = q.match(new RegExp(`^(?:which artist|who|which painter|name the artist who) (?:created|painted|sculpted|made) (?:the (?:painting|artwork|sculpture|work|mural|fresco) )?(?:${TITLE})(?: in (\\d{4}))?$`, 'i'));
+    return m ? wd(s, 'creator', { name: title(m, 1), prop: 'P170', createdIn: Number(m[3]) || undefined }, 'loose', 'Disputed', true) : null;
   },
   (q, _i, s) => {
     const m = q.match(new RegExp(`^who directed (?:the )?(?:(\\d{4}) )?(?:film |movie )?(?:${TITLE})(?: \\((\\d{4})\\))?$`, 'i'));
@@ -306,12 +306,14 @@ const RULES: Rule[] = [
   (q, input, s) => {
     const m = q.match(/^(?:who|which actor|which actress|name the actor|name the actress|name the actor or actress)(?: who)? (?:plays|played|portrays|portrayed|starred as|stars as|voiced|voices) (?:the character )?(.+?) in (?:the )?(?:(\d{4}) )?(film|movie|tv series|tv show|series|show|sitcom|soap|films)? ?['"]?(.+?)['"]?$/i);
     if (!m) return null;
-    const [character, work] = [unquote(m[1]), unquote(m[4]).replace(/ (?:films|movies|series)$/i, '')];
+    // Remove descriptive clues outside quoted role names before asking either cast provider.
+    const character = unquote(m[1].replace(/, (?:the |an? )[^,]+,$/i, '').replace(/^drag racer (?=[A-Z])/, ''));
+    const work = unquote(m[4]).replace(/ (?:films|movies|series)$/i, '');
     const tv = /series|show|sitcom|soap/i.test(m[3] ?? '') || /tele|tv/i.test(input.category ?? '');
     const year = Number(m[2]) || undefined;
     return [
       ...(s.tmdb ? [{ checker: 'tmdb:cast', source: 'TMDb', lookup: () => s.tmdb!.actorsFor(character, work, tv, year), match: 'loose' as const, onMismatch: 'Unconfirmed' as const, exclusive: false }] : []),
-      ...(s.wikidata ? [{ checker: 'wikidata:cast', source: 'Wikidata', lookup: () => s.wikidata!.castFor(character, work), match: 'loose' as const, onMismatch: 'Unconfirmed' as const, exclusive: false }] : []),
+      ...(s.wikidata ? [{ checker: 'wikidata:cast', source: 'Wikidata', lookup: () => s.wikidata!.castFor(character, work, year), match: 'loose' as const, onMismatch: 'Unconfirmed' as const, exclusive: false }] : []),
     ];
   },
   (q, input, s) => {

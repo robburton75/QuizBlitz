@@ -5,14 +5,19 @@ import type { CheckInput } from './types';
 
 export interface BankQuestion extends CheckInput {
   id: number;
+  videoId?: string;
+  importSourceUrl?: string;
   status: string | null;
   checkedAt: Date | null;
   manualVerifiedUntil: Date | null;
   isTimeSensitive: boolean | null;
 }
 
-const SELECT = `
-SELECT q.QuestionId, q.QuestionText, Answer = qa.AnswerText,
+// Keep the optional YouTube schema out of queries against the rest of the bank.
+// CROSS APPLY preserves the original batch filter and returns at most one reference per question.
+const selectQuestions = (top = '', youtube = false) => `
+SELECT ${top}q.QuestionId, q.QuestionText, Answer = qa.AnswerText,
+       ${youtube ? 'refrow.VideoId, refrow.EvidenceUrl,' : ''}
        WrongOptions = (SELECT N'[' + STRING_AGG(N'"' + STRING_ESCAPE(a.AnswerText, 'json') + N'"', N',') + N']'
                        FROM content.QuestionOption AS qo JOIN content.Answer AS a ON a.AnswerId = qo.AnswerId
                        WHERE qo.QuestionId = q.QuestionId AND qo.IsCorrect = 0),
@@ -23,10 +28,17 @@ JOIN ref.QuestionStatus AS s ON s.QuestionStatusId = q.QuestionStatusId
 JOIN ref.Category AS c ON c.CategoryId = q.CategoryId
 JOIN content.vQuestionAnswer AS qa ON qa.QuestionId = q.QuestionId
 LEFT JOIN ref.SubCategory AS sc ON sc.SubCategoryId = q.SubCategoryId
-LEFT JOIN ref.FactCheckStatus AS fs ON fs.FactCheckStatusId = q.FactCheckStatusId`;
+LEFT JOIN ref.FactCheckStatus AS fs ON fs.FactCheckStatusId = q.FactCheckStatusId
+${youtube ? `CROSS APPLY (
+  SELECT TOP (1) y.VideoId, y.EvidenceUrl FROM youtube.QuestionSource AS y
+  WHERE y.ExportId = @youtubeBatch AND y.QuestionId = q.QuestionId AND y.ImportId = q.SourceBatchId
+  ORDER BY y.RowNumber
+) AS refrow` : ''}`;
 
 interface Row {
   QuestionId: number;
+  VideoId?: string;
+  EvidenceUrl?: string | null;
   QuestionText: string;
   Answer: string;
   WrongOptions: string | null;
@@ -41,6 +53,8 @@ interface Row {
 
 const toQuestion = (r: Row): BankQuestion => ({
   id: r.QuestionId,
+  videoId: r.VideoId,
+  importSourceUrl: r.EvidenceUrl ?? undefined,
   question: r.QuestionText,
   answer: r.Answer,
   wrongOptions: r.WrongOptions ? (JSON.parse(r.WrongOptions) as string[]) : [],
@@ -68,10 +82,6 @@ export const loadBankQuestions = async (
   opts: { selection: Selection; youtubeBatch?: string; categories?: string[]; ids?: number[]; staleDays: number; timeSensitiveDays: number; limit?: number },
 ): Promise<BankQuestion[]> => {
   const where: string[] = [`s.Code IN ('Active', 'PendingReview')`];
-  // Include only questions created by imports from this export. Duplicate matches belong to earlier batches.
-  if (opts.youtubeBatch !== undefined)
-    where.push(`EXISTS (SELECT 1 FROM youtube.QuestionSource AS y
-                         WHERE y.ExportId = @youtubeBatch AND y.QuestionId = q.QuestionId AND y.ImportId = q.SourceBatchId)`);
   if (opts.ids?.length) where.push(`q.QuestionId IN (SELECT CAST([value] AS int) FROM OPENJSON(@ids))`);
   if (opts.categories?.length) where.push(`(c.Code IN (SELECT [value] FROM OPENJSON(@cats)) OR c.Name IN (SELECT [value] FROM OPENJSON(@cats)))`);
   if (!opts.ids?.length) {
@@ -91,7 +101,7 @@ export const loadBankQuestions = async (
     .input('cats', sql.NVarChar(sql.MAX), JSON.stringify(opts.categories ?? []))
     .input('stale', sql.Int, opts.staleDays)
     .input('tsDays', sql.Int, opts.timeSensitiveDays)
-    .query<Row>(`${SELECT.replace('SELECT q.QuestionId', `SELECT ${top}q.QuestionId`)} WHERE ${where.join(' AND ')}
+    .query<Row>(`${selectQuestions(top, opts.youtubeBatch !== undefined)} WHERE ${where.join(' AND ')}
                  ORDER BY CASE WHEN q.FactCheckStatusId IS NULL THEN 0 ELSE 1 END, q.FactCheckedAt, q.QuestionId`);
   return res.recordset.map(toQuestion);
 };
@@ -101,7 +111,7 @@ export const loadQuestionsById = async (sql: Sql, pool: Pool, ids: number[]): Pr
   const res = await pool
     .request()
     .input('ids', sql.NVarChar(sql.MAX), JSON.stringify(ids))
-    .query<Row>(`${SELECT} WHERE q.QuestionId IN (SELECT CAST([value] AS int) FROM OPENJSON(@ids))`);
+    .query<Row>(`${selectQuestions()} WHERE q.QuestionId IN (SELECT CAST([value] AS int) FROM OPENJSON(@ids))`);
   return new Map(res.recordset.map((r) => [r.QuestionId, toQuestion(r)]));
 };
 

@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { writeReport } from './report';
 import { judge } from './build';
 import { extractClaims } from './claims';
 import { loadFactCheckConfig, type FactCheckConfig } from './config';
@@ -369,6 +370,66 @@ const wikidataWorld = (items: Record<string, { name: string; links: number; valu
     }],
   ] as Array<[RegExp, Route]>;
 };
+
+test('Wikidata looks up the role without descriptive clues, keeps film years and omits unrelated links', async () => {
+  const log: string[] = [];
+  const fc = new FactChecker(baseConfig(), fakeFetch([
+    wbSearch({ 'This Way Up': [['Q1', 'This Way Up']], 'American Graffiti': [['Q2', 'American Graffiti']],
+      Batman: [['Q3', 'Batman Province'], ['Q4', 'Batman']] }),
+    sparql({ 'p:P161': [] }),
+  ], log));
+  for (const [question, role] of [
+    ["Who played Shona, the sister of Aisling Bea’s character, in This Way Up?", 'shona'],
+    ['Who played drag racer Bob Falfa in American Graffiti?', 'bob falfa'],
+    ['Who played Vicki Vale in the 1989 film Batman?', 'vicki vale'],
+  ]) {
+    const result = await fc.check({ question, answer: 'Example' });
+    assert.equal(result.status, 'NotFound', result.detail);
+    assert.equal(result.sourceUrl, undefined);
+    const query = new URL(log[log.length - 1]).searchParams.get('query')!;
+    assert.ok(query.includes('LCASE(STR(?roleName)) = "' + role + '"'), query);
+    assert.equal(query.includes('YEAR(?released) = 1989'), role === 'vicki vale');
+  }
+});
+
+test('A matching role cites the credited work even when it was not the first search result', async () => {
+  const fc = new FactChecker(baseConfig(), fakeFetch([
+    wbSearch({ Batman: [['Q3', 'Batman Province'], ['Q4', 'Batman']] }),
+    sparql({ 'p:P161': [{ item: uri('Q4'), actor: uri('Q5'), actorLabel: literal('Kim Basinger'), roleName: literal('Vicki Vale') }] }),
+  ]));
+  const result = await fc.check({ question: 'Who played Vicki Vale in the 1989 film Batman?', answer: 'Kim Basinger' });
+  assert.equal(result.status, 'Verified', result.detail);
+  assert.equal(result.sourceUrl, 'https://www.wikidata.org/wiki/Q4');
+});
+
+test('Dated artwork searches require the creation year and separate it from the title', async () => {
+  const log: string[] = [];
+  const fc = new FactChecker(baseConfig(), fakeFetch([
+    wbSearch({ 'Four Inhabitants of Mexico City': [['Q1', 'Four Inhabitants of Mexico City']] }),
+    sparql({ 'p:P170': [] }),
+  ], log));
+  const result = await fc.check({ question: 'Who painted Four Inhabitants of Mexico City in 1938?', answer: 'Frida Kahlo' });
+  assert.equal(result.status, 'NotFound');
+  assert.equal(result.sourceUrl, undefined);
+  assert.ok(log.some((url) => new URL(url).searchParams.get('query')?.includes('YEAR(?created) = 1938')));
+});
+
+test('YouTube report keeps original references separate from fact-check results', async () => {
+  const cfg = baseConfig();
+  const file = path.join(cfg.cacheDir, 'review.csv');
+  const q = { question: 'What is the colour of the sky?', answer: 'Blue' };
+  const outcome = await new FactChecker(cfg, fakeFetch([])).check(q);
+  assert.equal(outcome.status, 'Unsupported');
+  const rows = [{ ...q, id: 1, outcome, videoId: 'abcDEF12345', importSourceUrl: 'https://example.org/a,b' }];
+  writeReport(file, rows);
+  const [header, row] = fs.readFileSync(file, 'utf8').split('\r\n');
+  assert.ok(!header.includes('video_id') && !row.includes('example.org'));
+  writeReport(file, rows, true);
+  const [ytHeader, ytRow] = fs.readFileSync(file, 'utf8').split('\r\n');
+  assert.equal(ytHeader, header + ',video_id,import_source_url');
+  assert.equal(ytRow, row + ',abcDEF12345,"https://example.org/a,b"');
+  assert.equal(outcome.sourceUrl, undefined);
+});
 
 test('Wikidata picks the best-known item of a name, and accepts a well-known namesake', async () => {
   const fc = new FactChecker(baseConfig(), fakeFetch(wikidataWorld({
