@@ -248,12 +248,12 @@ BEGIN
 END;
 GO
 
-/* Questions waiting for a fact-check review: Disputed (kept out of videos) first, then Unconfirmed. */
+/* Preserve the reason each question needs verification, including unchecked and expired approvals. */
 CREATE OR ALTER VIEW content.vFactCheckQueue
 AS
 SELECT
     q.QuestionId,
-    FactCheck       = fs.Code,
+    FactCheck       = r.Verification,
     Category        = c.Name,
     SubCategory     = sc.Name,
     q.QuestionText,
@@ -265,11 +265,11 @@ SELECT
     fc.Checker,
     q.FactCheckedAt,
     IsTimeSensitive = COALESCE(q.TimeSensitiveOverride, q.IsTimeSensitive, 0),
-    QuestionStatus  = s.Code,
-    Priority        = CASE fs.Code WHEN 'Disputed' THEN 1 ELSE 2 END
+    QuestionStatus  = r.QuestionStatus,
+    Priority        = CASE r.Verification WHEN 'Disputed' THEN 1 WHEN 'Unconfirmed' THEN 2 ELSE 3 END
 FROM content.Question AS q
-JOIN ref.FactCheckStatus AS fs ON fs.FactCheckStatusId = q.FactCheckStatusId AND fs.InReviewQueue = 1
-JOIN ref.QuestionStatus AS s ON s.QuestionStatusId = q.QuestionStatusId AND s.Code IN ('Active', 'PendingReview')
+JOIN content.vQuestionReadiness AS r ON r.QuestionId = q.QuestionId
+    AND r.QuestionStatus IN ('Active', 'PendingReview') AND r.Verification <> 'Verified'
 JOIN ref.Category AS c ON c.CategoryId = q.CategoryId
 LEFT JOIN ref.SubCategory AS sc ON sc.SubCategoryId = q.SubCategoryId
 LEFT JOIN content.vQuestionAnswer AS qa ON qa.QuestionId = q.QuestionId

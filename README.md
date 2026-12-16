@@ -124,6 +124,7 @@ so it replaces the sample generator. See [database/README.md](database/README.md
 | `npm run db:build` | Creates or upgrades the database |
 | `npm run db:ingest -- <files or folders>` | Imports question files (`--dry-run` to check first) |
 | `npm run factcheck` | Checks questions against Wikidata, MusicBrainz, TMDb/OMDb, REST Countries and Jolpica F1 ([database/FACTCHECK.md](database/FACTCHECK.md)) |
+| `npm run db:export -- --stock` | Counts verified active questions, held questions and inactive records before cooldowns |
 | `npm run db:export -- --start <date> --days 7 --per-day 3` | Plans videos, fact-checks every question again (swapping any that fail), writes quiz JSON + manifest |
 | `npm run db:sync -- <batch-report.json>` | Records rendered / failed videos |
 | `npm run db:test` | End-to-end test against a scratch database |

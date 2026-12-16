@@ -27,7 +27,8 @@ import { loadFactCheckConfig } from '../factcheck/config';
 import { FactChecker } from '../factcheck/engine';
 import { tally } from '../factcheck/report';
 
-const HELP = `Usage: npm run db:export -- --start <yyyy-mm-dd> [--days 1] [--per-day 1] [--questions 3]
+const HELP = `Usage: npm run db:export -- --stock
+       npm run db:export -- --start <yyyy-mm-dd> [--days 1] [--per-day 1] [--questions 3]
                          [--categories CODE,CODE] [--difficulty Easy|Medium|Hard] [--strict-difficulty]
                          [--out <folder>] [--name <batch name>] [--factcheck enforce|warn|off] [--no-factcheck]
        npm run db:export -- --videos <outputName,outputName> [--out <folder>]`;
@@ -54,6 +55,7 @@ const isoDate = (d: Date) => d.toISOString().slice(0, 10);
 const main = async () => {
   const { values } = parseArgs({
     options: {
+      stock: { type: 'boolean' },
       start: { type: 'string' },
       days: { type: 'string', default: '1' },
       'per-day': { type: 'string', default: '1' },
@@ -69,7 +71,7 @@ const main = async () => {
       help: { type: 'boolean', default: false },
     },
   });
-  if (values.help || (!values.start && !values.videos)) {
+  if (values.help || (!values.stock && !values.start && !values.videos)) {
     console.log(HELP);
     process.exit(values.help ? 0 : 1);
   }
@@ -82,6 +84,27 @@ const main = async () => {
   const { sql, pool } = await connect(readSettings());
   let failures = 0;
   try {
+    // Fail closed if code was updated without upgrading the database.
+    await pool.request().query(`
+      IF OBJECT_ID(N'content.vQuestionReadiness', N'V') IS NULL
+        THROW 50123, N'Verification rules missing. Run npm run db:build before exporting.', 1;`);
+    if (values.stock) {
+      const stock = await pool.request().query(`
+        SELECT Category = c.Code, Total = COUNT(*),
+               Ready = SUM(CASE WHEN r.UseStatus = 'Ready' THEN 1 ELSE 0 END),
+               Held = SUM(CASE WHEN r.UseStatus = 'Held' THEN 1 ELSE 0 END),
+               Inactive = SUM(CASE WHEN r.UseStatus = 'Inactive' THEN 1 ELSE 0 END)
+        FROM content.vQuestionReadiness AS r JOIN ref.Category AS c ON c.CategoryId = r.CategoryId
+        GROUP BY c.Code ORDER BY Ready DESC, c.Code`);
+      console.log('Question counts before scheduling and cooldowns');
+      console.table(stock.recordset);
+      const held = await pool.request().query(`
+        SELECT Verification, Held = COUNT(*) FROM content.vQuestionReadiness
+        WHERE UseStatus = 'Held' GROUP BY Verification ORDER BY Held DESC, Verification`);
+      console.table(held.recordset);
+      return;
+    }
+
     /* 1. Plan new videos, or look up the ones named. */
     let videoIds: number[];
     if (values.videos) {

@@ -2,8 +2,8 @@
 
 Questions are checked against free, open reference sources. It happens in two places:
 
-1. **The question bank** (`npm run factcheck`): checks new questions, re-checks old ones, and lists the ones
-   a source disagrees with in a review queue.
+1. **The question bank** (`npm run factcheck`): checks new questions, re-checks old ones, and lists unresolved
+   questions in a review queue.
 2. **Every quiz-set build** (`npm run db:export`): checks each question again with the options the video will
    show, so the answer is right on the day the set is built. A question that fails is swapped for another one.
 
@@ -32,7 +32,7 @@ Without TMDb and OMDb keys those questions fall back to Wikidata, which knows fe
 **No open source** covers chart positions (UK number ones, Christmas number ones, Billboard) or UK horse racing,
 so those questions are marked `ManualCheck` (patterns and sub-categories are in `config/factcheck.config.json`).
 Questions no rule recognises (definitions, translations, mythology, quotes, lyrics ...) are `Unsupported`: they
-are used as before. In the current question files about 38% of questions are recognised; more rules can be added
+stay in the bank for future review. Additional rules can be added
 in `scripts/factcheck/claims.ts`.
 
 **Names shared by many things.** "The Kiss" is a Klimt painting, a Rodin sculpture and dozens of lesser works.
@@ -47,13 +47,25 @@ Sullivan). The check that a wrong option is not also right uses exact matching o
 
 | Status | Meaning | In videos? |
 | --- | --- | --- |
-| `Verified` | A source (or a person) confirms the answer | yes |
-| `Disputed` | A source that is complete for this fact gives a different answer, or says a wrong option is also right | **no**, until reviewed |
-| `Unconfirmed` | The source has data but doesn't list the answer, and may be incomplete (songs have covers, countries several languages) | yes, listed for review |
-| `NotFound` | Recognised, but the source has nothing on it | yes |
-| `Unsupported` | No rule covers this kind of question | yes |
-| `ManualCheck` | Charts, UK racing: check by hand | yes (unless time-sensitive) |
-| `SourceError` | The source could not be reached. Tried again next run, and never overwrites an earlier result | yes (see build rules) |
+| `Verified` | Confirmed automatically or by a reviewer | Active questions only |
+| `Unchecked` | No stored result, including after a dry run or a recheck request | Held |
+| `Expired` | Manual approval has expired | Held |
+| `Disputed` | A source disagrees with the answer or accepts a wrong option | Held |
+| `Unconfirmed` | The source may be incomplete | Held |
+| `NotFound` | The source returned no matching evidence | Held |
+| `Unsupported` | No rule covers this question yet | Held |
+| `ManualCheck` | A person needs to check the answer | Held |
+| `SourceError` | The source was unavailable and no previous result exists | Held |
+
+Run `npm run db:build` to upgrade an existing bank. No reimport is needed.
+`npm run db:export -- --stock` shows counts by category and reason without planning a video.
+`content.vQuestionReadiness` derives these labels from existing records. Pending duplicate reviews,
+rejected and retired questions stay inactive even with a verified answer. Unchecked and Expired
+are computed labels. The last recorded result and its history are preserved.
+
+To revisit a question, use the review commands below or run `npm run factcheck -- --ids 812`
+with its actual ID. Use `Correct` only after checking the answer. A saved verification makes
+an active question eligible automatically. A source URL or an import flag alone cannot release it.
 
 Every check is kept in `content.FactCheck` (source, link, what the source says, date, which video build it was
 part of). The question itself holds the current result: `FactCheckStatusId`, `FactCheckedAt`, `FactCheckSource`.
@@ -93,7 +105,7 @@ A missing cast credit can mean the source has incomplete role data. Check the cr
 ### Reviewing
 
 ```sql
-SELECT * FROM content.vFactCheckQueue ORDER BY Priority, Category;   -- what to look at, with the source's answer and a link
+SELECT TOP (50) * FROM content.vFactCheckQueue ORDER BY Priority, Category, QuestionId;   -- what to look at, with the source's answer and a link
 SELECT * FROM content.vFactCheckSummary;                             -- progress per category
 SELECT * FROM content.vFactCheckHistory WHERE QuestionId = 812 ORDER BY CheckedAt DESC;
 
@@ -110,18 +122,17 @@ instead); planned videos with the question get their options refreshed.
 
 ## At build time
 
-`npm run db:export` checks every question of every video it writes, after planning and before writing the JSON:
+The planner and replacements select only Ready questions, including donors for extra options.
+The usual cooldown and category rules still apply. The default build rechecks each answer and
+the displayed options. It tries replacements for questions that fail and cancels a planned video
+if it runs out of replacements. A source outage can fall back to a recent verified result or a
+valid manual approval. An outage cannot verify an unchecked question.
 
-- a **Disputed** question is swapped for another question (which is checked too), up to 3 times per position;
-- a **wrong option that is also right** (for example a borrowed distractor that is a second correct answer) is
-  replaced by another wrong option;
-- a **time-sensitive** question must be `Verified` now, or confirmed by a person within the last 90 days;
-- if a **source is down**, the last result is used if it is recent (30 days) and was not a failure; a question
-  never checked is kept with a warning, unless it is time-sensitive;
-- if no replacement is left, the video is cancelled (its questions are freed) and reported.
-
-What happened is printed and saved next to the manifest as `factcheck-report.json`. Only Planned videos are
-changed; re-exporting a rendered or published video reports problems but changes nothing.
+The SQL export procedure checks eligibility again for existing plans and re-exports.
+`warn` and `off` control live checking only. Neither bypasses the stored verification requirement.
+The old `FactCheckBlockDisputed` setting has no effect. Review or replace held questions before
+exporting again. Previously written files and standalone JSON render jobs are independent of SQL.
+Regenerate old manifests before using them for new production.
 
 ```bash
 npm run db:export -- --start 2026-12-14 --days 7 --per-day 3                     # configured mode (enforce)
@@ -135,9 +146,7 @@ npm run db:export -- --start 2026-12-14 --days 7 --per-day 3 --no-factcheck
 | --- | --- | --- |
 | `build.mode` | `enforce` | `enforce`, `warn` (report only) or `off` |
 | `build.onFail` | `swap` | `swap` the question, `skip` (cancel the video) or `fail` (stop the export) |
-| `build.block` | `["Disputed"]` | statuses that take a question out; add `"Unconfirmed"` to be stricter |
-| `build.timeSensitiveRequireVerified` | `true` | time-sensitive questions must be confirmed at build time |
-| `build.onSourceError` | `use-last-result` | or `allow` / `swap` |
+| `build.onSourceError` | `use-last-result` | or `swap` |
 | `build.staleAfterDays` | `30` | how old a last result may be when a source is down |
 | `build.checkWrongOptions` | `true` | replace wrong options that are also right |
 | `sources.*.enabled`, `requestsPerSecond` | | turn a source off, or slow it down |

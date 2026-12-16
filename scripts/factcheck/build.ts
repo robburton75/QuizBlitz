@@ -2,7 +2,7 @@
  * The fact check inside a quiz-set build (npm run db:export). Every question going into a video is checked again
  * now, with the options the video will actually show, so what is published is right on the day it is built:
  *
- *  - the answer is confirmed (or at least not contradicted) by a source,
+ *  - the answer must be verified by a source or have valid manual approval,
  *  - no wrong option shown is also a right answer (such an option is replaced),
  *  - time-sensitive questions ("current", "record", "has won") must be confirmed now, or by a person recently,
  *  - a question that fails is swapped for another one (also checked), the video is dropped, or the export stops,
@@ -59,27 +59,18 @@ type Verdict = { ok: true; warning?: string } | { ok: false; reason: string };
 
 /** Whether a question may stay in the video, given this check and its history. */
 export const judge = (o: CheckOutcome, q: BankQuestion, rules: BuildSettings, now = new Date()): Verdict => {
-  const manualOk = !!q.manualVerifiedUntil && q.manualVerifiedUntil > now;
+  if (o.status === 'Verified') return { ok: true };
+  const manualOk = q.status === 'Verified' && !!q.manualVerifiedUntil && q.manualVerifiedUntil > now;
   if (o.status === 'SourceError') {
-    if (rules.onSourceError === 'allow') return { ok: true, warning: `source unavailable (${o.detail})` };
-    if (rules.onSourceError === 'swap') return { ok: false, reason: `source unavailable (${o.detail})` };
-    // use-last-result
-    if (manualOk) return { ok: true, warning: 'source unavailable; confirmed by a person' };
-    const fresh = q.checkedAt && now.getTime() - q.checkedAt.getTime() <= rules.staleAfterDays * 86_400_000;
-    if (q.status && fresh && q.status !== 'SourceError' && !rules.block.includes(q.status)) {
-      if (o.timeSensitive && rules.timeSensitiveRequireVerified && q.status !== 'Verified')
-        return { ok: false, reason: 'time-sensitive, source unavailable and not verified recently' };
-      return { ok: true, warning: `source unavailable; last check ${q.status} on ${q.checkedAt!.toISOString().slice(0, 10)}` };
-    }
-    if (o.timeSensitive) return { ok: false, reason: 'time-sensitive and the source is unavailable' };
-    if (q.status && rules.block.includes(q.status)) return { ok: false, reason: `last check was ${q.status}` };
-    return { ok: true, warning: 'source unavailable and no recent check' };
+    if (rules.onSourceError === 'swap') return { ok: false, reason: 'source unavailable' };
+    if (manualOk) return { ok: true, warning: 'source unavailable; current manual approval' };
+    const age = q.checkedAt ? now.getTime() - q.checkedAt.getTime() : Infinity;
+    if (q.status === 'Verified' && age >= 0 && age <= rules.staleAfterDays * 86_400_000)
+      return { ok: true, warning: 'source unavailable; using recent verification' };
+    return { ok: false, reason: 'source unavailable and no recent verification' };
   }
-  if (rules.block.includes(o.status) && !manualOk) return { ok: false, reason: o.detail ?? o.status };
-  if (o.timeSensitive && rules.timeSensitiveRequireVerified && o.status !== 'Verified' && !manualOk)
-    return { ok: false, reason: `time-sensitive and ${o.status === 'ManualCheck' ? 'needs a manual check' : `not confirmed (${o.status})`}` };
-  if (o.status === 'Unconfirmed') return { ok: true, warning: o.detail };
-  return { ok: true };
+  if (manualOk) return { ok: true, warning: `current manual approval (automatic result: ${o.status})` };
+  return { ok: false, reason: `${o.timeSensitive ? 'time-sensitive, ' : ''}verification required (${o.status})` };
 };
 
 export const factCheckVideos = async (

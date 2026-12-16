@@ -127,13 +127,31 @@ FROM content.QuestionSimilarity AS qs
 JOIN ref.SimilarityStatus AS ss ON ss.SimilarityStatusId = qs.SimilarityStatusId AND ss.Code = 'Related';
 GO
 
+/* A question can stay in the bank for later review without being usable.
+   Keep the original fact-check history and the duplicate-review workflow independent. */
+CREATE OR ALTER VIEW content.vQuestionReadiness
+AS
+SELECT r.QuestionId, r.CategoryId, r.QuestionStatus, r.Verification,
+       UseStatus = CASE WHEN r.QuestionStatus <> 'Active' OR r.IsSelectable = 0 THEN 'Inactive'
+                        WHEN r.Verification = 'Verified' THEN 'Ready' ELSE 'Held' END
+FROM (
+    SELECT q.QuestionId, q.CategoryId, QuestionStatus = s.Code, s.IsSelectable,
+           Verification = CASE WHEN fs.Code = 'Verified' AND q.FactCheckSource = N'Manual review'
+                                 AND (q.ManualVerifiedUntil IS NULL OR q.ManualVerifiedUntil <= SYSUTCDATETIME())
+                               THEN 'Expired' ELSE COALESCE(fs.Code, 'Unchecked') END
+    FROM content.Question AS q
+    JOIN ref.QuestionStatus AS s ON s.QuestionStatusId = q.QuestionStatusId
+    LEFT JOIN ref.FactCheckStatus AS fs ON fs.FactCheckStatusId = q.FactCheckStatusId
+) AS r;
+GO
+
 /*
     Questions of a category that may go into a video scheduled for @ForDate:
       - status is selectable (Active)
       - neither the question nor a Related question is used within the QUESTION cooldown of @ForDate
       - its correct answer is not the correct answer of a question used within the CORRECT_ANSWER cooldown
       - it has not reached the QUESTION MaxUses cap
-      - its fact check is not Disputed (unless FactCheckBlockDisputed = 0)
+      - its answer has a current verification
     Cooldowns look both backwards and forwards, because videos are often planned ahead.
 */
 CREATE OR ALTER FUNCTION content.fn_AvailableQuestions (@ForDate date, @CategoryId int)
@@ -148,19 +166,14 @@ RETURN
         LastUsedOn = (SELECT MAX(vu.UsageDate) FROM video.VideoQuestion AS vq JOIN video.vVideoUsage AS vu ON vu.VideoId = vq.VideoId
                       WHERE vq.QuestionId = q.QuestionId AND vu.UsageDate <= @ForDate)
     FROM content.Question AS q
-    JOIN ref.QuestionStatus AS st ON st.QuestionStatusId = q.QuestionStatusId AND st.IsSelectable = 1
+    JOIN content.vQuestionReadiness AS ready ON ready.QuestionId = q.QuestionId AND ready.UseStatus = 'Ready'
     JOIN content.vQuestionAnswer AS qa ON qa.QuestionId = q.QuestionId
-    LEFT JOIN ref.FactCheckStatus AS fcs ON fcs.FactCheckStatusId = q.FactCheckStatusId
-    CROSS JOIN (SELECT BlockDisputed = ISNULL(TRY_CAST((SELECT SettingValue FROM ref.Setting
-                                                        WHERE SettingKey = 'FactCheckBlockDisputed') AS int), 1)) AS fc
     CROSS APPLY (SELECT TimesUsed = COUNT(*) FROM video.VideoQuestion AS vq JOIN video.vVideoUsage AS vu ON vu.VideoId = vq.VideoId
                  WHERE vq.QuestionId = q.QuestionId) AS u
     OUTER APPLY ref.fn_CooldownRule('QUESTION', q.CategoryId) AS qr
     OUTER APPLY ref.fn_CooldownRule('CORRECT_ANSWER', q.CategoryId) AS ar
     WHERE q.CategoryId = @CategoryId
       AND (qr.MaxUses IS NULL OR u.TimesUsed < qr.MaxUses)
-      -- a reference source disagrees with the answer and nobody has reviewed it yet
-      AND (ISNULL(fcs.BlocksUse, 0) = 0 OR fc.BlockDisputed = 0)
       -- the question itself, or a question marked Related to it, used too close to @ForDate
       AND NOT EXISTS (
             SELECT 1

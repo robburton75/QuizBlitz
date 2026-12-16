@@ -499,15 +499,20 @@ test('build rules: block, time-sensitive, and source outages', () => {
 
   assert.equal(judge(o('Verified'), q(), rules, now).ok, true);
   assert.equal(judge(o('Disputed'), q(), rules, now).ok, false);
-  assert.equal(judge(o('Disputed'), q({ manualVerifiedUntil: new Date('2027-01-01') }), rules, now).ok, true, 'a person confirmed it');
-  assert.equal(judge(o('Unsupported'), q(), rules, now).ok, true);
+  assert.equal(judge(o('Disputed'), q({ status: 'Verified', manualVerifiedUntil: new Date('2027-01-01') }), rules, now).ok, true, 'a person confirmed it');
+  for (const status of ['Unsupported', 'Unconfirmed', 'ManualCheck', 'NotFound', 'Disputed', 'Unknown']) {
+    assert.equal(judge(o(status), q(), rules, now).ok, false, status);
+    assert.equal(judge(o(status), q({ status: 'Verified', manualVerifiedUntil: now }), rules, now).ok, false);
+  }
   assert.equal(judge(o('Unsupported', { timeSensitive: true }), q(), rules, now).ok, false, 'time-sensitive needs confirming');
-  assert.equal(judge(o('ManualCheck', { timeSensitive: true }), q({ manualVerifiedUntil: new Date('2027-01-01') }), rules, now).ok, true);
-  // Source down: fall back on the last result
+  assert.equal(judge(o('ManualCheck', { timeSensitive: true }), q({ status: 'Verified', manualVerifiedUntil: new Date('2027-01-01') }), rules, now).ok, true);
+  // Only current approvals and recent verified results survive an outage.
+  assert.equal(judge(o('SourceError'), q({ status: 'Verified', checkedAt: new Date('2026-01-01') }), rules, now).ok, false);
+  assert.equal(judge(o('SourceError'), q({ status: 'Unsupported', checkedAt: now }), rules, now).ok, false);
   const recent = new Date('2026-12-01T00:00:00Z');
   assert.equal(judge(o('SourceError'), q({ status: 'Verified', checkedAt: recent }), rules, now).ok, true);
   assert.equal(judge(o('SourceError'), q({ status: 'Disputed', checkedAt: recent }), rules, now).ok, false);
-  assert.equal(judge(o('SourceError'), q(), rules, now).ok, true, 'never checked, not time-sensitive: keep with a warning');
+  assert.equal(judge(o('SourceError'), q(), rules, now).ok, false, 'never checked stays held');
   assert.equal(judge(o('SourceError', { timeSensitive: true }), q(), rules, now).ok, false);
   assert.equal(judge(o('SourceError'), q(), { ...rules, onSourceError: 'swap' }, now).ok, false);
 });

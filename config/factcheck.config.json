@@ -63,12 +63,8 @@
     "onFail": "swap",
     "$onFailHelp": "swap = replace the question with another one (checked too); skip = cancel the whole video; fail = stop the export",
     "maxSwapsPerQuestion": 3,
-    "block": ["Disputed"],
-    "$blockHelp": "Statuses that remove a question from a video. Add Unconfirmed to be stricter.",
-    "timeSensitiveRequireVerified": true,
-    "$timeSensitiveHelp": "A time-sensitive question must be confirmed by a source (or by a person, see usp_ResolveFactCheck) at build time, or it is swapped",
     "onSourceError": "use-last-result",
-    "$onSourceErrorHelp": "When a source is down: use-last-result = keep the question if its last successful check (within staleAfterDays) did not fail; allow = keep it; swap = replace it",
+    "$onSourceErrorHelp": "use-last-result requires a recent Verified result or current manual approval. swap always replaces the question.",
     "staleAfterDays": 30,
     "checkWrongOptions": true,
     "$checkWrongOptionsHelp": "Also check that no wrong option shown is a right answer too; such options are replaced"

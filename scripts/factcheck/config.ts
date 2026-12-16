@@ -17,9 +17,7 @@ export interface BuildSettings {
   mode: 'enforce' | 'warn' | 'off';
   onFail: 'swap' | 'skip' | 'fail';
   maxSwapsPerQuestion: number;
-  block: string[];
-  timeSensitiveRequireVerified: boolean;
-  onSourceError: 'use-last-result' | 'allow' | 'swap';
+  onSourceError: 'use-last-result' | 'swap';
   staleAfterDays: number;
   checkWrongOptions: boolean;
 }

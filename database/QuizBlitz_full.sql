@@ -909,13 +909,31 @@ FROM content.QuestionSimilarity AS qs
 JOIN ref.SimilarityStatus AS ss ON ss.SimilarityStatusId = qs.SimilarityStatusId AND ss.Code = 'Related';
 GO
 
+/* A question can stay in the bank for later review without being usable.
+   Keep the original fact-check history and the duplicate-review workflow independent. */
+CREATE OR ALTER VIEW content.vQuestionReadiness
+AS
+SELECT r.QuestionId, r.CategoryId, r.QuestionStatus, r.Verification,
+       UseStatus = CASE WHEN r.QuestionStatus <> 'Active' OR r.IsSelectable = 0 THEN 'Inactive'
+                        WHEN r.Verification = 'Verified' THEN 'Ready' ELSE 'Held' END
+FROM (
+    SELECT q.QuestionId, q.CategoryId, QuestionStatus = s.Code, s.IsSelectable,
+           Verification = CASE WHEN fs.Code = 'Verified' AND q.FactCheckSource = N'Manual review'
+                                 AND (q.ManualVerifiedUntil IS NULL OR q.ManualVerifiedUntil <= SYSUTCDATETIME())
+                               THEN 'Expired' ELSE COALESCE(fs.Code, 'Unchecked') END
+    FROM content.Question AS q
+    JOIN ref.QuestionStatus AS s ON s.QuestionStatusId = q.QuestionStatusId
+    LEFT JOIN ref.FactCheckStatus AS fs ON fs.FactCheckStatusId = q.FactCheckStatusId
+) AS r;
+GO
+
 /*
     Questions of a category that may go into a video scheduled for @ForDate:
       - status is selectable (Active)
       - neither the question nor a Related question is used within the QUESTION cooldown of @ForDate
       - its correct answer is not the correct answer of a question used within the CORRECT_ANSWER cooldown
       - it has not reached the QUESTION MaxUses cap
-      - its fact check is not Disputed (unless FactCheckBlockDisputed = 0)
+      - its answer has a current verification
     Cooldowns look both backwards and forwards, because videos are often planned ahead.
 */
 CREATE OR ALTER FUNCTION content.fn_AvailableQuestions (@ForDate date, @CategoryId int)
@@ -930,19 +948,14 @@ RETURN
         LastUsedOn = (SELECT MAX(vu.UsageDate) FROM video.VideoQuestion AS vq JOIN video.vVideoUsage AS vu ON vu.VideoId = vq.VideoId
                       WHERE vq.QuestionId = q.QuestionId AND vu.UsageDate <= @ForDate)
     FROM content.Question AS q
-    JOIN ref.QuestionStatus AS st ON st.QuestionStatusId = q.QuestionStatusId AND st.IsSelectable = 1
+    JOIN content.vQuestionReadiness AS ready ON ready.QuestionId = q.QuestionId AND ready.UseStatus = 'Ready'
     JOIN content.vQuestionAnswer AS qa ON qa.QuestionId = q.QuestionId
-    LEFT JOIN ref.FactCheckStatus AS fcs ON fcs.FactCheckStatusId = q.FactCheckStatusId
-    CROSS JOIN (SELECT BlockDisputed = ISNULL(TRY_CAST((SELECT SettingValue FROM ref.Setting
-                                                        WHERE SettingKey = 'FactCheckBlockDisputed') AS int), 1)) AS fc
     CROSS APPLY (SELECT TimesUsed = COUNT(*) FROM video.VideoQuestion AS vq JOIN video.vVideoUsage AS vu ON vu.VideoId = vq.VideoId
                  WHERE vq.QuestionId = q.QuestionId) AS u
     OUTER APPLY ref.fn_CooldownRule('QUESTION', q.CategoryId) AS qr
     OUTER APPLY ref.fn_CooldownRule('CORRECT_ANSWER', q.CategoryId) AS ar
     WHERE q.CategoryId = @CategoryId
       AND (qr.MaxUses IS NULL OR u.TimesUsed < qr.MaxUses)
-      -- a reference source disagrees with the answer and nobody has reviewed it yet
-      AND (ISNULL(fcs.BlocksUse, 0) = 0 OR fc.BlockDisputed = 0)
       -- the question itself, or a question marked Related to it, used too close to @ForDate
       AND NOT EXISTS (
             SELECT 1
@@ -1746,7 +1759,6 @@ AS
 BEGIN
     SET NOCOUNT ON;
     DECLARE @QId int, @CategoryId int, @SubCategoryId int, @SubGroup nvarchar(150), @FirstWord nvarchar(100),
-            @QRejectedId tinyint = (SELECT QuestionStatusId FROM ref.QuestionStatus WHERE Code = 'Rejected'),
             @OptionsPerQuestion int = CAST(ref.fn_SettingDecimal('OptionsPerQuestion', 3) AS int);
 
     SELECT @QId = q.QuestionId, @CategoryId = v.CategoryId, @SubCategoryId = q.SubCategoryId, @SubGroup = sc.GroupName,
@@ -1788,9 +1800,10 @@ BEGIN
                    SameStart = MAX(CASE WHEN LEFT(q2.NormalisedText, CHARINDEX(N' ', q2.NormalisedText + N' ') - 1) = @FirstWord
                                         THEN 1 ELSE 0 END)
             FROM content.Question AS q2
+            JOIN content.vQuestionReadiness AS r ON r.QuestionId = q2.QuestionId AND r.UseStatus = 'Ready'
             JOIN content.vQuestionAnswer AS qa ON qa.QuestionId = q2.QuestionId
             LEFT JOIN ref.SubCategory AS sc2 ON sc2.SubCategoryId = q2.SubCategoryId
-            WHERE q2.CategoryId = @CategoryId AND q2.QuestionId <> @QId AND q2.QuestionStatusId <> @QRejectedId
+            WHERE q2.CategoryId = @CategoryId AND q2.QuestionId <> @QId
               AND qa.NormalisedAnswer NOT IN (SELECT NormalisedText FROM @Have)
               AND qa.NormalisedAnswer NOT IN (SELECT NormalisedText FROM @New)
               AND qa.NormalisedAnswer NOT IN (SELECT NormalisedText FROM @Excluded)
@@ -1830,8 +1843,7 @@ BEGIN
     SET NOCOUNT ON;
     SET XACT_ABORT ON;
 
-    DECLARE @CategoryId int, @CategoryName nvarchar(100), @ThemeId int, @DifficultyId tinyint, @DifficultyOrder tinyint,
-            @QRejectedId tinyint = (SELECT QuestionStatusId FROM ref.QuestionStatus WHERE Code = 'Rejected');
+    DECLARE @CategoryId int, @CategoryName nvarchar(100), @ThemeId int, @DifficultyId tinyint, @DifficultyOrder tinyint;
 
     SELECT @CategoryId = c.CategoryId, @CategoryName = c.Name, @ThemeId = c.DefaultThemeId
     FROM ref.Category AS c WHERE (c.Code = @CategoryCode OR c.Name = @CategoryCode) AND c.IsActive = 1;
@@ -1900,7 +1912,7 @@ BEGIN
         DECLARE @NotEnough nvarchar(400) = CONCAT(N'Not enough questions for a ', @QuestionCount, N'-question ', @CategoryName,
             CASE WHEN @DifficultyCode IS NOT NULL THEN CONCAT(N' (', @DifficultyCode, N')') END,
             N' video on ', CONVERT(char(10), @ScheduledFor, 23), N': only ', @Found,
-            N' are out of cooldown. Add questions, shorten the cooldown in ref.CooldownRule, or allow other difficulties.');
+            N' eligible verified questions. Check npm run db:export -- --stock, cooldowns and difficulty filters.');
         THROW 50105, @NotEnough, 1;
     END;
 
@@ -1939,7 +1951,7 @@ BEGIN
         IF @OptionCount < 2
         BEGIN
             ROLLBACK TRANSACTION;
-            THROW 50107, N'Could not find enough wrong answers for a question: the category needs more questions.', 1;
+            THROW 50107, N'Could not find enough wrong answers for a question: the category needs more verified answers.', 1;
         END;
         SET @Pos += 1;
     END;
@@ -2034,6 +2046,30 @@ BEGIN
     SET NOCOUNT ON;
     IF @VideoId IS NULL SET @VideoId = (SELECT VideoId FROM video.Video WHERE OutputName = @OutputName);
     IF NOT EXISTS (SELECT 1 FROM video.Video WHERE VideoId = @VideoId) THROW 50120, N'Video not found.', 1;
+
+    /* Existing plans can predate verification or contain a question since held for review.
+       Check again here, including re-exports and requests with live checking disabled. */
+    IF EXISTS (
+        SELECT 1 FROM video.VideoQuestion AS vq
+        WHERE vq.VideoId = @VideoId AND NOT EXISTS (
+            SELECT 1 FROM content.vQuestionReadiness AS r
+            WHERE r.QuestionId = vq.QuestionId AND r.UseStatus = 'Ready'))
+        THROW 50121, N'Video contains a held or inactive question. Review it or plan a replacement.', 1;
+
+    /* A borrowed option must still have a verified donor in this category. */
+    IF EXISTS (
+        SELECT 1 FROM video.VideoQuestionOption AS o
+        JOIN video.VideoQuestion AS vq ON vq.VideoId = o.VideoId AND vq.Position = o.Position
+        JOIN video.Video AS v ON v.VideoId = vq.VideoId
+        WHERE o.VideoId = @VideoId
+          AND NOT EXISTS (SELECT 1 FROM content.QuestionOption AS own
+                          WHERE own.QuestionId = vq.QuestionId AND own.AnswerId = o.AnswerId)
+          AND NOT EXISTS (SELECT 1 FROM content.QuestionOption AS donor
+                          JOIN content.vQuestionReadiness AS r ON r.QuestionId = donor.QuestionId
+                          WHERE donor.AnswerId = o.AnswerId AND donor.IsCorrect = 1
+                            AND r.CategoryId = v.CategoryId AND r.UseStatus = 'Ready'))
+        THROW 50122, N'Video contains an option without a verified source. Rebuild the options or replan the video.', 1;
+
 
     DECLARE @Category nvarchar(100), @Count tinyint;
     SELECT @Category = c.Name, @Count = v.QuestionCount
@@ -2217,7 +2253,7 @@ BEGIN
     IF @OptionCount < 2
     BEGIN
         ROLLBACK TRANSACTION;
-        THROW 50107, N'Could not find enough wrong answers for a question: the category needs more questions.', 1;
+        THROW 50107, N'Could not find enough wrong answers for a question: the category needs more verified answers.', 1;
     END;
 
     COMMIT TRANSACTION;
@@ -2259,7 +2295,7 @@ BEGIN
     IF @OptionCount < 2
     BEGIN
         ROLLBACK TRANSACTION;
-        THROW 50107, N'Could not find enough wrong answers for a question: the category needs more questions.', 1;
+        THROW 50107, N'Could not find enough wrong answers for a question: the category needs more verified answers.', 1;
     END;
     COMMIT TRANSACTION;
     SELECT OptionCount = @OptionCount;
@@ -2296,7 +2332,7 @@ GO
 
 MERGE ref.QuestionStatus AS t
 USING (VALUES
-    (1, 'Active',        N'In the bank and available for videos', 1),
+    (1, 'Active',        N'In the bank and eligible for selection after verification', 1),
     (2, 'PendingReview', N'Looks like an existing question; waiting for a review decision', 0),
     (3, 'Rejected',      N'Rejected as a duplicate; kept so the same text is recognised if imported again', 0),
     (4, 'Retired',       N'Taken out of use by hand; history kept', 0)
@@ -2310,11 +2346,11 @@ MERGE ref.FactCheckStatus AS t
 USING (VALUES
     (1, 'Verified',    N'A reference source (or a person) confirms the correct answer', 0, 0),
     (2, 'Disputed',    N'A reference source gives a different answer, or says a wrong option is also right. Kept out of videos until reviewed', 1, 1),
-    (3, 'Unconfirmed', N'The source has data for this question but does not list the answer; it may be incomplete. Review when convenient', 0, 1),
-    (4, 'NotFound',    N'The question was recognised but the source has no data for it', 0, 0),
-    (5, 'Unsupported', N'No automatic check covers this kind of question', 0, 0),
-    (6, 'ManualCheck', N'No open source covers this (charts, UK racing ...): check by hand', 0, 0),
-    (7, 'SourceError', N'The source could not be reached; checked again on the next run', 0, 0)
+    (3, 'Unconfirmed', N'The source has data for this question but does not list the answer; it may be incomplete. Review when convenient', 1, 1),
+    (4, 'NotFound',    N'The question was recognised but the source has no data for it', 1, 1),
+    (5, 'Unsupported', N'No automatic check covers this kind of question', 1, 1),
+    (6, 'ManualCheck', N'No open source covers this (charts, UK racing ...): check by hand', 1, 1),
+    (7, 'SourceError', N'The source could not be reached; checked again on the next run', 1, 1)
 ) AS s (Id, Code, Description, BlocksUse, InReviewQueue)
    ON t.FactCheckStatusId = s.Id
 WHEN MATCHED THEN UPDATE SET Code = s.Code, Description = s.Description, BlocksUse = s.BlocksUse, InReviewQueue = s.InReviewQueue
@@ -2457,7 +2493,6 @@ FROM (VALUES
     ('AutoResolveSimilar',     N'1',    N'1 = settle clear-cut near-duplicates automatically (see ingest.usp_IngestFile); 0 = send every match to review'),
     ('OptionsPerQuestion',     N'3',    N'Options shown per question; questions with fewer get wrong answers picked from similar questions'),
     ('DefaultThemeCode',       N'generalknowledge', N'Theme for categories created automatically by imports (--create-categories)'),
-    ('FactCheckBlockDisputed', N'1',    N'1 = questions whose fact check is Disputed are not picked for new videos until reviewed'),
     ('FactCheckManualDays',    N'3650', N'Days a manual "this question is correct" decision overrules automatic disagreements'),
     ('FactCheckManualDaysTimeSensitive', N'90', N'The same for time-sensitive questions, which need confirming again sooner')
 ) AS s (k, v, d)
@@ -2761,12 +2796,12 @@ BEGIN
 END;
 GO
 
-/* Questions waiting for a fact-check review: Disputed (kept out of videos) first, then Unconfirmed. */
+/* Preserve the reason each question needs verification, including unchecked and expired approvals. */
 CREATE OR ALTER VIEW content.vFactCheckQueue
 AS
 SELECT
     q.QuestionId,
-    FactCheck       = fs.Code,
+    FactCheck       = r.Verification,
     Category        = c.Name,
     SubCategory     = sc.Name,
     q.QuestionText,
@@ -2778,11 +2813,11 @@ SELECT
     fc.Checker,
     q.FactCheckedAt,
     IsTimeSensitive = COALESCE(q.TimeSensitiveOverride, q.IsTimeSensitive, 0),
-    QuestionStatus  = s.Code,
-    Priority        = CASE fs.Code WHEN 'Disputed' THEN 1 ELSE 2 END
+    QuestionStatus  = r.QuestionStatus,
+    Priority        = CASE r.Verification WHEN 'Disputed' THEN 1 WHEN 'Unconfirmed' THEN 2 ELSE 3 END
 FROM content.Question AS q
-JOIN ref.FactCheckStatus AS fs ON fs.FactCheckStatusId = q.FactCheckStatusId AND fs.InReviewQueue = 1
-JOIN ref.QuestionStatus AS s ON s.QuestionStatusId = q.QuestionStatusId AND s.Code IN ('Active', 'PendingReview')
+JOIN content.vQuestionReadiness AS r ON r.QuestionId = q.QuestionId
+    AND r.QuestionStatus IN ('Active', 'PendingReview') AND r.Verification <> 'Verified'
 JOIN ref.Category AS c ON c.CategoryId = q.CategoryId
 LEFT JOIN ref.SubCategory AS sc ON sc.SubCategoryId = q.SubCategoryId
 LEFT JOIN content.vQuestionAnswer AS qa ON qa.QuestionId = q.QuestionId

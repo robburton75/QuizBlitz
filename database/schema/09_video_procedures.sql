@@ -31,7 +31,6 @@ AS
 BEGIN
     SET NOCOUNT ON;
     DECLARE @QId int, @CategoryId int, @SubCategoryId int, @SubGroup nvarchar(150), @FirstWord nvarchar(100),
-            @QRejectedId tinyint = (SELECT QuestionStatusId FROM ref.QuestionStatus WHERE Code = 'Rejected'),
             @OptionsPerQuestion int = CAST(ref.fn_SettingDecimal('OptionsPerQuestion', 3) AS int);
 
     SELECT @QId = q.QuestionId, @CategoryId = v.CategoryId, @SubCategoryId = q.SubCategoryId, @SubGroup = sc.GroupName,
@@ -73,9 +72,10 @@ BEGIN
                    SameStart = MAX(CASE WHEN LEFT(q2.NormalisedText, CHARINDEX(N' ', q2.NormalisedText + N' ') - 1) = @FirstWord
                                         THEN 1 ELSE 0 END)
             FROM content.Question AS q2
+            JOIN content.vQuestionReadiness AS r ON r.QuestionId = q2.QuestionId AND r.UseStatus = 'Ready'
             JOIN content.vQuestionAnswer AS qa ON qa.QuestionId = q2.QuestionId
             LEFT JOIN ref.SubCategory AS sc2 ON sc2.SubCategoryId = q2.SubCategoryId
-            WHERE q2.CategoryId = @CategoryId AND q2.QuestionId <> @QId AND q2.QuestionStatusId <> @QRejectedId
+            WHERE q2.CategoryId = @CategoryId AND q2.QuestionId <> @QId
               AND qa.NormalisedAnswer NOT IN (SELECT NormalisedText FROM @Have)
               AND qa.NormalisedAnswer NOT IN (SELECT NormalisedText FROM @New)
               AND qa.NormalisedAnswer NOT IN (SELECT NormalisedText FROM @Excluded)
@@ -115,8 +115,7 @@ BEGIN
     SET NOCOUNT ON;
     SET XACT_ABORT ON;
 
-    DECLARE @CategoryId int, @CategoryName nvarchar(100), @ThemeId int, @DifficultyId tinyint, @DifficultyOrder tinyint,
-            @QRejectedId tinyint = (SELECT QuestionStatusId FROM ref.QuestionStatus WHERE Code = 'Rejected');
+    DECLARE @CategoryId int, @CategoryName nvarchar(100), @ThemeId int, @DifficultyId tinyint, @DifficultyOrder tinyint;
 
     SELECT @CategoryId = c.CategoryId, @CategoryName = c.Name, @ThemeId = c.DefaultThemeId
     FROM ref.Category AS c WHERE (c.Code = @CategoryCode OR c.Name = @CategoryCode) AND c.IsActive = 1;
@@ -185,7 +184,7 @@ BEGIN
         DECLARE @NotEnough nvarchar(400) = CONCAT(N'Not enough questions for a ', @QuestionCount, N'-question ', @CategoryName,
             CASE WHEN @DifficultyCode IS NOT NULL THEN CONCAT(N' (', @DifficultyCode, N')') END,
             N' video on ', CONVERT(char(10), @ScheduledFor, 23), N': only ', @Found,
-            N' are out of cooldown. Add questions, shorten the cooldown in ref.CooldownRule, or allow other difficulties.');
+            N' eligible verified questions. Check npm run db:export -- --stock, cooldowns and difficulty filters.');
         THROW 50105, @NotEnough, 1;
     END;
 
@@ -224,7 +223,7 @@ BEGIN
         IF @OptionCount < 2
         BEGIN
             ROLLBACK TRANSACTION;
-            THROW 50107, N'Could not find enough wrong answers for a question: the category needs more questions.', 1;
+            THROW 50107, N'Could not find enough wrong answers for a question: the category needs more verified answers.', 1;
         END;
         SET @Pos += 1;
     END;
@@ -319,6 +318,30 @@ BEGIN
     SET NOCOUNT ON;
     IF @VideoId IS NULL SET @VideoId = (SELECT VideoId FROM video.Video WHERE OutputName = @OutputName);
     IF NOT EXISTS (SELECT 1 FROM video.Video WHERE VideoId = @VideoId) THROW 50120, N'Video not found.', 1;
+
+    /* Existing plans can predate verification or contain a question since held for review.
+       Check again here, including re-exports and requests with live checking disabled. */
+    IF EXISTS (
+        SELECT 1 FROM video.VideoQuestion AS vq
+        WHERE vq.VideoId = @VideoId AND NOT EXISTS (
+            SELECT 1 FROM content.vQuestionReadiness AS r
+            WHERE r.QuestionId = vq.QuestionId AND r.UseStatus = 'Ready'))
+        THROW 50121, N'Video contains a held or inactive question. Review it or plan a replacement.', 1;
+
+    /* A borrowed option must still have a verified donor in this category. */
+    IF EXISTS (
+        SELECT 1 FROM video.VideoQuestionOption AS o
+        JOIN video.VideoQuestion AS vq ON vq.VideoId = o.VideoId AND vq.Position = o.Position
+        JOIN video.Video AS v ON v.VideoId = vq.VideoId
+        WHERE o.VideoId = @VideoId
+          AND NOT EXISTS (SELECT 1 FROM content.QuestionOption AS own
+                          WHERE own.QuestionId = vq.QuestionId AND own.AnswerId = o.AnswerId)
+          AND NOT EXISTS (SELECT 1 FROM content.QuestionOption AS donor
+                          JOIN content.vQuestionReadiness AS r ON r.QuestionId = donor.QuestionId
+                          WHERE donor.AnswerId = o.AnswerId AND donor.IsCorrect = 1
+                            AND r.CategoryId = v.CategoryId AND r.UseStatus = 'Ready'))
+        THROW 50122, N'Video contains an option without a verified source. Rebuild the options or replan the video.', 1;
+
 
     DECLARE @Category nvarchar(100), @Count tinyint;
     SELECT @Category = c.Name, @Count = v.QuestionCount
@@ -502,7 +525,7 @@ BEGIN
     IF @OptionCount < 2
     BEGIN
         ROLLBACK TRANSACTION;
-        THROW 50107, N'Could not find enough wrong answers for a question: the category needs more questions.', 1;
+        THROW 50107, N'Could not find enough wrong answers for a question: the category needs more verified answers.', 1;
     END;
 
     COMMIT TRANSACTION;
@@ -544,7 +567,7 @@ BEGIN
     IF @OptionCount < 2
     BEGIN
         ROLLBACK TRANSACTION;
-        THROW 50107, N'Could not find enough wrong answers for a question: the category needs more questions.', 1;
+        THROW 50107, N'Could not find enough wrong answers for a question: the category needs more verified answers.', 1;
     END;
     COMMIT TRANSACTION;
     SELECT OptionCount = @OptionCount;

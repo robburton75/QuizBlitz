@@ -7,7 +7,7 @@ A normalised SQL Server database for the question bank. It:
 - exports each video as the quiz JSON the renderer reads, plus a manifest for `npm run batch`,
 - keeps the full history: which file every question came from, which videos used it, and where they were posted.
 - fact-checks questions against open sources (Wikidata, MusicBrainz, TMDb/OMDb, REST Countries, Jolpica F1), keeps
-  questions a source disagrees with out of videos until reviewed, and checks every question again when a quiz set
+  unverified questions in the bank for future review, and checks every question again when a quiz set
   is built. See [FACTCHECK.md](FACTCHECK.md).
 
 Requires SQL Server 2017 or later (Express and Developer editions are fine). Tested on SQL Server 2022.
@@ -48,6 +48,7 @@ npm run db:ingest -- questions/                          # import every .txt/.js
 #   ...review anything held back (see below)...
 npm run factcheck                                        # check new questions against reference sources
 #   ...review: SELECT * FROM content.vFactCheckQueue (see FACTCHECK.md)...
+npm run db:export -- --stock                               # ready, held and inactive counts before cooldowns
 npm run db:export -- --start 2026-12-14 --days 7 --per-day 3      # plan a week, write quiz JSON + manifest
 npm run batch -- --manifest batch/db-2026-12-14/manifest.json      # render
 npm run db:sync -- out/batch/db-2026-12-14/batch-report.json       # record what rendered / failed
@@ -100,7 +101,7 @@ a table (free-form text) is refused with a clear message, so a parser can be add
 
 **Questions without wrong answers** (like the mythology files, which only give the answer) are fine: when a
 video is planned, each question is topped up to 3 options (`OptionsPerQuestion` in `ref.Setting`) with correct
-answers of other questions, most similar first: same sub-category, then same sub-category group ("Norse
+answers of other Ready questions, most similar first: same sub-category, then same sub-category group ("Norse
 Mythology"), then the same category, preferring questions that start with the same word (who/what/which).
 Add your own wrong answers in the file whenever the automatic ones would be too easy or don't fit.
 
@@ -240,6 +241,7 @@ erDiagram
 | `video.Video`, `VideoQuestion`, `VideoQuestionOption`, `VideoCopy` | What went into each video, in order, so it can be re-exported identically |
 | `video.Publication` | Where and when each video was posted |
 | `ref.FactCheckStatus` | Verified, Disputed, Unconfirmed, NotFound, Unsupported, ManualCheck, SourceError |
+| `content.vQuestionReadiness` | Ready, Held or Inactive for each stored question, with its verification reason |
 | `content.FactCheck` | Every fact check of a question: source, link, what the source says, bank or build (with the video), manual decisions |
 
 ## Files

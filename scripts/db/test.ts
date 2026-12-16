@@ -321,7 +321,32 @@ const main = async () => {
       assert.match(r.out, /not a table with a header row/);
     });
 
+    await step('retention: unchecked questions stay held until verified and return after expiry or recheck', async () => {
+      const id = (await one<{ id: number }>(`SELECT MIN(QuestionId) AS id FROM content.vQuestionReadiness WHERE UseStatus = 'Held'`)).id;
+      const state = () => one<{ UseStatus: string; Verification: string }>(
+        `SELECT UseStatus, Verification FROM content.vQuestionReadiness WHERE QuestionId = ${id}`);
+      assert.deepEqual({ ...await state() }, { UseStatus: 'Held', Verification: 'Unchecked' });
+      assert.equal((await all(`SELECT * FROM content.fn_AvailableQuestions('2027-01-04',
+        (SELECT CategoryId FROM content.Question WHERE QuestionId = ${id}))`)).length, 0);
+      const stock = cli('export.ts', ['--stock']);
+      assert.equal(stock.code, 0, stock.out);
+      assert.match(stock.out, /Unchecked/);
+      assert.equal((await all('SELECT VideoId FROM video.Video')).length, 0);
+      await pool.request().batch(`EXEC content.usp_ResolveFactCheck @QuestionId = ${id}, @Decision = 'Correct'`);
+      assert.equal((await state()).UseStatus, 'Ready');
+      await pool.request().batch(`UPDATE content.Question SET ManualVerifiedUntil = DATEADD(day,-1,SYSUTCDATETIME()) WHERE QuestionId = ${id}`);
+      assert.deepEqual({ ...await state() }, { UseStatus: 'Held', Verification: 'Expired' });
+      await pool.request().batch(`EXEC content.usp_ResolveFactCheck @QuestionId = ${id}, @Decision = 'Recheck'`);
+      assert.equal((await state()).UseStatus, 'Held');
+      assert.ok((await all(`SELECT * FROM content.vFactCheckHistory WHERE QuestionId = ${id}`)).length);
+    });
+
     /* ---- planning and cooldowns ---- */
+    // Scratch fixtures only. The offline planning tests need a pool of manually approved examples.
+    await pool.request().batch(`UPDATE q SET FactCheckStatusId = fs.FactCheckStatusId, FactCheckedAt = SYSUTCDATETIME(),
+      FactCheckSource = N'Manual review', ManualVerifiedUntil = DATEADD(day,30,SYSUTCDATETIME())
+      FROM content.Question q JOIN ref.QuestionStatus s ON s.QuestionStatusId = q.QuestionStatusId
+      CROSS JOIN ref.FactCheckStatus fs WHERE s.Code = 'Active' AND fs.Code = 'Verified'`);
     const outDir = path.join(tmp, 'export');
     await step('export plans a week of videos and writes renderer-valid JSON + manifest', () => {
       const r = cli('export.ts', ['--start', '2027-01-04', '--days', '7', '--per-day', '1', '--questions', '3',
@@ -466,6 +491,8 @@ const main = async () => {
     await step('fact check at build time swaps a wrong, a clashing and an unconfirmed time-sensitive question', async () => {
       assert.equal(cli('ingest.ts', [mathFile]).code, 0);
       assert.equal(cli('ingest.ts', [clashFile]).code, 0);
+      const checked = factcheck(['--only', 'unchecked', '--category', 'MATH']);
+      assert.equal(checked.code, 0, checked.out);
       const plan = cli('export.ts', ['--start', '2027-06-01', '--categories', 'MATH', '--questions', '3', '--no-factcheck', '--out', path.join(tmp, 'fc-plan')]);
       assert.equal(plan.code, 0, plan.out);
       const v = await one<{ VideoId: number; OutputName: string }>(`SELECT TOP 1 VideoId, OutputName FROM video.Video v JOIN ref.Category c ON c.CategoryId = v.CategoryId WHERE c.Code = 'MATH' ORDER BY VideoId DESC`);
@@ -492,7 +519,7 @@ const main = async () => {
         assert.equal(qq.options.filter((o: string) => Number(o) === a * b).length, 1, 'only one right option shown');
       }
       const recorded = await all<{ Context: string; Status: string; VideoId: number }>(
-        `SELECT fc.Context, s.Code AS Status, fc.VideoId FROM content.FactCheck fc JOIN ref.FactCheckStatus s ON s.FactCheckStatusId = fc.FactCheckStatusId WHERE fc.QuestionId = ${bad[0]}`);
+        `SELECT fc.Context, s.Code AS Status, fc.VideoId FROM content.FactCheck fc JOIN ref.FactCheckStatus s ON s.FactCheckStatusId = fc.FactCheckStatusId WHERE fc.QuestionId = ${bad[0]} AND fc.Context = 'build'`);
       assert.deepEqual(recorded.map((x) => [x.Context, x.Status, x.VideoId]), [['build', 'Disputed', v.VideoId]]);
     });
 
@@ -507,8 +534,8 @@ const main = async () => {
       assert.equal(status('What is 9 × 9?'), 'Disputed');
       assert.equal(status('Which number is currently the largest known prime exponent?'), 'Unsupported');
       assert.equal(st.find((x) => x.QuestionText.includes('prime'))!.IsTimeSensitive, true);
-      const queue = await all<{ QuestionText: string; SourceSays: string }>(`SELECT * FROM content.vFactCheckQueue ORDER BY Priority`);
-      assert.deepEqual(queue.map((x) => x.QuestionText).sort(), ['What is 7 × 8?', 'What is 9 × 9?']);
+      const queue = await all<{ QuestionText: string; SourceSays: string }>(`SELECT * FROM content.vFactCheckQueue WHERE Category = N'Math' ORDER BY Priority`);
+      assert.deepEqual(queue.map((x) => x.QuestionText).sort(), ['What is 7 × 8?', 'What is 9 × 9?', 'Which number is currently the largest known prime exponent?']);
       assert.equal(queue.find((x) => x.QuestionText === 'What is 7 × 8?')!.SourceSays, '56');
       const avail = await all<{ QuestionId: number }>(`SELECT a.QuestionId FROM content.fn_AvailableQuestions('2030-01-01', (SELECT CategoryId FROM ref.Category WHERE Code = 'MATH')) a`);
       assert.ok(!avail.some((a) => a.QuestionId === 0));
@@ -516,6 +543,7 @@ const main = async () => {
       assert.ok(!avail.some((a) => a.QuestionId === bad), 'Disputed question is not available');
       // Web sources are unreachable offline: SourceError, and a later outage never overwrites a real result.
       const geo = await qid('What is the CAPITAL city of Canada?').catch(async () => (await one<{ id: number }>(`SELECT TOP 1 q.QuestionId AS id FROM content.Question q JOIN ref.Category c ON c.CategoryId = q.CategoryId WHERE c.Code = 'GEOGRAPHY' AND q.QuestionText LIKE N'%capital%'`)).id);
+      await pool.request().batch(`EXEC content.usp_ResolveFactCheck @QuestionId = ${geo}, @Decision = 'Recheck'`);
       assert.equal(factcheck(['--ids', String(geo)]).code, 0);
       assert.equal((await one<{ c: string }>(`SELECT s.Code AS c FROM content.Question q JOIN ref.FactCheckStatus s ON s.FactCheckStatusId = q.FactCheckStatusId WHERE q.QuestionId = ${geo}`)).c, 'SourceError');
       assert.equal(factcheck(['--ids', String(bad)]).code, 0);
@@ -536,12 +564,12 @@ const main = async () => {
       assert.deepEqual([last(clash).Status, last(clash).Applied], ['Disputed', false]);
       const now = await all<{ FactCheck: string }>(`SELECT FactCheck FROM content.vQuestionDetail WHERE QuestionId IN (${bad}, ${clash})`);
       assert.deepEqual(now.map((x) => x.FactCheck), ['Verified', 'Verified']);
-      assert.equal((await all(`SELECT * FROM content.vFactCheckQueue`)).length, 0);
+      assert.equal((await all(`SELECT * FROM content.vFactCheckQueue WHERE QuestionId IN (${bad}, ${clash})`)).length, 0);
       await pool.request().batch(`EXEC content.usp_ResolveFactCheck @QuestionId = ${clash}, @Decision = 'Retire'`);
       assert.equal((await one<{ Status: string }>(`SELECT Status FROM content.vQuestionDetail WHERE QuestionId = ${clash}`)).Status, 'Retired');
     });
 
-    await step('build onFail=fail stops the export; --factcheck warn only reports', async () => {
+    await step('existing plans cannot export held questions in fail, warn or off mode', async () => {
       const cfg = JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, 'config', 'factcheck.config.json'), 'utf8'));
       cfg.build.onFail = 'fail';
       const cfgFile = path.join(tmp, 'factcheck.fail.json');
@@ -555,10 +583,13 @@ const main = async () => {
         env: { ...env, FACTCHECK_CONFIG: cfgFile }, encoding: 'utf8', shell: process.platform === 'win32' });
       assert.equal(fail.status, 1, `${fail.stdout}${fail.stderr}`);
       assert.match(`${fail.stdout}${fail.stderr}`, /time-sensitive/);
-      const warn = cli('export.ts', ['--videos', videoName, '--out', path.join(tmp, 'fc-warn'), '--factcheck', 'warn']);
-      assert.equal(warn.code, 0, warn.out);
-      const quiz = JSON.parse(fs.readFileSync(path.join(tmp, 'fc-warn', 'quizzes', `${videoName}.json`), 'utf8'));
-      assert.match(quiz.questions[0].question, /prime/, 'warn mode keeps the question');
+      for (const mode of ['warn', 'off']) {
+        const dir = path.join(tmp, 'fc-' + mode);
+        const blocked = cli('export.ts', ['--videos', videoName, '--out', dir, '--factcheck', mode]);
+        assert.equal(blocked.code, 1, blocked.out);
+        assert.match(blocked.out, /held or inactive question/i);
+        assert.ok(!fs.existsSync(path.join(dir, 'manifest.json')));
+      }
     });
 
   } finally {

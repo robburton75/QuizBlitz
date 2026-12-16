@@ -26,7 +26,7 @@ GO
 
 MERGE ref.QuestionStatus AS t
 USING (VALUES
-    (1, 'Active',        N'In the bank and available for videos', 1),
+    (1, 'Active',        N'In the bank and eligible for selection after verification', 1),
     (2, 'PendingReview', N'Looks like an existing question; waiting for a review decision', 0),
     (3, 'Rejected',      N'Rejected as a duplicate; kept so the same text is recognised if imported again', 0),
     (4, 'Retired',       N'Taken out of use by hand; history kept', 0)
@@ -40,11 +40,11 @@ MERGE ref.FactCheckStatus AS t
 USING (VALUES
     (1, 'Verified',    N'A reference source (or a person) confirms the correct answer', 0, 0),
     (2, 'Disputed',    N'A reference source gives a different answer, or says a wrong option is also right. Kept out of videos until reviewed', 1, 1),
-    (3, 'Unconfirmed', N'The source has data for this question but does not list the answer; it may be incomplete. Review when convenient', 0, 1),
-    (4, 'NotFound',    N'The question was recognised but the source has no data for it', 0, 0),
-    (5, 'Unsupported', N'No automatic check covers this kind of question', 0, 0),
-    (6, 'ManualCheck', N'No open source covers this (charts, UK racing ...): check by hand', 0, 0),
-    (7, 'SourceError', N'The source could not be reached; checked again on the next run', 0, 0)
+    (3, 'Unconfirmed', N'The source has data for this question but does not list the answer; it may be incomplete. Review when convenient', 1, 1),
+    (4, 'NotFound',    N'The question was recognised but the source has no data for it', 1, 1),
+    (5, 'Unsupported', N'No automatic check covers this kind of question', 1, 1),
+    (6, 'ManualCheck', N'No open source covers this (charts, UK racing ...): check by hand', 1, 1),
+    (7, 'SourceError', N'The source could not be reached; checked again on the next run', 1, 1)
 ) AS s (Id, Code, Description, BlocksUse, InReviewQueue)
    ON t.FactCheckStatusId = s.Id
 WHEN MATCHED THEN UPDATE SET Code = s.Code, Description = s.Description, BlocksUse = s.BlocksUse, InReviewQueue = s.InReviewQueue
@@ -187,7 +187,6 @@ FROM (VALUES
     ('AutoResolveSimilar',     N'1',    N'1 = settle clear-cut near-duplicates automatically (see ingest.usp_IngestFile); 0 = send every match to review'),
     ('OptionsPerQuestion',     N'3',    N'Options shown per question; questions with fewer get wrong answers picked from similar questions'),
     ('DefaultThemeCode',       N'generalknowledge', N'Theme for categories created automatically by imports (--create-categories)'),
-    ('FactCheckBlockDisputed', N'1',    N'1 = questions whose fact check is Disputed are not picked for new videos until reviewed'),
     ('FactCheckManualDays',    N'3650', N'Days a manual "this question is correct" decision overrules automatic disagreements'),
     ('FactCheckManualDaysTimeSensitive', N'90', N'The same for time-sensitive questions, which need confirming again sooner')
 ) AS s (k, v, d)

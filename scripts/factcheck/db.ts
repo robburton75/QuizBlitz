@@ -89,6 +89,7 @@ export const loadBankQuestions = async (
     if (opts.selection === 'failed') where.push(`fs.Code IN ('Disputed', 'Unconfirmed', 'NotFound', 'SourceError')`);
     if (opts.selection === 'due')
       where.push(`(q.FactCheckStatusId IS NULL OR fs.Code = 'SourceError'
+                   OR (q.FactCheckSource = N'Manual review' AND q.ManualVerifiedUntil <= SYSUTCDATETIME())
                    OR q.FactCheckedAt < DATEADD(day, -@stale, SYSUTCDATETIME())
                    OR (COALESCE(q.TimeSensitiveOverride, q.IsTimeSensitive, 0) = 1
                        AND q.FactCheckedAt < DATEADD(day, -@tsDays, SYSUTCDATETIME())))`);
