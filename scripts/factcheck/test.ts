@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { loadBankQuestions } from './db';
 import { writeReport } from './report';
 import { judge } from './build';
 import { extractClaims } from './claims';
@@ -370,6 +371,68 @@ const wikidataWorld = (items: Record<string, { name: string; links: number; valu
     }],
   ] as Array<[RegExp, Route]>;
 };
+
+test('unsupported preview pages only active Unsupported records even with explicit IDs', async () => {
+  const params = new Map<string, unknown>();
+  const request = {
+    input(name: string, _type: unknown, value: unknown) { params.set(name, value); return this; },
+    query(text: string) {
+      assert.match(text, /SELECT TOP \(50\) q.QuestionId/);
+      assert.match(text, /s.Code = 'Active' AND s.IsSelectable = 1 AND fs.Code = 'Unsupported'/);
+      assert.match(text, /q.QuestionId > @afterId/);
+      assert.match(text, /OPENJSON\(@ids\)/);
+      assert.match(text, /ORDER BY q.QuestionId$/);
+      assert.doesNotMatch(text, /\b(UPDATE|MERGE|INSERT|DELETE|EXEC)\b/i);
+      return { recordset: [] };
+    },
+  };
+  await loadBankQuestions({ NVarChar: () => null } as never, { request: () => request } as never, {
+    selection: 'unsupported', ids: [51, 52], limit: 50, afterId: 50, staleDays: 180, timeSensitiveDays: 30,
+  });
+  assert.equal(params.get('afterId'), 50);
+});
+
+test('fixed reference checks derive exact answers from the question, including on normal rechecks', async () => {
+  const log: string[] = [];
+  const fc = new FactChecker(baseConfig(), fakeFetch([], log));
+  for (const [question, answer] of [
+    ['Which US state has the postal abbreviation ME?', 'Maine'],
+    ['What word represents the letter J in the NATO phonetic alphabet?', 'Juliett'],
+    ['Which letter does “X-ray” represent in the NATO phonetic alphabet?', 'X'],
+    ['What is the twenty-first letter of the Greek alphabet?', 'Phi'],
+    ['Which planet is third from the Sun?', 'Earth'],
+    ['In order from the Sun, what position is Neptune?', 'Eighth'],
+    ['Phobos is a moon of which planet?', 'Mars'],
+    ['What is the SI unit of electric current?', 'Ampere'],
+    ['To which group of the periodic table does sodium belong: noble gases, alkali metals, alkaline earth metals or halogens?', 'Alkali metals'],
+    ['What is the product of 25 and 40?', '1000'],
+    ['What is 25 per cent of 90?', '22.5'],
+  ]) {
+    const checked = await fc.check({ question, answer }, true);
+    assert.equal(checked.status, 'Verified', question);
+    assert.match(checked.checker, /^reference:/);
+    assert.deepEqual(await fc.check({ question, answer }), checked);
+    assert.equal((await fc.check({ question, answer: 'Wrong' }, true)).status, 'Unconfirmed');
+    assert.equal((await fc.check({ question, answer, wrongOptions: [answer] }, true)).status, 'Disputed');
+  }
+  assert.equal(log.length, 0);
+});
+
+test('reference scan leaves ambiguous, live and out-of-scope claims alone without visiting web sources', async () => {
+  const log: string[] = [];
+  const fc = new FactChecker(baseConfig(), fakeFetch([], log));
+  for (const question of [
+    'The joule is the SI unit of what quantity?', 'What is the capital of Kuwait?',
+    'Which planet is ninth from the Sun?', 'Which planet is third from the Sun in a novel?',
+    'What is the difference of 3 and 10?', 'Which US state has the postal abbreviation PR?',
+  ]) assert.equal((await fc.check({ question, answer: 'Earth' }, true)).status, 'Unsupported', question);
+  const example = { question: 'What is the SI unit of energy?', answer: 'Joule' };
+  assert.equal((await fc.check({ ...example, wrongOptions: ['J'] }, true)).status, 'Disputed');
+  assert.equal((await fc.check({ ...example, timeSensitiveOverride: true }, true)).status, 'Unsupported');
+  assert.equal((await fc.check({ ...example, subCategory: 'Charts' }, true)).status, 'ManualCheck');
+  assert.equal((await fc.check({ question: 'What is the sum of 5 and 7?', answer: '12', wrongOptions: ['24/2'] }, true)).status, 'Disputed');
+  assert.equal(log.length, 0);
+});
 
 test('Wikidata looks up the role without descriptive clues, keeps film years and omits unrelated links', async () => {
   const log: string[] = [];

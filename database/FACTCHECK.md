@@ -91,6 +91,30 @@ The first run over the whole bank takes a while (Wikidata is asked about 2 quest
 answers are cached in `out/factcheck-cache` for 7 days (12 hours for time-sensitive ones), so re-runs and builds
 are quick. `--file` exits with code 2 if anything is Disputed.
 
+### Finding quick wins among Unsupported questions
+
+```powershell
+npm run factcheck -- --only unsupported --dry-run --report out/factcheck/unsupported-preview.csv
+```
+
+This mode always reads only, even if you omit `--dry-run`. It reads active, selectable questions whose
+saved status is Unsupported, 4,000 rows at a time. It makes no web requests. Use `--category LANGUAGE`
+or `--limit 5000` to narrow the scan. The limit counts questions scanned before matching.
+The CSV contains only recognised questions. It includes the expected answer, rule and source.
+The console lists the biggest unmatched topics to help decide which rules might be worth adding.
+
+The local rules cover US postal abbreviations, the NATO and Greek alphabets, planet order, selected
+moons and periodic table families, named SI units and some arithmetic. References are listed in
+`scripts/factcheck/sources/reference.ts`. The answer must match the result calculated from the question.
+Manual and time-sensitive checks take priority. Ambiguous reverse questions such as “The joule is the
+SI unit of what quantity?” stay out of the preview because more than one answer is possible.
+
+A Verified row in the preview is a candidate. The stored question stays held. After reviewing the
+candidates, use the normal `npm run factcheck -- --ids 812,813` command with the actual selected IDs
+to run the checks again and save their results. That command records every outcome for those IDs.
+The same local rules run on ordinary bank checks and during video export. Confirm the resulting
+counts with `npm run db:export -- --stock`.
+
 ### YouTube batch reports
 
 Run `npm run factcheck -- --youtube-batch <export-uuid> --only unchecked --dry-run --report out/youtube/check.csv`

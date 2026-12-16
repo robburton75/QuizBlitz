@@ -11,6 +11,7 @@
  */
 import { extractClaims, type Sources } from './claims';
 import type { FactCheckConfig } from './config';
+import { checkReference } from './sources/reference';
 import { SourceClient } from './http';
 import { Jolpica } from './sources/jolpica';
 import { MusicBrainz } from './sources/musicbrainz';
@@ -75,10 +76,12 @@ export class FactChecker {
   isTimeSensitive(input: CheckInput) {
     if (input.timeSensitiveOverride !== undefined && input.timeSensitiveOverride !== null) return input.timeSensitiveOverride;
     const q = tidyQuestion(input.question);
+    // The physical quantity is not a request for a present-day fact.
+    if (/^what is the si unit of electric current$/i.test(q)) return false;
     return this.timeSensitive.some((r) => r.test(q));
   }
 
-  async check(input: CheckInput): Promise<CheckOutcome> {
+  async check(input: CheckInput, referenceOnly = false): Promise<CheckOutcome> {
     const q = tidyQuestion(input.question);
     const sub = (input.subCategory ?? '').toLowerCase();
     let timeSensitive = this.isTimeSensitive(input);
@@ -94,6 +97,10 @@ export class FactChecker {
         answerVerified: false,
       };
     }
+
+    const fixed = !timeSensitive && checkReference(q, input);
+    if (fixed) return fixed;
+    if (referenceOnly) return { status: 'Unsupported', source: 'None', checker: 'none', timeSensitive, answerVerified: false };
 
     const { claims, recognised } = extractClaims(input, this.sources);
     if (!claims.length) {

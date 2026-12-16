@@ -3,11 +3,12 @@
  *
  *   npm run factcheck                                   check the bank: new, stale and previously unreachable questions
  *   npm run factcheck -- --category GEOGRAPHY --limit 500
+ *   npm run factcheck -- --only unsupported             read-only scan using local reference tables
  *   npm run factcheck -- --only failed                  re-check Disputed / Unconfirmed / NotFound / SourceError
  *   npm run factcheck -- --ids 12,40 --dry-run          check, print, save nothing
  *   npm run factcheck -- --file questions.csv           check a question file before importing it (no database)
  *
- * Options: --only due|unchecked|failed|all, --stale-days 180, --report <file.csv>, --concurrency 4, --offline (local
+ * Options: --only due|unchecked|failed|unsupported|all, --stale-days 180, --report <file.csv>, --concurrency 4, --offline (local
  * checks only), --quiet. Results go to the database (content.vFactCheckQueue lists what needs a review) and,
  * with --report or --file, to a CSV.
  */
@@ -23,9 +24,10 @@ import { FactChecker, mapLimit, type CheckOutcome } from './engine';
 import { tally, writeReport, type ReportRow } from './report';
 import type { CheckInput } from './types';
 
-const HELP = `Usage: npm run factcheck -- [--only due|unchecked|failed|all] [--category CODE,CODE] [--ids 1,2]
+const HELP = `Usage: npm run factcheck -- [--only due|unchecked|failed|unsupported|all] [--category CODE,CODE] [--ids 1,2]
                          [--youtube-batch UUID] [--limit N] [--stale-days 180] [--dry-run] [--report file.csv] [--concurrency 4] [--offline]
-       npm run factcheck -- --file questions.csv [--report file.csv]`;
+       npm run factcheck -- --file questions.csv [--report file.csv]
+       --only unsupported always runs a read-only local preview of stored Unsupported questions.`;
 
 const SHOW = new Set(['Disputed', 'Unconfirmed']);
 
@@ -53,14 +55,19 @@ const main = async () => {
     batchId(youtubeBatch);
     if (values.file || values.ids !== undefined) throw new Error('Use --youtube-batch without --file or --ids');
   }
-  if (values.offline) process.env.FACTCHECK_OFFLINE = '1';
-  if (!['due', 'unchecked', 'failed', 'all'].includes(values.only!)) throw new Error('--only must be due, unchecked, failed or all');
+  const scan = values.only === 'unsupported';
+  if (scan && values.ids !== undefined && !/^\d+(,\d+)*$/.test(values.ids)) throw new Error('Use comma-separated numeric --ids');
+  if (scan && values.file) throw new Error('Unsupported is a stored bank status. Omit --file.');
+  if (scan && values.limit !== undefined && (!Number.isSafeInteger(Number(values.limit)) || Number(values.limit) < 1))
+    throw new Error('--limit must be a positive integer');
+  if (values.offline || scan) process.env.FACTCHECK_OFFLINE = '1';
+  if (!['due', 'unchecked', 'failed', 'unsupported', 'all'].includes(values.only!)) throw new Error('--only must be due, unchecked, failed, unsupported or all');
 
   const cfg = loadFactCheckConfig();
   const checker = new FactChecker(cfg);
   const concurrency = Number(values.concurrency ?? cfg.concurrency);
   const missingKeys = (['tmdb', 'omdb'] as const).filter((k) => cfg.sources[k].enabled && !cfg.keys[k]);
-  if (missingKeys.length && !values.quiet)
+  if (!scan && missingKeys.length && !values.quiet)
     console.log(`(No ${missingKeys.map((k) => k.toUpperCase()).join(' / ')} key set: those checks fall back to Wikidata. See database/FACTCHECK.md.)`);
 
   const started = Date.now();
@@ -113,7 +120,7 @@ const main = async () => {
   /* ---- The bank ----------------------------------------------------------------------------------- */
   const { sql, pool } = await connect(readSettings());
   try {
-    const questions = await loadBankQuestions(sql, pool, {
+    const options = {
       selection: values.only as Selection,
       youtubeBatch,
       categories: values.category?.split(',').map((s) => s.trim()).filter(Boolean),
@@ -121,7 +128,45 @@ const main = async () => {
       staleDays: Number(values['stale-days']),
       timeSensitiveDays: cfg.build.staleAfterDays,
       limit: values.limit ? Number(values.limit) : undefined,
-    });
+    };
+
+    // A preview only, even without --dry-run. Page through the bank, keep just the matches.
+    if (scan) {
+      const rows: ReportRow[] = [];
+      const remaining = new Map<string, number>();
+      let afterId = 0, scanned = 0;
+      console.log('Scanning active Unsupported questions locally (read-only).');
+      while (scanned < (options.limit ?? Infinity)) {
+        const limit = Math.min(4000, (options.limit ?? Infinity) - scanned);
+        const page = await loadBankQuestions(sql, pool, { ...options, afterId, limit });
+        for (const q of page) {
+          const outcome = await checker.check(q, true);
+          if (outcome.checker.startsWith('reference:')) {
+            rows.push({ id: q.id, question: q.question, answer: q.answer, category: q.category, outcome,
+              videoId: q.videoId, importSourceUrl: q.importSourceUrl, note: 'Preview only. Stored status remains Unsupported.' });
+          } else {
+            const topic = [q.category, q.subCategory].filter(Boolean).join(' / ');
+            remaining.set(topic, (remaining.get(topic) ?? 0) + 1);
+          }
+          afterId = q.id;
+        }
+        scanned += page.length;
+        if (!values.quiet) console.log(`  scanned ${scanned}, matched ${rows.length}`);
+        if (page.length < limit) break;
+      }
+      const verified = rows.filter((r) => r.outcome.status === 'Verified');
+      console.log(`Scanned ${scanned}. Verified candidates ${verified.length}. Review ${rows.length - verified.length}. No local match ${scanned - rows.length}. No SQL changes.`);
+      const counts = new Map<string, number>();
+      for (const r of verified) counts.set(r.outcome.checker, (counts.get(r.outcome.checker) ?? 0) + 1);
+      console.table([...counts].map(([Rule, Candidates]) => ({ Rule, Candidates })));
+      console.table([...remaining].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([Topic, Unmatched]) => ({ Topic, Unmatched })));
+      const report = values.report ?? path.join('out', 'factcheck', 'unsupported-preview.csv');
+      writeReport(report, rows, youtubeBatch !== undefined);
+      console.log(`Matched questions only: ${report}`);
+      return;
+    }
+
+    const questions = await loadBankQuestions(sql, pool, options);
     console.log(`Checking ${questions.length} question(s)${values['dry-run'] ? ' (dry run: nothing is saved)' : ''}.`);
 
     const rows: ReportRow[] = [];

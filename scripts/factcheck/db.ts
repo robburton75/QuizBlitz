@@ -67,11 +67,12 @@ const toQuestion = (r: Row): BankQuestion => ({
   isTimeSensitive: r.IsTimeSensitive,
 });
 
-export type Selection = 'due' | 'unchecked' | 'failed' | 'all';
+export type Selection = 'due' | 'unchecked' | 'failed' | 'unsupported' | 'all';
 
 /**
  * Questions to check (Active and PendingReview only).
  *   due        never checked, source was down, older than staleDays, or time-sensitive and older than timeSensitiveDays
+ *   unsupported  only active rows with a saved Unsupported result, in ID order
  *   unchecked  never checked
  *   failed     Disputed, Unconfirmed, NotFound or SourceError
  *   all        everything
@@ -79,9 +80,12 @@ export type Selection = 'due' | 'unchecked' | 'failed' | 'all';
 export const loadBankQuestions = async (
   sql: Sql,
   pool: Pool,
-  opts: { selection: Selection; youtubeBatch?: string; categories?: string[]; ids?: number[]; staleDays: number; timeSensitiveDays: number; limit?: number },
+  opts: { selection: Selection; afterId?: number; youtubeBatch?: string; categories?: string[]; ids?: number[]; staleDays: number; timeSensitiveDays: number; limit?: number },
 ): Promise<BankQuestion[]> => {
   const where: string[] = [`s.Code IN ('Active', 'PendingReview')`];
+  // Apply this filter even if an explicit ID list is supplied.
+  const scan = opts.selection === 'unsupported';
+  if (scan) where.push("s.Code = 'Active' AND s.IsSelectable = 1 AND fs.Code = 'Unsupported' AND q.QuestionId > @afterId");
   if (opts.ids?.length) where.push(`q.QuestionId IN (SELECT CAST([value] AS int) FROM OPENJSON(@ids))`);
   if (opts.categories?.length) where.push(`(c.Code IN (SELECT [value] FROM OPENJSON(@cats)) OR c.Name IN (SELECT [value] FROM OPENJSON(@cats)))`);
   if (!opts.ids?.length) {
@@ -98,12 +102,13 @@ export const loadBankQuestions = async (
   const res = await pool
     .request()
     .input('ids', sql.NVarChar(sql.MAX), JSON.stringify(opts.ids ?? []))
+    .input('afterId', sql.Int, opts.afterId ?? 0)
     .input('youtubeBatch', sql.UniqueIdentifier, opts.youtubeBatch ?? null)
     .input('cats', sql.NVarChar(sql.MAX), JSON.stringify(opts.categories ?? []))
     .input('stale', sql.Int, opts.staleDays)
     .input('tsDays', sql.Int, opts.timeSensitiveDays)
     .query<Row>(`${selectQuestions(top, opts.youtubeBatch !== undefined)} WHERE ${where.join(' AND ')}
-                 ORDER BY CASE WHEN q.FactCheckStatusId IS NULL THEN 0 ELSE 1 END, q.FactCheckedAt, q.QuestionId`);
+                 ORDER BY ${scan ? 'q.QuestionId' : 'CASE WHEN q.FactCheckStatusId IS NULL THEN 0 ELSE 1 END, q.FactCheckedAt, q.QuestionId'}`);
   return res.recordset.map(toQuestion);
 };
 
