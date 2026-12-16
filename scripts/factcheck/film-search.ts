@@ -93,6 +93,16 @@ export function firstFilmReview(text: string) {
   return data.rows as { id: number; question: string; answer: string; wrongOptions: string[]; url: string }[];
 }
 
+// SQL totals change after the first sign-off. Only the complete ordered sample rows
+// (including evidence and options) are inputs to the second review.
+export function sampleFilmReview(text: string): ReturnType<typeof firstFilmReview> {
+  const rows = JSON.parse(text)?.rows;
+  if (!Array.isArray(rows) || createHash('sha256').update(JSON.stringify(rows)).digest('hex') !==
+      '1b9d6007c8cc3f447ea6bc7dd9e7d141f19e95ca6c49c971cccba9fb7a1ec428')
+    throw new Error('Expected the reviewed rows in film-sample.json. Other samples cannot use these decisions.');
+  return rows;
+}
+
 // A fixed seed gives a repeatable sample independent of clue score and input order.
 export function sampleRemaining<T extends { id?: number | string }>(matches: T[], reviewed: Set<number>) {
   return matches.filter((q) => !reviewed.has(Number(q.id)))

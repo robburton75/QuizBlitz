@@ -10,7 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { loadBankQuestions } from './db';
 import { writeReport } from './report';
-import { filmSearch, filmCandidate, firstFilmReview, sampleRemaining } from './film-search';
+import { filmSearch, filmCandidate, firstFilmReview, sampleFilmReview, sampleRemaining } from './film-search';
 import { judge } from './build';
 import { extractClaims } from './claims';
 import { loadFactCheckConfig, type FactCheckConfig } from './config';
@@ -392,6 +392,11 @@ test('film preview finds a title from clues alone and rejects ties, conflicting 
   assert.equal(search('Which 2001 film stars Asha Brooks?'), undefined);
   const tied = filmSearch([...other, film, { ...film, title: 'A Different Film' }]);
   assert.equal(tied(input.question), undefined);
+});
+
+test('sample approvals reject other film reports, missing rows and unrelated 100-row batches', () => {
+  for (const data of [{}, { rows: [] }, { rows: Array.from({ length: 100 }, (_, id) => ({ id })) }])
+    assert.throws(() => sampleFilmReview(JSON.stringify(data)), /film-sample/);
 });
 
 test('film follow-up rejects substitute reports and samples the remainder without selecting by rank', () => {

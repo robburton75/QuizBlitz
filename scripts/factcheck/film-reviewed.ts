@@ -1,14 +1,14 @@
-/** Optional operator sign-off on the first reviewed Film report. Preview unless --commit is supplied. */
+/** Optional operator sign-off on a reviewed Film report. Preview unless --commit is supplied. */
 import fs from 'node:fs';
 import { parseArgs } from 'node:util';
 import { connect, readSettings } from '../db/lib/db';
 import { loadFactCheckConfig } from './config';
 import { loadQuestionsById } from './db';
 import { FactChecker } from './engine';
-import { firstFilmReview } from './film-search';
+import { firstFilmReview, sampleFilmReview } from './film-search';
 
 // One-based positions in the fingerprinted report, never question IDs.
-const held = new Map([
+const firstHolds = new Map([
   [29, 'Remove the disputed filming first.'],
   [45, 'Add 1968 to distinguish the sequel.'],
   [47, 'Add 1977 or the rescue of Penny.'],
@@ -17,9 +17,34 @@ const held = new Map([
   [97, 'Clarify that Alcatraz is the setting.'],
 ]);
 
+const sampleHolds = new Map([
+  [3, 'Use eight contestants. The ages are unconfirmed.'],
+  [6, 'Use sisters. The film gives different ages.'],
+  [24, 'Check the rank or use just Washburn.'],
+  [30, 'Clarify the elevated railway scene and joint directing credit.'],
+  [53, 'Review the full release title and accepted short title.'],
+  [66, 'Make clear which actor plays the landowner.'],
+  [69, 'Confirm the exact circus act or use the character name.'],
+  [70, 'Remove the unsupported claim about Annie Hall.'],
+  [82, 'Specify their first feature in starring roles.'],
+  [100, 'Separate inheriting the title from the later rescue.'],
+]);
+
+// Some catalogue links now lead to a disambiguation page.
+const references = new Map([
+  ['The_Favourite', 'https://www.searchlightpictures.com/thefavourite/'],
+  ['The_Kingdom', 'https://en.wikipedia.org/wiki/The_Kingdom_(2007_film)'],
+  ['The_Cat_in_the_Hat_(film)', 'https://en.wikipedia.org/wiki/The_Cat_in_the_Hat_(2003_film)'],
+]);
+
 async function main() {
-  const { values } = parseArgs({ options: { commit: { type: 'boolean' } } });
-  const rows = firstFilmReview(fs.readFileSync('out/factcheck/film-review.json', 'utf8'));
+  const { values } = parseArgs({ options: { commit: { type: 'boolean' }, sample: { type: 'boolean' } } });
+  const rows = values.sample
+    ? sampleFilmReview(fs.readFileSync('out/factcheck/film-sample.json', 'utf8'))
+    : firstFilmReview(fs.readFileSync('out/factcheck/film-review.json', 'utf8'));
+  const held = values.sample ? sampleHolds : firstHolds;
+  const batch = values.sample ? '2 (random sample)' : '1';
+  console.log('Film review', batch);
   const selected = rows.filter((_, i) => !held.has(i + 1));
   const ids = selected.map((r) => r.id);
   console.table([...held].map(([pos, reason]) => ({ id: rows[pos - 1].id, answer: rows[pos - 1].answer, reason })));
@@ -55,11 +80,11 @@ async function main() {
     }
     if (values.commit && pending.length) {
       for (const r of pending) {
-        const url = r.url.endsWith('/The_Favourite') ? 'https://www.searchlightpictures.com/thefavourite/' : r.url;
+        const url = references.get(r.url.slice(r.url.lastIndexOf('/') + 1)) ?? r.url;
         const result = await tx.request()
           .input('QuestionId', sql.Int, r.id)
           .input('Decision', sql.VarChar(20), 'Correct')
-          .input('Notes', sql.NVarChar(500), 'AI-assisted film review 1, operator approved. Question and answer only. ' + url)
+          .input('Notes', sql.NVarChar(500), `AI-assisted film review ${batch}, operator approved. Question and answer only. ${url}`)
           .execute<{ QuestionId: number; FactCheck: string; ManualVerifiedUntil: Date }>('content.usp_ResolveFactCheck');
         const saved = result.recordset[0];
         if (saved?.QuestionId !== r.id || saved.FactCheck !== 'Verified' || !saved.ManualVerifiedUntil)

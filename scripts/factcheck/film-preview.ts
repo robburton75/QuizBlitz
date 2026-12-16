@@ -5,7 +5,7 @@ import { connect, readSettings } from '../db/lib/db';
 import { loadFactCheckConfig } from './config';
 import { loadBankQuestions } from './db';
 import { FactChecker } from './engine';
-import { filmCandidate, filmSearch, firstFilmReview, sampleRemaining, type Film } from './film-search';
+import { filmCandidate, filmSearch, firstFilmReview, sampleFilmReview, sampleRemaining, type Film } from './film-search';
 
 const dir = 'out/factcheck';
 const cache = dir + '/movies-cef043a.json';
@@ -32,9 +32,18 @@ async function catalogue(): Promise<Film[]> {
 
 async function main() {
   const sample = process.argv[2] === '--sample-rest';
-  if (process.argv.length > (sample ? 3 : 2)) throw new Error('The only supported option is --sample-rest.');
-  const reviewed = sample ? new Set(firstFilmReview(fs.readFileSync(report, 'utf8')).map((r) => r.id)) : null;
-  const output = sample ? dir + '/film-sample.json' : report;
+  const remaining = process.argv[2] === '--remaining';
+  if (process.argv.length > (sample || remaining ? 3 : 2))
+    throw new Error('Use no arguments, --sample-rest, or --remaining.');
+  const sampleFile = dir + '/film-sample.json';
+  const reviewed = new Set<number>();
+  if (sample || remaining) {
+    for (const r of firstFilmReview(fs.readFileSync(report, 'utf8'))) reviewed.add(r.id);
+  }
+  if (remaining) {
+    for (const r of sampleFilmReview(fs.readFileSync(sampleFile, 'utf8'))) reviewed.add(r.id);
+  }
+  const output = remaining ? dir + '/film-remaining.json' : sample ? sampleFile : report;
   const films = await catalogue();
   const search = filmSearch(films);
   const cfg = loadFactCheckConfig();
@@ -65,12 +74,17 @@ async function main() {
 
   // Put the records with the fewest missing words first. Evidence still needs checking.
   matches.sort((a, b) => a.missing.length - b.missing.length || b.matched.length - a.matched.length);
-  const rows = reviewed ? sampleRemaining(matches, reviewed) : matches.slice(0, 100);
+  const rest = matches.filter((q) => !reviewed.has(Number(q.id)));
+  // A compact export keeps the URL and the exact question and options. The full
+  // catalogue remains in the local cache instead of copying its text into every row.
+  const rows = remaining
+    ? rest.map(({ id, question, answer, wrongOptions, year, url }) => ({ id, question, answer, wrongOptions, year, url }))
+    : sample ? sampleRemaining(matches, reviewed) : matches.slice(0, 100);
   const summary = { scanned, titleMatches: matches.length,
-    ...(reviewed ? { remaining: matches.filter((q) => !reviewed.has(Number(q.id))).length } : {}),
-    included: rows.length };
+    ...(sample || remaining ? { remaining: rest.length } : {}), included: rows.length };
   fs.writeFileSync(output, JSON.stringify({
-    review: 'Held. Check every clue, relation and option before approval. Missing lists unmatched search terms only.',
+    review: remaining ? 'Unreviewed. All remain held. Check wording and options before approval.'
+      : 'Held. Check every clue, relation and option before approval. Missing lists unmatched search terms only.',
     source, credit: 'Wikipedia contributors, CC BY-SA. Article links on each row.', ...summary, rows,
   }, null, 2) + '\n');
   console.table([summary]);

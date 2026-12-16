@@ -197,6 +197,33 @@ review. Pending entries must still be active, selectable, Unsupported and eligib
 The script uses the usual `Correct` decision in one transaction. A failed check or save rolls
 back the batch. No other report can use these approvals.
 
+### Random film sample and remaining candidates
+
+Keep both original files, `film-review.json` and `film-sample.json`, in `out/factcheck`.
+Use these commands from the repository root to preview the second review and export the rest.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/film-reviewed.ts --sample
+npm exec --offline -- tsx scripts/factcheck/film-preview.ts --remaining
+```
+
+These commands leave the database unchanged. The sample preview checks the exact 100 reviewed
+rows, lists ten wording or evidence concerns and checks the other 90 against current records.
+The export excludes both sets of 100 IDs, including those kept on hold. It works before or
+after approval. It saves all other current matches in one local `out/factcheck/film-remaining.json`
+with questions, answers, stored options, years and source links. It never releases those matches.
+The original two reports are preserved. Avoid rerunning the earlier sampling commands, which
+replace their output files.
+
+If you accept the 90 recommendations as manual approvals, run the following. The same SQL
+review period, audit trail, change checks and rollback rules as in the first review apply.
+There were no stored wrong answers in the sample. Check the options generated for a video separately.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/film-reviewed.ts --sample --commit
+npm run db:export -- --stock
+```
+
 ### YouTube batch reports
 
 Run `npm run factcheck -- --youtube-batch <export-uuid> --only unchecked --dry-run --report out/youtube/check.csv`
