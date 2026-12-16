@@ -164,6 +164,39 @@ Check the full wording and every option. A cast list cannot establish which acto
 Even an empty `missing` list only means the search terms occurred somewhere in the record.
 The preview never updates SQL, marks a result Verified or changes the video generator.
 
+### First film review and a sample of the remaining matches
+
+Keep the original `out/factcheck/film-review.json`. Running the original preview again without
+arguments replaces it. The commands below preserve it and check its fingerprint before proceeding.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/film-reviewed.ts
+npm exec --offline -- tsx scripts/factcheck/film-preview.ts --sample-rest
+```
+
+The first command previews 94 recommendations from an AI-assisted review of the first 100
+question-and-answer pairs. It lists the six wording issues left on hold. The original report had
+no stored wrong options. Review generated options separately before publishing a quiz.
+
+The second command is read-only. It saves `out/factcheck/film-sample.json` with up to 100
+matches from outside the first report. A seeded shuffle by question ID makes the selection
+independent of clue rank and repeatable for the same bank. The first report was selected for
+high word overlap, so its approval rate cannot be applied to the rest.
+
+Only run the following if you agree to record the recommendations as manual approvals under
+your SQL login. The existing manual review validity period applies (default 3,650 days for
+stable facts). Each history entry notes the AI-assisted review and reference link.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/film-reviewed.ts --commit
+npm run db:export -- --stock
+```
+
+Already-ready rows are skipped. Current wording, correct answer and options must match the
+review. Pending entries must still be active, selectable, Unsupported and eligible for review.
+The script uses the usual `Correct` decision in one transaction. A failed check or save rolls
+back the batch. No other report can use these approvals.
+
 ### YouTube batch reports
 
 Run `npm run factcheck -- --youtube-batch <export-uuid> --only unchecked --dry-run --report out/youtube/check.csv`

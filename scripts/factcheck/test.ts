@@ -10,7 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { loadBankQuestions } from './db';
 import { writeReport } from './report';
-import { filmSearch, filmCandidate } from './film-search';
+import { filmSearch, filmCandidate, firstFilmReview, sampleRemaining } from './film-search';
 import { judge } from './build';
 import { extractClaims } from './claims';
 import { loadFactCheckConfig, type FactCheckConfig } from './config';
@@ -392,6 +392,18 @@ test('film preview finds a title from clues alone and rejects ties, conflicting 
   assert.equal(search('Which 2001 film stars Asha Brooks?'), undefined);
   const tied = filmSearch([...other, film, { ...film, title: 'A Different Film' }]);
   assert.equal(tied(input.question), undefined);
+});
+
+test('film follow-up rejects substitute reports and samples the remainder without selecting by rank', () => {
+  assert.throws(() => firstFilmReview('{"rows":[]}'), /original/);
+  const rows = Array.from({ length: 260 }, (_, id) => ({ id }));
+  const excluded = new Set(rows.slice(0, 100).map((r) => r.id));
+  const sample = sampleRemaining(rows, excluded);
+  assert.equal(new Set(sample.map((r) => r.id)).size, 100);
+  assert.ok(sample.every((r) => r.id >= 100));
+  assert.ok(sample.some((r) => r.id >= 200));
+  assert.deepEqual(sampleRemaining([...rows].reverse(), excluded), sample);
+  assert.equal(sampleRemaining(rows.slice(0, 105), excluded).length, 5);
 });
 
 test('unsupported preview pages only active Unsupported records even with explicit IDs', async () => {

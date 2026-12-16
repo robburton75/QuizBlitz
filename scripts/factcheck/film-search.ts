@@ -1,4 +1,5 @@
 /** Evidence for human review only. A word match cannot establish who did what. */
+import { createHash } from 'node:crypto';
 import { normalise } from './text';
 import type { CheckInput } from './types';
 
@@ -80,4 +81,22 @@ export function filmCandidate(q: CheckInput, search: ReturnType<typeof filmSearc
     url: 'https://en.wikipedia.org/wiki/' + film.href,
     cast: film.cast, genres: film.genres, extract: film.extract,
   };
+}
+
+// Bind review decisions to the complete original report, including row order and options.
+// No question text or database IDs need to be checked into the repository.
+export function firstFilmReview(text: string) {
+  const data = JSON.parse(text);
+  const hash = createHash('sha256').update(JSON.stringify(data)).digest('hex');
+  if (hash !== '1c0476a664c31b02f5fcf5e5748ee95d56f2cbdccb9b262e926f2e79952fc4ac')
+    throw new Error('Expected the original 100-row film-review.json. No other report can use these decisions.');
+  return data.rows as { id: number; question: string; answer: string; wrongOptions: string[]; url: string }[];
+}
+
+// A fixed seed gives a repeatable sample independent of clue score and input order.
+export function sampleRemaining<T extends { id?: number | string }>(matches: T[], reviewed: Set<number>) {
+  return matches.filter((q) => !reviewed.has(Number(q.id)))
+    .map((q) => ({ q, rank: createHash('sha256').update('film-remainder-1/' + q.id).digest('hex') }))
+    .sort((a, b) => a.rank.localeCompare(b.rank))
+    .slice(0, 100).map(({ q }) => q);
 }

@@ -5,7 +5,7 @@ import { connect, readSettings } from '../db/lib/db';
 import { loadFactCheckConfig } from './config';
 import { loadBankQuestions } from './db';
 import { FactChecker } from './engine';
-import { filmCandidate, filmSearch, type Film } from './film-search';
+import { filmCandidate, filmSearch, firstFilmReview, sampleRemaining, type Film } from './film-search';
 
 const dir = 'out/factcheck';
 const cache = dir + '/movies-cef043a.json';
@@ -31,7 +31,10 @@ async function catalogue(): Promise<Film[]> {
 }
 
 async function main() {
-  if (process.argv.length > 2) throw new Error('This read-only preview takes no arguments.');
+  const sample = process.argv[2] === '--sample-rest';
+  if (process.argv.length > (sample ? 3 : 2)) throw new Error('The only supported option is --sample-rest.');
+  const reviewed = sample ? new Set(firstFilmReview(fs.readFileSync(report, 'utf8')).map((r) => r.id)) : null;
+  const output = sample ? dir + '/film-sample.json' : report;
   const films = await catalogue();
   const search = filmSearch(films);
   const cfg = loadFactCheckConfig();
@@ -62,14 +65,16 @@ async function main() {
 
   // Put the records with the fewest missing words first. Evidence still needs checking.
   matches.sort((a, b) => a.missing.length - b.missing.length || b.matched.length - a.matched.length);
-  const rows = matches.slice(0, 100);
-  const summary = { scanned, titleMatches: matches.length, included: rows.length };
-  fs.writeFileSync(report, JSON.stringify({
+  const rows = reviewed ? sampleRemaining(matches, reviewed) : matches.slice(0, 100);
+  const summary = { scanned, titleMatches: matches.length,
+    ...(reviewed ? { remaining: matches.filter((q) => !reviewed.has(Number(q.id))).length } : {}),
+    included: rows.length };
+  fs.writeFileSync(output, JSON.stringify({
     review: 'Held. Check every clue, relation and option before approval. Missing lists unmatched search terms only.',
     source, credit: 'Wikipedia contributors, CC BY-SA. Article links on each row.', ...summary, rows,
   }, null, 2) + '\n');
   console.table([summary]);
-  console.log('No SQL changes. Review file:', report);
+  console.log('No SQL changes. Review file:', output);
 }
 
 main().catch((err) => {
