@@ -290,6 +290,37 @@ wrong even when its title matches. The 16,559 summaries come from a November 201
 snapshot with Freebase metadata (CC BY-SA 3.0). Some entries lack publication dates or authors.
 The links lead to current Wikipedia pages, which may have changed since the snapshot.
 
+### Reviewing the 995 Books & Authors candidates
+
+Keep the original `out/factcheck/book-review.json` from the scan of 4,953 questions.
+The preview below leaves SQL unchanged. It checks the SHA-256 fingerprint of the ordered rows
+including IDs, questions, answers, options and evidence. Running `book-preview.ts` again
+would overwrite the original export.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/book-reviewed.ts
+```
+
+Open `out/factcheck/book-decisions.json` to inspect the recommendations and links.
+The AI-assisted review used the CMU catalogue and Wikipedia articles, with additional checks
+for selected claims. These sources overlap. Some clues have only one source. The review covers
+the question and answer, with no stored distractors. Check generated options separately.
+
+The report lists 869 recommendations for approval and 126 holds with reasons.
+It is for inspection only. Editing it will not change the approval list. If you agree with
+the full set of recommendations for approval, run the following from the repository root.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/book-reviewed.ts --commit
+if ($LASTEXITCODE -eq 0) { npm run db:export -- --stock }
+```
+
+The same transaction checks apply as for the film batches. The command skips already verified
+Ready questions, checks that the other candidates remain active, held and Unsupported in the
+same topic and stops if wording, answers, options or eligibility changed. Excluded rows remain
+untouched. A failed save rolls back the batch. Each approval uses the existing manual review
+procedure, source notes and expiry settings. This command needs only local files and SQL Server.
+
 ### YouTube batch reports
 
 Run `npm run factcheck -- --youtube-batch <export-uuid> --only unchecked --dry-run --report out/youtube/check.csv`

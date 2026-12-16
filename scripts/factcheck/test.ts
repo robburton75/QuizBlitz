@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { bookHolds, reviewedBooks } from './book-decisions';
 import { bookCandidate, bookSearch } from './book-search';
 import { loadBankQuestions } from './db';
 import { writeReport } from './report';
@@ -374,6 +375,18 @@ const wikidataWorld = (items: Record<string, { name: string; links: number; valu
     }],
   ] as Array<[RegExp, Route]>;
 };
+
+test('book approvals reject replacement exports and protect the reviewed exclusions', () => {
+  for (const report of [{}, { rows: [] }, { rows: Array.from({ length: 995 }, (_, id) => ({ id })) }])
+    assert.throws(() => reviewedBooks(JSON.stringify(report)), /book-review/);
+  const held = bookHolds();
+  assert.ok([...held].every(([n, reason]) => n > 0 && n <= 995 && reason.trim()));
+  assert.match(held.get(230)!, /Lennie/);
+  assert.match(held.get(667)!, /London/);
+  assert.equal(held.has(1), false);
+  held.clear();
+  assert.ok(bookHolds().has(667));
+});
 
 test('book preview ranks plot clues before comparing the stored title and respects author and year', () => {
   const book = { page: '12', title: 'Winter Tides', author: 'Alice Jones', date: '1893-05', plot: 'Meredith hunts a stolen ruby in Leeds.' };

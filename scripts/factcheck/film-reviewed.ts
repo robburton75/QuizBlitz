@@ -1,10 +1,7 @@
 /** Optional operator sign-off on a reviewed Film report. Preview unless --commit is supplied. */
 import fs from 'node:fs';
 import { parseArgs } from 'node:util';
-import { connect, readSettings } from '../db/lib/db';
-import { loadFactCheckConfig } from './config';
-import { loadQuestionsById } from './db';
-import { FactChecker } from './engine';
+import { signOff } from './sign-off';
 import { remainingFilmReview, remainingHolds, supportingLink } from './film-remaining';
 import { firstFilmReview, sampleFilmReview } from './film-search';
 
@@ -69,7 +66,6 @@ async function main() {
   }));
   console.log('Film review', batch);
   const selected = rows.filter((_, i) => !held.has(i + 1));
-  const ids = selected.map((r) => r.id);
   if (values.remaining) {
     const path = 'out/factcheck/film-decisions.json';
     const decisions = rows.map((row, i) => ({
@@ -79,57 +75,9 @@ async function main() {
     fs.writeFileSync(path, JSON.stringify(decisions, null, 2) + '\n');
     console.log('Recommendations only. See', path);
   } else console.table([...held].map(([pos, reason]) => ({ id: rows[pos - 1].id, answer: rows[pos - 1].answer, reason })));
-  const checker = new FactChecker({ ...loadFactCheckConfig(), offline: true });
-  const settings = readSettings();
-  console.log('Using', settings.server, settings.database);
-  const { pool, sql } = await connect(settings);
-  const tx = pool.transaction();
-  try {
-    await tx.begin(sql.ISOLATION_LEVEL.SERIALIZABLE);
-    const states = await tx.request().input('ids', sql.NVarChar(sql.MAX), JSON.stringify(ids))
-      .query<{ QuestionId: number; UseStatus: string; Verification: string }>(`
-        SELECT q.QuestionId, r.UseStatus, r.Verification
-        FROM content.Question AS q WITH (UPDLOCK)
-        JOIN content.vQuestionReadiness AS r ON r.QuestionId = q.QuestionId
-        JOIN ref.Category AS c ON c.CategoryId = q.CategoryId
-        WHERE c.Code = 'FILM' AND q.QuestionId IN (SELECT CAST([value] AS int) FROM OPENJSON(@ids))`);
-    const byId = new Map(states.recordset.map((r) => [r.QuestionId, r]));
-    const questions = await loadQuestionsById(sql, tx, ids);
-    const pending: typeof selected = [];
-    for (const r of selected) {
-      const q = questions.get(r.id);
-      const state = byId.get(r.id);
-      if (!state || !q || q.question !== r.question || q.answer !== r.answer ||
-          JSON.stringify(q.wrongOptions) !== JSON.stringify(r.wrongOptions))
-        throw new Error(`Film question #${r.id} is missing or has changed since review.`);
-      if (state.UseStatus === 'Ready' && state.Verification === 'Verified') continue;
-      const gate = await checker.check(q, true);
-      if (state.UseStatus !== 'Held' || state.Verification !== 'Unsupported' ||
-          gate.status !== 'Unsupported' || gate.timeSensitive)
-        throw new Error(`Question #${r.id} is no longer eligible for this review.`);
-      pending.push(r);
-    }
-    if (values.commit && pending.length) {
-      for (const r of pending) {
-        const sources = [r.url, r.supportingUrl].filter(Boolean).join(' ');
-        const result = await tx.request()
-          .input('QuestionId', sql.Int, r.id)
-          .input('Decision', sql.VarChar(20), 'Correct')
-          .input('Notes', sql.NVarChar(500), `AI-assisted film review ${batch}, operator approved. Question and answer only. ${sources}`)
-          .execute<{ QuestionId: number; FactCheck: string; ManualVerifiedUntil: Date }>('content.usp_ResolveFactCheck');
-        const saved = result.recordset[0];
-        if (saved?.QuestionId !== r.id || saved.FactCheck !== 'Verified' || !saved.ManualVerifiedUntil)
-          throw new Error(`Could not confirm approval for #${r.id}.`);
-      }
-      await tx.commit();
-    } else await tx.rollback();
-    console.log(`${values.commit ? 'Newly approved' : 'Preview only. Would approve'}: ${pending.length}. Already ready: ${ids.length - pending.length}. Excluded: ${held.size}.`);
-  } catch (err) {
-    await tx.rollback().catch(() => {}); // SQL Server may already have rolled back.
-    throw err;
-  } finally {
-    await pool.close();
-  }
+  await signOff('FILM', 'film review ' + batch, selected.map((r) => ({
+    ...r, links: r.supportingUrl ? [r.url, r.supportingUrl] : [r.url],
+  })), held.size, !!values.commit);
 }
 
 main().catch((err) => {
