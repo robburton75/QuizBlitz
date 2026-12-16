@@ -5,6 +5,7 @@ import { connect, readSettings } from '../db/lib/db';
 import { loadFactCheckConfig } from './config';
 import { loadQuestionsById } from './db';
 import { FactChecker } from './engine';
+import { remainingFilmReview, remainingHolds, supportingLink } from './film-remaining';
 import { firstFilmReview, sampleFilmReview } from './film-search';
 
 // One-based positions in the fingerprinted report, never question IDs.
@@ -32,22 +33,52 @@ const sampleHolds = new Map([
 
 // Some catalogue links now lead to a disambiguation page.
 const references = new Map([
+  ['The_Man_in_the_Moon', 'https://en.wikipedia.org/wiki/The_Man_in_the_Moon_(1991_film)'],
+  ['Sense_and_Sensibility_(film)', 'https://en.wikipedia.org/wiki/Sense_and_Sensibility_(1995_film)'],
+  ['Anaconda_(film)', 'https://en.wikipedia.org/wiki/Anaconda_(1997_film)'],
+  ['Just_Like_Heaven_(film)', 'https://en.wikipedia.org/wiki/Just_like_Heaven_(2005_film)'],
+  ['The_Hand_That_Rocks_the_Cradle_(film)', 'https://en.wikipedia.org/wiki/The_Hand_That_Rocks_the_Cradle_(1992_film)'],
+  ['Sayonara', 'https://en.wikipedia.org/wiki/Sayonara_(1957_film)'],
+  ['Starman_(film)', 'https://en.wikipedia.org/wiki/Starman_(1984_film)'],
+  ['Charly', 'https://en.wikipedia.org/wiki/Charly_(1968_film)'],
+  ['The_Loved_One_(film)', 'https://en.wikipedia.org/wiki/The_Loved_One_(1965_film)'],
+  ['Frida_(film)', 'https://en.wikipedia.org/wiki/Frida_(2002_film)'],
+  ['Anchors_Aweigh_(film)', 'https://en.wikipedia.org/wiki/Anchors_Aweigh_(1945_film)'],
+  ['One_Fine_Day_(film)', 'https://en.wikipedia.org/wiki/One_Fine_Day_(1996_film)'],
   ['The_Favourite', 'https://www.searchlightpictures.com/thefavourite/'],
   ['The_Kingdom', 'https://en.wikipedia.org/wiki/The_Kingdom_(2007_film)'],
   ['The_Cat_in_the_Hat_(film)', 'https://en.wikipedia.org/wiki/The_Cat_in_the_Hat_(2003_film)'],
 ]);
 
+function reference(url: string) {
+  return references.get(url.slice(url.lastIndexOf('/') + 1)) ?? url;
+}
+
 async function main() {
-  const { values } = parseArgs({ options: { commit: { type: 'boolean' }, sample: { type: 'boolean' } } });
-  const rows = values.sample
-    ? sampleFilmReview(fs.readFileSync('out/factcheck/film-sample.json', 'utf8'))
-    : firstFilmReview(fs.readFileSync('out/factcheck/film-review.json', 'utf8'));
-  const held = values.sample ? sampleHolds : firstHolds;
-  const batch = values.sample ? '2 (random sample)' : '1';
+  const { values } = parseArgs({ options: {
+    commit: { type: 'boolean' }, sample: { type: 'boolean' }, remaining: { type: 'boolean' },
+  } });
+  if (values.sample && values.remaining) throw new Error('Choose either --sample or --remaining.');
+  const [name, read, held, batch] = values.remaining
+    ? ['film-remaining', remainingFilmReview, remainingHolds(), '3 (remaining)'] as const
+    : values.sample
+      ? ['film-sample', sampleFilmReview, sampleHolds, '2 (random sample)'] as const
+      : ['film-review', firstFilmReview, firstHolds, '1'] as const;
+  const rows = read(fs.readFileSync(`out/factcheck/${name}.json`, 'utf8')).map((row, i) => ({
+    ...row, url: reference(row.url), supportingUrl: values.remaining ? supportingLink(i + 1) : undefined,
+  }));
   console.log('Film review', batch);
   const selected = rows.filter((_, i) => !held.has(i + 1));
   const ids = selected.map((r) => r.id);
-  console.table([...held].map(([pos, reason]) => ({ id: rows[pos - 1].id, answer: rows[pos - 1].answer, reason })));
+  if (values.remaining) {
+    const path = 'out/factcheck/film-decisions.json';
+    const decisions = rows.map((row, i) => ({
+      ...row, recommendation: held.has(i + 1) ? 'Hold' : 'Approve',
+      reason: held.get(i + 1),
+    }));
+    fs.writeFileSync(path, JSON.stringify(decisions, null, 2) + '\n');
+    console.log('Recommendations only. See', path);
+  } else console.table([...held].map(([pos, reason]) => ({ id: rows[pos - 1].id, answer: rows[pos - 1].answer, reason })));
   const checker = new FactChecker({ ...loadFactCheckConfig(), offline: true });
   const settings = readSettings();
   console.log('Using', settings.server, settings.database);
@@ -80,11 +111,11 @@ async function main() {
     }
     if (values.commit && pending.length) {
       for (const r of pending) {
-        const url = references.get(r.url.slice(r.url.lastIndexOf('/') + 1)) ?? r.url;
+        const sources = [r.url, r.supportingUrl].filter(Boolean).join(' ');
         const result = await tx.request()
           .input('QuestionId', sql.Int, r.id)
           .input('Decision', sql.VarChar(20), 'Correct')
-          .input('Notes', sql.NVarChar(500), `AI-assisted film review ${batch}, operator approved. Question and answer only. ${url}`)
+          .input('Notes', sql.NVarChar(500), `AI-assisted film review ${batch}, operator approved. Question and answer only. ${sources}`)
           .execute<{ QuestionId: number; FactCheck: string; ManualVerifiedUntil: Date }>('content.usp_ResolveFactCheck');
         const saved = result.recordset[0];
         if (saved?.QuestionId !== r.id || saved.FactCheck !== 'Verified' || !saved.ManualVerifiedUntil)

@@ -10,6 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { loadBankQuestions } from './db';
 import { writeReport } from './report';
+import { remainingFilmReview, remainingHolds, supportingLink } from './film-remaining';
 import { filmSearch, filmCandidate, firstFilmReview, sampleFilmReview, sampleRemaining } from './film-search';
 import { judge } from './build';
 import { extractClaims } from './claims';
@@ -397,6 +398,18 @@ test('film preview finds a title from clues alone and rejects ties, conflicting 
 test('sample approvals reject other film reports, missing rows and unrelated 100-row batches', () => {
   for (const data of [{}, { rows: [] }, { rows: Array.from({ length: 100 }, (_, id) => ({ id })) }])
     assert.throws(() => sampleFilmReview(JSON.stringify(data)), /film-sample/);
+});
+
+test('remaining film decisions reject a different export even with the expected number of rows', () => {
+  for (const data of [{}, { rows: [] }, { rows: Array.from({ length: 1250 }, (_, id) => ({ id })) }])
+    assert.throws(() => remainingFilmReview(JSON.stringify(data)), /film-remaining/);
+  const holds = remainingHolds();
+  assert.match(holds.get(433)!, /Azteca/);
+  assert.match(holds.get(1084)!, /Infinity War/);
+  assert.equal(holds.has(1), false);
+  assert.equal(supportingLink(1247), 'https://www.oscars.org/oscars/ceremonies/1966');
+  assert.equal(supportingLink(1237), 'https://en.wikipedia.org/wiki/Mean_Girls_(musical)');
+  assert.equal(supportingLink(1), undefined);
 });
 
 test('film follow-up rejects substitute reports and samples the remainder without selecting by rank', () => {

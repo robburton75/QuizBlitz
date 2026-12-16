@@ -224,6 +224,37 @@ npm exec --offline -- tsx scripts/factcheck/film-reviewed.ts --sample --commit
 npm run db:export -- --stock
 ```
 
+### Review the final film export
+
+Keep the original `out/factcheck/film-remaining.json`. **Do not regenerate it.** Use
+`film-reviewed.ts` for the following steps. Run this preview first.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/film-reviewed.ts --remaining
+```
+
+The preview leaves SQL unchanged. It writes `out/factcheck/film-decisions.json` with all 1,250
+recommendations, source links and reasons for the 120 holds. This is a local report. Editing it
+does not change what gets approved. The recommendations cover the stored questions and answers.
+There were no stored distractors. Check any later generated options separately.
+
+These are AI-assisted recommendations from a review of the clues and film catalogue, with
+additional checks against film articles, Academy records and other references. Some clues rely
+on a single source. The title matcher alone cannot release anything. If you accept all 1,130
+recommendations for approval, use the following commands.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/film-reviewed.ts --remaining --commit
+if ($LASTEXITCODE -eq 0) { npm run db:export -- --stock }
+```
+
+The script checks a SHA-256 fingerprint of all ordered input rows, including the options,
+before connecting. It leaves exclusions untouched, skips already verified Ready records
+and checks current SQL text, answers, options and eligibility before saving any approvals.
+A mismatch or a failed save rolls back the batch. Each approval uses the existing manual
+review procedure and expiry period. The preview and commit work offline apart from the SQL
+connection. No new schema or API keys are needed.
+
 ### YouTube batch reports
 
 Run `npm run factcheck -- --youtube-batch <export-uuid> --only unchecked --dry-run --report out/youtube/check.csv`
