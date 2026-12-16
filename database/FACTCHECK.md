@@ -137,6 +137,33 @@ The sample takes up to 25 held Unsupported questions each from Books & Authors, 
 Films and TV Shows & Series. Its ordering is repeatable for an unchanged bank. Sampling never
 changes verification. Keep both local files out of Git.
 
+### Film evidence preview
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/film-preview.ts
+```
+
+This read-only experiment scans active, selectable **Film** questions marked Unsupported across
+all subcategories. The script downloads a [fixed public catalogue](https://github.com/prust/wikipedia-movie-data/tree/cef043a7263498604cd4b26feb84af059a950391)
+once (26 MB) and checks its SHA-256 hash. The npm flag prevents package downloads. The script
+itself needs internet on the first run. Further runs use the copy under `out/factcheck`. No
+question text or answers leave the machine. The catalogue mostly covers US films through 2023.
+
+The search uses only question wording. If given a single year, it limits results to that year.
+It weights uncommon words more heavily and skips ties, weak leads and close runners-up.
+Only afterwards does it compare the leading title with the saved answer, ignoring case and
+punctuation. It skips obvious duplicate options and manual or time-sensitive checks.
+
+`scanned` counts questions read. `titleMatches` counts candidates, including partial evidence.
+`included` counts the first 100 or fewer in `out/factcheck/film-review.json`, prioritising the
+fewest unmatched search terms. The file contains local questions, options and reference extracts.
+Keep it out of Git. Extracts are from Wikipedia contributors via the catalogue, with individual
+article links for review ([CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/)).
+
+Check the full wording and every option. A cast list cannot establish which actor played a role.
+Even an empty `missing` list only means the search terms occurred somewhere in the record.
+The preview never updates SQL, marks a result Verified or changes the video generator.
+
 ### YouTube batch reports
 
 Run `npm run factcheck -- --youtube-batch <export-uuid> --only unchecked --dry-run --report out/youtube/check.csv`

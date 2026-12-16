@@ -10,6 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { loadBankQuestions } from './db';
 import { writeReport } from './report';
+import { filmSearch, filmCandidate } from './film-search';
 import { judge } from './build';
 import { extractClaims } from './claims';
 import { loadFactCheckConfig, type FactCheckConfig } from './config';
@@ -371,6 +372,27 @@ const wikidataWorld = (items: Record<string, { name: string; links: number; valu
     }],
   ] as Array<[RegExp, Route]>;
 };
+
+test('film preview finds a title from clues alone and rejects ties, conflicting options and changed answers', () => {
+  const film = {
+    title: 'Lake Quest', year: 2001, cast: ['Asha Brooks', 'Rob Winter'], genres: ['Mystery'],
+    href: 'Lake_Quest', extract: 'A botanist traces a missing kayak near a waterfall.',
+  };
+  const other = Array.from({ length: 100 }, (_, i) => ({ ...film, title: 'Other ' + i, cast: [], extract: 'Space.' }));
+  const search = filmSearch([...other, film]);
+  const input = { question: 'Which 2001 film stars Asha Brooks as a botanist searching for a kayak near a waterfall?', answer: film.title };
+  assert.equal(search(input.question)?.film.title, film.title);
+  const row = filmCandidate(input, search)!;
+  assert.deepEqual(row.missing, ['searching']);
+  assert.ok(!('status' in row));
+  assert.equal(filmCandidate({ ...input, answer: 'Other 1' }, search), undefined);
+  assert.equal(filmCandidate({ ...input, wrongOptions: ['The Lake Quest'] }, search), undefined);
+  assert.equal(search(input.question.replace('2001', '2002')), undefined);
+  assert.equal(search(input.question.replace('stars', 'does not star')), undefined);
+  assert.equal(search('Which 2001 film stars Asha Brooks?'), undefined);
+  const tied = filmSearch([...other, film, { ...film, title: 'A Different Film' }]);
+  assert.equal(tied(input.question), undefined);
+});
 
 test('unsupported preview pages only active Unsupported records even with explicit IDs', async () => {
   const params = new Map<string, unknown>();
