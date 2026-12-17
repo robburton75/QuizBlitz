@@ -437,6 +437,39 @@ under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The previ
 HTML and selects relevant credits. Preserve attribution and observe ShareAlike if redistributing
 adapted TVmaze data. The preview does not add these descriptions to published quizzes.
 
+### Reviewing the 715 TV Shows & Series candidates
+
+Use the original `out/factcheck/tv-review.json` from the scan of 1,996 questions. Rerunning
+`tv-preview.ts` would replace that file. The review works offline against local SQL Server.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/tv-reviewed.ts
+```
+
+This preview checks a SHA-256 fingerprint of the ordered rows, including IDs, wording, answers,
+options and evidence. It writes `out/factcheck/tv-decisions.json` for inspection and rolls back
+the SQL transaction. Its `rows` array includes 673 recommendations for approval (672 programme
+titles and one creator) and 42 holds with reasons. Editing the decisions file cannot change the
+approval list. The original scanner deferred 317 programme lookups. A programme can appear in multiple questions.
+
+The AI-assisted review used TVmaze credits, descriptions and episode information. There are
+additional article links for 228 rows, including some exclusions. Some details rely on judgement
+and were not independently confirmed. No wrong options were stored in this export. Check generated
+options separately. Keep the attribution and licence notice with the TVmaze material.
+
+Only run the next command if you accept the full set of proposed approvals.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/tv-reviewed.ts --commit
+if ($LASTEXITCODE -eq 0) { npm run db:export -- --stock }
+```
+
+The transaction checks that each selected question still has its reviewed text, answer, options,
+category and topic. It skips already verified Ready rows and requires the rest to remain Held and
+Unsupported with no time-sensitive flag. A failed check or save rolls back the batch. The existing
+manual resolution procedure records source links and applies its normal expiry. Excluded rows
+remain untouched. No new TVmaze requests are needed for either command.
+
 ### YouTube batch reports
 
 Run `npm run factcheck -- --youtube-batch <export-uuid> --only unchecked --dry-run --report out/youtube/check.csv`

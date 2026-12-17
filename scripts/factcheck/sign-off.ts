@@ -13,9 +13,11 @@ interface ReviewedQuestion {
 }
 
 export async function signOff(
-  category: 'FILM' | 'LITERATURE' | 'MUSIC', review: string, selected: ReviewedQuestion[], excluded: number, commit: boolean,
+  category: 'FILM' | 'LITERATURE' | 'MUSIC' | 'TELEVISION', review: string, selected: ReviewedQuestion[], excluded: number, commit: boolean,
 ) {
-  const topic = { FILM: undefined, LITERATURE: 'Books & Authors', MUSIC: 'Songs & Artists' }[category];
+  const topic = {
+    FILM: undefined, LITERATURE: 'Books & Authors', MUSIC: 'Songs & Artists', TELEVISION: 'TV Shows & Series',
+  }[category];
   const ids = selected.map((r) => r.id);
   const checker = new FactChecker({ ...loadFactCheckConfig(), offline: true });
   const settings = readSettings();

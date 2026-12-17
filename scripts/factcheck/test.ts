@@ -11,6 +11,7 @@ import path from 'node:path';
 import { bookHolds, reviewedBooks } from './book-decisions';
 import { bookCandidate, bookSearch } from './book-search';
 import { loadBankQuestions } from './db';
+import { reviewedTv, tvHolds, tvReferences } from './tv-decisions';
 import { catalogue, showCredits, tvClient } from './tvmaze';
 import { creditQueue, tvCandidate, tvSearch, type Credit, type Show } from './tv-search';
 import { musicContext, musicHolds, reviewedMusic } from './music-decisions';
@@ -388,6 +389,26 @@ const cast: Credit[] = [
   { type: 'Cast', person: 'Amy Gold', role: 'Anna Lane' },
   { type: 'Creator', person: 'Ben Lee', role: 'Creator' },
 ];
+
+test('TV approvals reject unrelated, incomplete and substitute reports of the same length', () => {
+  for (const report of [{}, { rows: [] }, { rows: Array.from({ length: 715 }, (_, id) => ({ id })) }])
+    assert.throws(() => reviewedTv(JSON.stringify(report)), /tv-review/);
+  const held = tvHolds();
+  assert.equal(held.size, 42);
+  assert.ok([...held].every(([n, reason]) => n > 0 && n <= 715 && reason.trim()));
+  assert.match(held.get(150)!, /remake/);
+  assert.match(held.get(496)!, /another series/);
+  assert.equal(held.has(107), false);
+  held.clear();
+  assert.equal(tvHolds().size, 42);
+});
+
+test('TV references preserve evidence for approvals and exclusions', () => {
+  assert.ok(tvReferences(107).includes('https://en.wikipedia.org/wiki/Sidney_Sheldon'));
+  assert.equal(tvReferences(616).length, 2);
+  assert.equal(tvReferences(439).length, 2);
+  assert.deepEqual(tvReferences(0), []);
+});
 
 test('TV titles need evidence and reject contradictory roles, options, remakes and dates', () => {
   const shows = [show(1, 'Harbour Road'), show(2, 'Old Street')];
