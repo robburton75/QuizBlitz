@@ -626,6 +626,48 @@ The same transaction and eligibility checks apply as for the first Geography
 batch. The original export controls the selection. The decisions file is only
 a report. Omitting `--follow-up` selects the first batch and its separate holds.
 
+### Science preview
+
+Run from the project root. This command takes no arguments and cannot approve
+questions.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/science-preview.ts
+```
+
+The npm flag uses the installed tools. The script itself downloads one pinned
+10.8 MB [Princeton WordNet 3.0 archive](https://github.com/nltk/nltk_data/tree/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora)
+on first use. It checks the SHA-256 hash before reading the noun definitions
+and licence. Later runs reuse `out/factcheck/wordnet-cbda5ea6.zip`. No API keys,
+per-question requests, YouTube access or SQL changes are needed.
+
+The preview reads active, selectable Science questions with a saved
+`Unsupported` result in ID order. It skips time-sensitive rows, manual checks
+and questions covered by the existing fixed reference rules. Only a completed
+scan replaces `out/factcheck/science-review.json`.
+
+- `references` counts candidates where the full question matches a supported
+  pattern. The lookup uses the clue before comparing the stored answer and
+  wrong options. Chemical symbols are case sensitive. Numeric subscripts and
+  plain digits are equivalent. Some compounds have several formula conventions.
+- `definitions` counts WordNet candidates. The search uses a unique synonym
+  lookup or ranks noun definitions by shared clue words, weighting uncommon
+  words more heavily. Ties and close scores are excluded. The report includes
+  the noun offset, definition, matched and missing terms, and WordNet licence.
+- `rows` contains both groups. Every candidate still needs review. Check the
+  full question, units with several uses, ambiguous abbreviations and all
+  alternatives. A matching dictionary entry can support only part of a clue.
+- `breakdown` groups counts by topic. `sample` contains up to five unmatched
+  examples per topic, capped at 100 in total, for planning further checks.
+
+The compact reference table uses [PubChem](https://pubchem.ncbi.nlm.nih.gov/)
+for elements and compounds, [NIST](https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-4-two-classes-si-units-and-si-prefixes)
+for SI units, MedlinePlus for [word parts](https://medlineplus.gov/appendixa.html)
+and [abbreviations](https://medlineplus.gov/appendixb.html), NASA planetary
+fact pages and the Wikipedia lists of [constellations](https://en.wikipedia.org/wiki/IAU_designated_constellations)
+and [spaceflight records](https://en.wikipedia.org/wiki/List_of_spaceflight_records).
+Each candidate includes a source link. Preview results have no effect on quiz eligibility.
+
 ### YouTube batch reports
 
 Run `npm run factcheck -- --youtube-batch <export-uuid> --only unchecked --dry-run --report out/youtube/check.csv`

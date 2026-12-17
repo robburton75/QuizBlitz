@@ -1,0 +1,428 @@
+kind	subject	values	reference
+Element	Hydrogen	H	1
+Element	Helium	He	2
+Element	Lithium	Li	3
+Element	Beryllium	Be	4
+Element	Boron	B	5
+Element	Carbon	C	6
+Element	Nitrogen	N	7
+Element	Oxygen	O	8
+Element	Fluorine	F	9
+Element	Neon	Ne	10
+Element	Sodium	Na	11
+Element	Magnesium	Mg	12
+Element	Aluminum|Aluminium	Al	13
+Element	Silicon	Si	14
+Element	Phosphorus	P	15
+Element	Sulfur|Sulphur	S	16
+Element	Chlorine	Cl	17
+Element	Argon	Ar	18
+Element	Potassium	K	19
+Element	Calcium	Ca	20
+Element	Scandium	Sc	21
+Element	Titanium	Ti	22
+Element	Vanadium	V	23
+Element	Chromium	Cr	24
+Element	Manganese	Mn	25
+Element	Iron	Fe	26
+Element	Cobalt	Co	27
+Element	Nickel	Ni	28
+Element	Copper	Cu	29
+Element	Zinc	Zn	30
+Element	Gallium	Ga	31
+Element	Germanium	Ge	32
+Element	Arsenic	As	33
+Element	Selenium	Se	34
+Element	Bromine	Br	35
+Element	Krypton	Kr	36
+Element	Rubidium	Rb	37
+Element	Strontium	Sr	38
+Element	Yttrium	Y	39
+Element	Zirconium	Zr	40
+Element	Niobium	Nb	41
+Element	Molybdenum	Mo	42
+Element	Technetium	Tc	43
+Element	Ruthenium	Ru	44
+Element	Rhodium	Rh	45
+Element	Palladium	Pd	46
+Element	Silver	Ag	47
+Element	Cadmium	Cd	48
+Element	Indium	In	49
+Element	Tin	Sn	50
+Element	Antimony	Sb	51
+Element	Tellurium	Te	52
+Element	Iodine	I	53
+Element	Xenon	Xe	54
+Element	Cesium|Caesium	Cs	55
+Element	Barium	Ba	56
+Element	Lanthanum	La	57
+Element	Cerium	Ce	58
+Element	Praseodymium	Pr	59
+Element	Neodymium	Nd	60
+Element	Promethium	Pm	61
+Element	Samarium	Sm	62
+Element	Europium	Eu	63
+Element	Gadolinium	Gd	64
+Element	Terbium	Tb	65
+Element	Dysprosium	Dy	66
+Element	Holmium	Ho	67
+Element	Erbium	Er	68
+Element	Thulium	Tm	69
+Element	Ytterbium	Yb	70
+Element	Lutetium	Lu	71
+Element	Hafnium	Hf	72
+Element	Tantalum	Ta	73
+Element	Tungsten	W	74
+Element	Rhenium	Re	75
+Element	Osmium	Os	76
+Element	Iridium	Ir	77
+Element	Platinum	Pt	78
+Element	Gold	Au	79
+Element	Mercury	Hg	80
+Element	Thallium	Tl	81
+Element	Lead	Pb	82
+Element	Bismuth	Bi	83
+Element	Polonium	Po	84
+Element	Astatine	At	85
+Element	Radon	Rn	86
+Element	Francium	Fr	87
+Element	Radium	Ra	88
+Element	Actinium	Ac	89
+Element	Thorium	Th	90
+Element	Protactinium	Pa	91
+Element	Uranium	U	92
+Element	Neptunium	Np	93
+Element	Plutonium	Pu	94
+Element	Americium	Am	95
+Element	Curium	Cm	96
+Element	Berkelium	Bk	97
+Element	Californium	Cf	98
+Element	Einsteinium	Es	99
+Element	Fermium	Fm	100
+Element	Mendelevium	Md	101
+Element	Nobelium	No	102
+Element	Lawrencium	Lr	103
+Element	Rutherfordium	Rf	104
+Element	Dubnium	Db	105
+Element	Seaborgium	Sg	106
+Element	Bohrium	Bh	107
+Element	Hassium	Hs	108
+Element	Meitnerium	Mt	109
+Element	Darmstadtium	Ds	110
+Element	Roentgenium	Rg	111
+Element	Copernicium	Cn	112
+Element	Nihonium	Nh	113
+Element	Flerovium	Fl	114
+Element	Moscovium	Mc	115
+Element	Livermorium	Lv	116
+Element	Tennessine	Ts	117
+Element	Oganesson	Og	118
+Formula	Hydrogen Peroxide	H2O2	784
+Formula	Calcium Carbonate	CaCO3|CCaO3	10112
+Formula	Tricalcium Phosphate	Ca3O8P2	24456
+Formula	Potassium Hydroxide	KOH|HKO	14797
+Formula	Pyridine	C5H5N	1049
+Formula	Citric Acid	C6H8O7	311
+Formula	Formic Acid	HCOOH|CH2O2	284
+Formula	Benzene	C6H6	241
+Formula	Acetylene|ethyne	C2H2	6326
+Formula	Ethylene|ethene	C2H4	6325
+Formula	Acetone	C3H6O	180
+Formula	Nitric Acid	HNO3	944
+Formula	Caffeine	C8H10N4O2	2519
+Formula	Phosphine	PH3|H3P	24404
+Formula	Aspirin	C9H8O4	2244
+Formula	Succinic Acid	C4H6O4	1110
+Formula	Phosphoric Acid	H3PO4|H3O4P	1004
+Formula	Hydrogen Bromide	HBr|BrH	260
+Formula	Acetic Acid|ethanoic acid	CH3COOH|C2H4O2	176
+Formula	Benzoic Acid	C7H6O2	243
+Formula	Iodine	I2	807
+Formula	Silver Nitrate	AgNO3	24470
+Formula	Lithium nitrate	LiNO3	10129889
+Formula	Sodium Acetate	C2H3NaO2	517045
+Formula	Methyl isobutyrate	C5H10O2	11039
+Formula	Water	H2O	962
+Formula	Carbon Dioxide	CO2	280
+Formula	Sodium Chloride|table salt|table salt (sodium chloride)|common salt	NaCl|ClNa	5234
+Formula	Methane	CH4	297
+Formula	Ammonia	NH3|H3N	222
+Formula	Ozone	O3	24823
+Formula	Sulfuric Acid|sulphuric acid	H2SO4|H2O4S	1118
+Formula	Hydrochloric Acid	HCl|ClH	313
+Formula	Methanol	CH3OH|CH4O	887
+Formula	Oxygen	O2	977
+Formula	D-Glucose|glucose	C6H12O6	5793
+Formula	Ethanol|ethyl alcohol	C2H5OH|C2H6O	702
+Formula	Carbon Monoxide	CO	281
+Formula	Sodium Hydroxide	NaOH|HNaO	14798
+Formula	Sodium Bicarbonate|sodium bicarbonate (baking soda)|baking soda|sodium hydrogen carbonate	NaHCO3|CHNaO3	516892
+Formula	Potassium Permanganate	KMnO4	516875
+Formula	Propane	C3H8	6334
+Formula	Nitrous Oxide|nitrous oxide (laughing gas)|laughing gas	N2O	948
+Formula	Silica|silicon dioxide	SiO2|O2Si	24261
+Unit	metre|meter	length	NIST
+Unit	kilogram	mass	NIST
+Unit	second	time	NIST
+Unit	ampere	electric current	NIST
+Unit	kelvin	thermodynamic temperature|temperature	NIST
+Unit	mole	amount of substance	NIST
+Unit	candela	luminous intensity	NIST
+Unit	square metre|square meter	area	NIST
+Unit	cubic metre|cubic meter	volume	NIST
+Unit	metre per second|meter per second	speed|velocity	NIST
+Unit	metre per second squared|meter per second squared	acceleration	NIST
+Unit	reciprocal metre|reciprocal meter	wavenumber	NIST
+Unit	kilogram per cubic metre|kilogram per cubic meter	density|mass density	NIST
+Unit	cubic metre per kilogram|cubic meter per kilogram	specific volume	NIST
+Unit	ampere per square metre|ampere per square meter	current density	NIST
+Unit	ampere per metre|ampere per meter	magnetic field strength	NIST
+Unit	candela per square metre|candela per square meter	luminance	NIST
+Unit	mole per cubic metre|mole per cubic meter	amount concentration|concentration	NIST
+Unit	radian	plane angle	NIST
+Unit	steradian	solid angle	NIST
+Unit	hertz	frequency	NIST
+Unit	newton	force	NIST
+Unit	pascal	pressure|stress	NIST
+Unit	joule	energy|work|amount of heat	NIST
+Unit	watt	power|radiant flux	NIST
+Unit	coulomb	electric charge|amount of electricity	NIST
+Unit	volt	electric potential difference|electromotive force|voltage|electric potential difference (voltage)	NIST
+Unit	farad	capacitance|electrical capacitance	NIST
+Unit	ohm	electric resistance|electrical resistance	NIST
+Unit	siemens	electric conductance	NIST
+Unit	weber	magnetic flux	NIST
+Unit	tesla	magnetic flux density	NIST
+Unit	henry	inductance	NIST
+Unit	degree Celsius	Celsius temperature	NIST
+Unit	lumen	luminous flux	NIST
+Unit	lux	illuminance	NIST
+Unit	becquerel	activity referred to a radionuclide|radioactivity	NIST
+Unit	gray	absorbed dose|specific energy (imparted)|kerma|absorbed radiation dose	NIST
+Unit	sievert	dose equivalent|ambient dose equivalent|directional dose equivalent|personal dose equivalent	NIST
+Unit	katal	catalytic activity	NIST
+Medical	ABG	Arterial blood gases	MedlinePlus
+Medical	ACE	Angiotensin converting enzyme	MedlinePlus
+Medical	ACL	Anterior cruciate ligament	MedlinePlus
+Medical	ADHD	Attention deficit hyperactivity disorder	MedlinePlus
+Medical	AIDS	Acquired immunodeficiency syndrome	MedlinePlus
+Medical	ALS	Amyotrophic lateral sclerosis	MedlinePlus
+Medical	ALT	Alanine aminotransferase	MedlinePlus
+Medical	AMD	Age-related macular degeneration	MedlinePlus
+Medical	AMI	Acute myocardial infarction	MedlinePlus
+Medical	AST	Aspartate aminotransferase	MedlinePlus
+Medical	AVM	Arteriovenous malformation	MedlinePlus
+Medical	BMI	Body mass index	MedlinePlus
+Medical	BP	Blood pressure	MedlinePlus
+Medical	BPH	Benign prostatic hypertrophy	MedlinePlus
+Medical	BUN	Blood urea nitrogen	MedlinePlus
+Medical	CABG	Coronary artery bypass graft	MedlinePlus
+Medical	CAD	Coronary artery disease	MedlinePlus
+Medical	CBC	Complete blood count	MedlinePlus
+Medical	CHF	Congestive heart failure	MedlinePlus
+Medical	CMV	Cytomegalovirus	MedlinePlus
+Medical	CNS	Central nervous system	MedlinePlus
+Medical	COPD	Chronic obstructive pulmonary disease	MedlinePlus
+Medical	CPR	Cardiopulmonary resuscitation	MedlinePlus
+Medical	CRP	C-reactive protein	MedlinePlus
+Medical	CSF	Cerebrospinal fluid	MedlinePlus
+Medical	CVA	Cerebrovascular accident	MedlinePlus
+Medical	CXR	Chest x-ray	MedlinePlus
+Medical	DVT	Deep-vein thrombosis	MedlinePlus
+Medical	ECG|EKG	Electrocardiogram	MedlinePlus
+Medical	EEG	Electroencephalogram	MedlinePlus
+Medical	EMG	Electromyography	MedlinePlus
+Medical	ENT	Ear, nose and throat	MedlinePlus
+Medical	ESR	Erythrocyte sedimentation rate	MedlinePlus
+Medical	FSH	Follicle stimulating hormone	MedlinePlus
+Medical	GERD	Gastroesophageal reflux disease	MedlinePlus
+Medical	GFR	Glomerular filtration rate	MedlinePlus
+Medical	HAV	Hepatitis A virus	MedlinePlus
+Medical	HBV	Hepatitis B virus	MedlinePlus
+Medical	HCV	Hepatitis C virus	MedlinePlus
+Medical	HDL	High density lipoprotein	MedlinePlus
+Medical	HIV	Human immunodeficiency virus	MedlinePlus
+Medical	HRT	Hormone replacement therapy	MedlinePlus
+Medical	IBD	Inflammatory bowel disease	MedlinePlus
+Medical	IBS	Irritable bowel syndrome	MedlinePlus
+Medical	ICU	Intensive care unit	MedlinePlus
+Medical	IUD	Intrauterine device	MedlinePlus
+Medical	IV	Intravenous	MedlinePlus
+Medical	LDL	Low density lipoprotein	MedlinePlus
+Medical	MI	Myocardial infarction	MedlinePlus
+Medical	MMR	Measles, mumps, and rubella	MedlinePlus
+Medical	MRI	Magnetic resonance imaging	MedlinePlus
+Medical	MRSA	Methicillin-resistant Staphylococcus aureus	MedlinePlus
+Medical	MS	Multiple sclerosis	MedlinePlus
+Medical	NSAID	Non-steroidal anti-inflammatory drug	MedlinePlus
+Medical	OCD	Obsessive-compulsive disorder	MedlinePlus
+Medical	PET	Positron emission tomography	MedlinePlus
+Medical	PMS	Premenstrual syndrome	MedlinePlus
+Medical	PSA	Prostate specific antigen	MedlinePlus
+Medical	RBC	Red blood cell	MedlinePlus
+Medical	RSV	Respiratory syncytial virus	MedlinePlus
+Medical	SIDS	Sudden infant death syndrome	MedlinePlus
+Medical	SLE	Systemic lupus erythematosus	MedlinePlus
+Medical	STD	Sexually transmitted disease	MedlinePlus
+Medical	TB	Tuberculosis	MedlinePlus
+Medical	TIA	Transient ischemic attack	MedlinePlus
+Medical	TMJ	Temporomandibular joint	MedlinePlus
+Medical	TSH	Thyroid stimulating hormone	MedlinePlus
+Medical	UTI	Urinary tract infection	MedlinePlus
+Medical	WBC	White blood cell	MedlinePlus
+Star	Andromeda	Alpheratz	Constellations
+Star	Apus	Paradys	Constellations
+Star	Aquarius	Sadalsuud	Constellations
+Star	Aquila	Altair	Constellations
+Star	Aries	Hamal	Constellations
+Star	Auriga	Capella	Constellations
+Star	Boötes	Arcturus	Constellations
+Star	Cancer	Tarf	Constellations
+Star	Canes Venatici	Cor Caroli	Constellations
+Star	Canis Major	Sirius	Constellations
+Star	Canis Minor	Procyon	Constellations
+Star	Capricornus	Deneb Algedi	Constellations
+Star	Carina	Canopus	Constellations
+Star	Cassiopeia	Schedar	Constellations
+Star	Centaurus	Alpha Centauri	Constellations
+Star	Cepheus	Alderamin	Constellations
+Star	Cetus	Diphda	Constellations
+Star	Circinus	Xami	Constellations
+Star	Columba	Phact	Constellations
+Star	Corvus	Gienah	Constellations
+Star	Crux	Acrux	Constellations
+Star	Cygnus	Deneb	Constellations
+Star	Delphinus	Rotanev	Constellations
+Star	Draco	Eltanin	Constellations
+Star	Equuleus	Kitalpha	Constellations
+Star	Eridanus	Achernar	Constellations
+Star	Fornax	Dalim	Constellations
+Star	Gemini	Pollux	Constellations
+Star	Grus	Alnair	Constellations
+Star	Hydra	Alphard	Constellations
+Star	Lacerta	Stellio	Constellations
+Star	Leo	Regulus	Constellations
+Star	Leo Minor	Praecipua	Constellations
+Star	Lepus	Arneb	Constellations
+Star	Lupus	Uridim	Constellations
+Star	Lyra	Vega	Constellations
+Star	Mensa	Hoerikwaggo	Constellations
+Star	Ophiuchus	Rasalhague	Constellations
+Star	Orion	Rigel	Constellations
+Star	Pavo	Peacock	Constellations
+Star	Pegasus	Enif	Constellations
+Star	Perseus	Mirfak	Constellations
+Star	Phoenix	Ankaa	Constellations
+Star	Pisces	Alpherg	Constellations
+Star	Piscis Austrinus	Fomalhaut	Constellations
+Star	Puppis	Naos	Constellations
+Star	Reticulum	Rhombus	Constellations
+Star	Sagitta	Telum	Constellations
+Star	Sagittarius	Kaus Australis	Constellations
+Star	Scorpius	Antares	Constellations
+Star	Scutum	Tianbian	Constellations
+Star	Serpens	Unukalhai	Constellations
+Star	Taurus	Aldebaran	Constellations
+Star	Triangulum	Alaybasan	Constellations
+Star	Triangulum Australe	Atria	Constellations
+Star	Ursa Major	Alioth	Constellations
+Star	Ursa Minor	Polaris	Constellations
+Star	Virgo	Spica	Constellations
+Star	Vulpecula	Anser	Constellations
+Root	acous|acouso	hearing	MedlinePlus
+Root	adip|adipo	fat	MedlinePlus
+Root	angi|angio	blood vessel	MedlinePlus
+Root	arthr|arthro	joint	MedlinePlus
+Root	blephar	eyelid	MedlinePlus
+Root	bucc|bucco	cheek	MedlinePlus
+Root	carcin|carcino	cancer	MedlinePlus
+Root	cardi|cardio	heart	MedlinePlus
+Root	cephal|cephalo	head	MedlinePlus
+Root	chol	bile	MedlinePlus
+Root	chondr	cartilage	MedlinePlus
+Root	Coron	heart	MedlinePlus
+Root	cost	rib	MedlinePlus
+Root	cutane	skin	MedlinePlus
+Root	derm|dermato	skin	MedlinePlus
+Root	esthesio	sensation	MedlinePlus
+Root	gloss	tongue	MedlinePlus
+Root	gastr	stomach	MedlinePlus
+Root	gnath|gnatho	jaw	MedlinePlus
+Root	hem|hema|hemat|hemato|hemo	blood	MedlinePlus
+Root	hepat|hepatico|hepato	liver	MedlinePlus
+Root	hidr|hidro	sweat	MedlinePlus
+Root	hist|histio|histo	tissue	MedlinePlus
+Root	hyster|hystero	uterus	MedlinePlus
+Root	irid|irido	iris	MedlinePlus
+Root	lact|lacti|lacto	milk	MedlinePlus
+Root	lingu|linguo	tongue	MedlinePlus
+Root	lip|lipo	fat	MedlinePlus
+Root	lith|litho	stone	MedlinePlus
+Root	lymph|lympho	lymph	MedlinePlus
+Root	mamm|mast|masto	breast	MedlinePlus
+Root	muscul|musclo	muscle	MedlinePlus
+Root	my|myo	muscle	MedlinePlus
+Root	myring|myringo	eardrum	MedlinePlus
+Root	nephr|nephro	kidney	MedlinePlus
+Root	neur|neuri|neuron	nerve	MedlinePlus
+Root	oculo	eye	MedlinePlus
+Root	odont|odonto	tooth	MedlinePlus
+Root	oophor|oophoro	ovary	MedlinePlus
+Root	op|opt	vision	MedlinePlus
+Root	ophthalm|ophthalmo	eye	MedlinePlus
+Root	orchid|orchido|orchio	testis	MedlinePlus
+Root	ossi	bone	MedlinePlus
+Root	osseo	bony	MedlinePlus
+Root	ost|oste|osteo	bone	MedlinePlus
+Root	ot|oto	ear	MedlinePlus
+Root	ovari|ovario|ovi|ovo	ovary	MedlinePlus
+Root	phleb|phlebo	vein	MedlinePlus
+Root	phob|phobia	fear	MedlinePlus
+Root	phren|phreni|phrenico|phreno	diaphragm	MedlinePlus
+Root	pod|podo	foot	MedlinePlus
+Root	prostat	prostate	MedlinePlus
+Root	psych|psyche|psycho	mind	MedlinePlus
+Root	pyel|pyelo	pelvis	MedlinePlus
+Root	rachi	spine	MedlinePlus
+Root	rect|recto	rectum	MedlinePlus
+Root	ren|reno	kidney	MedlinePlus
+Root	rhin|rhino	nose	MedlinePlus
+Root	salping|salpingo	tube	MedlinePlus
+Root	sigmoid|sigmoido	sigmoid colon	MedlinePlus
+Root	sperma|spermato|spermo	sperm	MedlinePlus
+Root	spirat	breathe	MedlinePlus
+Root	splen|spleno	spleen	MedlinePlus
+Root	spondyl|spondylo	vertebra	MedlinePlus
+Root	stom|stoma|stomat|stomato	mouth	MedlinePlus
+Root	thel|thelo	nipples	MedlinePlus
+Root	thorac|thoracico|thoraco	chest	MedlinePlus
+Root	thromb|thrombo	blood clot	MedlinePlus
+Root	thyr|thyro	thyroid gland	MedlinePlus
+Root	tympan|tympano	eardrum	MedlinePlus
+First	person in space	Yuri Gagarin	Spaceflight
+First	human in space	Yuri Gagarin	Spaceflight
+First	man in space	Yuri Gagarin	Spaceflight
+First	woman in space	Valentina Tereshkova	Spaceflight
+First	American in space	Alan Shepard	Spaceflight
+First	American to orbit Earth	John Glenn	Spaceflight
+First	American to orbit the Earth	John Glenn	Spaceflight
+First	American woman in space	Sally Ride	Spaceflight
+First	person to perform a spacewalk	Alexei Leonov	Spaceflight
+First	person to walk on the Moon	Neil Armstrong	Spaceflight
+First	man to walk on the Moon	Neil Armstrong	Spaceflight
+First	human to walk on the Moon	Neil Armstrong	Spaceflight
+Planet	closest|nearest|smallest	Mercury	mercury
+Planet	hottest	Venus	venus
+Planet	largest|biggest	Jupiter	jupiter
+Planet	is farthest from the Sun|is furthest from the Sun	Neptune	neptune
+Planet	is known as the Red Planet|is called the Red Planet	Mars	mars
+Planet	has the Great Red Spot|has a storm called the Great Red Spot	Jupiter	jupiter
+Planet	is often called Earth’s twin|is known as Earth’s twin	Venus	venus
+Planet	was discovered by William Herschel in 1781|rotates on its side	Uranus	uranus
+Planet	is named after the Roman god of the sea	Neptune	neptune
+Planet	is named after the Roman god of war	Mars	mars
+Planet	is named after the Roman messenger god	Mercury	mercury
+Planet	is named after the Roman goddess of love	Venus	venus
+Planet	is named after the king of the Roman gods	Jupiter	jupiter
+Planet	is named after the Greek god of the sky	Uranus	uranus
+Planet	is named after the Roman god of agriculture	Saturn	saturn

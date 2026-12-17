@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { parseNouns, scienceCandidate, scienceSearch } from './science-search';
 import { geographyHolds, reviewedGeography } from './geography-decisions';
 import { geographyCandidate, geographyFollowUp, geographySearch } from './geography-search';
 import { bookHolds, reviewedBooks } from './book-decisions';
@@ -638,6 +639,61 @@ test('book approvals reject replacement exports and protect the reviewed exclusi
   assert.equal(held.has(1), false);
   held.clear();
   assert.ok(bookHolds().has(667));
+});
+
+test('Science preview preserves chemical case, subscripts and atomic numbers', () => {
+  const search = scienceSearch([]);
+  const find = (question: string, answer: string, wrongOptions: string[] = []) =>
+    scienceCandidate({ question, answer, wrongOptions }, search);
+  assert.equal(find('What is the chemical formula for water?', 'H₂O')?.kind, 'Formula');
+  assert.equal(find('What is the formula for water?', 'H2O', ['H₂O']), undefined);
+  assert.equal(find('What is the chemical formula for carbon monoxide?', 'Co'), undefined);
+  assert.equal(find('What is the chemical formula for carbon monoxide?', 'CO')?.kind, 'Formula');
+  assert.equal(find('What is the chemical symbol for cobalt?', 'CO'), undefined);
+  assert.equal(find('Co is the symbol for which element?', 'Cobalt')?.kind, 'Element');
+  assert.equal(find('CO is the symbol for which element?', 'Cobalt'), undefined);
+  assert.equal(find('Which element has 13 protons?', 'Aluminium', ['Aluminum']), undefined);
+  assert.equal(find('Which element has 13 protons?', 'Aluminium')?.kind, 'Element');
+  assert.equal(find('How many protons does gold have?', '79')?.kind, 'Atomic number');
+  assert.equal(find('How many protons does gold have?', '-79'), undefined);
+  assert.equal(find('What is the formula for carbon?', 'C or CO2'), undefined);
+});
+
+test('Science preview flags competing quantities and checks complete medical and space clues', () => {
+  const search = scienceSearch([]);
+  const find = (question: string, answer: string, wrongOptions: string[] = []) =>
+    scienceCandidate({ question, answer, wrongOptions }, search);
+  assert.equal(find('The joule is the SI unit of what quantity?', 'Energy', ['Work']), undefined);
+  assert.equal(find('What does a newton measure?', 'Force')?.kind, 'Quantity');
+  assert.equal(find('What does MRI stand for?', 'Magnetic resonance imaging')?.kind, 'Medical');
+  assert.equal(find('What does the medical prefix cardio- mean?', 'Heart')?.kind, 'Root');
+  assert.equal(find('What is the brightest star in the constellation Lyra?', 'Vega')?.kind, 'Star');
+  assert.equal(find('Which planet is known as the Red Planet?', 'Mars')?.kind, 'Planet');
+  assert.equal(find('Who was the first woman in space?', 'Valentina Tereshkova')?.kind, 'First');
+  assert.equal(find('Who was the first American woman in space?', 'Valentina Tereshkova'), undefined);
+  assert.equal(scienceCandidate({ question: 'What does a newton measure?', answer: 'Force', timeSensitiveOverride: true }, search), undefined);
+});
+
+test('Science definition matches are independent of the answer and reject ties and ambiguous synonyms', () => {
+  const entries = parseNouns([
+    '  License header',
+    '00000001 08 n 02 clavicle 0 collarbone 0 000 | bone joining shoulder and breastbone',
+    '00000002 06 n 02 barometer 0 pressure_gauge 0 000 | instrument measuring atmospheric pressure; "example"',
+    '00000003 06 n 01 ruler 0 000 | instrument measuring length',
+  ].join('\n'));
+  const search = scienceSearch(entries);
+  const question = 'Which instrument measures atmospheric pressure?';
+  const hit = scienceCandidate({ question, answer: 'Barometer' }, search);
+  assert.equal(hit?.sense, '00000002');
+  assert.equal(hit?.evidence, 'instrument measuring atmospheric pressure');
+  assert.equal(scienceCandidate({ question, answer: 'Ruler' }, search), undefined);
+  assert.equal(scienceCandidate({ question, answer: 'Barometer', wrongOptions: ['Pressure gauge'] }, search), undefined);
+  assert.equal(search('Which instrument does not measure atmospheric pressure?'), undefined);
+  const synonym = 'What is the anatomical name for the collarbone?';
+  assert.equal(scienceCandidate({ question: synonym, answer: 'Clavicle' }, search)?.kind, 'Definition');
+  const tie = scienceSearch([...entries, { sense: 'other', labels: ['collarbone'], gloss: entries[1].gloss }]);
+  assert.equal(tie(question), undefined);
+  assert.equal(tie(synonym), undefined);
 });
 
 test('Geography review binds the exact export and keeps ambiguous clues out of approvals', () => {
