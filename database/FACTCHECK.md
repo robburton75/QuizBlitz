@@ -555,6 +555,49 @@ The catalogue omits many smaller places. Conflicting countries or US states for
 the same city name are excluded for the corresponding lookup. Nothing is approved
 or made available to the quiz generator by this command.
 
+### Reviewing the first Geography batch
+
+Keep the original `out/factcheck/geography-review.json`. Preview the decisions first.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/geography-reviewed.ts
+```
+
+This checks the fingerprint of the 227 ordered candidate rows and creates
+`out/factcheck/geography-decisions.json`. The review recommends 210 approvals
+(111 demonyms, 51 US state questions, 28 country names and 20 rivers) and
+explains 17 holds. No wrong options were supplied. Check generated options
+separately. The unmatched sample cannot enter this approval batch.
+
+The preview rolls back. If you accept the recommendations, run the following.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/geography-reviewed.ts --commit
+if ($LASTEXITCODE -eq 0) { npm run db:export -- --stock }
+```
+
+Both commands rebuild the recommendations from the original candidate rows.
+Editing the decisions file has no effect. The transaction verifies category,
+topic, question, answer and options. It skips already verified Ready rows,
+requires all other selected rows to remain Held and Unsupported, checks
+time sensitivity and manual rules again, and rolls back on any mismatch.
+Excluded questions stay unchanged.
+
+### Geography follow-up
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/geography-preview.ts --follow-up
+```
+
+This independent offline scan writes only `out/factcheck/geography-follow-up.json`.
+It checks additional capital prompts and country-to-continent questions against
+archived World Factbook capitals and a selection from the
+[UN M49 regional table](https://unstats.un.org/unsd/methodology/m49/overview/).
+Country names are shortened for lookup. Northern America and selected Central
+American countries use North America in the seven-continent convention.
+The selection omits Oceania and many mixed or disputed cases. The report
+contains leads for separate review and cannot be used for the first approval.
+
 ### YouTube batch reports
 
 Run `npm run factcheck -- --youtube-batch <export-uuid> --only unchecked --dry-run --report out/youtube/check.csv`

@@ -114,6 +114,38 @@ export function geographySearch(cities: string[][]) {
   };
 }
 
+// Additional templates only. Keep this report disjoint from the original preview.
+export function geographyFollowUp() {
+  const continents: Index = new Map();
+  const capitals: Index = new Map();
+  const url = 'https://unstats.un.org/unsd/methodology/m49/overview/';
+  for (const [continent, countries] of table('continents')) {
+    for (const country of countries.split('|')) {
+      for (const name of names(country)) add(continents, name, {
+        kind: 'Continent', subject: country, expected: [continent], evidence: country + ' in ' + continent, url,
+      });
+    }
+  }
+  for (const [country, city, , , , , , , path] of table('countries')) {
+    // Accept Hanoi's alternate spelling explicitly. Leave administrative notes and split capitals alone.
+    const expected = city === 'Hanoi (Ha Noi)' ? ['Hanoi', 'Ha Noi'] : [city];
+    if (!city || /[();/]| and | or /.test(expected[0]) || ['Georgia', 'Indonesia', 'Israel'].includes(country)) continue;
+    for (const name of names(country)) add(capitals, name, {
+      kind: 'Capital', subject: country, expected, evidence: city, url: factbook + path,
+    });
+  }
+  return (question: string) => {
+    const q = normalise(question);
+    const place = q.match(/^(?:on|in) (?:which|what) continent (?:is|does) (.+?)(?: lie| situated| located)?$/)
+      ?? q.match(/^(?:which|what) continent is (.+?) (?:in|on|part of|located in|located on)$/)
+      ?? q.match(/^(.+?) (?:is|lies) (?:in|on) (?:which|what) continent$/);
+    if (place) return continents.get(key(place[1]));
+    const capital = q.match(/^(?:state|give|identify|what s|whats) the capital (?:city )?of (.+)$/)
+      ?? q.match(/^what city is the capital (?:city )?of (.+)$/);
+    if (capital) return capitals.get(key(capital[1]));
+  };
+}
+
 export function geographyCandidate(q: CheckInput, search: ReturnType<typeof geographySearch>) {
   if (q.timeSensitiveOverride) return;
   const hit = search(q.question);

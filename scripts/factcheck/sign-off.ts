@@ -10,13 +10,14 @@ interface ReviewedQuestion {
   answer: string;
   wrongOptions: string[];
   links: string[];
+  topic?: string;
 }
 
 export async function signOff(
-  category: 'FILM' | 'LITERATURE' | 'MUSIC' | 'TELEVISION', review: string, selected: ReviewedQuestion[], excluded: number, commit: boolean,
+  category: 'FILM' | 'LITERATURE' | 'MUSIC' | 'TELEVISION' | 'GEOGRAPHY', review: string, selected: ReviewedQuestion[], excluded: number, commit: boolean,
 ) {
   const topic = {
-    FILM: undefined, LITERATURE: 'Books & Authors', MUSIC: 'Songs & Artists', TELEVISION: 'TV Shows & Series',
+    GEOGRAPHY: undefined, FILM: undefined, LITERATURE: 'Books & Authors', MUSIC: 'Songs & Artists', TELEVISION: 'TV Shows & Series',
   }[category];
   const ids = selected.map((r) => r.id);
   const checker = new FactChecker({ ...loadFactCheckConfig(), offline: true });
@@ -41,7 +42,8 @@ export async function signOff(
     for (const r of selected) {
       const q = questions.get(r.id);
       const state = byId.get(r.id);
-      if (!state || !q || (topic && q.subCategory !== topic) ||
+      const expectedTopic = category === 'GEOGRAPHY' ? r.topic : topic;
+      if (!state || !q || (expectedTopic && q.subCategory !== expectedTopic) ||
           q.question !== r.question || q.answer !== r.answer ||
           JSON.stringify(q.wrongOptions) !== JSON.stringify(r.wrongOptions))
         throw new Error(`Question #${r.id} is missing or has changed since review.`);

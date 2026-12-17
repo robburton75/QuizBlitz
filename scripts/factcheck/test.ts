@@ -8,7 +8,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { geographyCandidate, geographySearch } from './geography-search';
+import { geographyHolds, reviewedGeography } from './geography-decisions';
+import { geographyCandidate, geographyFollowUp, geographySearch } from './geography-search';
 import { bookHolds, reviewedBooks } from './book-decisions';
 import { bookCandidate, bookSearch } from './book-search';
 import { loadBankQuestions } from './db';
@@ -637,6 +638,38 @@ test('book approvals reject replacement exports and protect the reviewed exclusi
   assert.equal(held.has(1), false);
   held.clear();
   assert.ok(bookHolds().has(667));
+});
+
+test('Geography review binds the exact export and keeps ambiguous clues out of approvals', () => {
+  for (const size of [0, 226, 227, 228]) {
+    const substitute = { rows: Array.from({ length: size }, (_, id) => ({ id })) };
+    assert.throws(() => reviewedGeography(JSON.stringify(substitute)), /geography-review/);
+  }
+  const holds = geographyHolds();
+  assert.equal(holds.size, 17);
+  assert.ok([...holds].every(([i, reason]) => i >= 1 && i <= 227 && reason.trim()));
+  assert.match(holds.get(194)!, /Foss/);
+  assert.match(holds.get(56)!, /Dane/);
+  holds.clear();
+  assert.equal(geographyHolds().size, 17);
+});
+
+test('Geography follow-up covers new prompts and skips ambiguous regions and conflicting options', () => {
+  const search = geographyFollowUp();
+  const find = (question: string, answer: string, wrongOptions: string[] = []) =>
+    geographyCandidate({ question, answer, wrongOptions }, search);
+  assert.equal(find('On which continent is the Gambia?', 'Africa')?.kind, 'Continent');
+  assert.equal(find('On which continent is Myanmar?', 'Asia')?.subject, 'Myanmar');
+  assert.equal(find('On which continent is Sweden?', 'Europe')?.evidence, 'Sweden in Europe');
+  assert.equal(find('On which continent is Sweden?', 'Asia'), undefined);
+  assert.equal(find('On which continent is Sweden?', 'Europe', ['Europe']), undefined);
+  assert.equal(find('On which continent is Russia?', 'Europe'), undefined);
+  assert.equal(find('On which continent is Australia?', 'Oceania'), undefined);
+  assert.equal(find('On which continent is Sweden not located?', 'Europe'), undefined);
+  assert.equal(find('State the capital city of Vietnam.', 'Hanoi')?.kind, 'Capital');
+  assert.equal(find('State the capital city of Vietnam.', 'Hanoi', ['Ha Noi']), undefined);
+  assert.equal(find('State the capital of South Africa.', 'Pretoria'), undefined);
+  assert.equal(find('What is the state capital of Florida?', 'Tallahassee'), undefined);
 });
 
 test('geography preview resolves locations before comparing answers and excludes ambiguous places', () => {

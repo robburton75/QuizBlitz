@@ -6,7 +6,7 @@ import { parseCsv } from '../db/lib/parsers';
 import { loadFactCheckConfig } from './config';
 import { loadBankQuestions } from './db';
 import { FactChecker } from './engine';
-import { geographyCandidate, geographySearch } from './geography-search';
+import { geographyCandidate, geographyFollowUp, geographySearch } from './geography-search';
 
 const dir = 'out/factcheck';
 const source = 'https://raw.githubusercontent.com/datasets/world-cities/0cd5d68d725cfa71e28a4eca4408e2fabd4a5b0e/data/world-cities.csv';
@@ -14,7 +14,6 @@ const digest = 'b01e213681752f7f314abc04ba5810e9500627e78c14dfac526f568b2c4831fd
 const cache = dir + '/world-cities-b01e2136.csv';
 
 async function catalogue() {
-  fs.mkdirSync(dir, { recursive: true });
   const cached = fs.existsSync(cache);
   let data: Buffer;
   if (cached) data = fs.readFileSync(cache);
@@ -34,11 +33,14 @@ async function catalogue() {
 }
 
 async function main() {
-  if (process.argv.length !== 2) throw new Error('Geography preview takes no arguments. It cannot approve questions.');
-  const output = dir + '/geography-review.json';
-  const cities = await catalogue();
-  console.log('Indexing', cities.length, 'cities locally. No questions are sent out.');
-  const search = geographySearch(cities);
+  const followUp = process.argv.length === 3 && process.argv[2] === '--follow-up';
+  if (!followUp && process.argv.length !== 2) throw new Error('Only --follow-up is supported. This preview cannot approve questions.');
+  const output = dir + (followUp ? '/geography-follow-up.json' : '/geography-review.json');
+  fs.mkdirSync(dir, { recursive: true });
+  const cities = followUp ? [] : await catalogue();
+  if (followUp) console.log('Checking new continent and capital clues offline.');
+  else console.log('Indexing', cities.length, 'cities locally. No questions are sent out.');
+  const search = followUp ? geographyFollowUp() : geographySearch(cities);
   const cfg = loadFactCheckConfig();
   const checker = new FactChecker({ ...cfg, offline: true });
   const rows: NonNullable<ReturnType<typeof geographyCandidate>>[] = [];
@@ -71,7 +73,7 @@ async function main() {
           rows.push(row);
         } else {
           group.unmatched++;
-          group.examples.push({ id: q.id, topic, question: q.question, answer: q.answer, wrongOptions: q.wrongOptions ?? [] });
+          if (!followUp) group.examples.push({ id: q.id, topic, question: q.question, answer: q.answer, wrongOptions: q.wrongOptions ?? [] });
         }
       }
       if (page.length < 2000) break;
@@ -90,9 +92,14 @@ async function main() {
   }).slice(0, 100);
   const summary = { scanned, skipped, forReview: rows.length, unmatched: scanned - skipped - rows.length };
   fs.writeFileSync(output + '.tmp', JSON.stringify({
-    review: 'Unverified leads only. Check every clue and option, especially namesakes, multiple rivers and changes since publication. The sample contains unmatched questions only.',
-    source, credit: 'City extracts adapted from https://www.geonames.org/ via datasets/world-cities (https://creativecommons.org/licenses/by/4.0/). Other references linked on each row.',
-    ...summary, breakdown, rows, sample,
+    ...(followUp ? {
+      review: 'Unverified follow-up leads only. Check each source, regional convention and alternative.',
+      credit: 'Selected UN M49 regions adapted to common continent names, and archived World Factbook capitals. Sources linked on each row.',
+    } : {
+      review: 'Unverified leads only. Check every clue and option, especially namesakes, multiple rivers and changes since publication. The sample contains unmatched questions only.',
+      source, credit: 'City extracts adapted from https://www.geonames.org/ via datasets/world-cities (https://creativecommons.org/licenses/by/4.0/). Other references linked on each row.',
+    }),
+    ...summary, breakdown, rows, sample: followUp ? undefined : sample,
   }, null, 2) + '\n');
   fs.renameSync(output + '.tmp', output);
   console.table(breakdown);
