@@ -742,6 +742,42 @@ answer to rank them. It also checks additional Elements clues such as
 It makes no web requests. The resulting `out/factcheck/science-pilot.json`
 keeps the sample and the symbol matches separate. Both still need review.
 
+### Review the Science pilot
+
+Keep the original `science-review.json` and `science-pilot.json` in
+`out/factcheck`. Rerunning either export after approvals can replace the
+reviewed question set. Preview with the approval command below.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/science-reviewed.ts --pilot
+```
+
+The preview checks the fingerprint of both ordered arrays and the reviewed
+decision table. It writes `out/factcheck/science-pilot-decisions.json` with
+sources for the 108 recommended Human Body answers and reasons for the 42
+holds. The 37 element pairs repeat facts from the previous approval in the
+same direction. They are also excluded, bringing the total excluded to 79.
+These are local review decisions. Their existing SQL status stays unchanged.
+No wrong options were supplied. Check generated options separately.
+
+After reviewing the recommendations, use the following command to record
+manual approvals with the existing validity period and transaction checks.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/science-reviewed.ts --pilot --commit
+```
+
+### Next Human Body sample
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/science-preview.ts --body
+```
+
+The read-only export takes up to 250 evenly spaced questions in ID order
+from eligible Human Body records. It excludes the original Science review
+and the whole pilot by ID, including holds. Review `out/factcheck/science-body.json`
+separately. No questions from this file qualify for pilot approval.
+
 ### YouTube batch reports
 
 Run `npm run factcheck -- --youtube-batch <export-uuid> --only unchecked --dry-run --report out/youtube/check.csv`

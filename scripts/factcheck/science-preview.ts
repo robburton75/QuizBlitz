@@ -6,6 +6,7 @@ import { connect, readSettings } from '../db/lib/db';
 import { loadFactCheckConfig } from './config';
 import { loadBankQuestions } from './db';
 import { FactChecker } from './engine';
+import { reviewedPilot } from './science-pilot';
 import { reviewedScience } from './science-decisions';
 import { parseNouns, scienceCandidate, scienceFollowUp, sciencePilotSymbols, scienceSample, scienceSearch } from './science-search';
 
@@ -41,17 +42,23 @@ async function dictionary() {
 }
 
 async function main() {
-  const followUp = process.argv.length === 3 && process.argv[2] === '--follow-up';
-  const pilot = process.argv.length === 3 && process.argv[2] === '--pilot';
-  if (process.argv.length !== 2 && !followUp && !pilot)
-    throw new Error('Science preview accepts either --follow-up or --pilot and cannot approve questions.');
+  const mode = process.argv[2];
+  if (process.argv.length > 3 || (mode !== undefined && !['--follow-up', '--pilot', '--body'].includes(mode)))
+    throw new Error('Science preview accepts one of --follow-up, --pilot or --body and cannot approve questions.');
+  const followUp = mode === '--follow-up', pilot = mode === '--pilot', body = mode === '--body';
   fs.mkdirSync(dir, { recursive: true });
-  const output = dir + (pilot ? '/science-pilot.json' : followUp ? '/science-follow-up.json' : '/science-review.json');
-  // Keep all previously reviewed questions, including the 36 holds, out of the pilot.
-  const prior = new Set(pilot ? reviewedScience(fs.readFileSync(dir + '/science-review.json', 'utf8')).rows.map(r => r.id) : []);
-  const { nouns, license } = followUp || pilot ? { nouns: [], license: undefined } : await dictionary();
-  if (!followUp && !pilot) console.log('Indexing', nouns.length, 'definitions locally. No questions are sent out.');
-  const search = pilot ? sciencePilotSymbols() : followUp ? scienceFollowUp() : scienceSearch(nouns);
+  const output = dir + '/science-' + (mode?.slice(2) ?? 'review') + '.json';
+  // Exclude every prior decision, including questions held back for future correction.
+  const prior = new Set<number>();
+  if (pilot || body) {
+    for (const row of reviewedScience(fs.readFileSync(dir + '/science-review.json', 'utf8')).rows) prior.add(row.id);
+  }
+  if (body) {
+    for (const row of reviewedPilot(fs.readFileSync(dir + '/science-pilot.json', 'utf8'))) prior.add(row.id);
+  }
+  const { nouns, license } = mode ? { nouns: [], license: undefined } : await dictionary();
+  if (!mode) console.log('Indexing', nouns.length, 'definitions locally. No questions are sent out.');
+  const search = body ? undefined : pilot ? sciencePilotSymbols() : followUp ? scienceFollowUp() : scienceSearch(nouns);
   const cfg = loadFactCheckConfig();
   const checker = new FactChecker({ ...cfg, offline: true });
   const rows: NonNullable<ReturnType<typeof scienceCandidate>>[] = [];
@@ -68,7 +75,8 @@ async function main() {
       for (const q of page) {
         afterId = q.id;
         const topic = q.subCategory || 'Uncategorised';
-        if (pilot && (prior.has(q.id) || (topic !== 'Human Body' && topic !== 'Elements'))) continue;
+        if (prior.has(q.id)) continue;
+        if ((body || pilot) && topic !== 'Human Body' && !(pilot && topic === 'Elements')) continue;
         const group = topics.get(topic) ?? { scanned: 0, skipped: 0, forReview: 0, unmatched: 0, examples: [] as Example[] };
         topics.set(topic, group);
         scanned++;
@@ -79,7 +87,7 @@ async function main() {
           group.skipped++;
           continue;
         }
-        const row = pilot && topic === 'Human Body' ? undefined : scienceCandidate(q, search);
+        const row = search && !(pilot && topic === 'Human Body') ? scienceCandidate(q, search) : undefined;
         if (row) {
           group.forReview++;
           rows.push(row);
@@ -100,21 +108,22 @@ async function main() {
     console.log('No SQL changes. Review file:', output);
   }
 
-  // Spread examples across IDs within each topic so we see more than the first import.
-  const groups = [...topics].sort((a, b) => b[1].unmatched - a[1].unmatched);
-  const breakdown = groups.map(([topic, { scanned, skipped, forReview, unmatched }]) =>
-    ({ topic, scanned, skipped, forReview, unmatched }));
-  if (pilot) {
+  if (pilot || body) {
     const pool = topics.get('Human Body')?.examples ?? [];
-    const humanBody = scienceSample(pool, 150);
+    const humanBody = scienceSample(pool, body ? 250 : 150);
     const counts = { scanned, skipped, bodyPool: pool.length, bodySample: humanBody.length, symbols: rows.length };
     save({
-      review: 'Unverified. Human Body is sampled by ID without checking the answers. Symbol matches also need review.',
+      review: body ? 'Unverified Human Body questions sampled by ID. No answers have been checked.'
+        : 'Unverified. Human Body is sampled by ID without checking the answers. Symbol matches also need review.',
       ...counts, humanBody, elements: rows,
     });
     console.table([counts]);
     return;
   }
+  // Spread examples across IDs within each topic so we see more than the first import.
+  const groups = [...topics].sort((a, b) => b[1].unmatched - a[1].unmatched);
+  const breakdown = groups.map(([topic, { scanned, skipped, forReview, unmatched }]) =>
+    ({ topic, scanned, skipped, forReview, unmatched }));
   const sample = groups.flatMap(([, { examples }]) => scienceSample(examples, 5)).slice(0, 100);
   const summary = { scanned, skipped, forReview: rows.length, unmatched: scanned - skipped - rows.length };
   const definitions = rows.filter(r => r.kind === 'Definition').length;

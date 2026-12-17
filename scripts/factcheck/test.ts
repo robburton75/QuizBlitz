@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { pilotDecisions, reviewedPilot } from './science-pilot';
 import { reviewedScience, scienceHolds } from './science-decisions';
 import { parseNouns, scienceCandidate, scienceFollowUp, sciencePilotSymbols, scienceSample, scienceSearch } from './science-search';
 import { geographyHolds, reviewedGeography } from './geography-decisions';
@@ -660,6 +661,21 @@ test('Science follow-up accepts only the original element report, never a sample
     const rows = Array.from({ length: count }, (_, id) => ({ id, question: 'Other clue', answer: 'Other' }));
     assert.throws(() => reviewedScience(JSON.stringify({ rows }), true), /original 37/);
     assert.throws(() => reviewedScience(JSON.stringify({ sample: rows }), true), /original 37/);
+  }
+});
+
+test('Science pilot rejects substitute reports and records evidence or a reason for all 150 decisions', () => {
+  const humanBody = Array.from({ length: 150 }, (_, id) => ({ id }));
+  const elements = Array.from({ length: 37 }, (_, id) => ({ id: 200 + id }));
+  for (const report of [{}, { humanBody }, { humanBody, elements }, { humanBody, elements: [] }])
+    assert.throws(() => reviewedPilot(JSON.stringify(report)), /original 150/);
+  const decisions = pilotDecisions();
+  assert.equal(decisions.filter(d => d.recommendation === 'Approve').length, 108);
+  assert.equal(decisions.filter(d => d.recommendation === 'Hold').length, 42);
+  assert.match(decisions[89].reason!, /adenoidectomy/);
+  for (const row of decisions) {
+    if (row.recommendation === 'Hold') assert.ok(row.reason && !row.links.length);
+    else assert.ok(row.links.length && row.links.every(link => new URL(link).protocol === 'https:'));
   }
 });
 

@@ -1,0 +1,151 @@
+Position	Decision	Sources or reason
+1	Hold	The brain has many functions. Ask which organ coordinates the nervous system.
+2	Approve	https://medlineplus.gov/shingles.html
+3	Approve	https://medlineplus.gov/posttraumaticstressdisorder.html
+4	Approve	https://nutritionsource.hsph.harvard.edu/food-features/tea/
+5	Approve	https://en.wikipedia.org/wiki/Sebaceous_gland
+6	Approve	https://en.wikipedia.org/wiki/Autonomic_nervous_system
+7	Approve	https://orthoinfo.aaos.org/en/treatment/orthopaedics/
+8	Approve	https://en.wikipedia.org/wiki/Clinical_lycanthropy
+9	Approve	https://en.wikipedia.org/wiki/Tympanoplasty
+10	Hold	Periodontics covers all the tissues supporting the teeth. Specify the soft tissue around the teeth to isolate gums.
+11	Approve	https://en.wikipedia.org/wiki/Genioplasty
+12	Hold	The precise AMA action and date need a primary historical source.
+13	Approve	https://medlineplus.gov/smoking.html
+14	Hold	Use approximately 86 billion neurons. The older rounded estimate is misleading.
+15	Approve	https://en.wikipedia.org/wiki/Acupuncture
+16	Approve	https://en.wikipedia.org/wiki/Thoracic_diaphragm
+17	Hold	The example gives away the answer. Remove the word “delusions” from the clue.
+18	Hold	Calorie proportions vary by cheese and fat content. Specify a type and a nutrition source.
+19	Hold	The retina also has intrinsically photosensitive ganglion cells. Ask for the two classic retinal photoreceptors.
+20	Approve	https://en.wikipedia.org/wiki/Central_nervous_system
+21	Hold	The description of the appendix as vestigial is disputed. The anatomical clue works without it.
+22	Approve	https://en.wikipedia.org/wiki/Forearm
+23	Approve	https://en.wikipedia.org/wiki/Masseter_muscle
+24	Approve	https://en.wikipedia.org/wiki/Atlas_(anatomy)
+25	Approve	https://en.wikipedia.org/wiki/Cardiopulmonary_bypass
+26	Hold	This depends on an unsupported claim about the popularity of a folk remedy.
+27	Hold	The NHS specifies cool running water. The stored answer says cold water. Use the guidance verbatim in the answer.
+28	Hold	Microbial digestion occurs in the large intestine. Remove the absolute claim about digestion.
+29	Approve	https://en.wikipedia.org/wiki/Fallopian_tube
+30	Approve	https://en.wikipedia.org/wiki/Olfactory_nerve
+31	Hold	The comparison needs a population and a source for the buoyancy claim. Ask about insulating adipose tissue instead.
+32	Approve	https://en.wikipedia.org/wiki/Delirium_tremens
+33	Hold	This combines a medical condition with a religious exemption. It needs an authoritative source and more precise circumstances.
+34	Approve	https://en.wikipedia.org/wiki/Pharynx
+35	Hold	Ask about homologous chromosomes in a typical diploid cell. The wording implies all chromosomes are physically paired.
+36	Approve	https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/
+37	Approve	https://www.nhs.uk/conditions/hay-fever/
+38	Hold	This omits the condition under which the NHS suggests sitting. Use a symptom clue instead of first-aid instructions.
+39	Approve	https://www.nhs.uk/conditions/osteoporosis/treatment/
+40	Approve	https://medlineplus.gov/carbohydrates.html
+41	Approve	https://en.wikipedia.org/wiki/Human_tooth
+42	Hold	Fugue involves loss of specific autobiographical memories. A general loss of memory is too broad.
+43	Approve	https://en.wikipedia.org/wiki/Pelvis
+44	Approve	https://en.wikipedia.org/wiki/Coccyx
+45	Hold	The adrenal gland claim needs separate supporting evidence. Remove it or cite a specific effect.
+46	Approve	https://en.wikipedia.org/wiki/Esophagus
+47	Approve	https://en.wikipedia.org/wiki/Thyroid
+48	Hold	The threshold needs an adult at rest. Normal rates differ for children.
+49	Hold	Screening can involve HPV testing or cytology. Specify the test that examines cervical cells for abnormal changes.
+50	Approve	https://en.wikipedia.org/wiki/Larynx
+51	Approve	https://en.wikipedia.org/wiki/Glycogen
+52	Approve	https://medlineplus.gov/hives.html
+53	Approve	https://en.wikipedia.org/wiki/Oval_window
+54	Approve	https://en.wikipedia.org/wiki/Radial_keratotomy
+55	Approve	https://en.wikipedia.org/wiki/Gastrointestinal_tract
+56	Approve	https://www.healthline.com/health/double-pneumonia
+57	Approve	https://en.wikipedia.org/wiki/Callus
+58	Approve	https://en.wikipedia.org/wiki/Eye_color
+59	Approve	https://www.redcross.org/take-a-class/cpr/performing-cpr/cpr-steps
+60	Approve	https://medlineplus.gov/appendixa.html
+61	Approve	https://en.wikipedia.org/wiki/Ophthalmoscopy
+62	Approve	https://www.hopkinsmedicine.org/health/conditions-and-diseases/anatomy-of-the-brain
+63	Approve	https://en.wikipedia.org/wiki/Saliva
+64	Approve	https://en.wikipedia.org/wiki/Quartan_fever
+65	Approve	https://medlineplus.gov/myastheniagravis.html
+66	Approve	https://en.wikipedia.org/wiki/Insulin
+67	Hold	Several tobacco smoke constituents affect fetal growth. A more specific clue is needed.
+68	Approve	https://en.wikipedia.org/wiki/Coronary_thrombosis
+69	Approve	https://dermnetnz.org/topics/photosensitivity
+70	Hold	Nephrosis does not imply a chronic course. Ask which organs contain the affected tubules.
+71	Hold	Several illnesses can follow undercooked meat. Include the parasitic roundworm clue.
+72	Approve	https://en.wikipedia.org/wiki/Broca%27s_area
+73	Approve	https://en.wikipedia.org/wiki/Cholecystokinin
+74	Approve	https://en.wikipedia.org/wiki/Hair_follicle
+75	Approve	https://en.wikipedia.org/wiki/Trifocal_lenses
+76	Hold	The water fraction varies by age and body composition. Drop the fixed fraction and verify the apple claim separately.
+77	Approve	https://en.wikipedia.org/wiki/Syringe
+78	Approve	https://en.wikipedia.org/wiki/Electroencephalography
+79	Approve	https://en.wikipedia.org/wiki/Crunch_(exercise)
+80	Hold	The stump can take several weeks to separate. Remove the narrow timing.
+81	Approve	https://en.wikipedia.org/wiki/LASIK
+82	Approve	https://en.wikipedia.org/wiki/Salivary_gland
+83	Hold	Name the historical somatotype classification to avoid suggesting fixed body types are an established clinical standard.
+84	Approve	https://en.wikipedia.org/wiki/Oil_of_clove
+85	Approve	https://en.wikipedia.org/wiki/Athlete%27s_foot
+86	Hold	This repeats the athlete’s foot fact in row 85. Keep the more precise medical-name clue.
+87	Approve	https://en.wikipedia.org/wiki/Toe
+88	Hold	Faking illness for attention oversimplifies the condition. Describe the behaviour without assuming a motive.
+89	Approve	https://en.wikipedia.org/wiki/Placental_expulsion
+90	Hold	The answer covers only the tonsils. T&A includes both tonsillectomy and adenoidectomy.
+91	Approve	https://medlineplus.gov/rheumatoidarthritis.html
+92	Approve	https://en.wikipedia.org/wiki/Phalanx_bone
+93	Approve	https://en.wikipedia.org/wiki/Psoriasis
+94	Hold	The annual death count needs a date and a source for that year.
+95	Hold	Overweight is associated particularly with type 2 diabetes. The clue mixes insulin deficiency and insulin resistance.
+96	Approve	https://en.wikipedia.org/wiki/Ligament
+97	Approve	https://en.wikipedia.org/wiki/Intervertebral_disc
+98	Hold	This repeats the alimentary canal fact in row 55. Keep the full term.
+99	Approve	https://en.wikipedia.org/wiki/Spirometer
+100	Approve	https://en.wikipedia.org/wiki/Hematoma
+101	Approve	https://my.clevelandclinic.org/health/symptoms/23984-paraplegia
+102	Hold	This repeats the Atlas naming fact in row 24.
+103	Approve	https://medlineplus.gov/lab-tests/sonogram/
+104	Approve	https://en.wikipedia.org/wiki/Adolescence
+105	Approve	https://en.wikipedia.org/wiki/Antibody
+106	Approve	https://en.wikipedia.org/wiki/Bactine
+107	Approve	https://www.redcrossblood.org/donate-blood/blood-donation-process/donation-process-overview.html
+108	Approve	https://www.who.int/teams/global-influenza-programme/vaccines/who-recommendations
+109	Approve	https://medlineplus.gov/shingles.html
+110	Approve	https://en.wikipedia.org/wiki/Clotrimazole
+111	Approve	https://en.wikipedia.org/wiki/Trapezius
+112	Approve	https://medlineplus.gov/hernia.html
+113	Hold	The footwear claim needs evidence for the type of shoe and activity. Ask about the joint directly.
+114	Approve	https://en.wikipedia.org/wiki/Mandible
+115	Approve	https://medlineplus.gov/dialysis.html
+116	Approve	https://en.wikipedia.org/wiki/Forceps https://en.wikipedia.org/wiki/Obstetrical_forceps
+117	Approve	https://ods.od.nih.gov/factsheets/Thiamin-HealthProfessional/
+118	Approve	https://en.wikipedia.org/wiki/Otitis_externa
+119	Approve	https://medlineplus.gov/angioplasty.html
+120	Hold	Several clinicians treat these conditions. Specify the medical specialty devoted to allergies.
+121	Approve	https://en.wikipedia.org/wiki/Decompression_sickness
+122	Approve	https://medlineplus.gov/secondhandsmoke.html
+123	Hold	Hearing voices can occur in several conditions. Add a distinguishing clue and avoid implying a diagnosis from one symptom.
+124	Approve	https://en.wikipedia.org/wiki/Podiatry
+125	Approve	https://en.wikipedia.org/wiki/Hyoid_bone
+126	Approve	https://medlineplus.gov/coldsores.html
+127	Hold	The lower oesophageal sphincter is at the junction with the stomach. Reword to avoid placing both sphincters inside the stomach.
+128	Approve	https://en.wikipedia.org/wiki/Zygote
+129	Approve	https://www.niddk.nih.gov/health-information/digestive-diseases/peptic-ulcers-stomach-ulcers/definition-facts
+130	Hold	The effect depends on meal composition. Remove the blanket claim about carbohydrates and serotonin.
+131	Approve	https://en.wikipedia.org/wiki/Acromegaly
+132	Approve	https://en.wikipedia.org/wiki/Bad_breath
+133	Approve	https://www.nidcd.nih.gov/health/hearing-aids
+134	Approve	https://en.wikipedia.org/wiki/Rapid_eye_movement_sleep
+135	Hold	Hospice care also fits this clue. Palliative care can accompany treatment intended to cure the illness.
+136	Hold	Three billion base pairs refers to a single set of human chromosomes. Specify one haploid genome.
+137	Approve	https://en.wikipedia.org/wiki/Cetirizine
+138	Approve	https://medlineplus.gov/appendixb.html
+139	Approve	https://en.wikipedia.org/wiki/Diphtheria_vaccine
+140	Approve	https://en.wikipedia.org/wiki/Genu_valgum
+141	Hold	Eidetic imagery and photographic memory are distinct concepts. Remove the implied equivalence.
+142	Approve	https://en.wikipedia.org/wiki/Renal_medulla
+143	Approve	https://en.wikipedia.org/wiki/Loop_of_Henle
+144	Approve	https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/hemodialysis
+145	Approve	https://www.genome.gov/genetics-glossary/Cytoplasm
+146	Hold	The body still uses glucose during ketosis. Ask about the change in the main fuel source.
+147	Hold	Vitamin A includes multiple compounds. Ask for the alcohol form of vitamin A used in skincare.
+148	Approve	https://en.wikipedia.org/wiki/Cat-scratch_disease
+149	Approve	https://medlineplus.gov/lab-tests/bilirubin-blood-test/
+150	Approve	https://en.wikipedia.org/wiki/Electroconvulsive_therapy
