@@ -628,8 +628,7 @@ a report. Omitting `--follow-up` selects the first batch and its separate holds.
 
 ### Science preview
 
-Run from the project root. This command takes no arguments and cannot approve
-questions.
+Run this read-only preview from the project root.
 
 ```powershell
 npm exec --offline -- tsx scripts/factcheck/science-preview.ts
@@ -667,6 +666,46 @@ and [abbreviations](https://medlineplus.gov/appendixb.html), NASA planetary
 fact pages and the Wikipedia lists of [constellations](https://en.wikipedia.org/wiki/IAU_designated_constellations)
 and [spaceflight records](https://en.wikipedia.org/wiki/List_of_spaceflight_records).
 Each candidate includes a source link. Preview results have no effect on quiz eligibility.
+
+### First Science review
+
+Keep the original `out/factcheck/science-review.json` until approval is complete.
+Run the dry run first.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/science-reviewed.ts
+```
+
+The script checks the original 402 ordered candidates and their source and licence
+against a SHA-256 fingerprint. It writes `out/factcheck/science-decisions.json`
+with 366 recommendations for approval and 36 reasons for holding questions.
+The reviewed export contained no wrong options. Check any generated options
+separately. The sample and the decisions file cannot grant approval.
+
+Review the decisions before running the following command. It records manual
+approvals using the existing SQL procedure and its configured validity period.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/science-reviewed.ts --commit
+```
+
+The script checks each selected question's category, topic, text, answer and
+options against SQL. It skips matching Ready and Verified rows. The remaining
+selected rows must still be Held and Unsupported and pass the offline eligibility
+checks. A mismatch or a failed save rolls back the transaction. The 36 exclusions
+stay available for future review.
+
+### Additional element questions
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/science-preview.ts --follow-up
+```
+
+This separate read-only scan checks additional wordings for element names,
+symbols and atomic numbers across Science using the local PubChem reference
+table. It preserves symbol case and skips the dictionary download. Review new
+candidates in `out/factcheck/science-follow-up.json`. This command leaves the
+original review file in place.
 
 ### YouTube batch reports
 

@@ -92,6 +92,23 @@ function references() {
   };
 }
 
+// Additional whole-clue templates only. Reuse the same case-sensitive symbol lookup.
+export function scienceFollowUp() {
+  const lookup = references();
+  return (question: string): Lead | undefined => {
+    const clue = clean(question);
+    const symbol = clue.match(/^(?:identify|name) the (?:chemical )?element (?:represented by (?:(?:the )?(?:chemical )?symbol )?|with (?:the )?(?:chemical )?symbol )([a-z]{1,2})$/i)
+      ?? clue.match(/^([a-z]{1,2}) (?:represents|is the (?:chemical )?symbol of) (?:which|what) element$/i);
+    if (symbol) return lookup(symbol[1] + ' is the symbol for which element') ?? undefined;
+    const number = clue.match(/^(?:identify|name) the (?:chemical )?element with (?:the )?atomic number ([1-9]\d{0,2})$/i);
+    if (number) return lookup('which element has atomic number ' + number[1]) ?? undefined;
+    const element = clue.match(/^(?:state|identify|name) the (?:chemical )?symbol (?:for|of) ([a-z]+)$/i);
+    if (element) return lookup('what is the symbol for ' + element[1]) ?? undefined;
+    const atom = clue.match(/^(?:state|give|identify) the atomic number of ([a-z]+)$/i);
+    if (atom) return lookup('what is the atomic number of ' + atom[1]) ?? undefined;
+  };
+}
+
 export interface Definition { sense: string; labels: string[]; gloss: string }
 
 // WordNet data.noun stores a hexadecimal word count followed by word / lexical ID pairs.

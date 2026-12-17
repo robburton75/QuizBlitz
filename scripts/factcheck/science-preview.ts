@@ -6,7 +6,7 @@ import { connect, readSettings } from '../db/lib/db';
 import { loadFactCheckConfig } from './config';
 import { loadBankQuestions } from './db';
 import { FactChecker } from './engine';
-import { parseNouns, scienceCandidate, scienceSearch } from './science-search';
+import { parseNouns, scienceCandidate, scienceFollowUp, scienceSearch } from './science-search';
 
 const dir = 'out/factcheck';
 const source = 'https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora/wordnet.zip';
@@ -40,12 +40,13 @@ async function dictionary() {
 }
 
 async function main() {
-  if (process.argv.length !== 2) throw new Error('Science preview takes no arguments and cannot approve questions.');
+  const followUp = process.argv.length === 3 && process.argv[2] === '--follow-up';
+  if (process.argv.length !== 2 && !followUp) throw new Error('Science preview accepts only --follow-up and cannot approve questions.');
   fs.mkdirSync(dir, { recursive: true });
-  const output = dir + '/science-review.json';
-  const { nouns, license } = await dictionary();
-  console.log('Indexing', nouns.length, 'definitions locally. No questions are sent out.');
-  const search = scienceSearch(nouns);
+  const output = dir + (followUp ? '/science-follow-up.json' : '/science-review.json');
+  const { nouns, license } = followUp ? { nouns: [], license: undefined } : await dictionary();
+  if (!followUp) console.log('Indexing', nouns.length, 'definitions locally. No questions are sent out.');
+  const search = followUp ? scienceFollowUp() : scienceSearch(nouns);
   const cfg = loadFactCheckConfig();
   const checker = new FactChecker({ ...cfg, offline: true });
   const rows: NonNullable<ReturnType<typeof scienceCandidate>>[] = [];
@@ -99,8 +100,9 @@ async function main() {
   const definitions = rows.filter(r => r.kind === 'Definition').length;
   const counts = { ...summary, references: rows.length - definitions, definitions };
   fs.writeFileSync(output + '.tmp', JSON.stringify({
-    review: 'All rows are unverified. Check each full clue and option. Dictionary matches can omit clues. The unmatched sample is for planning only.',
-    source, license, ...counts, breakdown, rows, sample,
+    review: followUp ? 'Additional element matches only. Review each question and answer. Sample rows are unverified examples.'
+      : 'All rows are unverified. Check each full clue and option. Dictionary matches can omit clues. The unmatched sample is for planning only.',
+    source: followUp ? 'scripts/factcheck/science-facts.tsv' : source, license, ...counts, breakdown, rows, sample,
   }, null, 2) + '\n');
   fs.renameSync(output + '.tmp', output);
   console.table(breakdown);

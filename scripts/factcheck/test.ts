@@ -8,7 +8,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { parseNouns, scienceCandidate, scienceSearch } from './science-search';
+import { reviewedScience, scienceHolds } from './science-decisions';
+import { parseNouns, scienceCandidate, scienceFollowUp, scienceSearch } from './science-search';
 import { geographyHolds, reviewedGeography } from './geography-decisions';
 import { geographyCandidate, geographyFollowUp, geographySearch } from './geography-search';
 import { bookHolds, reviewedBooks } from './book-decisions';
@@ -639,6 +640,36 @@ test('book approvals reject replacement exports and protect the reviewed exclusi
   assert.equal(held.has(1), false);
   held.clear();
   assert.ok(bookHolds().has(667));
+});
+
+test('Science approvals require the reviewed report and preserve the 36 exclusions', () => {
+  for (const count of [0, 401, 402, 403]) {
+    const rows = Array.from({ length: count }, (_, id) => ({ id, question: 'Other clue', answer: 'Other' }));
+    assert.throws(() => reviewedScience(JSON.stringify({ rows })), /original 402/);
+  }
+  const holds = scienceHolds();
+  assert.ok([...holds].every(([i, reason]) => i >= 1 && i <= 402 && reason.length > 0));
+  assert.match(holds.get(169)!, /asterism/);
+  assert.match(holds.get(338)!, /Smiljan/);
+  holds.clear();
+  assert.equal(scienceHolds().size, 36);
+});
+
+test('Science follow-up checks additional whole element clues with exact chemical case', () => {
+  const search = scienceFollowUp();
+  const check = (question: string, answer: string, wrongOptions: string[] = []) =>
+    scienceCandidate({ question, answer, wrongOptions }, search);
+  assert.equal(check('Identify the element represented by Ar.', 'Argon')?.kind, 'Element');
+  assert.equal(check('Name the element with the chemical symbol Co.', 'Cobalt')?.kind, 'Element');
+  assert.equal(check('Identify the element represented by CO.', 'Cobalt'), undefined);
+  assert.equal(check('Identify the element represented by Ar and used in lamps.', 'Argon'), undefined);
+  assert.equal(check('Ar represents which element?', 'Oxygen'), undefined);
+  assert.equal(check('Ar represents which element?', 'Argon', ['Argon']), undefined);
+  assert.equal(check('State the symbol for cobalt.', 'CO'), undefined);
+  assert.equal(check('State the symbol for cobalt.', 'Co')?.kind, 'Symbol');
+  assert.equal(check('Identify the element with atomic number 18.', 'Argon')?.kind, 'Element');
+  assert.equal(check('Give the atomic number of argon.', '18')?.kind, 'Atomic number');
+  assert.equal(check('What is the symbol for argon?', 'Ar'), undefined);
 });
 
 test('Science preview preserves chemical case, subscripts and atomic numbers', () => {
