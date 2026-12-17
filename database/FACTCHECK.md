@@ -519,6 +519,42 @@ The same eligibility checks and rollback rules apply as for the first review. He
 questions stay untouched. Editing the decisions file cannot change which rows are
 approved. Omitting `--remaining` selects the original 715-row review.
 
+### Geography preview
+
+From the project root run the read-only scan with no flags.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/geography-preview.ts
+```
+
+The first run downloads a pinned 1.34 MB [world-cities CSV](https://github.com/datasets/world-cities/tree/0cd5d68d725cfa71e28a4eca4408e2fabd4a5b0e).
+The npm flag prevents package installation. The script itself needs internet access
+once, then reuses the checksum-checked copy in `out/factcheck`. It sends no question
+data. No API key, schema change or YouTube call is involved.
+
+The scan reads active, selectable Geography questions marked `Unsupported` across all
+topics. It skips manual checks, time-sensitive rows and questions handled by existing
+fixed references. It looks up the clue before comparing the answer and alternatives.
+It replaces `out/factcheck/geography-review.json` only after a completed scan.
+
+- `rows` contains unverified candidates with source links. Check the wording, answer,
+  options and current names. The scan cannot establish uniqueness outside its sources.
+- `breakdown` lists counts per topic. `scanned = skipped + forReview + unmatched`.
+- `sample` shows up to five unmatched examples per topic, capped at 100 overall,
+  starting with the largest unmatched groups. These are for planning future checks.
+
+Country, nationality, capital, summit and internet code fields come from an
+[archived World Factbook snapshot](https://github.com/factbook/factbook.json/tree/144d6977b2b01ac1cbd220de754c0a005616760b)
+(public domain). Some records describe territories or historical arrangements.
+State capitals and nicknames come from [50states](https://www.50states.com/nickname.htm).
+The river table links selected city associations to individual Wikipedia articles.
+A city may have several rivers. A name may refer to more than one city.
+City and region evidence is adapted from [GeoNames](https://www.geonames.org/)
+via datasets/world-cities, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The catalogue omits many smaller places. Conflicting countries or US states for
+the same city name are excluded for the corresponding lookup. Nothing is approved
+or made available to the quiz generator by this command.
+
 ### YouTube batch reports
 
 Run `npm run factcheck -- --youtube-batch <export-uuid> --only unchecked --dry-run --report out/youtube/check.csv`

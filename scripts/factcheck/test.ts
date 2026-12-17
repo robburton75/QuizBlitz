@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { geographyCandidate, geographySearch } from './geography-search';
 import { bookHolds, reviewedBooks } from './book-decisions';
 import { bookCandidate, bookSearch } from './book-search';
 import { loadBankQuestions } from './db';
@@ -636,6 +637,52 @@ test('book approvals reject replacement exports and protect the reviewed exclusi
   assert.equal(held.has(1), false);
   held.clear();
   assert.ok(bookHolds().has(667));
+});
+
+test('geography preview resolves locations before comparing answers and excludes ambiguous places', () => {
+  const search = geographySearch([
+    ['London', 'United Kingdom', 'England', '1'], ['London', 'Canada', 'Ontario', '2'],
+    ['Oak Park', 'United States', 'Illinois', '3'], ['Oak Park', 'United States', 'Michigan', '4'],
+    ['Bristol', 'United Kingdom', 'England', '5'],
+  ]);
+  const find = (question: string, answer: string, wrongOptions: string[] = []) =>
+    geographyCandidate({ question, answer, wrongOptions }, search);
+  assert.equal(find('In which country is London?', 'Canada'), undefined);
+  assert.equal(find('In which country is the city of London?', 'UK'), undefined);
+  assert.equal(find('Which US state is Oak Park in?', 'Michigan'), undefined);
+  assert.equal(find('Oak Park is in which country?', 'USA')?.kind, 'City to country');
+  assert.equal(find('In which country is Bristol?', 'United Kingdom', ['UK']), undefined);
+  assert.equal(find('In which country is Bristol?', 'England'), undefined);
+  assert.equal(find('What is the state capital of France?', 'Paris'), undefined);
+  assert.equal(find('What is the capital of Georgia?', 'Atlanta'), undefined);
+  assert.equal(find('What is the capital of the US state of Georgia?', 'Atlanta')?.kind, 'State capital');
+  assert.equal(find('Tbilisi is the capital of which country?', 'Georgia')?.kind, 'Country from capital');
+  assert.equal(find('What is the capital of South Africa?', 'Pretoria'), undefined);
+});
+
+test('geography preview checks full clues, demonyms, state nicknames and all named river cities', () => {
+  const search = geographySearch([]);
+  const find = (question: string, answer: string, wrongOptions: string[] = []) =>
+    geographyCandidate({ question, answer, wrongOptions }, search);
+  const denmark = 'What is the name for a person from Denmark?';
+  assert.equal(find(denmark, 'Dane (Danish)')?.kind, 'Nationality');
+  assert.equal(find(denmark, 'Dane (Swedish)'), undefined);
+  assert.equal(find(denmark, 'Dane', ['Danish']), undefined);
+  assert.equal(find(denmark, 'Danish'), undefined);
+  assert.equal(find("Which US state is nicknamed 'The Last Frontier'?", 'Alaska')?.kind, 'State nickname');
+  assert.equal(find('Which US state is not nicknamed the Sunshine State?', 'Florida'), undefined);
+  assert.equal(find('Which country was formerly known as Siam?', 'Thailand')?.kind, 'Former name');
+  assert.equal(find('Which country is called Suomi by its people?', 'Finland')?.kind, 'Local name');
+  assert.equal(find('What is the highest mountain in Japan?', 'Mount Fuji')?.kind, 'Highest point');
+  assert.equal(find('Which country uses the internet domain .uk?', 'UK')?.kind, 'Internet code');
+  const river = 'Which river flows through Vienna, Budapest and Belgrade?';
+  assert.equal(find(river, 'Danube')?.subject, 'Vienna, Budapest, Belgrade');
+  assert.equal(find('Rome stands on which river?', 'Tiber')?.kind, 'River');
+  assert.equal(find(river, 'Rhine'), undefined);
+  assert.equal(find(river, 'Danube', ['River Danube']), undefined);
+  assert.equal(find('Which river flows through Paris and London?', 'Seine'), undefined);
+  assert.equal(find('Which river flows through Paris and Atlantis?', 'Seine'), undefined);
+  assert.equal(geographyCandidate({ question: river, answer: 'Danube', timeSensitiveOverride: true }, search), undefined);
 });
 
 test('book preview ranks plot clues before comparing the stored title and respects author and year', () => {

@@ -1,0 +1,57 @@
+river	article	city
+Seine	Seine	Paris
+Thames	River_Thames	London
+Thames	River_Thames	Oxford
+Thames	River_Thames	Reading
+Thames	River_Thames	Windsor
+Tiber	Tiber	Rome
+Danube	Danube	Vienna
+Danube	Danube	Budapest
+Danube	Danube	Belgrade
+Danube	Danube	Bratislava
+Nile	Nile	Cairo
+Nile	Nile	Luxor
+Nile	Nile	Aswan
+Tigris	Tigris	Baghdad
+Tigris	Tigris	Mosul
+Tagus	Tagus	Lisbon
+Tagus	Tagus	Toledo
+Vltava	Vltava	Prague
+Vistula	Vistula	Warsaw
+Vistula	Vistula	Kraków
+Arno	Arno	Florence
+Arno	Arno	Pisa
+Liffey	River_Liffey	Dublin
+Moskva	Moskva_(river)	Moscow
+Neva	Neva	Saint Petersburg
+Guadalquivir	Guadalquivir	Seville
+Guadalquivir	Guadalquivir	Córdoba
+Rhine	Rhine	Cologne
+Rhine	Rhine	Düsseldorf
+Rhine	Rhine	Basel
+Rhine	Rhine	Strasbourg
+Rhine	Rhine	Rotterdam
+Elbe	Elbe	Hamburg
+Elbe	Elbe	Dresden
+Clyde	River_Clyde	Glasgow
+Tyne	River_Tyne	Newcastle upon Tyne
+Mersey	River_Mersey	Liverpool
+Chao Phraya	Chao_Phraya_River	Bangkok
+Mekong	Mekong	Phnom Penh
+Mekong	Mekong	Vientiane
+Dnieper	Dnieper	Kyiv
+St Lawrence	St._Lawrence_River	Montreal
+St Lawrence	St._Lawrence_River	Quebec City
+Cam	River_Cam	Cambridge
+Ouse	River_Ouse,_Yorkshire	York
+Avon	River_Avon,_Warwickshire	Stratford-upon-Avon
+Severn	River_Severn	Shrewsbury
+Severn	River_Severn	Worcester
+Severn	River_Severn	Gloucester
+Trent	River_Trent	Nottingham
+Rhône	Rhône	Lyon
+Po	Po_(river)	Turin
+Swan	Swan_River_(Western_Australia)	Perth
+Yarra	Yarra_River	Melbourne
+Ganges	Ganges	Varanasi
+Hudson	Hudson_River	New York City

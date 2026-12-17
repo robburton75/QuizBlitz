@@ -1,0 +1,255 @@
+country	capital	noun	adjective	local	former	peak	domain	path
+Algeria	Algiers	Algerian(s)	Algerian	Al Jaza'ir		Tahat 2,908 m	.dz	africa/ag.json
+Angola	Luanda	Angolan(s)	Angolan	Angola	People's Republic of Angola	Moco 2,620 m	.ao	africa/ao.json
+Botswana	Gaborone	Motswana (singular), Batswana (plural)	Motswana (singular), Batswana (plural)	Botswana	Bechuanaland	Manyelanong Hill 1,495 m	.bw	africa/bc.json
+Benin	Porto-Novo (constitutional capital); Cotonou (seat of government)	Beninese (singular and plural)	Beninese	Benin	Dahomey, People's Republic of Benin	unnamed elevation 675 m; located 2.5 km southeast of the town of Kotopounga	.bj	africa/bn.json
+Burundi	Gitega (political capital), Bujumbura (commercial capital)	Burundian(s)	Burundian	Burundi	Urundi, German East Africa, Ruanda-Urundi, Kingdom of Burundi	unnamed elevation on Mukike Range 2,685 m	.bi	africa/by.json
+Chad	N'Djamena	Chadian(s)	Chadian	Tchad/Tshad		Emi Koussi 3,445 m	.td	africa/cd.json
+Congo (Brazzaville)	Brazzaville	Congolese (singular and plural)	Congolese or Congo	Congo	French Congo, Middle Congo, People's Republic of the Congo, Congo/Brazzaville	Mont Nabeba 1,020 m	.cg	africa/cf.json
+DRC	Kinshasa	Congolese (singular and plural)	Congolese or Congo	RDC	Congo Free State, Belgian Congo, Congo/Leopoldville, Congo/Kinshasa, Zaire	Pic Marguerite on Mont Ngaliema (Mount Stanley) 5,110 m	.cd	africa/cg.json
+Cameroon	Yaounde	Cameroonian(s)	Cameroonian	Cameroun/Cameroon	Kamerun, French Cameroon, British Cameroon, Federal Republic of Cameroon, United Republic of Cameroon	Fako on Mont Cameroun 4,045 m	.cm	africa/cm.json
+Comoros	Moroni	Comoran(s)	Comoran	Komori (Comorian)/Les Comores (French)/Juzur al Qamar (Arabic)	Comorian State, Federal Islamic Republic of the Comoros	Karthala 2,360 m	.km	africa/cn.json
+Central African Republic	Bangui	Central African(s)	Central African		Ubangi-Shari, Central African Empire	Mont Ngaoui 1,410 m	.cf	africa/ct.json
+Cabo Verde	Praia	Cabo Verdean(s)	Cabo Verdean	Cabo Verde		Mt. Fogo (a volcano on Fogo Island) 2,829 m	.cv	africa/cv.json
+Djibouti	Djibouti	Djiboutian(s)	Djiboutian	Djibouti (French)/ Jibuti (Arabic)	French Somaliland, French Territory of the Afars and Issas	Moussa Ali 2,021 m	.dj	africa/dj.json
+Egypt	Cairo	Egyptian(s)	Egyptian	Misr	United Arab Republic (short-lived unification with Syria)	Mount Catherine 2,629 m	.eg	africa/eg.json
+Equatorial Guinea	Malabo; note - Malabo is on the island of Bioko; some months of the year, the government operates out of Bata on the mainland region.	Equatorial Guinean(s) or Equatoguinean(s)	Equatorial Guinean or Equatoguinean	Guinea Ecuatorial (Spanish)/Guinée équatoriale (French)	Spanish Guinea	Pico Basile 3,008 m	.gq	africa/ek.json
+Eritrea	Asmara	Eritrean(s)	Eritrean	Ertra	Eritrea Autonomous Region in Ethiopia	Soira 3,018 m	.er	africa/er.json
+Ethiopia	Addis Ababa	Ethiopian(s)	Ethiopian	Ityop'iya	Abyssinia, Italian East Africa	Ras Dejen 4,550 m	.et	africa/et.json
+The Gambia	Banjul	Gambian(s)	Gambian			unnamed elevation 63 m; 3 km southeast of the town of Sabi	.gm	africa/ga.json
+Gabon	Libreville	Gabonese (singular and plural)	Gabonese	Gabon		Mont Bengoue 1,050 m	.ga	africa/gb.json
+Ghana	Accra	Ghanaian(s)	Ghanaian		Gold Coast	Mount Afadjato 885 m	.gh	africa/gh.json
+Guinea	Conakry	Guinean(s)	Guinean	Guinée	French Guinea	Mont Nimba 1,752 m	.gn	africa/gv.json
+Côte d'Ivoire	Yamoussoukro (legislative capital), Abidjan (administrative and economic capital); note - the US Embassy is in Abidjan	Ivoirian(s)	Ivoirian	Cote d'Ivoire	Ivory Coast	Monts Nimba 1,752 m	.ci	africa/iv.json
+Kenya	Nairobi	Kenyan(s)	Kenyan	Kenya	British East Africa	Mount Kenya 5,199 m	.ke	africa/ke.json
+Liberia	Monrovia	Liberian(s)	Liberian			Mount Wuteve 1,447 m	.lr	africa/li.json
+Lesotho	Maseru	Mosotho (singular), Basotho (plural)	Basotho	Lesotho	Basutoland	Thabana Ntlenyana 3,482 m	.ls	africa/lt.json
+Libya	Tripoli (Tarabulus)	Libyan(s)	Libyan	Libiya		Bikku Bitti 2,267 m	.ly	africa/ly.json
+Madagascar	Antananarivo	Malagasy (singular and plural)	Malagasy	Madagascar/Madagasikara	Malagasy Republic	Maromokotro 2,876 m	.mg	africa/ma.json
+Malawi	Lilongwe	Malawian(s)	Malawian	Malawi	British Central African Protectorate, Nyasaland Protectorate, Nyasaland	Sapitwa (Mount Mlanje) 3,002 m	.mw	africa/mi.json
+Mali	Bamako	Malian(s)	Malian	Mali	French Sudan, Sudanese Republic, Mali Federation	Hombori Tondo 1,155 m	.ml	africa/ml.json
+Morocco	Rabat	Moroccan(s)	Moroccan	Al Maghrib	French Protectorate in Morocco, Spanish Protectorate in Morocco, Ifni, Spanish Sahara, Western Sahara	Jebel Toubkal 4,165 m	.ma	africa/mo.json
+Mauritius	Port Louis	Mauritian(s)	Mauritian	Mauritius		Mont Piton 828 m	.mu	africa/mp.json
+Mauritania	Nouakchott	Mauritanian(s)	Mauritanian	Muritaniyah		Kediet Ijill 915 m	.mr	africa/mr.json
+Mozambique	Maputo	Mozambican(s)	Mozambican	Mocambique	Portuguese East Africa, People's Republic of Mozambique	Monte Binga 2,436 m	.mz	africa/mz.json
+Niger	Niamey	Nigerien(s)	Nigerien	Niger		Idoukal-n-Taghes 2,022 m	.ne	africa/ng.json
+Nigeria	Abuja	Nigerian(s)	Nigerian			Chappal Waddi 2,419 m	.ng	africa/ni.json
+South Sudan	Juba	South Sudanese (singular and plural)	South Sudanese			Kinyeti 3,187 m	.ss	africa/od.json
+Guinea-Bissau	Bissau	Bissau-Guinean(s)	Bissau-Guinean	Guine-Bissau	Portuguese Guinea	Dongol Ronde 277 m	.gw	africa/pu.json
+Rwanda	Kigali	Rwandan(s)	Rwandan	Rwanda	Kingdom of Rwanda, Ruanda, German East Africa	Volcan Karisimbi 4,519 m	.rw	africa/rw.json
+Seychelles	Victoria	Seychellois (singular and plural)	Seychellois	Seychelles		Morne Seychellois 905 m	.sc	africa/se.json
+South Africa	Pretoria (administrative capital); Cape Town (legislative capital); Bloemfontein (judicial capital)	South African(s)	South African		Union of South Africa	Ntheledi (Mafadi) 3,450 m	.za	africa/sf.json
+Senegal	Dakar	Senegalese (singular and plural)	Senegalese	Sénégal	Senegambia (along with The Gambia), Mali Federation	unnamed elevation 2.8 km southeast of Nepen Diaka 648 m	.sn	africa/sg.json
+Saint Helena, Ascension, and Tristan da Cunha	Jamestown	Saint Helenian(s)	Saint Helenian			Queen Mary's Peak on Tristan da Cunha 2,060 m; Green Mountain on Ascension Island 859 m; Diana's Peak on Saint Helena Island 818 m	.sh	africa/sh.json
+Sierra Leone	Freetown	Sierra Leonean(s)	Sierra Leonean	Sierra Leone		Loma Mansa (Bintimani) 1,948 m	.sl	africa/sl.json
+Somalia	Mogadishu	Somali(s)	Somali	Soomaaliya (Somali)/ As Sumal (Arabic)	British Somaliland, Italian Somaliland, Somali Republic, Somali Democratic Republic	Mount Shimbiris 2,460 m	.so	africa/so.json
+Sudan	Khartoum	Sudanese (singular and plural)	Sudanese	As-Sudan	Anglo-Egyptian Sudan, Democratic Republic of the Sudan	Jabal Marrah 3,042 m	.sd	africa/su.json
+Togo	Lome	Togolese (singular and plural)	Togolese		French Togoland	Mont Agou 986 m	.tg	africa/to.json
+Sao Tome and Principe	Sao Tome	Sao Tomean(s)	Sao Tomean	Sao Tome e Principe		Pico de Sao Tome 2,024 m	.st	africa/tp.json
+Tunisia	Tunis	Tunisian(s)	Tunisian	Tunis		Jebel ech Chambi 1,544 m	.tn	africa/ts.json
+Tanzania	Dodoma	Tanzanian(s)	Tanzanian	Tanzania	German East Africa, Trust Territory of Tanganyika, Republic of Tanganyika, People's Republic of Zanzibar, United Republic of Tanganyika and Zanzibar	Kilimanjaro (highest point in Africa) 5,895 m	.tz	africa/tz.json
+Uganda	Kampala	Ugandan(s)	Ugandan			Margherita Peak on Mount Stanley 5,110 m	.ug	africa/ug.json
+Burkina Faso	Ouagadougou	Burkinabe (singular and plural)	Burkinabe	Burkina Faso	Upper Volta, Republic of Upper Volta	Tena Kourou 749 m	.bf	africa/uv.json
+Namibia	Windhoek	Namibian(s)	Namibian	Namibia	German South-West Africa (Deutsch-Suedwestafrika), South-West Africa	Konigstein on Brandberg 2,573 m	.na	africa/wa.json
+Western Sahara		Sahrawi(s), Sahraoui(s)	Sahrawi, Sahrawian, Sahraouian		Rio de Oro, Saguia el Hamra, Spanish Sahara	unnamed elevation 805 m	.eh	africa/wi.json
+Eswatini	Mbabane (administrative capital); Lobamba (royal and legislative capital)	liSwati (singular), emaSwati (plural); note - former term, Swazi(s), still used among English speakers	Swati; note - former term, Swazi, still used among English speakers	eSwatini	Swaziland	Emlembe 1,862 m	.sz	africa/wz.json
+Zambia	Lusaka	Zambian(s)	Zambian		Northern Rhodesia	Mafinga Central 2,330 m	.zm	africa/za.json
+Zimbabwe	Harare	Zimbabwean(s)	Zimbabwean		Southern Rhodesia, Rhodesia, Zimbabwe-Rhodesia	Inyangani 2,592 m	.zw	africa/zi.json
+Antarctica						Vinson Massif 4,892 m	.aq	antarctica/ay.json
+Bouvet Island						Olavtoppen (Olav Peak) 780 m	.bv	antarctica/bv.json
+French Southern and Antarctic Lands				Terres Australes et Antarctiques Françaises		Mont de la Dives on Ile Amsterdam (Ile Amsterdam et Ile Saint-Paul) 867 m	.tf	antarctica/fs.json
+Heard Island and McDonald Islands						Mawson Peak on Big Ben volcano 2,745 m	.hm	antarctica/hm.json
+American Samoa	Pago Pago	American Samoan(s) (US nationals)	American Samoan		Eastern Samoa	Lata Mountain 964 m	.as	australia-oceania/aq.json
+Australia	Canberra	Australian(s)	Australian			Mount Kosciuszko 2,228 m	.au	australia-oceania/as.json
+Ashmore and Cartier Islands						Cartier Island 5 m		australia-oceania/at.json
+Solomon Islands	Honiara	Solomon Islander(s)	Solomon Islander	Solomon Islands	British Solomon Islands	Mount Popomanaseu 2,335 m	.sb	australia-oceania/bp.json
+Cocos (Keeling) Islands	West Island	Cocos Islander(s)	Cocos Islander			South Point on South Island 9 m	.cc	australia-oceania/ck.json
+Northern Mariana Islands	Saipan	NA (US citizens)			Trust Territory of the Pacific Islands, Mariana Islands District	Agrihan Volcano 965 m	.mp	australia-oceania/cq.json
+Coral Sea Islands						unnamed location on Cato Island 9 m		australia-oceania/cr.json
+Cook Islands	Avarua	Cook Islander(s)	Cook Islander		Hervey Islands	Te Manga 652 m	.ck	australia-oceania/cw.json
+Fiji	Suva (on Viti Levu)	Fijian(s)	Fijian	Fiji (English)/ Viti (Fijian)		Tomanivi 1,324 m	.fj	australia-oceania/fj.json
+Federated States of Micronesia	Palikir	Micronesian(s)	Micronesian; Chuukese, Kosraen(s), Pohnpeian(s), Yapese		New Philippines; Caroline Islands; Trust Territory of the Pacific Islands, Ponape, Truk, and Yap Districts	Nanlaud on Pohnpei 782 m	.fm	australia-oceania/fm.json
+French Polynesia	Papeete (located on Tahiti)	French Polynesian(s)	French Polynesian	Polynésie Française	Establishments in Oceania, French Establishments in Oceania	Mont Orohena 2,241 m	.pf	australia-oceania/fp.json
+Guam	Hagatna (Agana)	Guamanian(s) (US citizens)	Guamanian	Guahan		Mount Lamlam 406 m	.gu	australia-oceania/gq.json
+Kiribati	Tarawa	I-Kiribati (singular and plural)	Kiribati	Kiribati	Gilbert Islands	unnamed elevation on Banaba 81 m	.ki	australia-oceania/kr.json
+Christmas Island	The Settlement (Flying Fish Cove)	Christmas Islander(s)	Christmas Island			Murray Hill 361 m	.cx	australia-oceania/kt.json
+New Caledonia	Noumea	New Caledonian(s)	New Caledonian	Nouvelle-Calédonie		Mont Panie 1,628 m	.nc	australia-oceania/nc.json
+Niue	Alofi	Niuean(s)	Niuean		Savage Island	unnamed elevation 1.4 km east of Hikutavake 80 m	.nu	australia-oceania/ne.json
+Norfolk Island	Kingston	Norfolk Islander(s)	Norfolk Islander(s)			Mount Bates 319 m	.nf	australia-oceania/nf.json
+Vanuatu	Port-Vila (on Efate)	Ni-Vanuatu (singular and plural)	Ni-Vanuatu	Vanuatu	New Hebrides	Tabwemasana 1,877 m	.vu	australia-oceania/nh.json
+Nauru	no official capital; government offices in the Yaren District	Nauruan(s)	Nauruan	Nauru	Pleasant Island	Command Ridge 70 m	.nr	australia-oceania/nr.json
+New Zealand	Wellington	New Zealander(s)	New Zealand		Nieuw Zeeland	Aoraki/Mount Cook 3,724 m; note - the mountain's height was 3,764 m until 14 December 1991 when it lost about 10 m in an avalanche of rock and ice; erosion of the ice cap since then has brought the height down another 30 m	.nz	australia-oceania/nz.json
+Pitcairn Islands	Adamstown	Pitcairn Islander(s)	Pitcairn Islander			Palwala Valley Point on Big Ridge 347 m	.pn	australia-oceania/pc.json
+Palau	Ngerulmud	Palauan(s)	Palauan	Belau	Trust Territory of the Pacific Islands, Palau District	Mount Ngerchelchuus 242 m	.pw	australia-oceania/ps.json
+Marshall Islands	Majuro	Marshallese (singular and plural)	Marshallese	Marshall Islands	Trust Territory of the Pacific Islands, Marshall Islands District	East-central Airik Island, Maloelap Atoll 14 m	.mh	australia-oceania/rm.json
+Tokelau		Tokelauan(s)	Tokelauan		Union Islands, Tokelau Islands	unnamed location 5 m	.tk	australia-oceania/tl.json
+Tonga	Nuku'alofa	Tongan(s)	Tongan	Tonga	Friendly Islands	Kao Volcano on Kao Island 1,046 m	.to	australia-oceania/tn.json
+Tuvalu	Funafuti	Tuvaluan(s)	Tuvaluan	Tuvalu	Ellice Islands	unnamed location 5 m	.tv	australia-oceania/tv.json
+Baker Island, Howland Island, Jarvis Island, Johnston Atoll, Kingman Reef, Midway Islands, Palmyra Atoll						Baker Island, unnamed location 8 m; Howland Island, unnamed location 3 m; Jarvis Island, unnamed location 7 m; Johnston Atoll, Sand Island 10 m; Kingman Reef, unnamed location 2 m; Midway Islands, unnamed location less than 13 m; Palmyra Atoll, unnamed location 3 m		australia-oceania/um.json
+Wallis and Futuna	Mata-Utu (on Ile Uvea)	Wallisian(s), Futunan(s), or Wallis and Futuna Islanders	Wallisian, Futunan, or Wallis and Futuna Islander	Wallis et Futuna	Hoorn Islands is the former name of the Futuna Islands	Mont Singavi (on Futuna) 522 m	.wf	australia-oceania/wf.json
+Wake Island						unnamed location 8 m		australia-oceania/wq.json
+Samoa	Apia	Samoan(s)	Samoan	Samoa	Western Samoa	Mount Silisili 1,857 m	.ws	australia-oceania/ws.json
+Aruba	Oranjestad	Aruban(s)	Aruban; Dutch	Aruba		Ceru Jamanota 188 m	.aw	central-america-n-caribbean/aa.json
+Antigua and Barbuda	Saint John's	Antiguan(s), Barbudan(s)	Antiguan, Barbudan			Mount Obama 402 m	.ag	central-america-n-caribbean/ac.json
+Anguilla	The Valley	Anguillan(s)	Anguillan			Crocus Hill 73 m	.ai	central-america-n-caribbean/av.json
+Barbados	Bridgetown	Barbadian(s) or Bajan (colloquial)	Barbadian or Bajan (colloquial)			Mount Hillaby 336 m	.bb	central-america-n-caribbean/bb.json
+The Bahamas	Nassau	Bahamian(s)	Bahamian			1.3 km NE of Old Bight on Cat Island 64 m	.bs	central-america-n-caribbean/bf.json
+Belize	Belmopan	Belizean(s)	Belizean		British Honduras	Doyle's Delight 1,124 m	.bz	central-america-n-caribbean/bh.json
+Navassa Island						200 m NNW of lighthouse 85 m		central-america-n-caribbean/bq.json
+Cayman Islands	George Town (on Grand Cayman)	Caymanian(s)	Caymanian			1 km SW of The Bluff on Cayman Brac 50 m	.ky	central-america-n-caribbean/cj.json
+Costa Rica	San José	Costa Rican(s)	Costa Rican	Costa Rica		Cerro Chirripo 3,819 m	.cr	central-america-n-caribbean/cs.json
+Cuba	Havana	Cuban(s)	Cuban	Cuba		Pico Turquino 1,974 m	.cu	central-america-n-caribbean/cu.json
+Dominica	Roseau	Dominican(s)	Dominican			Morne Diablotins 1,447 m	.dm	central-america-n-caribbean/do.json
+The Dominican	Santo Domingo	Dominican(s)	Dominican	La Dominicana	Santo Domingo (the capital city's name formerly applied to the entire country)	Pico Duarte 3,098 m	.do	central-america-n-caribbean/dr.json
+El Salvador	San Salvador	Salvadoran(s)	Salvadoran	El Salvador		Cerro El Pital 2,730 m	.sv	central-america-n-caribbean/es.json
+Grenada	Saint George's	Grenadian(s)	Grenadian			Mount Saint Catherine 840 m	.gd	central-america-n-caribbean/gj.json
+Guatemala	Guatemala City	Guatemalan(s)	Guatemalan	Guatemala		Volcan Tajumulco (highest point in Central America) 4,220 m	.gt	central-america-n-caribbean/gt.json
+Haiti	Port-au-Prince	Haitian(s)	Haitian	Haïti (French)/ Ayiti (Haitian Creole)		Pic la Selle 2,674 m	.ht	central-america-n-caribbean/ha.json
+Honduras	Tegucigalpa	Honduran(s)	Honduran	Honduras		Cerro Las Minas 2,870 m	.hn	central-america-n-caribbean/ho.json
+Jamaica	Kingston	Jamaican(s)	Jamaican			Blue Mountain Peak 2,256 m	.jm	central-america-n-caribbean/jm.json
+Montserrat	Plymouth	Montserratian(s)	Montserratian			Soufriere Hills volcano pre-eruption height was 915 m; current lava dome is subject to periodic build up and collapse; estimated dome height was 1,050 m in 2015	.ms	central-america-n-caribbean/mh.json
+Sint Maarten	Philipsburg			Sint Maarten (Dutch and English)	Netherlands Antilles; Curacao and Dependencies	250 m SW of Mount Flagstaff summit, 383 m	.sx	central-america-n-caribbean/nn.json
+Nicaragua	Managua	Nicaraguan(s)	Nicaraguan	Nicaragua		Mogoton 2,085 m	.ni	central-america-n-caribbean/nu.json
+Panama	Panama City	Panamanian(s)	Panamanian	Panama		Volcan Baru 3,475 m	.pa	central-america-n-caribbean/pm.json
+Saint Martin	Marigot			Saint-Martin		Pic du Paradis 424 m	.mf	central-america-n-caribbean/rn.json
+Puerto Rico	San Juan	Puerto Rican(s) (US citizens)	Puerto Rican			Cerro de Punta 1,338 m	.pr	central-america-n-caribbean/rq.json
+Saint Kitts and Nevis	Basseterre	Kittitian(s), Nevisian(s)	Kittitian, Nevisian		Federation of Saint Christopher and Nevis	Mount Liamuiga 1,156 m	.kn	central-america-n-caribbean/sc.json
+Saint Lucia	Castries	Saint Lucian(s)	Saint Lucian			Mount Gimie 948 m	.lc	central-america-n-caribbean/st.json
+Saint Barthelemy	Gustavia			Saint-Barthélemy		Morne du Vitet 286 m	.bl	central-america-n-caribbean/tb.json
+Trinidad and Tobago	Port of Spain	Trinidadian(s), Tobagonian(s)	Trinidadian, Tobagonian			El Cerro del Aripo 940 m	.tt	central-america-n-caribbean/td.json
+Turks and Caicos Islands	Grand Turk (Cockburn Town)					Blue Hill on Providenciales and Flamingo Hill on East Caicos 48 m	.tc	central-america-n-caribbean/tk.json
+Curacao	Willemstad	Curacaoan	Curacaoan; Dutch	Curacao (Dutch)/ Korsou (Papiamento)	Netherlands Antilles; Curacao and Dependencies	Mt. Christoffel 372 m	.cw	central-america-n-caribbean/uc.json
+Saint Vincent and the Grenadines	Kingstown	Saint Vincentian(s) or Vincentian(s)	Saint Vincentian or Vincentian			La Soufriere 1,234 m	.vc	central-america-n-caribbean/vc.json
+British Virgin Islands	Road Town	British Virgin Islander(s)	British Virgin Islander			Mount Sage 521 m	.vg	central-america-n-caribbean/vi.json
+Virgin Islands	Charlotte Amalie	Virgin Islander(s) (US citizens)	Virgin Islander		Danish West Indies	Crown Mountain 474 m	.vi	central-america-n-caribbean/vq.json
+Azerbaijan	Baku (Baki, Baky)	Azerbaijani(s)	Azerbaijani	Azarbaycan	Azerbaijan Soviet Socialist Republic	Bazarduzu Dagi 4,466 m	.az	central-asia/aj.json
+Armenia	Yerevan	Armenian(s)	Armenian	Hayastan	Armenian Soviet Socialist Republic, Armenian Republic	Aragats Lerrnagagat' 4,090 m	.am	central-asia/am.json
+Georgia	Tbilisi	Georgian(s)	Georgian	Sak'art'velo	Georgian Soviet Socialist Republic	Mt'a Shkhara 5,193 m	.ge	central-asia/gg.json
+Kyrgyzstan	Bishkek	Kyrgyzstani(s)	Kyrgyzstani	Kyrgyzstan		Jengish Chokusu (Pik Pobedy) 7,439 m	.kg	central-asia/kg.json
+Kazakhstan	Astana	Kazakhstani(s)	Kazakhstani	Qazaqstan	Kazakh Soviet Socialist Republic	Pik Khan-Tengri 7,010 mnote - the northern most 7,000 meter peak in the World	.kz	central-asia/kz.json
+Russia	Moscow	Russian(s)	Russian	Rossiya	Russian Empire, Russian Soviet Federative Socialist Republic	Gora El'brus (highest point in Europe) 5,642 m	.ru	central-asia/rs.json
+Tajikistan	Dushanbe	Tajikistani(s)	Tajikistani	Tojikiston	Tajik Soviet Socialist Republic	Qullai Somoniyon 7,495 m	.tj	central-asia/ti.json
+Turkmenistan	Ashgabat (Ashkhabad)	Turkmenistani(s)	Turkmenistani	Turkmenistan	Turkmen Soviet Socialist Republic	Gora Ayribaba 3,139 m	.tm	central-asia/tx.json
+Uzbekistan	Tashkent (Toshkent)	Uzbekistani	Uzbekistani	O'zbekiston	Uzbek Soviet Socialist Republic	Xazrat Sulton Tog' 4,643 m	.uz	central-asia/uz.json
+Burma	Rangoon (aka Yangon, continues to be recognized as the primary Burmese capital by the US Government); Nay Pyi Taw is the administrative capital	Burmese (singular and plural)	Burmese	Myanma Naingngandaw	Socialist Republic of the Union of Burma, Union of Myanmar	Gamlang Razi 5,870 m	.mm	east-n-southeast-asia/bm.json
+Brunei	Bandar Seri Begawan	Bruneian(s)	Bruneian	Brunei		Bukit Pagon 1,850 m	.bn	east-n-southeast-asia/bx.json
+Cambodia	Phnom Penh	Cambodian(s)	Cambodian	Kampuchea	Khmer Republic, Democratic Kampuchea, People's Republic of Kampuchea, State of Cambodia	Phnum Aoral 1,810 m	.kh	east-n-southeast-asia/cb.json
+China	Beijing	Chinese (singular and plural)	Chinese	Zhongguo		Mount Everest (highest peak in Asia and highest point on earth above sea level) 8,849 m	.cn	east-n-southeast-asia/ch.json
+Hong Kong		Chinese/Hong Konger	Chinese/Hong Kong	Heung Kong (Eitel/Dyer-Ball)		Tai Mo Shan 958 m	.hk	east-n-southeast-asia/hk.json
+Indonesia	Jakarta	Indonesian(s)	Indonesian	Indonesia	Netherlands East Indies (Dutch East Indies), Netherlands New Guinea	Puncak Jaya 4,884 m	.id	east-n-southeast-asia/id.json
+Japan	Tokyo	Japanese (singular and plural)	Japanese	Nihon/Nippon		Mount Fuji 3,776 m	.jp	east-n-southeast-asia/ja.json
+North Korea	Pyongyang	Korean(s)	Korean	Choson		Paektu-san 2,744 m	.kp	east-n-southeast-asia/kn.json
+South Korea	Seoul	Korean(s)	Korean	Han'guk		Halla-san 1,950 m	.kr	east-n-southeast-asia/ks.json
+Laos	Vientiane (Viangchan)	Lao(s) or Laotian(s)	Lao or Laotian	Mueang Lao (unofficial)		Phu Bia 2,817 m	.la	east-n-southeast-asia/la.json
+Macau		Chinese	Chinese			Alto Coloane 172 m	.mo	east-n-southeast-asia/mc.json
+Mongolia	Ulaanbaatar	Mongolian(s)	Mongolian	Mongol Uls	Outer Mongolia, Mongolian People's Republic	Nayramadlin Orgil (Khuiten Peak) 4,374 m	.mn	east-n-southeast-asia/mg.json
+Malaysia	Kuala Lumpur	Malaysian(s)	Malaysian	Malaysia	British Malaya, Malayan Union, Federation of Malaya	Gunung Kinabalu 4,095 m	.my	east-n-southeast-asia/my.json
+Paracel Islands						unnamed location on Rocky Island 14 m		east-n-southeast-asia/pf.json
+Spratly Islands						unnamed location on Southwest Cay 6 m		east-n-southeast-asia/pg.json
+Papua New Guinea	Port Moresby	Papua New Guinean(s)	Papua New Guinean	Papuaniugini	German New Guinea, British New Guinea, Territory of Papua and New Guinea	Mount Wilhelm 4,509 m	.pg	east-n-southeast-asia/pp.json
+Philippines	Manila	Filipino(s)	Philippine	Pilipinas		Mount Apo 2,954 m	.ph	east-n-southeast-asia/rp.json
+Singapore	Singapore	Singaporean(s)	Singapore	Singapore		Bukit Timah 166 m	.sg	east-n-southeast-asia/sn.json
+Thailand	Bangkok	Thai (singular and plural)	Thai	Prathet Thai	Siam	Doi Inthanon 2,565 m	.th	east-n-southeast-asia/th.json
+Timor-Leste	Dili	Timorese	Timorese	Timor Lorosa'e (Tetum)/ Timor-Leste (Portuguese)	East Timor, Portuguese Timor	Foho Tatamailau 2,963 m	.tl	east-n-southeast-asia/tt.json
+Taiwan	Taipei	Taiwan (singular and plural)	Taiwan (or Taiwanese)	Taiwan	Formosa	Yu Shan 3,952 m	.tw	east-n-southeast-asia/tw.json
+Vietnam	Hanoi (Ha Noi)	Vietnamese (singular and plural)	Vietnamese	Viet Nam	Democratic Republic of Vietnam (North Vietnam), Republic of Vietnam (South Vietnam)	Fan Si Pan 3,144 m	.vn	east-n-southeast-asia/vm.json
+Albania	Tirana (Tirane)	Albanian(s)	Albanian	Shqiperia	People's Socialist Republic of Albania	Maja e Korabit (Golem Korab) 2,764 m	.al	europe/al.json
+Andorra	Andorra la Vella	Andorran(s)	Andorran	Andorra		Pic de Coma Pedrosa 2,946 m	.ad	europe/an.json
+Austria	Vienna	Austrian(s)	Austrian	Oesterreich		Grossglockner 3,798 m	.at	europe/au.json
+Akrotiri	Episkopi Cantonment (base administrative center for Akrotiri and Dhekelia)							europe/ax.json
+Belgium	Brussels	Belgian(s)	Belgian	Belgique/Belgie/Belgien		Botrange 694 m	.be	europe/be.json
+Bosnia and Herzegovina	Sarajevo	Bosnian(s), Herzegovinian(s)	Bosnian, Herzegovinian	Bosna i Hercegovina	People's Republic of Bosnia and Herzegovina, Socialist Republic of Bosnia and Herzegovina	Maglic 2,386 m	.ba	europe/bk.json
+Belarus	Minsk	Belarusian(s)	Belarusian	Byelarus' (Belarusian)/ Belarus' (Russian)	Belorussian (Byelorussian) Soviet Socialist Republic	Dzyarzhynskaya Hara 346 m	.by	europe/bo.json
+Bulgaria	Sofia	Bulgarian(s)	Bulgarian	Bulgaria	Kingdom of Bulgaria, People's Republic of Bulgaria	Musala 2,925 m	.bg	europe/bu.json
+Cyprus	Nicosia (Lefkosia/Lefkosa)	Cypriot(s)	Cypriot	Kypros (Greek)/ Kibris (Turkish)		Mount Olympus 1,951 m	.cy	europe/cy.json
+Denmark	Copenhagen	Dane(s)	Danish	Danmark		Store Mollehoj 171 m	.dk	europe/da.json
+Dhekelia	Episkopi Cantonment (base administrative center for Akrotiri and Dhekelia); located in Akrotiri							europe/dx.json
+Ireland	Dublin	Irishman(men), Irishwoman(women), Irish (collective plural)	Irish	Eire		Carrauntoohil 1,041 m	.ie	europe/ei.json
+Estonia	Tallinn	Estonian(s)	Estonian	Eesti	Estonian Soviet Socialist Republic (while occupied by the USSR)	Suur Munamagi 318 m	.ee	europe/en.json
+Czechia	Prague	Czech(s)	Czech	Cesko		Snezka 1,602 m	.cz	europe/ez.json
+Finland	Helsinki	Finn(s)	Finnish	Suomi (Finnish)/ Finland (Swedish)		Halti (alternatively Haltia, Haltitunturi, Haltiatunturi) 1,328 m	.fi	europe/fi.json
+Faroe Islands	Torshavn	Faroese (singular and plural)	Faroese	Foroyar		Slaettaratindur 882 m	.fo	europe/fo.json
+France	Paris	Frenchman(men), Frenchwoman(women)	French	France		Mont Blanc 4,810	metropolitan France - .fr; French Guiana - .gf; Guadeloupe - .gp; Martinique - .mq; Mayotte - .yt; Reunion - .re	europe/fr.json
+Gibraltar	Gibraltar	Gibraltarian(s)	Gibraltar			Rock of Gibraltar 426 m	.gi	europe/gi.json
+Guernsey	Saint Peter Port	Channel Islander(s)	Channel Islander		Norman Isles	Le Moulin on Sark 114 m	.gg	europe/gk.json
+Germany	Berlin	German(s)	German	Deutschland	German Reich	Zugspitze 2,963 m	.de	europe/gm.json
+Greece	Athens	Greek(s)	Greek	Ellas or Ellada	Hellenic State, Kingdom of Greece	Mount Olympus 2,917	.gr	europe/gr.json
+Croatia	Zagreb	Croat(s), Croatian(s)	Croatian	Hrvatska	People's Republic of Croatia, Socialist Republic of Croatia	Dinara 1,831 m	.hr	europe/hr.json
+Hungary	Budapest	Hungarian(s)	Hungarian	Magyarorszag	Kingdom of Hungary, Hungarian People's Republic, Hungarian Soviet Republic, Hungarian Republic	Kekes 1,014 m	.hu	europe/hu.json
+Iceland	Reykjavik	Icelander(s)	Icelandic	Island		Hvannadalshnukur (at Vatnajokull Glacier) 2,110 m	.is	europe/ic.json
+Isle of Man	Douglas	Manxman (men), Manxwoman (women)	Manx			Snaefell 621 m	.im	europe/im.json
+Italy	Rome	Italian(s)	Italian	Italia	Kingdom of Italy	Mont Blanc (Monte Bianco) de Courmayeur (a secondary peak of Mont Blanc) 4,748 m	.it	europe/it.json
+Jersey	Saint Helier	Channel Islander(s)	Channel Islander		Norman Isles	Les Platons 136 m	.je	europe/je.json
+Jan Mayen						Haakon VII Toppen on Beerenberg 2,277		europe/jn.json
+Kosovo	Pristina (Prishtine, Prishtina)	Kosovan	Kosovan	Kosove (Albanian)/ Kosovo (Serbian)		Gjeravica/Deravica 2,656 m	.xk	europe/kv.json
+Latvia	Riga	Latvian(s)	Latvian	Latvija	Latvian Soviet Socialist Republic (while occupied by the USSR)	Gaizina Kalns 312 m	.lv	europe/lg.json
+Lithuania	Vilnius	Lithuanian(s)	Lithuanian	Lietuva	Lithuanian Soviet Socialist Republic (while occupied by the USSR)	Aukstojas 294 m	.lt	europe/lh.json
+Slovakia	Bratislava	Slovak(s)	Slovak	Slovensko		Gerlachovsky Stit 2,655 m	.sk	europe/lo.json
+Liechtenstein	Vaduz	Liechtensteiner(s)	Liechtenstein	Liechtenstein		Vorder-Grauspitz 2,599 m	.li	europe/ls.json
+Luxembourg	Luxembourg	Luxembourger(s)	Luxembourg	Luxembourg		Buurgplaatz 559 m	.lu	europe/lu.json
+Moldova	Chisinau in Romanian (Kishinev in Russian)	Moldovan(s)	Moldovan	Moldova	Moldavian Soviet Socialist Republic, Moldovan Soviet Socialist Republic	Dealul Balanesti 430 m	.md	europe/md.json
+Montenegro	Podgorica	Montenegrin(s)	Montenegrin	Crna Gora	People's Republic of Montenegro, Socialist Republic of Montenegro, Republic of Montenegro	Zia Kolata 2,534 m	.me	europe/mj.json
+North Macedonia	Skopje	Macedonian(s)	Macedonian	Severna Makedonija	Democratic Federal Macedonia, People's Republic of Macedonia, Socialist Republic of Macedonia, Republic of Macedonia	Golem Korab (Maja e Korabit) 2,764 m	.mk	europe/mk.json
+Monaco	Monaco	Monegasque(s) or Monacan(s)	Monegasque or Monacan	Monaco		Chemin des Revoires on Mont Agel 162 m	.mc	europe/mn.json
+Malta	Valletta	Maltese (singular and plural)	Maltese	Malta		Ta'Dmejrek on Dingli Cliffs 253 m	.mt	europe/mt.json
+Netherlands	Amsterdam	Dutchman(men), Dutchwoman(women)	Dutch	Nederland		Mount Scenery (on the island of Saba in the Caribbean, now considered an integral part of the Netherlands following the dissolution of the Netherlands Antilles) 862 m	.nl	europe/nl.json
+Norway	Oslo	Norwegian(s)	Norwegian	Norge		Galdhopiggen 2,469 m	.no	europe/no.json
+Poland	Warsaw	Pole(s)	Polish	Polska	Polish People's Republic	Rysy 2,499 m	.pl	europe/pl.json
+Portugal	Lisbon	Portuguese (singular and plural)	Portuguese	Portugal		Ponta do Pico (Pico or Pico Alto) on Ilha do Pico in the Azores 2,351 m	.pt	europe/po.json
+Serbia	Belgrade (Beograd)	Serb(s)	Serbian	Srbija	People's Republic of Serbia, Socialist Republic of Serbia	Midzor 2,169 m	.rs	europe/ri.json
+Romania	Bucharest	Romanian(s)	Romanian	Romania	Kingdom of Romania, Romanian People's Republic, Socialist Republic of Romania	Moldoveanu 2,544 m	.ro	europe/ro.json
+Slovenia	Ljubljana	Slovene(s)	Slovenian	Slovenija	People's Republic of Slovenia, Socialist Republic of Slovenia	Triglav 2,864 m	.si	europe/si.json
+San Marino	San Marino (city)	Sammarinese (singular and plural)	Sammarinese	San Marino		Monte Titano 739 m	.sm	europe/sm.json
+Spain	Madrid	Spaniard(s)	Spanish	España		Pico de Teide (Tenerife) on Canary Islands 3,718 m	.es	europe/sp.json
+Svalbard (sometimes referred to as Spitsbergen, the largest island in the archipelago)	Longyearbyen					Newtontoppen 1,717 m	.sj	europe/sv.json
+Sweden	Stockholm	Swede(s)	Swedish	Sverige		Kebnekaise South 2,100 m	.se	europe/sw.json
+Switzerland	Bern	Swiss (singular and plural)	Swiss	Schweiz (German)/ Suisse (French)/ Svizzera (Italian)/ Svizra (Romansh)		Dufourspitze on Monte Rosa 4,634 m	.ch	europe/sz.json
+United Kingdom	London	Briton(s), British (collective plural)	British			Ben Nevis 1,345 m	.uk	europe/uk.json
+Ukraine	Kyiv (Kiev is the transliteration from Russian)	Ukrainian(s)	Ukrainian	Ukraina	Ukrainian National Republic, Ukrainian State, Ukrainian Soviet Socialist Republic	Hora Hoverla 2,061 m	.ua	europe/up.json
+Holy See (Vatican City)	Vatican City			Santa Sede (Citta del Vaticano)		Vatican Gardens (Vatican Hill) 78 m	.va	europe/vt.json
+United Arab Emirates	Abu Dhabi	Emirati(s)	Emirati		Trucial Oman, Trucial States	Jabal Bil 'Ays 1,905 m	.ae	middle-east/ae.json
+Bahrain	Manama	Bahraini(s)	Bahraini	Al Bahrayn	Dilmun, Tylos, Awal, Mishmahig, Bahrayn, State of Bahrain	Jabal ad Dukhan 135 m	.bh	middle-east/ba.json
+Gaza, Gaza Strip				Qita' Ghazzah		Abu 'Awdah (Joz Abu 'Awdah) 105 m	.ps	middle-east/gz.json
+Iran	Tehran	Iranian(s)	Iranian	Iran	Persia	Kuh-e Damavand 5,625 m	.ir	middle-east/ir.json
+Israel	Jerusalem	Israeli(s)	Israeli	Yisra'el	Mandatory Palestine	Mitspe Shlagim 2,224 m; note - this is the highest named point, the actual highest point is an unnamed dome slightly to the west of Mitspe Shlagim at 2,236 m; both points are on the northeastern border of Israel, along the southern end of the Anti-Lebanon mountain range	.il	middle-east/is.json
+Iraq	Baghdad	Iraqi(s)	Iraqi	Al Iraq/Eraq	Mesopotamia, Mandatory Iraq, Hashemite Kingdom of Iraq	Cheekha Dar (Kurdish for "Black Tent") 3,611 m	.iq	middle-east/iz.json
+Jordan	Amman	Jordanian(s)	Jordanian	Al Urdun	Transjordan	Jabal Umm ad Dami 1,854 m	.jo	middle-east/jo.json
+Kuwait	Kuwait City	Kuwaiti(s)	Kuwaiti	Al Kuwayt		3.6 km W. of Al-Salmi Border Post 300 m	.kw	middle-east/ku.json
+Lebanon	Beirut	Lebanese (singular and plural)	Lebanese	Lubnan	Greater Lebanon	Qornet es Saouda 3,088 m	.lb	middle-east/le.json
+Oman	Muscat	Omani(s)	Omani	Uman	Sultanate of Muscat and Oman	Jabal Shams 3,004 m	.om	middle-east/mu.json
+Qatar	Doha	Qatari(s)	Qatari	Qatar		Tuwayyir al Hamir 103 m	.qa	middle-east/qa.json
+Saudi Arabia	Riyadh	Saudi(s)	Saudi or Saudi Arabian	Al Arabiyah as Suudiyah		As Sarawat range, 3,000 m	.sa	middle-east/sa.json
+Syria	Damascus	Syrian(s)	Syrian	Suriyah	United Arab Republic (with Egypt)	Mount Hermon (Jabal a-Shayk) 2,814 m	.sy	middle-east/sy.json
+Turkey	Ankara	Turk(s)	Turkish	Turkey		Mount Ararat 5,137 m	.tr	middle-east/tu.json
+West Bank						Khallat al Batrakh 1,020 m	.ps	middle-east/we.json
+Yemen	Sanaa	Yemeni(s)	Yemeni	Al Yaman	Yemen Arab Republic [Yemen (Sanaa) or North Yemen] and People's Democratic Republic of Yemen [Yemen (Aden) or South Yemen]	Jabal an Nabi Shu'ayb 3,666 m	.ye	middle-east/ym.json
+Bermuda	Hamilton	Bermudian(s)	Bermudian		Somers Islands	Town Hill 79 m	.bm	north-america/bd.json
+Canada	Ottawa	Canadian(s)	Canadian			Mount Logan 5,959 m	.ca	north-america/ca.json
+Greenland	Nuuk	Greenlander(s)	Greenlandic	Kalaallit Nunaat		Gunnbjorn Fjeld 3,694 m	.gl	north-america/gl.json
+Clipperton Island				Ile Clipperton	sometimes referred to as Ile de la Passion or Atoll Clipperton	Rocher Clipperton 29 m		north-america/ip.json
+Mexico	Mexico City (Ciudad de Mexico)	Mexican(s)	Mexican	Mexico	Mexican Republic, Mexican Empire	Volcan Pico de Orizaba 5,636 m	.mx	north-america/mx.json
+Saint Pierre and Miquelon	Saint-Pierre	Frenchman(men), Frenchwoman(women)	French	Saint-Pierre et Miquelon		Morne de la Grande Montagne 240 m	.pm	north-america/sb.json
+United States	Washington, D.C.	American(s)	American			Mount McKinley 6,190 m (highest point in North America)	.us	north-america/us.json
+Argentina	Buenos Aires	Argentine(s)	Argentine	Argentina		Cerro Aconcagua (located in the northwestern corner of the province of Mendoza; highest point in South America) 6,962 m	.ar	south-america/ar.json
+Bolivia	La Paz (administrative capital); Sucre (constitutional [legislative and judicial] capital)	Bolivian(s)	Bolivian	Bolivia	Upper Peru	Nevado Sajama 6,542 m	.bo	south-america/bl.json
+Brazil	Brasília	Brazilian(s)	Brazilian	Brasil		Pico da Neblina 2,994 m	.br	south-america/br.json
+Chile	Santiago; note - Valparaiso is the seat of the national legislature	Chilean(s)	Chilean	Chile		Nevado Ojos del Salado 6,893 m (highest volcano in the world)	.cl	south-america/ci.json
+Colombia	Bogotá	Colombian(s)	Colombian	Colombia		Pico Cristobal Colon 5,730 m	.co	south-america/co.json
+Ecuador	Quito	Ecuadorian(s)	Ecuadorian	Ecuador	Quito	Chimborazo 6,267	.ec	south-america/ec.json
+Falkland Islands (Islas Malvinas)	Stanley	Falkland Islander(s)	Falkland Island			Mount Usborne 705 m	.fk	south-america/fk.json
+Guyana	Georgetown	Guyanese (singular and plural)	Guyanese		British Guiana	Laberintos del Norte on Mount Roraima 2,775 m	.gy	south-america/gy.json
+Suriname	Paramaribo	Surinamer(s)	Surinamese	Suriname	Netherlands Guiana, Dutch Guiana	Juliana Top 1,230 m	.sr	south-america/ns.json
+Paraguay	Asunción	Paraguayan(s)	Paraguayan	Paraguay		Cerro Pero 842 m	.py	south-america/pa.json
+Peru	Lima	Peruvian(s)	Peruvian	Perú		Nevado Huascaran 6,746 m	.pe	south-america/pe.json
+South Georgia and South Sandwich Islands						Mount Paget (South Georgia) 2,934 m		south-america/sx.json
+Uruguay	Montevideo	Uruguayan(s)	Uruguayan	Uruguay	Banda Oriental, Cisplatine Province	Cerro Catedral 514 m	.uy	south-america/uy.json
+Venezuela	Caracas	Venezuelan(s)	Venezuelan	Venezuela	State of Venezuela, Republic of Venezuela, United States of Venezuela	Pico Bolivar 4,978 m	.ve	south-america/ve.json
+Afghanistan	Kabul	Afghan(s)	Afghan	Afghanistan		Noshak 7,492 m	.af	south-asia/af.json
+Bangladesh	Dhaka	Bangladeshi(s)	Bangladeshi	Bangladesh	East Bengal, East Pakistan	Mowdok Taung 1,060 m	.bd	south-asia/bg.json
+Bhutan	Thimphu	Bhutanese (singular and plural)	Bhutanese	Druk Yul		Gangkar Puensum 7,570 m	.bt	south-asia/bt.json
+Sri Lanka	Colombo (commercial capital); Sri Jayewardenepura Kotte (legislative capital)	Sri Lankan(s)	Sri Lankan	Shri Lanka (Sinhala)/ Ilankai (Tamil)	Serendib, Ceylon	Pidurutalagala 2,524 m	.lk	south-asia/ce.json
+India	New Delhi	Indian(s)	Indian	India (English)/ Bharat (Hindi)		Kanchenjunga 8,586 m	.in	south-asia/in.json
+British Indian Ocean Territory	administered from London; often regarded as being on Diego Garcia					ocean-side dunes on Diego Garcia 9 m	.io	south-asia/io.json
+Maldives	Malé	Maldivian(s)	Maldivian	Dhivehi Raajje		8th tee, golf course, Villingi Island 5 m	.mv	south-asia/mv.json
+Nepal	Kathmandu	Nepali (singular and plural)	Nepali	Nepal		Mount Everest (highest peak in Asia and highest point on earth above sea level) 8,849 m	.np	south-asia/np.json
+Pakistan	Islamabad	Pakistani(s)	Pakistani	Pakistan	West Pakistan	K2 (Mt. Godwin-Austen) 8,611 m	.pk	south-asia/pk.json
