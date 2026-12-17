@@ -6,6 +6,7 @@ import {
   LOGO_POSITIONS,
   REVEAL_STYLES,
   SCENE_TRANSITIONS,
+  type MusicSelection,
   type QuizCompositionProps,
   type QuizVideo,
   type TextRole,
@@ -32,6 +33,8 @@ export class ValidationError extends Error {
 }
 
 type Issues = string[];
+
+const MUSIC_SELECTIONS: readonly MusicSelection[] = ['rotate', 'theme'];
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 
@@ -300,6 +303,23 @@ export const validateConfig = (input: unknown, source = 'config'): VideoConfig =
   if (audio) {
     bool(issues, audio, 'enableMusic', 'config.audio');
     for (const k of ['musicVolume', 'fadeInSeconds', 'fadeOutSeconds']) num(issues, audio, k, 'config.audio');
+    oneOf(issues, audio, 'musicSelection', 'config.audio', MUSIC_SELECTIONS, true);
+    const library = audio.musicLibrary;
+    if (library !== undefined) {
+      if (!Array.isArray(library)) issues.push('config.audio.musicLibrary must be an array');
+      else {
+        const ids = new Set<string>();
+        library.forEach((track, i) => {
+          const at = `config.audio.musicLibrary[${i}]`;
+          if (!isObject(track)) return void issues.push(`${at} must be an object`);
+          str(issues, track, 'id', at);
+          str(issues, track, 'file', at);
+          str(issues, track, 'title', at, true);
+          if (typeof track.id === 'string' && ids.has(track.id)) issues.push(`${at}.id "${track.id}" is used twice`);
+          if (typeof track.id === 'string') ids.add(track.id);
+        });
+      }
+    }
   }
 
   const layout = section(issues, input, 'layout', 'config');
@@ -342,9 +362,13 @@ export const validateQuestionCount = (quiz: QuizVideo, config: VideoConfig, sour
 /** Validates a complete composition props object. */
 export const validateProps = (props: QuizCompositionProps): QuizCompositionProps => {
   const config = validateConfig(props.config);
+  if (props.music !== undefined && typeof props.music !== 'string') {
+    throw new ValidationError('props', ['music must be a string (an audio file path or URL)']);
+  }
   return {
     quiz: validateQuestionCount(validateQuiz(props.quiz), config),
     theme: validateTheme(props.theme),
     config,
+    ...(props.music === undefined ? {} : { music: props.music }),
   };
 };

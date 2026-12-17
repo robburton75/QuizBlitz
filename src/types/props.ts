@@ -14,6 +14,12 @@ export type QuizCompositionProps = {
   quiz: QuizVideo;
   theme: Theme;
   config: VideoConfig;
+  /**
+   * Optional: the background-music file for this video (relative to /public
+   * or an absolute URL). The render scripts fill this in from the rotation;
+   * without it the composition picks a track itself (see utils/music.ts).
+   */
+  music?: string;
 };
 
 /** Discriminated scene kinds used by the timeline. */

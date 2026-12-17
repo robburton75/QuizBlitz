@@ -26,6 +26,19 @@ const main = () => {
   const themes = loadThemes();
   Object.entries(themes).forEach(([id, theme]) => check(`themes/${id}.json`, () => theme.name));
 
+  // Audio files referenced by the music library and the themes must exist in /public.
+  console.log('Music');
+  const audioExists = (ref: string) => {
+    if (/^(https?:|data:|blob:)/i.test(ref)) return;
+    const file = path.join(PROJECT_ROOT, 'public', ref.replace(/^\/+/, '').replace(/^public\//, ''));
+    if (!fs.existsSync(file)) throw new Error(`missing audio file public/${path.relative(path.join(PROJECT_ROOT, 'public'), file)}`);
+  };
+  const { audio } = loadConfig();
+  (audio.musicLibrary ?? []).forEach((track) => check(`music library: ${track.id}`, () => (audioExists(track.file), track.file)));
+  Object.entries(themes).forEach(([id, theme]) => {
+    if (theme.assets.music) check(`themes/${id}.json music`, () => (audioExists(theme.assets.music!), theme.assets.music));
+  });
+
   console.log('Quizzes');
   loadQuizzes().forEach((q) =>
     check(path.relative(PROJECT_ROOT, q.file), () => {

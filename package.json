@@ -10,6 +10,7 @@
     "render": "tsx scripts/render.ts",
     "render:stills": "tsx scripts/render.ts --stills",
     "validate": "tsx scripts/validate.ts",
+    "music:compose": "tsx scripts/music/compose.ts",
     "typecheck": "tsc --noEmit",
     "upgrade": "remotion upgrade",
     "batch": "tsx scripts/batch-render.ts",

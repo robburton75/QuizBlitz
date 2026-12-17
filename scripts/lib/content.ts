@@ -17,6 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { DeepPartial, QuizCompositionProps, QuizVideo, Theme, VideoConfig } from '../../src/types';
 import { deepMerge } from '../../src/utils/merge';
+import { selectMusic } from '../../src/utils/music';
 import { resolveThemeForQuiz, slugifyThemeId } from '../../src/utils/themeResolver';
 import { validateConfig, validateQuestionCount, validateQuiz, validateTheme } from '../../src/utils/validation';
 
@@ -105,6 +106,8 @@ export const loadConfig = (file = DEFAULT_CONFIG_PATH, overrides?: DeepPartial<V
  *           omitted = picked from the quiz's `theme` / `category`
  * - config: optional config JSON file path (default config/video.config.json)
  * - configOverrides: deep-partial overrides applied on top of the config
+ * - music:  optional track id from config.audio.musicLibrary, or an audio
+ *           file (relative to /public, or a URL); omitted = the rotation picks
  */
 export interface RenderJob {
   outputName?: string;
@@ -112,6 +115,7 @@ export interface RenderJob {
   theme?: Theme | string;
   config?: string;
   configOverrides?: DeepPartial<VideoConfig>;
+  music?: string;
 }
 
 export interface ResolvedJob {
@@ -119,6 +123,8 @@ export interface ResolvedJob {
   props: QuizCompositionProps;
   /** Where the quiz came from (file path or "(inline)"), for logs and reports. */
   source: string;
+  /** Background-music track id (or file name), or undefined when music is off. */
+  music?: string;
 }
 
 export interface ResolveOptions {
@@ -128,6 +134,8 @@ export interface ResolveOptions {
   baseDir?: string;
   /** Config file used when the job doesn't name one. */
   defaultConfigPath?: string;
+  /** Position in the music rotation (e.g. the job's index in a batch). Omitted = picked from the quiz id. */
+  rotationIndex?: number;
 }
 
 /** Finds a quiz by file path or by id (data/<id>.json or quiz.id). */
@@ -170,7 +178,7 @@ export const safeName = (value: string): string =>
 
 /** Turns a job into complete, validated composition props. */
 export const resolveJob = (job: RenderJob, options: ResolveOptions): ResolvedJob => {
-  const { themes, baseDir, defaultConfigPath = DEFAULT_CONFIG_PATH } = options;
+  const { themes, baseDir, defaultConfigPath = DEFAULT_CONFIG_PATH, rotationIndex } = options;
 
   const loaded: LoadedQuiz =
     typeof job.quiz === 'string'
@@ -200,11 +208,17 @@ export const resolveJob = (job: RenderJob, options: ResolveOptions): ResolvedJob
     configPath = file;
   }
   const config = loadConfig(configPath, job.configOverrides);
+  if (job.music !== undefined && (typeof job.music !== 'string' || !job.music.trim())) {
+    throw new Error('job.music must be a track id or an audio file path');
+  }
+  const quiz = validateQuestionCount(loaded.quiz, config, relative(loaded.file));
+  const music = selectMusic({ ...quiz, id: quiz.id ?? loaded.id }, theme, config, { track: job.music, rotationIndex });
 
   return {
     name: safeName(job.outputName ?? loaded.id),
-    props: { quiz: validateQuestionCount(loaded.quiz, config, relative(loaded.file)), theme, config },
+    props: { quiz, theme, config, ...(music ? { music: music.file } : {}) },
     source: loaded.file === '(inline)' ? '(inline)' : relative(loaded.file),
+    music: music?.id,
   };
 };
 

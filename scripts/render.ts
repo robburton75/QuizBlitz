@@ -110,13 +110,13 @@ const collectJobs = (options: CliOptions, themes: ReturnType<typeof loadThemes>)
   const resolveOptions = { themes, defaultConfigPath: options.config };
   if (options.job) {
     const baseDir = path.dirname(path.resolve(process.cwd(), options.job));
-    return loadJobFile(options.job).map((job) => resolveJob(job, { ...resolveOptions, baseDir }));
+    return loadJobFile(options.job).map((job, rotationIndex) => resolveJob(job, { ...resolveOptions, baseDir, rotationIndex }));
   }
   if (options.quiz) {
     return [resolveJob({ quiz: options.quiz, theme: options.theme, outputName: options.name }, resolveOptions)];
   }
-  return loadQuizzes().map((q) =>
-    resolveJob({ quiz: q.file, theme: options.theme, outputName: q.id } satisfies RenderJob, resolveOptions),
+  return loadQuizzes().map((q, rotationIndex) =>
+    resolveJob({ quiz: q.file, theme: options.theme, outputName: q.id } satisfies RenderJob, { ...resolveOptions, rotationIndex }),
   );
 };
 
@@ -131,7 +131,7 @@ const main = async () => {
   const serveUrl = await createBundle();
 
   for (const [n, job] of jobs.entries()) {
-    const label = `[${n + 1}/${jobs.length}] ${job.name} (theme: ${job.props.theme.name}, ${job.props.quiz.questions.length} questions)`;
+    const label = `[${n + 1}/${jobs.length}] ${job.name} (theme: ${job.props.theme.name}, ${job.props.quiz.questions.length} questions, music: ${job.music ?? 'off'})`;
     if (options.stills) {
       const files = await renderSceneStills(job, { serveUrl, outDir });
       console.log(`${label}: ${files.length} stills -> ${path.relative(process.cwd(), path.dirname(files[0]))}/`);

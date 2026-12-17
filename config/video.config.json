@@ -128,9 +128,17 @@
   },
   "audio": {
     "enableMusic": true,
-    "musicVolume": 0.35,
-    "fadeInSeconds": 0.5,
-    "fadeOutSeconds": 1.5
+    "musicVolume": 0.7,
+    "fadeInSeconds": 1,
+    "fadeOutSeconds": 2.5,
+    "musicSelection": "rotate",
+    "musicLibrary": [
+      { "id": "bolt-rush", "file": "assets/music/bolt-rush.mp3", "title": "Bolt Rush" },
+      { "id": "tick-tock", "file": "assets/music/tick-tock.mp3", "title": "Tick Tock" },
+      { "id": "neon-drive", "file": "assets/music/neon-drive.mp3", "title": "Neon Drive" },
+      { "id": "study-break", "file": "assets/music/study-break.mp3", "title": "Study Break" },
+      { "id": "puzzle-pieces", "file": "assets/music/puzzle-pieces.mp3", "title": "Puzzle Pieces" }
+    ]
   },
   "layout": {
     "safeArea": {

@@ -26,7 +26,7 @@
  *     "defaults": { "configOverrides": { ... } },             // optional, merged into every job
  *     "jobs": [
  *       { "outputName": "quiz-001", "quiz": "quizzes/quiz-001.json", "theme": "../../themes/geography.json" },
- *       { "outputName": "quiz-002", "quiz": { ...inline quiz... } }
+ *       { "outputName": "quiz-002", "quiz": { ...inline quiz... }, "music": "neon-drive" }   // pin a track
  *     ]
  *   }
  * A plain array of jobs is accepted too.
@@ -38,6 +38,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { DeepPartial, VideoConfig } from '../src/types';
 import { deepMerge } from '../src/utils/merge';
+import { hashString } from '../src/utils/music';
 import {
   DEFAULT_CONFIG_PATH,
   PROJECT_ROOT,
@@ -83,6 +84,8 @@ interface ReportEntry {
   name: string;
   source: string;
   theme?: string;
+  /** Background-music track. */
+  music?: string;
   questions?: number;
   videoSeconds?: number;
   status: JobStatus;
@@ -236,17 +239,28 @@ const main = async () => {
   }
   if (o.limit) selected = selected.slice(0, o.limit);
 
+  // Music takes turns through the library in manifest order (see src/utils/music.ts), so
+  // consecutive videos, e.g. one day's posts, never share a track. The rotation's starting point
+  // depends on the batch name, so each week's batch doesn't open the same way. Based on the
+  // manifest position, so --start / --only / resumed runs keep each video's track.
+  const rotationStart = hashString(batch.name);
   const report: ReportEntry[] = [];
   const valid: Array<{ entry: ReportEntry; job: ResolvedJob }> = [];
   for (const { job, index } of selected) {
     const fallbackName = job.outputName ?? (typeof job.quiz === 'string' ? job.quiz : `job-${index}`);
     try {
-      const resolved = resolveJob(job, { themes, baseDir: batch.baseDir, defaultConfigPath: batch.configPath });
+      const resolved = resolveJob(job, {
+        themes,
+        baseDir: batch.baseDir,
+        defaultConfigPath: batch.configPath,
+        rotationIndex: rotationStart + index - 1,
+      });
       const entry: ReportEntry = {
         index,
         name: resolved.name,
         source: resolved.source,
         theme: resolved.props.theme.name,
+        music: resolved.music,
         questions: resolved.props.quiz.questions.length,
         videoSeconds: Number(jobDurationSeconds(resolved).toFixed(1)),
         status: 'pending',
@@ -267,7 +281,7 @@ const main = async () => {
 
   if (o.dryRun) {
     valid.forEach(({ entry }) =>
-      console.log(`  #${entry.index} ${entry.name}  ${entry.theme}, ${entry.questions} questions, ${entry.videoSeconds}s`),
+      console.log(`  #${entry.index} ${entry.name}  ${entry.theme}, ${entry.questions} questions, ${entry.videoSeconds}s, music: ${entry.music ?? 'off'}`),
     );
     process.exit(invalid.length ? 1 : 0);
   }
