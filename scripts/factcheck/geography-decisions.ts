@@ -1,4 +1,4 @@
-/** One-based positions refer only to this exact export. No question bank IDs in source control. */
+/** One-based positions refer only to the corresponding fingerprinted export. No question bank IDs in source control. */
 import { createHash } from 'node:crypto';
 
 interface GeographyRow {
@@ -46,22 +46,44 @@ const context = new Map<number, string>([
   [225, "https://en.wikipedia.org/wiki/Taiwan"],
 ]);
 
-export function geographyHolds() {
-  if (fingerprint([...holds.keys()]) !== '91898dfdd828f4d6cb10632c5db4b9ab5e638a2c5db2e401488256f14ae8ec99')
+const followUpHolds = new Map<number, string>([
+  [11, 'Amsterdam is correct. Add the missing article in “the Netherlands” before publishing.'],
+  [13, 'Bern is the de facto capital. Ask which city serves as Switzerland’s federal city to avoid implying an official capital.'],
+  [27, 'Manila is correct. Add the missing article in “the Philippines” before publishing.'],
+  [52, 'The prompt gives away Singapore. Ask which Southeast Asian city-state has a capital of the same name and features Marina Bay.'],
+  [99, 'The country name gives away Africa. Ask which landlocked country has Bangui as its capital instead.'],
+  [183, 'The country name contains the answer Africa. Ask which country has Pretoria as its administrative capital instead.'],
+]);
+
+const first = {
+  file: 'geography-review.json', count: 227, holds, context,
+  rowsHash: 'd21c96e9d6a36dcdc2ed232ccd189827bc1e6af2f2f9b83df3010895159f7e30',
+  holdsHash: '91898dfdd828f4d6cb10632c5db4b9ab5e638a2c5db2e401488256f14ae8ec99',
+};
+const second = {
+  file: 'geography-follow-up.json', count: 207, holds: followUpHolds,
+  context: new Map([[13, 'https://www.aboutswitzerland.eda.admin.ch/en/political-system']]),
+  rowsHash: 'b6c9d15a10cd4306c3e011f74a621a01e83c0d156eac70ed040285b89960fcea',
+  holdsHash: 'a80590fdbf971f27f09592faadba218516e4a1685c09bd2ef0d200771da9f2cb',
+};
+
+export function geographyHolds(followUp = false) {
+  const batch = followUp ? second : first;
+  if (fingerprint([...batch.holds.keys()]) !== batch.holdsHash)
     throw new Error('The Geography exclusions have changed. Recheck the recommendations.');
-  return new Map(holds);
+  return new Map(batch.holds);
 }
 
-export function reviewedGeography(text: string) {
+export function reviewedGeography(text: string, followUp = false) {
+  const batch = followUp ? second : first;
   const rows = JSON.parse(text.replace(/^\uFEFF/, ''))?.rows;
-  if (!Array.isArray(rows) || rows.length !== 227 ||
-      fingerprint(rows) !== 'd21c96e9d6a36dcdc2ed232ccd189827bc1e6af2f2f9b83df3010895159f7e30')
-    throw new Error('Expected the original 227 ordered candidates in geography-review.json. Keep the original export.');
-  const excluded = geographyHolds();
+  if (!Array.isArray(rows) || rows.length !== batch.count || fingerprint(rows) !== batch.rowsHash)
+    throw new Error(`Expected the original ${batch.count} ordered candidates in ${batch.file}. Keep the original export.`);
+  const excluded = geographyHolds(followUp);
   return (rows as GeographyRow[]).map((row, i) => ({
     ...row,
     recommendation: excluded.has(i + 1) ? 'Hold' : 'Approve',
     reason: excluded.get(i + 1),
-    contextUrl: context.get(i + 1),
+    contextUrl: batch.context.get(i + 1),
   }));
 }

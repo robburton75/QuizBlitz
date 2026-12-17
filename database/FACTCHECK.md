@@ -598,6 +598,34 @@ American countries use North America in the seven-continent convention.
 The selection omits Oceania and many mixed or disputed cases. The report
 contains leads for separate review and cannot be used for the first approval.
 
+### Reviewing the Geography follow-up
+
+Keep the original `out/factcheck/geography-follow-up.json` from the 207-row scan.
+Preview its recommendations offline before approving anything.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/geography-reviewed.ts --follow-up
+```
+
+This validates the fingerprint of the ordered candidates and writes
+`out/factcheck/geography-follow-up-decisions.json`. The preview rolls back.
+The review recommends 59 capitals and 142 continent answers under the
+seven-continent convention. Central America is part of North America.
+Six prompts need editing. Two lack an article, one needs the Swiss federal
+city distinction and three reveal the answer. No wrong options were supplied.
+Check generated alternatives separately.
+
+If you accept the 201 recommendations, retain `--follow-up` when committing.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/geography-reviewed.ts --follow-up --commit
+if ($LASTEXITCODE -eq 0) { npm run db:export -- --stock }
+```
+
+The same transaction and eligibility checks apply as for the first Geography
+batch. The original export controls the selection. The decisions file is only
+a report. Omitting `--follow-up` selects the first batch and its separate holds.
+
 ### YouTube batch reports
 
 Run `npm run factcheck -- --youtube-batch <export-uuid> --only unchecked --dry-run --report out/youtube/check.csv`

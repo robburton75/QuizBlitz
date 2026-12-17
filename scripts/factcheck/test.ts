@@ -654,6 +654,20 @@ test('Geography review binds the exact export and keeps ambiguous clues out of a
   assert.equal(geographyHolds().size, 17);
 });
 
+test('Geography follow-up approval rejects substitutes and separates the two sets of holds', () => {
+  for (const size of [0, 206, 207, 208, 227]) {
+    const substitute = { rows: Array.from({ length: size }, (_, id) => ({ id })) };
+    assert.throws(() => reviewedGeography(JSON.stringify(substitute), true), /geography-follow-up/);
+  }
+  const held = geographyHolds(true);
+  assert.deepEqual([...held.keys()], [11, 13, 27, 52, 99, 183]);
+  assert.match(held.get(13)!, /federal city/);
+  assert.equal(geographyHolds().has(13), false);
+  held.clear();
+  assert.equal(geographyHolds(true).size, 6);
+  assert.equal(geographyHolds().size, 17);
+});
+
 test('Geography follow-up covers new prompts and skips ambiguous regions and conflicting options', () => {
   const search = geographyFollowUp();
   const find = (question: string, answer: string, wrongOptions: string[] = []) =>
