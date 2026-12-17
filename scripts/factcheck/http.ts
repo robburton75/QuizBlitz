@@ -21,6 +21,8 @@ export interface GetOptions {
   cacheKey?: string;
   /** 404 means "no such thing", not an outage: return null. */
   notFoundIsNull?: boolean;
+  /** Optional minimum pause on HTTP 429, in addition to respecting Retry-After. */
+  min429WaitMs?: number;
 }
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -123,8 +125,17 @@ export class SourceClient {
           break;
         }
         if (res.status !== 429 && res.status < 500) break;
-        const ra = Number(res.headers.get('retry-after'));
-        if (Number.isFinite(ra) && ra > 0) retryAfterMs = Math.min(ra * 1000, 60_000);
+        const header = res.headers.get('retry-after');
+        const seconds = Number(header);
+        if (Number.isFinite(seconds) && seconds > 0) retryAfterMs = Math.min(seconds * 1000, 60_000);
+        if (res.status === 429 && opts.min429WaitMs) {
+          const delay = Number.isFinite(seconds) ? seconds * 1000 : Date.parse(header!) - Date.now();
+          if (delay > 60_000) {
+            lastError += ' (Retry-After: ' + header + '). Try again later.';
+            break;
+          }
+          retryAfterMs = Math.max(opts.min429WaitMs, delay || 0);
+        }
       } catch (err) {
         lastError = (err as Error).name === 'TimeoutError' ? 'timed out' : (err as Error).message;
       }

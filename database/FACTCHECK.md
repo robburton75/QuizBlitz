@@ -395,6 +395,48 @@ Changes that invalidate a candidate or a failed save abort the batch. Each appro
 the existing manual resolution procedure, reference notes and expiry settings. Held exclusions
 are untouched. Both commands use local files and SQL Server without new web requests.
 
+### TV Shows & Series evidence preview
+
+Run once from the repository root. This is a read-only preview with no approval switch.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/tv-preview.ts
+```
+
+The scanner reads active, selectable, Unsupported Television questions in TV Shows & Series.
+It skips time-sensitive items, existing fixed checks and manual checks, then closes SQL before
+downloading data. No API key or additional package is required. npm's offline flag uses your
+installed tools. The script itself uses the [TVmaze public API](https://www.tvmaze.com/api).
+
+- The first run reads the show index until its documented 404, with a 500-page safety limit.
+  It requests cast and crew for up to 600 distinct shows, prioritising titles shared by more
+  eligible questions. A numeric show ID can reveal interest in that programme. Question text,
+  answer strings, options and SQL IDs stay local.
+- Allow roughly 10–25 minutes on a first run, depending on network speed and credit lookups.
+  The script makes one request at a time, at most one per second. HTTP 429 triggers a pause of
+  at least ten seconds before retry. There are at most two retries. A requested wait over a
+  minute stops the run. Wait for that interval before rerunning the command.
+- The existing cache under `out/factcheck-cache/tvmaze` lasts seven days by default. An
+  interruption leaves the previous report intact. Rerun to reuse completed downloads.
+  A successful scan replaces `out/factcheck/tv-review.json`. Keep that file for review.
+
+`scanned` counts questions in the topic before eligibility checks. `skipped` counts those
+excluded by those checks. `titles` and `people` add up to `forReview`. The remaining eligible
+questions did not produce a candidate. `deferredLookups` counts programmes outside the
+credit budget. All questions stay held.
+
+For programme questions, the answer and options identify titles to examine. Credits need a
+full name or a multiword role from the clue. The scanner also checks the latest listed episode
+of an ended series, and independently ranks summaries by distinctive clue words across the
+catalogue. For person questions it looks for a named show and a matching cast role or creator.
+Check all clues, dates, remakes, options and the exact actor–role relationship before approval.
+Cast lists may omit guest stars. A shared performer or plot detail alone cannot establish accuracy.
+
+Programme data and links in the local report come from [TVmaze](https://www.tvmaze.com/)
+under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The preview removes
+HTML and selects relevant credits. Preserve attribution and observe ShareAlike if redistributing
+adapted TVmaze data. The preview does not add these descriptions to published quizzes.
+
 ### YouTube batch reports
 
 Run `npm run factcheck -- --youtube-batch <export-uuid> --only unchecked --dry-run --report out/youtube/check.csv`

@@ -11,6 +11,8 @@ import path from 'node:path';
 import { bookHolds, reviewedBooks } from './book-decisions';
 import { bookCandidate, bookSearch } from './book-search';
 import { loadBankQuestions } from './db';
+import { catalogue, showCredits, tvClient } from './tvmaze';
+import { creditQueue, tvCandidate, tvSearch, type Credit, type Show } from './tv-search';
 import { musicContext, musicHolds, reviewedMusic } from './music-decisions';
 import { chartCredits, musicCandidate, musicSearch } from './music-search';
 import { writeReport } from './report';
@@ -377,6 +379,99 @@ const wikidataWorld = (items: Record<string, { name: string; links: number; valu
     }],
   ] as Array<[RegExp, Route]>;
 };
+
+const show = (id: number, name: string, summary = ''): Show => ({
+  id, name, summary, premiered: '1991-01-01', ended: '1995-01-01', url: 'https://www.tvmaze.com/shows/' + id + '/example',
+});
+const cast: Credit[] = [
+  { type: 'Cast', person: 'Eve Green', role: 'Dr. Kit Adams' },
+  { type: 'Cast', person: 'Amy Gold', role: 'Anna Lane' },
+  { type: 'Creator', person: 'Ben Lee', role: 'Creator' },
+];
+
+test('TV titles need evidence and reject contradictory roles, options, remakes and dates', () => {
+  const shows = [show(1, 'Harbour Road'), show(2, 'Old Street')];
+  const search = tvSearch(shows);
+  const input = { question: 'Which sitcom starred Eve Green as Kit Adams?', answer: 'Harbour Road' };
+  const plan = search(input)!;
+  const credits = new Map([[1, cast]]);
+  assert.deepEqual(creditQueue([plan, plan]), [1]);
+  assert.equal(tvCandidate(plan, new Map()), undefined);
+  assert.equal(tvCandidate(plan, credits)?.credits[0].person, 'Eve Green');
+  assert.equal(tvCandidate(search({ ...input, question: 'Which show features Dr. Kit Adams?' })!, credits)?.show, input.answer);
+  assert.equal(tvCandidate(search({ ...input, question: 'Which drama starred Amy Gold as Kit Adams?' })!, credits), undefined);
+  assert.equal(search({ ...input, wrongOptions: ['The Harbour Road'] }), undefined);
+  const rival = search({ ...input, wrongOptions: ['Old Street'] })!;
+  assert.equal(tvCandidate(rival, credits), undefined);
+  credits.set(2, cast);
+  assert.equal(tvCandidate(rival, credits), undefined);
+  const remake = tvSearch([shows[0], show(2, input.answer)]);
+  assert.equal(tvCandidate(remake(input)!, credits), undefined);
+  for (const question of ['Which show never featured Eve Green?', 'Which 2004 sitcom starred Eve Green?',
+    'Which series ended in 1993 with Eve Green?', 'Which series starred Eve Green in Harbour Road?'])
+    assert.equal(search({ ...input, question }), undefined);
+});
+
+test('TV person questions require a named programme and an unambiguous role or creator', () => {
+  const search = tvSearch([show(1, 'Harbour Road')]);
+  const input = { question: 'Who played Kit Adams in Harbour Road?', answer: 'Eve Green' };
+  const credits = new Map([[1, cast]]);
+  assert.equal(tvCandidate(search(input)!, credits)?.kind, 'Actor');
+  assert.equal(tvCandidate(search({ ...input, answer: 'Amy Gold' })!, credits), undefined);
+  assert.equal(tvCandidate(search({ question: 'Who created Harbour Road?', answer: 'Ben Lee' })!, credits)?.kind, 'Creator');
+  assert.equal(search({ ...input, question: 'Who played Kit Adams?' }), undefined);
+  credits.set(1, [...cast, { ...cast[0], person: 'Amy Gold' }]);
+  assert.equal(tvCandidate(search(input)!, credits), undefined);
+});
+
+test('TV summaries compete independently of the answer and reject tied descriptions', () => {
+  const words = 'Dolphins patrol emerald reefs protecting coral';
+  const shows = [show(1, 'Harbour Road', words), ...Array.from({ length: 30 }, (_, i) => show(i + 2, 'Show ' + i))];
+  const input = { question: 'Which cartoon features dolphins protecting coral reefs on emerald patrol?', answer: 'Harbour Road' };
+  const search = tvSearch(shows);
+  assert.equal(tvCandidate(search(input)!, new Map())?.matched.length, 6);
+  assert.equal(tvCandidate(search({ ...input, answer: 'Show 1' })!, new Map()), undefined);
+  shows.push(show(50, 'Other Title', words));
+  assert.equal(tvCandidate(tvSearch(shows)(input)!, new Map()), undefined);
+});
+
+test('TV episode clues must match the listed episode and the closing year', () => {
+  const input = { question: 'Which sitcom ended in 1995 with Farewell, Old Friends?', answer: 'Harbour Road' };
+  const programme = { ...show(1, input.answer), lastEpisode: 'Farewell, Old Friends' };
+  const search = tvSearch([programme]);
+  assert.equal(tvCandidate(search(input)!, new Map())?.episode, programme.lastEpisode);
+  assert.equal(search({ ...input, question: input.question.replace('1995', '1994') }), undefined);
+  assert.equal(tvCandidate(search({ ...input, question: input.question.replace('Old', 'Dear') })!, new Map()), undefined);
+});
+
+test('TVmaze uses numeric IDs, reads short pages until 404 and caches credits', async () => {
+  const log: string[] = [];
+  const cfg = baseConfig();
+  const client = tvClient(cfg, fakeFetch([
+    [/shows\?page=0$/, () => [show(1, 'Harbour Road', '<p>Coast &amp; bay</p>')]],
+    [/shows\/1\?/, () => ({ id: 1, _embedded: {
+      cast: [{ person: { name: 'Eve Green' }, character: { name: 'Kit Adams' } }],
+      crew: [{ person: { name: 'Ben Lee' }, type: 'Creator' }, { person: { name: 'Amy Gold' }, type: 'Editor' }],
+    } })],
+  ], log));
+  const shows = await catalogue(client);
+  assert.equal(shows[0].summary, 'Coast & bay');
+  const result = await showCredits(client, shows[0].id);
+  assert.deepEqual(result.map((c) => c.person), ['Eve Green', 'Ben Lee']);
+  assert.deepEqual(await showCredits(client, 1), result);
+  await assert.rejects(showCredits(client, NaN), /Invalid TVmaze ID/);
+  assert.deepEqual(log, ['https://api.tvmaze.com/shows?page=0', 'https://api.tvmaze.com/shows?page=1',
+    'https://api.tvmaze.com/shows/1?embed[]=cast&embed[]=crew']);
+  assert.equal(client.stats.cacheHits, 1);
+});
+
+test('TVmaze stops on a long rate limit or a missing first page', async () => {
+  const client = tvClient(baseConfig(), fakeFetch([[/shows/, () =>
+    new Response('', { status: 429, headers: { 'Retry-After': '120' } })]]));
+  await assert.rejects(catalogue(client), /429.*Retry-After/);
+  assert.equal(client.stats.requests, 1);
+  await assert.rejects(catalogue(tvClient(baseConfig(), fakeFetch([]))), /Invalid TVmaze page 0/);
+});
 
 test('music approvals reject substitute exports, including a different 986-row report', () => {
   for (const report of [{}, { rows: [] }, { rows: Array.from({ length: 986 }, (_, id) => ({ id })) }])
