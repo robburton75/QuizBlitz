@@ -5,10 +5,15 @@ import { loadFactCheckConfig } from './config';
 import { loadBankQuestions, type BankQuestion } from './db';
 import { FactChecker } from './engine';
 import { catalogue, showCredits, tvClient } from './tvmaze';
-import { creditQueue, tvCandidate, tvSearch, type Credit } from './tv-search';
+import { reviewedTv } from './tv-decisions';
+import { tvBatch, tvCandidate, tvSearch, type Credit } from './tv-search';
+import { SourceUnavailable } from './types';
 
 async function main() {
-  if (process.argv.length !== 2) throw new Error('TV preview takes no arguments. It cannot approve questions.');
+  const remaining = process.argv.length === 3 && process.argv[2] === '--remaining';
+  if (process.argv.length !== 2 && !remaining) throw new Error('TV preview only accepts --remaining. It cannot approve questions.');
+  const firstFile = 'out/factcheck/tv-review.json';
+  const previous = remaining ? reviewedTv(fs.readFileSync(firstFile, 'utf8')) : undefined;
   const cfg = loadFactCheckConfig();
   const checker = new FactChecker({ ...cfg, offline: true });
   const questions: BankQuestion[] = [];
@@ -33,29 +38,37 @@ async function main() {
     await pool.close();
   }
   if (!questions.length) throw new Error('No eligible TV questions. No SQL changes or new report.');
-  console.log('Eligible questions', questions.length, 'Reading the TVmaze catalogue at up to one request per second.');
+  console.log('Eligible questions', questions.length);
   const client = tvClient(cfg);
-  const shows = await catalogue(client);
-  const search = tvSearch(shows);
-  const plans = questions.map(search).filter((p) => p !== undefined);
-  const queue = creditQueue(plans);
-  const limit = Math.min(queue.length, 600);
-  console.log('Checking credits for', limit, 'of', queue.length, 'programmes. Only numeric IDs are requested.');
+  // Never refresh the original index or the first 600 credits during a continuation.
+  const snapshot = remaining ? tvClient({ ...cfg, offline: true, cacheDays: Infinity }) : client;
+  if (remaining) console.log('Checking the original TVmaze cache locally. Keep the index and first 600 credits available.');
+  const cacheError = (err: unknown): never => {
+    if (remaining && err instanceof SourceUnavailable)
+      throw new Error('Missing original TVmaze data. Restore the first scan’s TVmaze cache and retry --remaining. No report changed.');
+    throw err;
+  };
+  const shows = await catalogue(snapshot, remaining ? 88316 : undefined).catch(cacheError);
+  const { plans, ids, priorIds, deferred } = tvBatch(questions, tvSearch(shows), previous);
   const credits = new Map<number, Credit[]>();
-  for (const id of queue.slice(0, limit)) {
+  // A remake or rival option may span both batches. Require the earlier evidence too.
+  for (const id of priorIds) credits.set(id, await showCredits(snapshot, id).catch(cacheError));
+  console.log('Checking credits for', ids.length, 'programmes. Only numeric IDs are requested, at most once per second.');
+  for (const [i, id] of ids.entries()) {
     credits.set(id, await showCredits(client, id));
-    if (credits.size % 25 === 0) console.log('Credit lookups', credits.size, 'of', limit);
+    if ((i + 1) % 25 === 0 || i + 1 === ids.length) console.log('Credit lookups', i + 1, 'of', ids.length);
   }
 
   const rows = plans.map((p) => tvCandidate(p, credits)).filter((r) => r !== undefined);
   const titles = rows.filter((r) => r.kind === 'Title').length;
   const summary = { scanned, skipped: scanned - questions.length, titles, people: rows.length - titles, forReview: rows.length };
-  const output = 'out/factcheck/tv-review.json';
+  const output = remaining ? 'out/factcheck/tv-remaining.json' : firstFile;
   fs.mkdirSync('out/factcheck', { recursive: true });
   fs.writeFileSync(output + '.tmp', JSON.stringify({
     review: 'All candidates remain held. Check dates, roles, remakes, all clues and options.',
     credit: 'Programme data from TVmaze, https://www.tvmaze.com/ (CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/). HTML removed and relevant credits selected.',
-    shows: shows.length, creditLookups: limit, deferredLookups: queue.length - limit, ...summary, rows,
+    shows: shows.length, creditLookups: ids.length, deferredLookups: deferred,
+    ...(remaining && { previousLookups: priorIds.length, programmeIds: ids }), ...summary, rows,
   }, null, 2) + '\n');
   fs.renameSync(output + '.tmp', output);
   console.table([summary]);

@@ -18,13 +18,21 @@ export function tvClient(cfg: FactCheckConfig, request = globalThis.fetch) {
   return new SourceClient('TVmaze', { ...cfg, retries: Math.min(2, cfg.retries) }, 1, request);
 }
 
-export async function catalogue(client: SourceClient) {
+export async function catalogue(client: SourceClient, originalSize?: number) {
   const shows: Show[] = [];
   const today = new Date().toISOString().slice(0, 10);
   const seen = new Set<number>();
   for (let page = 0; page < 500; page++) {
     const items = await client.getJson<Listing[]>(base + '?page=' + page, options);
-    if (items === null && shows.length) return shows;
+    if (items === null && shows.length) {
+      if (originalSize === undefined || shows.length === originalSize) return shows;
+      // Some shows already listed in the cached index may have premiered since the scan.
+      // Remove whole premiere dates only, preserving the original order within the index.
+      const cutoff = shows.map((s) => s.premiered).sort()[originalSize - 1];
+      const original = shows.filter((s) => s.premiered <= cutoff);
+      if (original.length !== originalSize) throw new Error('The cached TVmaze index differs from the original scan.');
+      return original;
+    }
     if (!Array.isArray(items) || items.length > 250) throw new Error('Invalid TVmaze page ' + page);
     for (const s of items) {
       if (!Number.isSafeInteger(s.id) || s.id < 1 || seen.has(s.id) ||

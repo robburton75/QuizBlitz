@@ -115,6 +115,28 @@ export function creditQueue(plans: Plan[]) {
   return [...counts.keys()].sort((a, b) => counts.get(b)! - counts.get(a)! || a - b);
 }
 
+// Rebuild the original ranking even when some approved questions have left Unsupported.
+// Only previously unseen questions involving a deferred programme can gain evidence.
+export function tvBatch(current: CheckInput[], search: ReturnType<typeof tvSearch>, previous?: CheckInput[]) {
+  const cap = 600;
+  const seen = new Set(previous?.map((q) => q.id));
+  const fresh = current.filter((q) => !seen.has(q.id));
+  const plans = fresh.map(search).filter((p) => p !== undefined);
+  const original = (previous ?? []).map(search).filter((p) => p !== undefined);
+  const queue = creditQueue([...plans, ...original]);
+  const first = queue.slice(0, cap);
+  const rest = queue.slice(cap);
+  if (!previous) return { plans, ids: first, priorIds: [], deferred: rest.length };
+  if (fresh.length !== 1280 || original.length !== 715 || queue.length !== 917)
+    throw new Error('Cannot reconstruct the original TV scan. Expected 1280 other questions, 715 prior matches and 917 programmes. Found ' +
+      [fresh.length, original.length, queue.length].join(', ') + '. No new credit requests or report.');
+  const pending = new Set(rest);
+  return {
+    plans: plans.filter((p) => p.choices.some((s) => pending.has(s.id))),
+    ids: rest, priorIds: first, deferred: 0,
+  };
+}
+
 export function tvCandidate(plan: Plan, credits: Map<number, Credit[]>) {
   const { q, input, choices, kind, plot } = plan;
   // A lookup cap must not turn an unexamined alternative into a unique match.

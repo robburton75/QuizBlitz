@@ -470,6 +470,29 @@ Unsupported with no time-sensitive flag. A failed check or save rolls back the b
 manual resolution procedure records source links and applies its normal expiry. Excluded rows
 remain untouched. No new TVmaze requests are needed for either command.
 
+### Checking the remaining 317 TV programmes
+
+Keep the original `out/factcheck/tv-review.json` and the TVmaze cache from the first scan.
+Run this command with the flag, either before or after signing off the 715 candidates.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/tv-preview.ts --remaining
+```
+
+This read-only pass checks the original report fingerprint and uses those 715 questions
+to reconstruct the ranking alongside the other 1,280 eligible questions. It excludes
+all 715 from the new report, including the 42 held for review. The original index and
+first 600 credit records are read locally even if older than seven days. This keeps
+competing titles and remakes in scope. If the expected counts differ or the original
+cache is incomplete, the scan stops before requesting new credits.
+
+Allow about 6–10 minutes for the 317 programmes at one request per second. New lookups
+use the normal cache and retry policy. If interrupted, rerun with `--remaining` after
+any requested wait. Only a completed run replaces `out/factcheck/tv-remaining.json`.
+The report lists the programme IDs checked. Its `forReview` count is the number of new
+question candidates. They remain held pending separate review. The original
+`tv-reviewed.ts` decisions apply only to `tv-review.json`.
+
 ### YouTube batch reports
 
 Run `npm run factcheck -- --youtube-batch <export-uuid> --only unchecked --dry-run --report out/youtube/check.csv`

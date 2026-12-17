@@ -13,7 +13,7 @@ import { bookCandidate, bookSearch } from './book-search';
 import { loadBankQuestions } from './db';
 import { reviewedTv, tvHolds, tvReferences } from './tv-decisions';
 import { catalogue, showCredits, tvClient } from './tvmaze';
-import { creditQueue, tvCandidate, tvSearch, type Credit, type Show } from './tv-search';
+import { creditQueue, tvBatch, tvCandidate, tvSearch, type Credit, type Show } from './tv-search';
 import { musicContext, musicHolds, reviewedMusic } from './music-decisions';
 import { chartCredits, musicCandidate, musicSearch } from './music-search';
 import { writeReport } from './report';
@@ -465,6 +465,32 @@ test('TV episode clues must match the listed episode and the closing year', () =
   assert.equal(tvCandidate(search({ ...input, question: input.question.replace('Old', 'Dear') })!, new Map()), undefined);
 });
 
+test('TV continuation retains the original 317 programmes before and after approval and checks rival options', () => {
+  const search = tvSearch(Array.from({ length: 917 }, (_, i) => show(i + 1, 'Station ' + (i + 1))));
+  const question = (id: number, number: number) => ({
+    id, question: 'Which sitcom starred Eve Green?', answer: 'Station ' + number, wrongOptions: [] as string[],
+  });
+  const previous = Array.from({ length: 715 }, (_, i) => question(i + 1, 917));
+  const fresh = Array.from({ length: 1280 }, (_, i) => question(1000 + i, i < 916 ? i + 1 : 0));
+  fresh[916] = { ...question(1916, 600), question: 'Which sitcom starred eve green?', wrongOptions: ['Station 917'] };
+  const all = [...previous, ...fresh];
+  const first = tvBatch(all, search);
+  assert.equal(first.deferred, 317);
+  assert.equal(first.ids[0], 917);
+  for (const current of [all, [...previous.slice(0, 42), ...fresh], fresh]) {
+    const next = tvBatch(current, search, previous);
+    assert.deepEqual(next.priorIds, first.ids);
+    assert.deepEqual(next.ids, Array.from({ length: 317 }, (_, i) => i + 600));
+    assert.equal(next.deferred, 0);
+    assert.equal(next.plans.length, 318);
+    assert.ok(next.plans.every((p) => Number(p.input.id) >= 1000));
+    const rival = next.plans.find((p) => p.input.id === 1916)!;
+    assert.equal(tvCandidate(rival, new Map([[600, cast], [917, cast]])), undefined);
+    assert.equal(tvCandidate(rival, new Map([[600, cast], [917, []]]))?.id, 1916);
+  }
+  assert.throws(() => tvBatch(fresh.slice(1), search, previous), /Cannot reconstruct/);
+});
+
 test('TVmaze uses numeric IDs, reads short pages until 404 and caches credits', async () => {
   const log: string[] = [];
   const cfg = baseConfig();
@@ -484,6 +510,17 @@ test('TVmaze uses numeric IDs, reads short pages until 404 and caches credits', 
   assert.deepEqual(log, ['https://api.tvmaze.com/shows?page=0', 'https://api.tvmaze.com/shows?page=1',
     'https://api.tvmaze.com/shows/1?embed[]=cast&embed[]=crew']);
   assert.equal(client.stats.cacheHits, 1);
+});
+
+test('TV continuation excludes later premieres and refuses an inconsistent cached index', async () => {
+  const cfg = baseConfig();
+  const shows = [show(1, 'Old'), { ...show(2, 'New'), premiered: '2011-01-01' }, show(3, 'Original')];
+  await catalogue(tvClient(cfg, fakeFetch([[/page=0$/, () => shows]])));
+  const snapshot = tvClient({ ...cfg, offline: true }, fakeFetch([]));
+  assert.deepEqual((await catalogue(snapshot, 2)).map((s) => s.id), [1, 3]);
+  await assert.rejects(catalogue(snapshot, 1), /differs/);
+  await assert.rejects(catalogue(snapshot, 4), /differs/);
+  assert.equal(snapshot.stats.requests, 0);
 });
 
 test('TVmaze stops on a long rate limit or a missing first page', async () => {
