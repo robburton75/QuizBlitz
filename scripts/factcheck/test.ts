@@ -12,6 +12,7 @@ import { bookHolds, reviewedBooks } from './book-decisions';
 import { bookCandidate, bookSearch } from './book-search';
 import { loadBankQuestions } from './db';
 import { reviewedTv, tvHolds, tvReferences } from './tv-decisions';
+import { remainingTvReview, remainingTvHolds, remainingTvReferences } from './tv-remaining';
 import { catalogue, showCredits, tvClient } from './tvmaze';
 import { creditQueue, tvBatch, tvCandidate, tvSearch, type Credit, type Show } from './tv-search';
 import { musicContext, musicHolds, reviewedMusic } from './music-decisions';
@@ -401,6 +402,33 @@ test('TV approvals reject unrelated, incomplete and substitute reports of the sa
   assert.equal(held.has(107), false);
   held.clear();
   assert.equal(tvHolds().size, 42);
+});
+
+test('remaining TV approvals reject replacement reports and keep their own exclusions', () => {
+  for (const length of [0, 136, 137, 715]) {
+    const report = JSON.stringify({ rows: Array.from({ length }, (_, id) => ({ id })) });
+    assert.throws(() => remainingTvReview(report), /tv-remaining/);
+  }
+  const held = remainingTvHolds();
+  assert.equal(held.size, 13);
+  assert.ok([...held].every(([n, reason]) => n > 0 && n <= 137 && reason.trim()));
+  assert.match(held.get(12)!, /Thomas Tales/);
+  assert.match(held.get(80)!, /2022 drama/);
+  assert.match(held.get(129)!, /acquitted/);
+  assert.equal(held.has(6), false);
+  held.clear();
+  assert.equal(remainingTvHolds().size, 13);
+  assert.equal(tvHolds().size, 42);
+});
+
+test('remaining TV references cover every row including the two portrayals of Josie', () => {
+  for (let n = 1; n <= 137; n++) {
+    const urls = remainingTvReferences(n);
+    assert.ok(urls.length && urls.every((url) => url.startsWith('https://en.wikipedia.org/wiki/')));
+  }
+  assert.match(remainingTvReferences(80)[0], /Fresh_Prince/);
+  assert.equal(remainingTvReferences(98).length, 2);
+  assert.deepEqual(remainingTvReferences(138), []);
 });
 
 test('TV references preserve evidence for approvals and exclusions', () => {

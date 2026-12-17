@@ -490,8 +490,34 @@ Allow about 6–10 minutes for the 317 programmes at one request per second. New
 use the normal cache and retry policy. If interrupted, rerun with `--remaining` after
 any requested wait. Only a completed run replaces `out/factcheck/tv-remaining.json`.
 The report lists the programme IDs checked. Its `forReview` count is the number of new
-question candidates. They remain held pending separate review. The original
-`tv-reviewed.ts` decisions apply only to `tv-review.json`.
+question candidates. They remain held pending separate review.
+
+### Reviewing the 137 follow-up TV candidates
+
+Keep the completed `out/factcheck/tv-remaining.json`. Use the review command below
+to preview the decisions offline. You can skip the catalogue scan.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/tv-reviewed.ts --remaining
+```
+
+The command checks the fingerprint of the 137 ordered rows and writes
+`out/factcheck/tv-remaining-decisions.json`. The preview rolls back the SQL transaction.
+The file lists 124 recommended approvals and 13 holds with reasons. The AI-assisted
+review used TVmaze evidence and linked Wikipedia articles for context. Some sources
+explain why a clue needs revision. The export contained no wrong options, so check
+any generated alternatives separately.
+
+If you accept all 124 recommendations, keep `--remaining` and add `--commit`.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/tv-reviewed.ts --remaining --commit
+if ($LASTEXITCODE -eq 0) { npm run db:export -- --stock }
+```
+
+The same eligibility checks and rollback rules apply as for the first review. Held
+questions stay untouched. Editing the decisions file cannot change which rows are
+approved. Omitting `--remaining` selects the original 715-row review.
 
 ### YouTube batch reports
 
