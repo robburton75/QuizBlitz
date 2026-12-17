@@ -11,6 +11,7 @@ import path from 'node:path';
 import { bookHolds, reviewedBooks } from './book-decisions';
 import { bookCandidate, bookSearch } from './book-search';
 import { loadBankQuestions } from './db';
+import { chartCredits, musicCandidate, musicSearch } from './music-search';
 import { writeReport } from './report';
 import { remainingFilmReview, remainingHolds, supportingLink } from './film-remaining';
 import { filmSearch, filmCandidate, firstFilmReview, sampleFilmReview, sampleRemaining } from './film-search';
@@ -375,6 +376,53 @@ const wikidataWorld = (items: Record<string, { name: string; links: number; valu
     }],
   ] as Array<[RegExp, Route]>;
 };
+
+test('music archive handles quoted commas, repeated weeks, year boundaries and missing credits', () => {
+  const csv = [
+    'chart_week,current_week,title,performer,last_week,peak_pos,wks_on_chart,wks_at_no1',
+    '1999-12-18,8,"Stay, Please",Aria,1,1,4,NA',
+    '1999-12-11,8,"Stay, Please",Aria,1,1,3,NA',
+    '1999-12-04,20,"Stay, Please",Aria,1,1,2,NA',
+    '2000-01-01,13,"Stay, Please",Aria,1,1,6,NA',
+    '2000-01-01,1,Other One,NA,1,1,6,NA',
+    '2000-01-01,101,Other One,Aria,1,1,6,NA',
+  ].join('\r\n');
+  const entries = [...chartCredits('hot-100', csv)];
+  assert.deepEqual(entries.map((c) => [c.title, c.week, c.rank]), [
+    ['Stay, Please', '1999-12-11', 8], ['Stay, Please', '2000-01-01', 13],
+  ]);
+});
+
+test('music review distinguishes charts, flags covers, and rejects an alternate correct option', () => {
+  const song = { chart: 'hot-100' as const, title: 'Silver Sky', performer: 'The Pines', week: '1981-05-09', rank: 8 };
+  const cover = { ...song, performer: 'Rae Blue', week: '1988-08-06' };
+  const album = { ...song, chart: 'billboard-200' as const, performer: 'Jo Stone' };
+  const search = musicSearch([song, cover, album]);
+  const input = { question: 'Which artist recorded the song “Silver Sky”?', answer: 'The Pines' };
+  const row = musicCandidate(input, search)!;
+  assert.equal(row.otherCredits, true);
+  assert.equal(row.sources[0].url, 'https://www.billboard.com/charts/hot-100/1981-05-09/');
+  assert.equal(musicCandidate({ ...input, wrongOptions: ['Rae Blue'] }, search), undefined);
+  assert.equal(musicCandidate({ ...input, answer: 'Jo Stone' }, search), undefined);
+  assert.equal(musicCandidate({ question: 'Who sang Silver Sky?', answer: 'Jo Stone' }, search), undefined);
+  assert.equal(musicCandidate({ ...input, question: 'Who released the album Silver Sky?', answer: 'Jo Stone' }, search)?.kind, 'Artist');
+  assert.equal(musicCandidate({ ...input, question: 'Who had a 1988 hit with Silver Sky?' }, search), undefined);
+  assert.equal(musicCandidate({ ...input, question: 'Who had a 1981 hit with Silver Sky?' }, search)?.otherCredits, false);
+  assert.equal(musicCandidate({ question: 'Which 1981 song by The Pines was a hit?', answer: 'Silver Sky' }, search)?.kind, 'Title');
+  assert.equal(musicCandidate({ question: 'Which 1981 song by The Pines was a hit?', answer: 'Silver' }, search), undefined);
+  for (const q of ['Who wrote Silver Sky?', 'Who never recorded Silver Sky?', 'Who had a UK number one with Silver Sky?',
+    'Who recorded Silver Sky in 1981 and 1988?', 'Who sang Sky?', 'Which song followed Silver Sky?'])
+    assert.equal(search(q), undefined);
+});
+
+test('music preview preserves collaborations and requires a named partner to split a credit', () => {
+  const track = { chart: 'hot-100' as const, title: 'Never Lose Hope', performer: 'Alex Lee Featuring MJ', week: '2008-03-08', rank: 3 };
+  const search = musicSearch([track]);
+  const input = { question: 'Which singer recorded Never Lose Hope with MJ?', answer: 'Alex Lee' };
+  assert.equal(musicCandidate(input, search)?.sources[0].performer, track.performer);
+  assert.equal(musicCandidate({ ...input, question: 'Who sang Never Lose Hope?' }, search), undefined);
+  assert.equal(musicCandidate({ ...input, answer: 'Alex' }, search), undefined);
+});
 
 test('book approvals reject replacement exports and protect the reviewed exclusions', () => {
   for (const report of [{}, { rows: [] }, { rows: Array.from({ length: 995 }, (_, id) => ({ id })) }])

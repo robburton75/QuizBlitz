@@ -321,6 +321,41 @@ same topic and stops if wording, answers, options or eligibility changed. Exclud
 untouched. A failed save rolls back the batch. Each approval uses the existing manual review
 procedure, source notes and expiry settings. This command needs only local files and SQL Server.
 
+### Songs & Artists evidence preview
+
+Run this from the repository root. This preview is independent of the film and book reviews.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/music-preview.ts
+```
+
+The first run downloads about 56 MB from a fixed revision of the
+[UT Data archive](https://github.com/utdata/rwd-billboard-data/tree/33bcad25b595f350de82649675e3cc6e89b391c0).
+It checks the SHA-256 of both files before use and keeps them in `out/factcheck`.
+The files are [Hot 100 singles](https://raw.githubusercontent.com/utdata/rwd-billboard-data/33bcad25b595f350de82649675e3cc6e89b391c0/data-out/hot-100-current.csv)
+as `hot-100-33bcad25.csv` and [Billboard 200 albums](https://raw.githubusercontent.com/utdata/rwd-billboard-data/33bcad25b595f350de82649675e3cc6e89b391c0/data-out/billboard-200-current.csv)
+as `billboard-200-33bcad25.csv`. Subsequent runs use the cache. No API key is needed.
+No questions or answers are sent to external services.
+
+The scanner reads active, selectable, Unsupported Music questions in Songs & Artists.
+It skips time-sensitive questions, manual checks and claims already covered by fixed rules.
+It does not write to SQL. Rerunning it replaces `out/factcheck/music-review.json`.
+
+- `scanned` counts the topic. `skipped` counts the eligibility exclusions above.
+- `titles` and `artists` sum to `forReview`. Unmatched questions stay held.
+- `otherCredits` counts a subset of those candidates where the clue also found different
+  titles or performers. Check those for covers and ambiguity. Even a single match can be wrong.
+
+The scanner finds credits from phrases in the question before comparing them with the stored
+answer. It retains the full billing for collaborations. Each link points to a US chart week.
+A year in a question restricts the search to appearances that year. A chart week can differ
+from the release date. A position is for that week only. The archive starts in 1958 for
+singles and 1967 for albums, and its maintainers document gaps and errors.
+
+This is evidence of a title and performer association only. Before approval, check all clues,
+options, release dates and any claims about lyrics, songwriting, chart achievements or other
+countries against appropriate sources. There is no approval switch.
+
 ### YouTube batch reports
 
 Run `npm run factcheck -- --youtube-batch <export-uuid> --only unchecked --dry-run --report out/youtube/check.csv`
