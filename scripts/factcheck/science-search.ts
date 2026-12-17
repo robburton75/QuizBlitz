@@ -109,6 +109,21 @@ export function scienceFollowUp() {
   };
 }
 
+// The second scan found a different word order in the remaining Elements pool.
+export function sciencePilotSymbols() {
+  const lookup = references();
+  return (question: string): Lead | undefined => {
+    const symbol = clean(question).match(/^(?:the )?(?:chemical )?symbol ([a-z]{1,2}) (?:stands for|represents|is for) (?:which|what) (?:chemical )?element$/i);
+    if (symbol) return lookup(symbol[1] + ' is the symbol for which element') ?? undefined;
+  };
+}
+
+// Take the midpoint of each interval in question ID order, without using the answers.
+export function scienceSample<T>(examples: T[], limit: number) {
+  const n = Math.min(limit, examples.length);
+  return Array.from({ length: n }, (_, i) => examples[Math.floor((i + 0.5) * examples.length / n)]);
+}
+
 export interface Definition { sense: string; labels: string[]; gloss: string }
 
 // WordNet data.noun stores a hexadecimal word count followed by word / lexical ID pairs.

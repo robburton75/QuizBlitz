@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { reviewedScience, scienceHolds } from './science-decisions';
-import { parseNouns, scienceCandidate, scienceFollowUp, scienceSearch } from './science-search';
+import { parseNouns, scienceCandidate, scienceFollowUp, sciencePilotSymbols, scienceSample, scienceSearch } from './science-search';
 import { geographyHolds, reviewedGeography } from './geography-decisions';
 import { geographyCandidate, geographyFollowUp, geographySearch } from './geography-search';
 import { bookHolds, reviewedBooks } from './book-decisions';
@@ -653,6 +653,31 @@ test('Science approvals require the reviewed report and preserve the 36 exclusio
   assert.match(holds.get(338)!, /Smiljan/);
   holds.clear();
   assert.equal(scienceHolds().size, 36);
+});
+
+test('Science follow-up accepts only the original element report, never a sample or substitute', () => {
+  for (const count of [0, 36, 37, 38, 402]) {
+    const rows = Array.from({ length: count }, (_, id) => ({ id, question: 'Other clue', answer: 'Other' }));
+    assert.throws(() => reviewedScience(JSON.stringify({ rows }), true), /original 37/);
+    assert.throws(() => reviewedScience(JSON.stringify({ sample: rows }), true), /original 37/);
+  }
+});
+
+test('Science pilot preserves chemical case and spreads the body sample over the full pool', () => {
+  const search = sciencePilotSymbols();
+  const check = (question: string, answer: string, wrongOptions: string[] = []) =>
+    scienceCandidate({ question, answer, wrongOptions }, search);
+  assert.equal(check('The chemical symbol Ni stands for which element?', 'Nickel')?.kind, 'Element');
+  assert.equal(check('The chemical symbol NI stands for which element?', 'Nickel'), undefined);
+  assert.equal(check('The chemical symbol Ni stands for which element?', 'Nitrogen'), undefined);
+  assert.equal(check('The chemical symbol Ni stands for which element?', 'Nickel', ['Nickel']), undefined);
+  assert.equal(check('The symbol Ni represents which element in water?', 'Nickel'), undefined);
+  assert.equal(check('Identify the element represented by Ni.', 'Nickel'), undefined);
+  assert.deepEqual(scienceSample([], 150), []);
+  assert.deepEqual(scienceSample([1, 2], 150), [1, 2]);
+  const sample = scienceSample(Array.from({ length: 3310 }, (_, i) => i), 150);
+  assert.equal(new Set(sample).size, 150);
+  assert.ok(sample[0] < 20 && sample[149] > 3290);
 });
 
 test('Science follow-up checks additional whole element clues with exact chemical case', () => {

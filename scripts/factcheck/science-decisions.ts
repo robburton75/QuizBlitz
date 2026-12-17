@@ -191,20 +191,28 @@ export function scienceHolds() {
   return new Map(holds);
 }
 
-export function reviewedScience(text: string) {
+export function reviewedScience(text: string, followUp = false) {
   const report = JSON.parse(text.replace(/^\uFEFF/, ''));
-  if (!Array.isArray(report?.rows) || report.rows.length !== 402 ||
-      hash([report.source, report.license, report.rows]) !== 'bcb43648215f73a174fdc6929c3efd0b9487c3c17e9a7ebd0043df51ff434df5')
-    throw new Error('Expected the original 402 candidates and source details in science-review.json.');
-  const excluded = scienceHolds();
+  const count = followUp ? 37 : 402;
+  const file = followUp ? 'science-follow-up.json' : 'science-review.json';
+  const digest = followUp
+    ? '327432eb296f7b56af91703a9a0333da7db282d1379e00409646e7699da72c02'
+    : 'bcb43648215f73a174fdc6929c3efd0b9487c3c17e9a7ebd0043df51ff434df5';
+  if (!Array.isArray(report?.rows) || report.rows.length !== count ||
+      hash(followUp ? [report.source, report.rows] : [report.source, report.license, report.rows]) !== digest)
+    throw new Error(`Expected the original ${count} candidates and source details in ${file}.`);
+  // Every element pair in the follow-up was checked against the PubChem periodic table.
+  const excluded = followUp ? new Map<number, string>() : scienceHolds();
   const rows = (report.rows as Row[]).map((row, i) => {
-    const page = articles.get(i + 1);
+    const page = followUp ? undefined : articles.get(i + 1);
+    const contextUrl = page ? 'https://en.wikipedia.org/wiki/' + page : undefined;
     return {
       ...row,
-      contextUrl: page ? 'https://en.wikipedia.org/wiki/' + page : undefined,
+      contextUrl: followUp && row.answer === 'Aluminium'
+        ? 'https://periodic-table.rsc.org/element/13/aluminium' : contextUrl,
       recommendation: excluded.has(i + 1) ? 'Hold' : 'Approve',
       reason: excluded.get(i + 1),
     };
   });
-  return { source: report.source as string, license: report.license as string, rows };
+  return { source: report.source as string, license: followUp ? undefined : report.license as string, rows };
 }

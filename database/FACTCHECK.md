@@ -707,6 +707,41 @@ table. It preserves symbol case and skips the dictionary download. Review new
 candidates in `out/factcheck/science-follow-up.json`. This command leaves the
 original review file in place.
 
+### Approve the 37 element questions
+
+Keep the original `science-follow-up.json`. Preview the recommendations first.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/science-reviewed.ts --follow-up
+```
+
+The script checks the source and all 37 ordered candidates against the reviewed
+fingerprint. Each symbol and atomic number was checked against
+[PubChem](https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/JSON).
+The [Royal Society of Chemistry](https://periodic-table.rsc.org/element/13/aluminium)
+also confirms the UK spelling of aluminium. The report contained no wrong options.
+The 100 unmatched examples are excluded. Check the recommendations in
+`out/factcheck/science-follow-up-decisions.json` before committing. The same
+eligibility checks and transaction safeguards apply as in the first review.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/science-reviewed.ts --follow-up --commit
+```
+
+### Human Body and element wording trial
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/science-preview.ts --pilot
+```
+
+This read-only scan uses the original 402-row `out/factcheck/science-review.json`
+to exclude the first review, including its 36 holds. It selects up to 150 eligible
+Human Body questions at evenly spaced positions in ID order, without using the
+answer to rank them. It also checks additional Elements clues such as
+“The chemical symbol Ni stands for which element?” against the local table.
+It makes no web requests. The resulting `out/factcheck/science-pilot.json`
+keeps the sample and the symbol matches separate. Both still need review.
+
 ### YouTube batch reports
 
 Run `npm run factcheck -- --youtube-batch <export-uuid> --only unchecked --dry-run --report out/youtube/check.csv`

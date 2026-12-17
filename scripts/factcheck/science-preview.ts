@@ -6,7 +6,8 @@ import { connect, readSettings } from '../db/lib/db';
 import { loadFactCheckConfig } from './config';
 import { loadBankQuestions } from './db';
 import { FactChecker } from './engine';
-import { parseNouns, scienceCandidate, scienceFollowUp, scienceSearch } from './science-search';
+import { reviewedScience } from './science-decisions';
+import { parseNouns, scienceCandidate, scienceFollowUp, sciencePilotSymbols, scienceSample, scienceSearch } from './science-search';
 
 const dir = 'out/factcheck';
 const source = 'https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora/wordnet.zip';
@@ -41,12 +42,16 @@ async function dictionary() {
 
 async function main() {
   const followUp = process.argv.length === 3 && process.argv[2] === '--follow-up';
-  if (process.argv.length !== 2 && !followUp) throw new Error('Science preview accepts only --follow-up and cannot approve questions.');
+  const pilot = process.argv.length === 3 && process.argv[2] === '--pilot';
+  if (process.argv.length !== 2 && !followUp && !pilot)
+    throw new Error('Science preview accepts either --follow-up or --pilot and cannot approve questions.');
   fs.mkdirSync(dir, { recursive: true });
-  const output = dir + (followUp ? '/science-follow-up.json' : '/science-review.json');
-  const { nouns, license } = followUp ? { nouns: [], license: undefined } : await dictionary();
-  if (!followUp) console.log('Indexing', nouns.length, 'definitions locally. No questions are sent out.');
-  const search = followUp ? scienceFollowUp() : scienceSearch(nouns);
+  const output = dir + (pilot ? '/science-pilot.json' : followUp ? '/science-follow-up.json' : '/science-review.json');
+  // Keep all previously reviewed questions, including the 36 holds, out of the pilot.
+  const prior = new Set(pilot ? reviewedScience(fs.readFileSync(dir + '/science-review.json', 'utf8')).rows.map(r => r.id) : []);
+  const { nouns, license } = followUp || pilot ? { nouns: [], license: undefined } : await dictionary();
+  if (!followUp && !pilot) console.log('Indexing', nouns.length, 'definitions locally. No questions are sent out.');
+  const search = pilot ? sciencePilotSymbols() : followUp ? scienceFollowUp() : scienceSearch(nouns);
   const cfg = loadFactCheckConfig();
   const checker = new FactChecker({ ...cfg, offline: true });
   const rows: NonNullable<ReturnType<typeof scienceCandidate>>[] = [];
@@ -63,6 +68,7 @@ async function main() {
       for (const q of page) {
         afterId = q.id;
         const topic = q.subCategory || 'Uncategorised';
+        if (pilot && (prior.has(q.id) || (topic !== 'Human Body' && topic !== 'Elements'))) continue;
         const group = topics.get(topic) ?? { scanned: 0, skipped: 0, forReview: 0, unmatched: 0, examples: [] as Example[] };
         topics.set(topic, group);
         scanned++;
@@ -73,7 +79,7 @@ async function main() {
           group.skipped++;
           continue;
         }
-        const row = scienceCandidate(q, search);
+        const row = pilot && topic === 'Human Body' ? undefined : scienceCandidate(q, search);
         if (row) {
           group.forReview++;
           rows.push(row);
@@ -88,26 +94,38 @@ async function main() {
     await pool.close();
   }
 
+  function save(report: object) {
+    fs.writeFileSync(output + '.tmp', JSON.stringify(report, null, 2) + '\n');
+    fs.renameSync(output + '.tmp', output);
+    console.log('No SQL changes. Review file:', output);
+  }
+
   // Spread examples across IDs within each topic so we see more than the first import.
   const groups = [...topics].sort((a, b) => b[1].unmatched - a[1].unmatched);
   const breakdown = groups.map(([topic, { scanned, skipped, forReview, unmatched }]) =>
     ({ topic, scanned, skipped, forReview, unmatched }));
-  const sample = groups.flatMap(([, { examples }]) => {
-    const n = Math.min(5, examples.length);
-    return Array.from({ length: n }, (_, i) => examples[Math.floor((i + 0.5) * examples.length / n)]);
-  }).slice(0, 100);
+  if (pilot) {
+    const pool = topics.get('Human Body')?.examples ?? [];
+    const humanBody = scienceSample(pool, 150);
+    const counts = { scanned, skipped, bodyPool: pool.length, bodySample: humanBody.length, symbols: rows.length };
+    save({
+      review: 'Unverified. Human Body is sampled by ID without checking the answers. Symbol matches also need review.',
+      ...counts, humanBody, elements: rows,
+    });
+    console.table([counts]);
+    return;
+  }
+  const sample = groups.flatMap(([, { examples }]) => scienceSample(examples, 5)).slice(0, 100);
   const summary = { scanned, skipped, forReview: rows.length, unmatched: scanned - skipped - rows.length };
   const definitions = rows.filter(r => r.kind === 'Definition').length;
   const counts = { ...summary, references: rows.length - definitions, definitions };
-  fs.writeFileSync(output + '.tmp', JSON.stringify({
+  save({
     review: followUp ? 'Additional element matches only. Review each question and answer. Sample rows are unverified examples.'
       : 'All rows are unverified. Check each full clue and option. Dictionary matches can omit clues. The unmatched sample is for planning only.',
     source: followUp ? 'scripts/factcheck/science-facts.tsv' : source, license, ...counts, breakdown, rows, sample,
-  }, null, 2) + '\n');
-  fs.renameSync(output + '.tmp', output);
+  });
   console.table(breakdown);
   console.table([counts]);
-  console.log('No SQL changes. Review file:', output);
 }
 
 main().catch(err => {
