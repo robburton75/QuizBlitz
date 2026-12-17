@@ -1,0 +1,130 @@
+[
+  {
+    "question": "In the term “flexi-schooling”, what word is “flexi” short for?",
+    "answer": "Flexible",
+    "category": "Language",
+    "difficulty": "Easy",
+    "source": "https://en.wiktionary.org/wiki/flexi-",
+    "verified": true
+  },
+  {
+    "question": "Which member of N-Dubz competed on I’m a Celebrity… Get Me Out of Here! in 2024?",
+    "answer": "Tulisa",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Tulisa",
+    "verified": true
+  },
+  {
+    "question": "Which cheese is said to have been first made in Normandy in 1791, during the French Revolution?",
+    "answer": "Camembert",
+    "category": "Food & Drink",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Camembert",
+    "verified": true
+  },
+  {
+    "question": "Australian player Andrew Johns starred in which code of rugby?",
+    "answer": "Rugby league",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Andrew_Johns",
+    "verified": true
+  },
+  {
+    "question": "In dating, what kind of romantic connection does a “situationship” describe?",
+    "answer": "An undefined relationship",
+    "category": "Language",
+    "difficulty": "Easy",
+    "source": "https://www.merriam-webster.com/dictionary/situationship",
+    "verified": true
+  },
+  {
+    "question": "Which character sings “Reindeer(s) Are Better Than People” in Disney’s Frozen?",
+    "answer": "Kristoff",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Reindeer(s)_Are_Better_Than_People",
+    "verified": true
+  },
+  {
+    "question": "In which country did the aesthetic of wabi-sabi originate?",
+    "answer": "Japan",
+    "category": "Art",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Wabi-sabi",
+    "verified": true
+  },
+  {
+    "question": "Which future British king was born four years after Queen Victoria came to the throne?",
+    "answer": "Edward VII",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Edward_VII",
+    "verified": true
+  },
+  {
+    "question": "Which city did both Tony Bennett and the Flower Pot Men mention in song titles?",
+    "answer": "San Francisco",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/I_Left_My_Heart_in_San_Francisco",
+    "verified": true
+  },
+  {
+    "question": "Who was the last male Tudor monarch of England?",
+    "answer": "Edward VI",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/List_of_English_monarchs",
+    "verified": true
+  },
+  {
+    "question": "What are the closest ancestors that second cousins typically have in common?",
+    "answer": "Great-grandparents",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://www.familysearch.org/en/blog/what-is-a-second-cousin",
+    "verified": true
+  },
+  {
+    "question": "Which 1980s film’s soundtrack includes “Mighty Wings” by Cheap Trick?",
+    "answer": "Top Gun",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Top_Gun_(soundtrack)",
+    "verified": true
+  },
+  {
+    "question": "Which American fashion designer’s website features both Haute Wedding and BRIDE collections?",
+    "answer": "Vera Wang",
+    "category": "Celebrity",
+    "difficulty": "Medium",
+    "source": "https://www.verawang.com/",
+    "verified": true
+  },
+  {
+    "question": "What Christmas Eve activity is associated with Iceland’s Jólabókaflóð?",
+    "answer": "Read books",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/J%C3%B3lab%C3%B3kafl%C3%B3%C3%B0",
+    "verified": true
+  },
+  {
+    "question": "Which Chancellor said “We are all in this together” at the 2010 Conservative Party conference?",
+    "answer": "George Osborne",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://www.theguardian.com/politics/2010/oct/04/george-osborne-speech-conservative-conference",
+    "verified": true
+  },
+  {
+    "question": "Which biblical name means “God has helped” — Moses, Lazarus or Abel?",
+    "answer": "Lazarus",
+    "category": "Language",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Lazarus_(name)",
+    "verified": true
+  }
+]

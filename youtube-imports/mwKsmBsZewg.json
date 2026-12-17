@@ -1,0 +1,306 @@
+[
+  {
+    "question": "What type of accommodation is Marriott International best known for operating?",
+    "answer": "Hotels",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Marriott_International",
+    "verified": true
+  },
+  {
+    "question": "Busiate are a Sicilian variety of which staple food?",
+    "answer": "Pasta",
+    "category": "Food & Drink",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Busiate",
+    "verified": true
+  },
+  {
+    "question": "Which animated children’s series is set at the Silver Hatch racetrack?",
+    "answer": "Roary the Racing Car",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Roary_the_Racing_Car",
+    "verified": true
+  },
+  {
+    "question": "In a nursery rhyme, who was taken ill on Thursday and grew worse on Friday?",
+    "answer": "Solomon Grundy",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Solomon_Grundy_(nursery_rhyme)",
+    "verified": true
+  },
+  {
+    "question": "On which celestial body is the Sea of Serenity?",
+    "answer": "The Moon",
+    "category": "Science",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Mare_Serenitatis",
+    "verified": true
+  },
+  {
+    "question": "Which 1980s film sequel features the song “Back to School Again”?",
+    "answer": "Grease 2",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Grease_2",
+    "verified": true
+  },
+  {
+    "question": "Which British designer launched the Quantafoot footwear collection in 1967?",
+    "answer": "Mary Quant",
+    "category": "Celebrity",
+    "difficulty": "Medium",
+    "source": "https://www.vam.ac.uk/articles/six-revolutionary-designs-by-mary-quant",
+    "verified": true
+  },
+  {
+    "question": "What fizzy mixer goes into a Dark ’n’ Stormy cocktail with rum?",
+    "answer": "Ginger beer",
+    "category": "Food & Drink",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Dark_%27n%27_stormy",
+    "verified": true
+  },
+  {
+    "question": "In childbirth, what does the C in C-section stand for?",
+    "answer": "Caesarean",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://www.nhs.uk/tests-and-treatments/caesarean-section/",
+    "verified": true
+  },
+  {
+    "question": "Which Natalie Imbruglia hit was first recorded in Danish as “Brændt”?",
+    "answer": "Torn",
+    "category": "Music",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Torn_(Ednaswap_song)",
+    "verified": true
+  },
+  {
+    "question": "Who was the first Angevin king of England?",
+    "answer": "Henry II",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Angevin_kings_of_England",
+    "verified": true
+  },
+  {
+    "question": "What does the P stand for in the name of the veterinary charity PDSA?",
+    "answer": "People’s",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/People%27s_Dispensary_for_Sick_Animals",
+    "verified": true
+  },
+  {
+    "question": "Who is being driven in the title of a 1987 play by Alfred Uhry?",
+    "answer": "Miss Daisy",
+    "category": "Literature",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Driving_Miss_Daisy_(play)",
+    "verified": true
+  },
+  {
+    "question": "In which US state are Inuit languages traditionally spoken?",
+    "answer": "Alaska",
+    "category": "Geography",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Inuit_languages",
+    "verified": true
+  },
+  {
+    "question": "Who was the Roman god of sleep?",
+    "answer": "Somnus",
+    "category": "Mythology",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Somnus",
+    "verified": true
+  },
+  {
+    "question": "In The Simpsons, who is Lisa Simpson’s older sibling?",
+    "answer": "Bart Simpson",
+    "category": "Television",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Lisa_Simpson",
+    "verified": true
+  },
+  {
+    "question": "The sensory areas of the cerebral cortex are in which organ?",
+    "answer": "The brain",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Cerebral_cortex",
+    "verified": true
+  },
+  {
+    "question": "Which Coronation Street villain was played by Todd Boyce?",
+    "answer": "Stephen Reid",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Stephen_Reid_(Coronation_Street)",
+    "verified": true
+  },
+  {
+    "question": "Which English action film star is nicknamed “The Stath”?",
+    "answer": "Jason Statham",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://www.theguardian.com/film/jason-statham",
+    "verified": true
+  },
+  {
+    "question": "Which city in Essex has a name ending in “-on-Sea”?",
+    "answer": "Southend-on-Sea",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Southend-on-Sea",
+    "verified": true
+  },
+  {
+    "question": "At which dog show did search and rescue dog Vesper win the Hero Dog Award in 2024?",
+    "answer": "Crufts",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://www.royalkennelclub.com/about-us/resources/media-centre/2024/march/crufts-announces-the-nations-top-canine-hero-vesper/",
+    "verified": true
+  },
+  {
+    "question": "Which type of oil is traditionally used in the Greek dip tzatziki?",
+    "answer": "Olive oil",
+    "category": "Food & Drink",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Tzatziki",
+    "verified": true
+  },
+  {
+    "question": "In which 2021 Disney film is Julieta the mother of Isabela, Luisa and Mirabel?",
+    "answer": "Encanto",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Mirabel_Madrigal",
+    "verified": true
+  },
+  {
+    "question": "Which British TV chef wrote the cookbook Pub Kitchen?",
+    "answer": "Tom Kerridge",
+    "category": "Food & Drink",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Tom_Kerridge",
+    "verified": true
+  },
+  {
+    "question": "Which zodiac sign is represented by a maiden associated with wheat?",
+    "answer": "Virgo",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Virgo_(astrology)",
+    "verified": true
+  },
+  {
+    "question": "On which reality TV show did Charlotte Crosby first rise to fame?",
+    "answer": "Geordie Shore",
+    "category": "Television",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Charlotte_Crosby",
+    "verified": true
+  },
+  {
+    "question": "Which coffee liqueur did Pedro Domecq start producing in 1936?",
+    "answer": "Kahlúa",
+    "category": "Food & Drink",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Kahl%C3%BAa",
+    "verified": true
+  },
+  {
+    "question": "Which SI unit is represented by the symbol kg?",
+    "answer": "Kilogram",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Kilogram",
+    "verified": true
+  },
+  {
+    "question": "Which Colombian singer is often called the Queen of Latin Music?",
+    "answer": "Shakira",
+    "category": "Music",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Shakira",
+    "verified": true
+  },
+  {
+    "question": "In which century was King George II of Great Britain born?",
+    "answer": "The 17th century",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/George_II_of_Great_Britain",
+    "verified": true
+  },
+  {
+    "question": "How many days are there in July and August combined?",
+    "answer": "62",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Gregorian_calendar",
+    "verified": true
+  },
+  {
+    "question": "Which stage musical is based on the 1992 film of the same name starring Whitney Houston?",
+    "answer": "The Bodyguard",
+    "category": "Music",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/The_Bodyguard_(musical)",
+    "verified": true
+  },
+  {
+    "question": "Which sea borders the west coast of St Kitts?",
+    "answer": "Caribbean Sea",
+    "category": "Geography",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Saint_Kitts",
+    "verified": true
+  },
+  {
+    "question": "Which queen of the Greek gods was a protector of women during childbirth?",
+    "answer": "Hera",
+    "category": "Mythology",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Hera",
+    "verified": true
+  },
+  {
+    "question": "What type of animal is Dougal in The Magic Roundabout?",
+    "answer": "Dog",
+    "category": "Television",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/The_Magic_Roundabout",
+    "verified": true
+  },
+  {
+    "question": "In hormone treatment, what does the first T in TRT stand for?",
+    "answer": "Testosterone",
+    "category": "Science",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Testosterone_replacement_therapy",
+    "verified": true
+  },
+  {
+    "question": "Which actor played the title detective in the 1990s television series Wycliffe?",
+    "answer": "Jack Shepherd",
+    "category": "Television",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Wycliffe_(TV_series)",
+    "verified": true
+  },
+  {
+    "question": "Which London wax museum unveiled a figure of RuPaul?",
+    "answer": "Madame Tussauds",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://www.madametussauds.com/london/information/news/rupaul-launch/",
+    "verified": true
+  }
+]

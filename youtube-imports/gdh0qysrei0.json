@@ -1,0 +1,130 @@
+[
+  {
+    "question": "Which US president was inaugurated for a second time in January 2025?",
+    "answer": "Donald Trump",
+    "category": "History",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Second_inauguration_of_Donald_Trump",
+    "verified": true
+  },
+  {
+    "question": "Which film series includes the line “My name is Max. My world is fire and blood”?",
+    "answer": "Mad Max",
+    "category": "Film",
+    "difficulty": "Easy",
+    "source": "https://en.wikiquote.org/wiki/Mad_Max:_Fury_Road",
+    "verified": true
+  },
+  {
+    "question": "In which city in North West England is the AO Arena?",
+    "answer": "Manchester",
+    "category": "Geography",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Manchester_Arena",
+    "verified": true
+  },
+  {
+    "question": "Which Frankie Goes to Hollywood singer had a solo hit with “Americanos”?",
+    "answer": "Holly Johnson",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Americanos_(song)",
+    "verified": true
+  },
+  {
+    "question": "What four-letter word describes a heavily armed, armoured combat vehicle that runs on tracks?",
+    "answer": "Tank",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Tank",
+    "verified": true
+  },
+  {
+    "question": "Who did Luke Littler beat in the final of the 2025 PDC World Darts Championship?",
+    "answer": "Michael van Gerwen",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/2025_PDC_World_Darts_Championship",
+    "verified": true
+  },
+  {
+    "question": "Bruce Bogtrotter goes to school with which Roald Dahl title character?",
+    "answer": "Matilda",
+    "category": "Literature",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Matilda_(novel)",
+    "verified": true
+  },
+  {
+    "question": "Which of the first four kings named William to rule England was born there?",
+    "answer": "William IV",
+    "category": "History",
+    "difficulty": "Hard",
+    "source": "https://www.bbc.co.uk/history/historic_figures/william_iv.shtml",
+    "verified": true
+  },
+  {
+    "question": "In London Monopoly, which is cheapest to buy — Bow Street, Coventry Street or Fleet Street?",
+    "answer": "Bow Street",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/List_of_London_Monopoly_locations",
+    "verified": true
+  },
+  {
+    "question": "Which singer supported both New Kids on the Block and the Pussycat Dolls on tour?",
+    "answer": "Lady Gaga",
+    "category": "Music",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/List_of_Lady_Gaga_live_performances",
+    "verified": true
+  },
+  {
+    "question": "At Crufts, which breed group includes both the whippet and the beagle?",
+    "answer": "Hound",
+    "category": "Natural World",
+    "difficulty": "Medium",
+    "source": "https://www.thekennelclub.org.uk/search/breeds-a-to-z/breeds/hound/whippet/",
+    "verified": true
+  },
+  {
+    "question": "In Bridget Jones: Mad About the Boy, is Bridget facing bankruptcy, pregnancy or widowhood?",
+    "answer": "Widowhood",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Bridget_Jones:_Mad_About_the_Boy_(novel)",
+    "verified": true
+  },
+  {
+    "question": "Which singer was reportedly offered the lead in Die Hard because he had starred in The Detective?",
+    "answer": "Frank Sinatra",
+    "category": "Film",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Die_Hard",
+    "verified": true
+  },
+  {
+    "question": "Which British queen issued a declaration of neutrality during the American Civil War?",
+    "answer": "Queen Victoria",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Trent_Affair",
+    "verified": true
+  },
+  {
+    "question": "Which part of the body is also called the omphalos?",
+    "answer": "Navel (belly button)",
+    "category": "Language",
+    "difficulty": "Hard",
+    "source": "https://www.merriam-webster.com/dictionary/omphalos",
+    "verified": true
+  },
+  {
+    "question": "Which gem became associated with bad luck after Sir Walter Scott’s novel Anne of Geierstein?",
+    "answer": "Opal",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Opal",
+    "verified": true
+  }
+]

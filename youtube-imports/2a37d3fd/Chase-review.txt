@@ -1,0 +1,40 @@
+The Chase  |  QuizBlitz export 2a37d3fd-297d-4aba-8b78-ab71caf0135c
+
+147 question and answer pairs across five clips. The questions have been edited for standalone use, with categories and difficulty assigned for QuizBlitz. Chase-evidence.txt lists public references by video and import row. Many are Wikipedia articles. The reviewed flag records a source check for this import. QuizBlitz applies its own duplicate, fact-check and readiness rules in SQL Server.
+
+LEFT OUT OF THE IMPORT
+
+Y84v0rDD66A
+The orthoptics clue stops mid-sentence.
+
+_g9ZOgIP1QU
+The kimono neckline clue is missing words. The closing longest-serving actor question cuts off before the programme is clear.
+
+gdh0qysrei0
+The claim about Starbucks starting food sales in 2003 lacks a clear product or market. The animal question stops before the clue is given.
+
+mwKsmBsZewg
+The second designer’s name is missing after Lacroix.
+
+r6Ml-bUM74s
+The caption calls the route the China Trail. Visit Stoke identifies a Ceramics Trail. I could not establish that these names refer to the same route.
+https://www.visitstoke.co.uk/ceramics-trail
+
+CORRECTIONS AND CONTEXT
+
+Y84v0rDD66A
+The cheese is Camembert. Its 1791 origin story is presented as a tradition. The Icelandic Christmas reading custom is framed as a popular account. The Osborne quotation is anchored to his 2010 speech.
+
+_g9ZOgIP1QU
+The correct spellings include Carson Kressley, Shirley MacLean Beaty, Sobek and Acker Bilk. Travis is anchored to the four musicians on The Man Who. The lion clue uses the name for a social group. Perks is in E. Nesbit’s The Railway Children. The Sikh emblem is identified to distinguish other uses of the circular symbol. Pollux offered to share immortality with Castor. The caption reverses their roles.
+
+gdh0qysrei0
+Bruce Bogtrotter appears in Matilda. The Monopoly comparison preserves all three properties. Bow Street cost £180, Fleet Street £220 and Coventry Street £260. The Sinatra question omits his purported age. The opal question uses a documented literary association in place of the uncertain medieval explanation.
+
+mwKsmBsZewg
+The Danish title is Brændt. The Simpsons setting was restored from Lisa and Bart. The sensory cortex is in the brain. The nickname is rendered as “The Stath” based on the answer Jason Statham and independent usage. The Crufts winner was Vesper. The Hera question specifies the queen of the gods to distinguish her from Eileithyia, also associated with childbirth.
+
+r6Ml-bUM74s
+The North Korean trade question uses 2024 data. The novelist’s surname is O’Neal. Nixon commuted Hoffa’s sentence. The legal distinction matters because the caption calls it a pardon. Neil Armstrong’s book is Bok’s Giant Leap. The caption jumps from 258 to 300 seconds during the Australian Parliament exchange. The Senate and House of Representatives are the two chambers. No missing dialogue was reconstructed.
+
+Repeated pushbacks, introductions, gameplay and chit-chat were excluded throughout.

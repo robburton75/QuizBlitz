@@ -1,0 +1,346 @@
+[
+  {
+    "question": "Which word completes the saying “Better safe than …”?",
+    "answer": "Sorry",
+    "category": "Language",
+    "difficulty": "Easy",
+    "source": "https://en.wiktionary.org/wiki/better_safe_than_sorry",
+    "verified": true
+  },
+  {
+    "question": "What type of waterfowl is a cinnamon teal?",
+    "answer": "Duck",
+    "category": "Natural World",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Cinnamon_teal",
+    "verified": true
+  },
+  {
+    "question": "On which RuPaul television show did Carson Kressley become a judge in 2015?",
+    "answer": "RuPaul’s Drag Race",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Carson_Kressley",
+    "verified": true
+  },
+  {
+    "question": "Which Italian explorer died in Venice in 1324?",
+    "answer": "Marco Polo",
+    "category": "History",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Marco_Polo",
+    "verified": true
+  },
+  {
+    "question": "What animal appears in the Glenfiddich whisky logo?",
+    "answer": "Stag",
+    "category": "Food & Drink",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Glenfiddich",
+    "verified": true
+  },
+  {
+    "question": "Which Oscar-winning actress was born Shirley MacLean Beaty?",
+    "answer": "Shirley MacLaine",
+    "category": "Film",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Shirley_MacLaine",
+    "verified": true
+  },
+  {
+    "question": "In a vacuum, photons travel at the speed of what?",
+    "answer": "Light",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Photon",
+    "verified": true
+  },
+  {
+    "question": "In which J. D. Salinger novel does Holden recall a schoolmate called Richard Kinsella?",
+    "answer": "The Catcher in the Rye",
+    "category": "Literature",
+    "difficulty": "Hard",
+    "source": "https://www.cliffsnotes.com/literature/c/the-catcher-in-the-rye/summary-and-analysis/chapter-24",
+    "verified": true
+  },
+  {
+    "question": "In palmistry, the fate line is found on which part of the hand?",
+    "answer": "The palm",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Palmistry",
+    "verified": true
+  },
+  {
+    "question": "How many members did Travis have when the band released The Man Who in 1999?",
+    "answer": "Four",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/The_Man_Who",
+    "verified": true
+  },
+  {
+    "question": "Grihastha is a stage of life in which religion?",
+    "answer": "Hinduism",
+    "category": "General Knowledge",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Grihastha",
+    "verified": true
+  },
+  {
+    "question": "Who is the mother of television personality Jack Osbourne?",
+    "answer": "Sharon Osbourne",
+    "category": "Celebrity",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Jack_Osbourne",
+    "verified": true
+  },
+  {
+    "question": "What is the capital of Kenya?",
+    "answer": "Nairobi",
+    "category": "Geography",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Nairobi",
+    "verified": true
+  },
+  {
+    "question": "The crocodile god Sobek belongs to which ancient mythology?",
+    "answer": "Egyptian mythology",
+    "category": "Mythology",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Sobek",
+    "verified": true
+  },
+  {
+    "question": "Which British clarinettist had a 1960s hit with “Stranger on the Shore”?",
+    "answer": "Acker Bilk",
+    "category": "Music",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Stranger_on_the_Shore",
+    "verified": true
+  },
+  {
+    "question": "In which sport would you use a three-iron?",
+    "answer": "Golf",
+    "category": "Sport",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Iron_(golf)",
+    "verified": true
+  },
+  {
+    "question": "What is the national anthem of Australia?",
+    "answer": "Advance Australia Fair",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Advance_Australia_Fair",
+    "verified": true
+  },
+  {
+    "question": "In which animated film franchise does Mike Myers voice a green ogre?",
+    "answer": "Shrek",
+    "category": "Film",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Shrek_(character)",
+    "verified": true
+  },
+  {
+    "question": "Which Chinese leader initiated the Four Pests campaign?",
+    "answer": "Mao Zedong",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Four_Pests_campaign",
+    "verified": true
+  },
+  {
+    "question": "Counterfeit Quo pay tribute to which British rock band?",
+    "answer": "Status Quo",
+    "category": "Music",
+    "difficulty": "Easy",
+    "source": "https://www.counterfeitquo.com/",
+    "verified": true
+  },
+  {
+    "question": "In which Stephen Sondheim musical does a barber kill Adolfo Pirelli?",
+    "answer": "Sweeney Todd",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Sweeney_Todd:_The_Demon_Barber_of_Fleet_Street",
+    "verified": true
+  },
+  {
+    "question": "According to the proverb, what is the best policy?",
+    "answer": "Honesty",
+    "category": "Language",
+    "difficulty": "Easy",
+    "source": "https://en.wiktionary.org/wiki/honesty_is_the_best_policy",
+    "verified": true
+  },
+  {
+    "question": "Which big cat lives in social groups called prides?",
+    "answer": "Lion",
+    "category": "Natural World",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Lion",
+    "verified": true
+  },
+  {
+    "question": "Who played Harley Quinn in the 2024 film Joker: Folie à Deux?",
+    "answer": "Lady Gaga",
+    "category": "Film",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Joker:_Folie_%C3%A0_Deux",
+    "verified": true
+  },
+  {
+    "question": "Which Swiss chocolate company makes Lindor truffles?",
+    "answer": "Lindt",
+    "category": "Food & Drink",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Lindt",
+    "verified": true
+  },
+  {
+    "question": "Michelle Gayle played Hattie Tavernier in which British soap opera?",
+    "answer": "EastEnders",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Hattie_Tavernier",
+    "verified": true
+  },
+  {
+    "question": "Which unit of frequency has the symbol Hz?",
+    "answer": "Hertz",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Hertz",
+    "verified": true
+  },
+  {
+    "question": "In which novel by E. Nesbit does a station porter called Perks appear?",
+    "answer": "The Railway Children",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/The_Railway_Children",
+    "verified": true
+  },
+  {
+    "question": "How many sex chromosomes are typically found in a human skin cell’s nucleus?",
+    "answer": "Two",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://www.genome.gov/genetics-glossary/Sex-Chromosome",
+    "verified": true
+  },
+  {
+    "question": "In which English city did the band M People form?",
+    "answer": "Manchester",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/M_People",
+    "verified": true
+  },
+  {
+    "question": "The chakkar is the circular element of the Khanda emblem of which religion?",
+    "answer": "Sikhism",
+    "category": "General Knowledge",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Khanda_(Sikh_symbol)",
+    "verified": true
+  },
+  {
+    "question": "Who was the sister of actresses Eva and Magda Gabor?",
+    "answer": "Zsa Zsa Gabor",
+    "category": "Celebrity",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Gabor_sisters",
+    "verified": true
+  },
+  {
+    "question": "On which estuary does the English town of Grimsby stand?",
+    "answer": "The Humber",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://www.britannica.com/place/Grimsby",
+    "verified": true
+  },
+  {
+    "question": "Which twin asked Zeus to let him share his immortality with Castor?",
+    "answer": "Pollux",
+    "category": "Mythology",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Castor_and_Pollux",
+    "verified": true
+  },
+  {
+    "question": "Which glam rock band topped the UK singles chart with “Take Me Bak ’Ome”?",
+    "answer": "Slade",
+    "category": "Music",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Take_Me_Bak_%27Ome",
+    "verified": true
+  },
+  {
+    "question": "Which French shoe designer created the Loubi54 handbag range?",
+    "answer": "Christian Louboutin",
+    "category": "Celebrity",
+    "difficulty": "Medium",
+    "source": "https://www.mytheresa.com/gb/en/women/designers/christian-louboutin/bags",
+    "verified": true
+  },
+  {
+    "question": "What two-letter abbreviation is used for advantage in tennis?",
+    "answer": "Ad",
+    "category": "Sport",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Glossary_of_tennis_terms",
+    "verified": true
+  },
+  {
+    "question": "Fado is a traditional style of song from which country?",
+    "answer": "Portugal",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Fado",
+    "verified": true
+  },
+  {
+    "question": "Who was nominated for the Best Actress Oscar for Breakfast at Tiffany’s?",
+    "answer": "Audrey Hepburn",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://www.oscars.org/oscars/ceremonies/1962",
+    "verified": true
+  },
+  {
+    "question": "Who became president of Yugoslavia in 1953?",
+    "answer": "Josip Broz Tito",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Josip_Broz_Tito",
+    "verified": true
+  },
+  {
+    "question": "On which Caribbean island was the singer Shaggy born?",
+    "answer": "Jamaica",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Shaggy_(musician)",
+    "verified": true
+  },
+  {
+    "question": "In which decade was the play Educating Rita first staged?",
+    "answer": "The 1980s",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Educating_Rita",
+    "verified": true
+  },
+  {
+    "question": "Which former head of MI5 wrote the novel At Risk?",
+    "answer": "Stella Rimington",
+    "category": "Literature",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Stella_Rimington",
+    "verified": true
+  }
+]

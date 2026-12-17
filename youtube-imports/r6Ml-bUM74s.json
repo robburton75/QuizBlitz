@@ -1,0 +1,274 @@
+[
+  {
+    "question": "What colour is the cartoon character Peppa Pig, apart from her clothes?",
+    "answer": "Pink",
+    "category": "Television",
+    "difficulty": "Easy",
+    "source": "https://www.peppapig.com/en-gb",
+    "verified": true
+  },
+  {
+    "question": "What does the second F stand for in FIFA’s full French name?",
+    "answer": "Football",
+    "category": "Sport",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/FIFA",
+    "verified": true
+  },
+  {
+    "question": "In 2024, which country received the majority of North Korea’s recorded exports?",
+    "answer": "China",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Economy_of_North_Korea",
+    "verified": true
+  },
+  {
+    "question": "Which Stuart king was the son of Anne of Denmark and James VI of Scotland?",
+    "answer": "Charles I",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Charles_I_of_England",
+    "verified": true
+  },
+  {
+    "question": "What first name do romance writers O’Neal and Cartland share?",
+    "answer": "Barbara",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Barbara_O%27Neal",
+    "verified": true
+  },
+  {
+    "question": "In which century was British Prime Minister Clement Attlee born?",
+    "answer": "The 19th century",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://www.gov.uk/government/history/past-prime-ministers/clement-attlee",
+    "verified": true
+  },
+  {
+    "question": "Which combat sport is at the centre of the TV series A Thousand Blows?",
+    "answer": "Boxing",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/A_Thousand_Blows",
+    "verified": true
+  },
+  {
+    "question": "In Greek mythology, which god of shepherds has the legs and horns of a goat?",
+    "answer": "Pan",
+    "category": "Mythology",
+    "difficulty": "Medium",
+    "source": "https://www.britannica.com/topic/Pan-Greek-god",
+    "verified": true
+  },
+  {
+    "question": "Which chest muscles are commonly called pecs?",
+    "answer": "Pectoral muscles",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://www.merriam-webster.com/dictionary/pec",
+    "verified": true
+  },
+  {
+    "question": "Which Puerto Rican singer had a hit with “She Bangs”?",
+    "answer": "Ricky Martin",
+    "category": "Music",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/She_Bangs",
+    "verified": true
+  },
+  {
+    "question": "Which Canadian city is home to Concordia University?",
+    "answer": "Montreal",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://www.concordia.ca/",
+    "verified": true
+  },
+  {
+    "question": "Which footballer was the father of television personality Calum Best?",
+    "answer": "George Best",
+    "category": "Celebrity",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Calum_Best",
+    "verified": true
+  },
+  {
+    "question": "Gobind Singh was the tenth Sikh spiritual leader to hold which title?",
+    "answer": "Guru",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Guru_Gobind_Singh",
+    "verified": true
+  },
+  {
+    "question": "In which city does Paddington Bear live with the Brown family?",
+    "answer": "London",
+    "category": "Literature",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Paddington_Bear",
+    "verified": true
+  },
+  {
+    "question": "Which US president commuted Jimmy Hoffa’s prison sentence in 1971?",
+    "answer": "Richard Nixon",
+    "category": "History",
+    "difficulty": "Hard",
+    "source": "https://www.britannica.com/biography/James-R-Hoffa",
+    "verified": true
+  },
+  {
+    "question": "Which Drake song shares its title with the name of a Finnish mobile phone brand?",
+    "answer": "Nokia",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Nokia_(song)",
+    "verified": true
+  },
+  {
+    "question": "Which large land mammal can weigh almost 19 stone at birth and has a trunk?",
+    "answer": "Elephant",
+    "category": "Natural World",
+    "difficulty": "Medium",
+    "source": "https://www.wwf.org.uk/learn/fascinating-facts/elephants",
+    "verified": true
+  },
+  {
+    "question": "What is the capital of Botswana?",
+    "answer": "Gaborone",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Gaborone",
+    "verified": true
+  },
+  {
+    "question": "Which Harry Potter villain was originally named Tom Marvolo Riddle?",
+    "answer": "Lord Voldemort",
+    "category": "Literature",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Lord_Voldemort",
+    "verified": true
+  },
+  {
+    "question": "Which position does wing defence usually mark in netball?",
+    "answer": "Wing attack",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Netball_positions",
+    "verified": true
+  },
+  {
+    "question": "Which outdoor hobby is the subject of Total Carp magazine?",
+    "answer": "Fishing",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://pocketmags.com/total-carp-magazine",
+    "verified": true
+  },
+  {
+    "question": "At what ceremony would you traditionally see groomsmen?",
+    "answer": "A wedding",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Groomsman",
+    "verified": true
+  },
+  {
+    "question": "Which BBC prison sitcom shares its name with an oat-based breakfast dish?",
+    "answer": "Porridge",
+    "category": "Television",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Porridge_(1974_TV_series)",
+    "verified": true
+  },
+  {
+    "question": "Which James Cameron film won Best Picture at the 1998 Academy Awards?",
+    "answer": "Titanic",
+    "category": "Film",
+    "difficulty": "Easy",
+    "source": "https://www.oscars.org/oscars/ceremonies/1998",
+    "verified": true
+  },
+  {
+    "question": "Which future King of Scots was born in 1274?",
+    "answer": "Robert the Bruce",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Robert_the_Bruce",
+    "verified": true
+  },
+  {
+    "question": "Where does the rock in Neil Armstrong’s children’s book Bok’s Giant Leap come from?",
+    "answer": "The Moon",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://www.penguinrandomhouse.com/books/671499/boks-giant-leap-by-neil-armstrong-illustrated-by-grahame-baker-smith/",
+    "verified": true
+  },
+  {
+    "question": "Which Major League Baseball team is abbreviated to NYY?",
+    "answer": "New York Yankees",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://www.espn.com/mlb/standings",
+    "verified": true
+  },
+  {
+    "question": "Which singer released an album called Engelbert in February 1969?",
+    "answer": "Engelbert Humperdinck",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Engelbert_Humperdinck_discography",
+    "verified": true
+  },
+  {
+    "question": "What first name links the playwrights Marlowe and Fry?",
+    "answer": "Christopher",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Christopher_Marlowe",
+    "verified": true
+  },
+  {
+    "question": "What animal does the constellation Canis Minor represent?",
+    "answer": "Dog",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Canis_Minor",
+    "verified": true
+  },
+  {
+    "question": "How many chambers does Australia’s federal Parliament have?",
+    "answer": "Two",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Parliament_of_Australia",
+    "verified": true
+  },
+  {
+    "question": "Damian Wayne is the son of Talia al Ghul and which superhero?",
+    "answer": "Batman",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Damian_Wayne",
+    "verified": true
+  },
+  {
+    "question": "In Roman mythology, which god is traditionally named as the father of Vulcan?",
+    "answer": "Jupiter",
+    "category": "Mythology",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Vulcan_(mythology)",
+    "verified": true
+  },
+  {
+    "question": "The hair colouring term “balayage” comes from which language?",
+    "answer": "French",
+    "category": "Language",
+    "difficulty": "Medium",
+    "source": "https://www.merriam-webster.com/dictionary/balayage",
+    "verified": true
+  }
+]
