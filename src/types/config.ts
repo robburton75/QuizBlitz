@@ -97,12 +97,33 @@ export interface AnimationConfig {
   enableCtaPulse: boolean;
 }
 
+/** One track in the background-music library. */
+export interface MusicTrack {
+  /** Short id, used in render jobs (`"music": "<id>"`) and reports. */
+  id: string;
+  /** Audio file, relative to /public or an absolute URL. */
+  file: string;
+  /** Display title. */
+  title?: string;
+}
+
+export type MusicSelection = 'rotate' | 'theme';
+
 export interface AudioConfig {
   enableMusic: boolean;
   /** 0-1 */
   musicVolume: number;
   fadeInSeconds: number;
   fadeOutSeconds: number;
+  /**
+   * How each video's music is chosen:
+   * - "rotate" (default): one track from `musicLibrary` per video, taking turns
+   *   in batch order so neighbouring videos sound different;
+   * - "theme": always the theme's `assets.music`.
+   */
+  musicSelection?: MusicSelection;
+  /** Tracks the rotation picks from. Empty or missing = use the theme's music. */
+  musicLibrary?: MusicTrack[];
 }
 
 export interface SafeArea {

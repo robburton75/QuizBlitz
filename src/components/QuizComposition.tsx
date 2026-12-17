@@ -3,6 +3,7 @@ import { Html5Audio, interpolate, Sequence, useVideoConfig } from 'remotion';
 import '../styles/global.css';
 import type { QuizCompositionProps } from '../types';
 import { resolveAsset } from '../utils/assets';
+import { selectMusic } from '../utils/music';
 import { buildTimeline } from '../utils/timeline';
 import { resolveLabels } from '../utils/themeResolver';
 import { AnimatedBackground } from './AnimatedBackground';
@@ -21,13 +22,16 @@ import { ThemeProvider } from './ThemeProvider';
  *   Intro -> Question 1 -> Answer 1 -> ... -> Question N -> Answer N -> Closing
  *
  * on a timeline computed from config. The background and music span the whole
- * video so they stay continuous across scene cuts.
+ * video so they stay continuous across scene cuts. Music fades in and out over
+ * config.audio.fadeInSeconds / fadeOutSeconds and loops if the video is longer
+ * than the track.
  */
-export const QuizComposition: React.FC<QuizCompositionProps> = ({ quiz, theme, config }) => {
+export const QuizComposition: React.FC<QuizCompositionProps> = ({ quiz, theme, config, music: musicProp }) => {
   const { fps, durationInFrames } = useVideoConfig();
   const timeline = useMemo(() => buildTimeline(quiz, theme, config), [quiz, theme, config]);
   const labels = useMemo(() => resolveLabels(config, quiz), [config, quiz]);
-  const music = config.audio.enableMusic ? resolveAsset(theme.assets.music) : null;
+  // The render scripts pass the rotation's pick; otherwise choose one here (see utils/music.ts).
+  const music = config.audio.enableMusic ? resolveAsset(musicProp ?? selectMusic(quiz, theme, config)?.file) : null;
   const total = quiz.questions.length;
 
   return (

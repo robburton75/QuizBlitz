@@ -35,7 +35,8 @@ Requires Node 18.17+. On first render Remotion downloads Chrome Headless Shell a
 | `npm run batch -- --quiz-dir path/to/folder` | Batch render every quiz JSON file in a folder |
 | `npm run batch:generate` | Generates 100 sample quizzes plus a manifest in `batch/sample-100/` |
 | `npm run batch:sample` | Renders those 100 sample videos (or `./batch/render-sample-100.sh`) |
-| `npm run validate` | Validates all config, themes, quizzes and jobs without rendering |
+| `npm run validate` | Validates all config, themes, quizzes, jobs and music files without rendering |
+| `npm run music:compose` | Rebuilds the background-music library in `public/assets/music/` from code ([Background music](#background-music)) |
 | `npm run typecheck` | `tsc --noEmit` |
 
 Every script prints its full options with `--help`.
@@ -175,6 +176,47 @@ data still win over everything, and render jobs can override any of this via `co
 
 The closing screen never shows scores, answer counts or performance tracking.
 
+## Background music
+
+Every video gets instrumental background music (no narration), mixed into the MP4 at render time. It
+fades in over the first second, fades out over the last 2.5 seconds, and comes from a rotating library
+of five original tracks in `public/assets/music/`:
+
+| Track id | Style | Tempo |
+| --- | --- | --- |
+| `bolt-rush` | Bright four-on-the-floor pop | 120 BPM |
+| `tick-tock` | Ticking clock, game-show tension | 126 BPM |
+| `neon-drive` | Retro synthwave | 100 BPM |
+| `study-break` | Laid-back lo-fi | 84 BPM |
+| `puzzle-pieces` | Playful pizzicato and marimba | 112 BPM |
+
+The tracks were composed for QuizBlitz in code (`scripts/music/`), so they are royalty free, cleared
+for commercial use on YouTube, Facebook, Instagram and TikTok, and not registered with Content ID or any
+other matching system. Sources and licence: [`public/assets/music/LICENSE.md`](public/assets/music/LICENSE.md).
+Each track is about 2:15 and loudness-matched, so the 3, 5 and 10-question videos never loop or jump
+in volume.
+
+**How a track is chosen** (`config/video.config.json` → `audio`):
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `enableMusic` | `true` | `false` renders silent videos |
+| `musicVolume` | `0.7` | 0-1. The tracks are mastered at -16 LUFS, so 0.7 lands around -19 LUFS: present, but not tiring for a video with no voice |
+| `fadeInSeconds` / `fadeOutSeconds` | `1` / `2.5` | Fades at the start and end of every video |
+| `musicSelection` | `"rotate"` | `"rotate"`: take turns through `musicLibrary`. `"theme"`: always use the theme's `assets.music` |
+| `musicLibrary` | 5 tracks | `{ "id", "file", "title" }` entries. Add or remove tracks here |
+
+- **Batches** (`npm run batch`) take turns through the library in manifest order: every 5 videos use all
+  5 tracks once, in a fresh order each round. Consecutive videos, such as one day's posts, never share a
+  track, and a category never gets stuck on one track. The starting point depends on the batch name, so
+  each week doesn't open the same way. A video keeps its track on resumed runs and with `--only`.
+- **`npm run render`** takes turns in job-file or `data/` order.
+- **Studio and plain `npx remotion render`** pick a track from the quiz id, so a quiz always gets the
+  same one.
+- **Pin a track** for one video with `"music": "neon-drive"` in its job (or a file path / URL), or for a
+  whole batch in the manifest's `defaults`.
+- The chosen track is printed by the render scripts and recorded as `music` in `batch-report.json`.
+
 ## Folder structure
 
 ```
@@ -203,7 +245,7 @@ The closing screen never shows scores, answer counts or performance tracking.
 ├── public/                      static assets referenced by themes (paths are relative to public/)
 │   ├── assets/backgrounds/      background images
 │   ├── assets/logos/            logos
-│   ├── assets/music/            background music loops
+│   ├── assets/music/            background-music library (5 original tracks) + LICENSE.md
 │   └── fonts/                   self-hosted font files (SIL Open Font License, licences included)
 ├── scripts/
 │   ├── lib/content.ts           loads + validates quiz/theme/config JSON (paths, ids or inline), resolves jobs
@@ -211,6 +253,7 @@ The closing screen never shows scores, answer counts or performance tracking.
 │   ├── render.ts                render one quiz, a job file or all of data/
 │   ├── batch-render.ts          batch renderer: manifest or folder, resume, report, error handling
 │   ├── generate-sample-batch.ts builds N sample quizzes + manifest from the question bank
+│   ├── music/                   composes the background-music library (synth.ts + compose.ts)
 │   └── validate.ts              content validation
 ├── src/
 │   ├── index.ts                 Remotion entry point
@@ -325,6 +368,8 @@ messages such as `quiz.questions[1].correctAnswer "Paris" is not one of the opti
 ## Assets
 
 - Fonts are from Google Fonts via Fontsource, under the SIL Open Font License (licences in `public/fonts/`).
-- The QuizBlitz "Bolt Q" logos use outlined text (no font needed to display them). The background images and two music loops were made for
+- The QuizBlitz "Bolt Q" logos use outlined text (no font needed to display them). The background images were made for
   this project and are free to use.
+- The five background-music tracks are original compositions made for this project in `scripts/music/`, free
+  for commercial use on every platform with no attribution (details in `public/assets/music/LICENSE.md`).
   Swap in your own branded assets by changing the theme JSON.
