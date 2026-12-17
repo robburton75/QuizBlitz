@@ -1,4 +1,4 @@
-/** Transaction shared by the fingerprint-checked film and book reviews. */
+/** Transaction shared by the fingerprint-checked reviews. */
 import { connect, readSettings } from '../db/lib/db';
 import { loadFactCheckConfig } from './config';
 import { loadQuestionsById } from './db';
@@ -13,8 +13,9 @@ interface ReviewedQuestion {
 }
 
 export async function signOff(
-  category: 'FILM' | 'LITERATURE', review: string, selected: ReviewedQuestion[], excluded: number, commit: boolean,
+  category: 'FILM' | 'LITERATURE' | 'MUSIC', review: string, selected: ReviewedQuestion[], excluded: number, commit: boolean,
 ) {
+  const topic = { FILM: undefined, LITERATURE: 'Books & Authors', MUSIC: 'Songs & Artists' }[category];
   const ids = selected.map((r) => r.id);
   const checker = new FactChecker({ ...loadFactCheckConfig(), offline: true });
   const settings = readSettings();
@@ -38,14 +39,14 @@ export async function signOff(
     for (const r of selected) {
       const q = questions.get(r.id);
       const state = byId.get(r.id);
-      if (!state || !q || (category === 'LITERATURE' && q.subCategory !== 'Books & Authors') ||
+      if (!state || !q || (topic && q.subCategory !== topic) ||
           q.question !== r.question || q.answer !== r.answer ||
           JSON.stringify(q.wrongOptions) !== JSON.stringify(r.wrongOptions))
         throw new Error(`Question #${r.id} is missing or has changed since review.`);
       if (state.UseStatus === 'Ready' && state.Verification === 'Verified') continue;
       const gate = await checker.check(q, true);
       if (state.UseStatus !== 'Held' || state.Verification !== 'Unsupported' ||
-          gate.status !== 'Unsupported' || gate.timeSensitive || (category === 'LITERATURE' && q.isTimeSensitive))
+          gate.status !== 'Unsupported' || gate.timeSensitive || (category !== 'FILM' && q.isTimeSensitive))
         throw new Error(`Question #${r.id} is no longer eligible for this review.`);
       pending.push(r);
     }

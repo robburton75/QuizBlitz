@@ -11,6 +11,7 @@ import path from 'node:path';
 import { bookHolds, reviewedBooks } from './book-decisions';
 import { bookCandidate, bookSearch } from './book-search';
 import { loadBankQuestions } from './db';
+import { musicContext, musicHolds, reviewedMusic } from './music-decisions';
 import { chartCredits, musicCandidate, musicSearch } from './music-search';
 import { writeReport } from './report';
 import { remainingFilmReview, remainingHolds, supportingLink } from './film-remaining';
@@ -376,6 +377,26 @@ const wikidataWorld = (items: Record<string, { name: string; links: number; valu
     }],
   ] as Array<[RegExp, Route]>;
 };
+
+test('music approvals reject substitute exports, including a different 986-row report', () => {
+  for (const report of [{}, { rows: [] }, { rows: Array.from({ length: 986 }, (_, id) => ({ id })) }])
+    assert.throws(() => reviewedMusic(JSON.stringify(report)), /music-review/);
+  const held = musicHolds();
+  assert.equal(held.size, 88);
+  assert.ok([...held].every(([n, reason]) => n > 0 && n <= 986 && reason.trim()));
+  assert.match(held.get(271)!, /1987 remix/);
+  assert.match(held.get(288)!, /film vocalist/);
+  assert.equal(held.has(1), false);
+  held.clear();
+  assert.equal(musicHolds().size, 88);
+});
+
+test('music context separates supporting weeks from disputed weekly positions', () => {
+  assert.ok(musicContext(889).supportingUrls.includes('https://www.billboard.com/charts/hot-100/1983-01-15/'));
+  assert.match(musicContext(838).chartNote!, /Ignore the weekly rank/);
+  assert.equal(musicContext(1).chartNote, undefined);
+  assert.match(musicContext(1).supportingUrls[0], /Billie_Eilish/);
+});
 
 test('music archive handles quoted commas, repeated weeks, year boundaries and missing credits', () => {
   const csv = [

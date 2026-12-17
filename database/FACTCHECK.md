@@ -354,7 +354,46 @@ singles and 1967 for albums, and its maintainers document gaps and errors.
 
 This is evidence of a title and performer association only. Before approval, check all clues,
 options, release dates and any claims about lyrics, songwriting, chart achievements or other
-countries against appropriate sources. There is no approval switch.
+countries against appropriate sources. The scanner has no approval switch.
+
+### Reviewing the 986 Songs & Artists candidates
+
+Keep the original `out/factcheck/music-review.json` from the scan of 4,068 questions.
+Do not rerun `music-preview.ts` before signing off. The command below checks the SHA-256
+fingerprint of the original ordered rows, including local IDs, wording, answers, options
+and evidence. It rejects a different export, even one with the same number of rows.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/music-reviewed.ts
+```
+
+This writes `out/factcheck/music-decisions.json` for inspection and rolls back the SQL
+preview. It lists 898 recommendations for approval (467 titles and 431 performers)
+and 88 holds with reasons. The 560 rows with other possible credits are included in the
+986. The review considered the wording of each clue, including covers and collaborations.
+No distractors were present. Check generated options separately.
+
+This is an AI-assisted review. The charts support recording credits. Additional links
+cover selected clues such as award dates and biographical details. Some details, including
+lyric paraphrases, rely on judgement. The two archives share a Billboard source.
+A comparison with the [second Hot 100 archive](https://github.com/mhollingshead/billboard-hot-100/tree/793c97c1df66c0a20c0ee1acc5b49d05372d0887)
+found six one-place discrepancies. These have a `chartNote` in the report. The two
+archives agree on the performer, title and week in each case. The disputed weekly
+positions were excluded from the assessment.
+
+Editing the decisions file cannot change what is approved. Only run this second command
+if you accept all the proposed approvals.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/music-reviewed.ts --commit
+if ($LASTEXITCODE -eq 0) { npm run db:export -- --stock }
+```
+
+The transaction checks current wording, answers, options and topic, skips already verified
+Ready rows and requires the rest to remain Held and Unsupported with no time-sensitive flag.
+Changes that invalidate a candidate or a failed save abort the batch. Each approval uses
+the existing manual resolution procedure, reference notes and expiry settings. Held exclusions
+are untouched. Both commands use local files and SQL Server without new web requests.
 
 ### YouTube batch reports
 
