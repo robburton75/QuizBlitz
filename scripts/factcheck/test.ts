@@ -782,6 +782,25 @@ test('Second Mythology review separates its sources and holds and refuses substi
   }
 });
 
+test('Third Mythology review preserves sources, prior repeats and within-batch repeats', () => {
+  assert.equal(mythologyName(3), 'category-mythology-3');
+  const rows = Array.from({ length: 250 }, (_, id) => ({ id, question: 'Unrelated' }));
+  assert.throws(() => reviewedMythology(JSON.stringify({ category: 'MYTHOLOGY', rows }), 3), /category-mythology-3/);
+  const checked = mythologyDecisions(3);
+  const repeats = checked.filter(r => r.reason?.startsWith('Repeats'));
+  assert.equal(checked.filter(r => r.recommendation === 'Approve').length, 133);
+  assert.equal(checked.filter(r => r.recommendation === 'Hold').length, 117);
+  assert.equal(repeats.length, 85);
+  assert.equal(repeats.filter(r => /batch [12]/.test(r.reason!)).length, 72);
+  assert.match(checked[38].reason!, /Aeneas and Cupid/);
+  assert.match(checked[104].reason!, /row 65/);
+  assert.ok(checked[181].links.some(link => link.endsWith('HomerOdyssey19.html')));
+  for (const r of checked) {
+    if (r.recommendation === 'Hold') assert.ok(r.reason && !r.links.length);
+    else assert.ok(r.links.length && r.links.every(link => new URL(link).protocol === 'https:'));
+  }
+});
+
 test('Science pilot rejects substitute reports and records evidence or a reason for all 150 decisions', () => {
   const humanBody = Array.from({ length: 150 }, (_, id) => ({ id }));
   const elements = Array.from({ length: 37 }, (_, id) => ({ id: 200 + id }));
