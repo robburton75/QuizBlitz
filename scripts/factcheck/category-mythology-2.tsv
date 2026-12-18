@@ -1,0 +1,251 @@
+Position	Decision	Sources or reason
+1	Hold	Repeats Athena's mythology in batch 1 row 1.
+2	Approve	https://www.theoi.com/Olympios/Poseidon.html
+3	Hold	Repeats Odin's mythology in batch 1 row 3.
+4	Hold	Ra is also linked to kingship and the sky. Ask about the celestial body he represents.
+5	Hold	Mars is also a guardian of agriculture. Ask which sphere he shares with Ares.
+6	Hold	Artemis is also associated with wild animals, childbirth and the moon. Specify the activity.
+7	Approve	https://en.wikipedia.org/wiki/Osiris_myth
+8	Approve	https://en.wikipedia.org/wiki/Osiris_myth
+9	Hold	Set and other defenders of the solar barque also battle Apophis. Ask whose barque is attacked.
+10	Hold	Wepwawet and other deities also have jackal features. Add an embalming clue for Anubis.
+11	Approve	https://en.wikipedia.org/wiki/Khepri
+12	Approve	https://en.wikipedia.org/wiki/Osiris_myth
+13	Hold	Nephthys is one of several funerary goddesses. Distinguish her from Isis and other protectors.
+14	Hold	The question gives Amun as both clue and answer. Row 82 asks about the meaning of his name.
+15	Approve	https://en.wikipedia.org/wiki/Krishna
+16	Hold	Tonatiuh is also an Aztec sun god. Include the war and Mexica patronage clues for Huitzilopochtli.
+17	Hold	There are multiple Celtic war goddesses. Narrow the tradition and add a distinctive clue.
+18	Approve	https://www.britannica.com/topic/Shango
+19	Approve	https://en.wikipedia.org/wiki/Lakshmi
+20	Approve	https://en.wikipedia.org/wiki/Chaac
+21	Hold	Iris is also a divine messenger. Specify the male herald with winged sandals.
+22	Approve	https://www.theoi.com/Khthonios/Persephone.html
+23	Approve	https://www.theoi.com/Daimon/Thanatos.html
+24	Approve	https://www.theoi.com/Titan/TitanPrometheus.html https://www.theoi.com/Text/HesiodTheogony.html
+25	Approve	https://www.theoi.com/Titan/AnemosBoreas.html
+26	Approve	https://www.theoi.com/Ther/Minotauros.html https://en.wikipedia.org/wiki/Theseus
+27	Approve	https://www.theoi.com/Protogenos/Ouranos.html
+28	Approve	https://www.theoi.com/Olympios/Hera.html
+29	Approve	https://en.wikipedia.org/wiki/Frigg
+30	Approve	https://www.britannica.com/topic/Tyr https://norse-mythology.org/gods-and-creatures/the-aesir-gods-and-goddesses/tyr/
+31	Hold	Repeats the killing of Odin by Fenrir in batch 1 row 53.
+32	Approve	https://en.wikipedia.org/wiki/Midgard
+33	Approve	https://en.wikipedia.org/wiki/Draupnir
+34	Hold	Gleipnir is described as a ribbon-like fetter. The earlier metal chains have different names.
+35	Hold	Dis Pater also fits this wording. Ask for the name shared by a dwarf planet.
+36	Approve	https://en.wikipedia.org/wiki/Jupiter_(god)
+37	Approve	https://en.wikipedia.org/wiki/Venus_(mythology)
+38	Approve	https://www.worldhistory.org/Vestal_Virgin/
+39	Approve	https://en.wikipedia.org/wiki/Aurora_(mythology)
+40	Approve	https://en.wikipedia.org/wiki/Diana_(mythology)
+41	Hold	Victoria is a goddess. Correct the wording.
+42	Hold	Faunus is also associated with woodland. Specify the deity of woods and field boundaries.
+43	Hold	Repeats the Neptune and Poseidon pairing in batch 1 row 43 in reverse.
+44	Hold	Repeats the Venus and Aphrodite pairing from row 37 in reverse.
+45	Hold	Repeats the Vulcan and Hephaestus pairing in batch 1 row 45 in reverse.
+46	Hold	Repeats the Hestia and Vesta pairing in batch 1 row 46 in reverse.
+47	Approve	https://www.theoi.com/Khthonios/Persephone.html
+48	Hold	Repeats the Aurora and Eos pairing in batch 1 row 48 in reverse.
+49	Approve	https://en.wikipedia.org/wiki/Selene
+50	Hold	Repeats the pastoral role of Pan in batch 1 row 134, which adds a Capricorn clue.
+51	Hold	Repeats the Rhea and Ops pairing in batch 1 row 51 in reverse.
+52	Hold	Repeats the Bifrost rainbow bridge in batch 1 row 143 in reverse.
+53	Approve	https://en.wikipedia.org/wiki/J%C3%B6rmungandr
+54	Approve	https://en.wikipedia.org/wiki/Friday
+55	Approve	https://en.wikipedia.org/wiki/Sekhmet https://www.worldhistory.org/Sekhmet/
+56	Approve	https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza
+57	Hold	Repeats the griffin's eagle and lion features from batch 1 row 199.
+58	Hold	The clue also fits singing mermaids in later folklore. Row 149 has a specific Homeric setting.
+59	Approve	https://en.wikipedia.org/wiki/Loch_Ness_Monster
+60	Approve	https://en.wikipedia.org/wiki/Kitsune
+61	Hold	Repeats Ariadne and the thread in the Labyrinth from batch 1 row 166.
+62	Approve	https://en.wikipedia.org/wiki/Achilles
+63	Hold	Repeats the ten-year homecoming of Odysseus from batch 1 row 195 in reverse.
+64	Approve	https://en.wikipedia.org/wiki/Cassandra
+65	Hold	Repeats the Midas golden touch from batch 1 row 221. The power was requested as a reward.
+66	Hold	Repeats Psyche's relationship with Cupid from batch 1 row 224 using his Greek name.
+67	Approve	https://www.theoi.com/Text/HomerIliad5.html
+68	Approve	https://www.theoi.com/Daimon/Moirai.html https://en.wikipedia.org/wiki/Atropos
+69	Approve	https://en.wikipedia.org/wiki/Epic_of_Gilgamesh
+70	Approve	https://en.wikipedia.org/wiki/Inanna https://www.worldhistory.org/Inanna/
+71	Hold	Galahad, Perceval and Bors all participate in achieving the Grail. Narrow the clue to one knight.
+72	Approve	https://en.wikipedia.org/wiki/Thomas_Malory
+73	Hold	Repeats the Pied Piper of Hamelin in batch 1 row 165 in reverse.
+74	Approve	https://en.wikipedia.org/wiki/Robert_the_Bruce
+75	Hold	Repeats the griffin's eagle and lion features from batch 1 row 199.
+76	Approve	https://www.britannica.com/topic/roc-legendary-bird
+77	Approve	https://en.wikipedia.org/wiki/Leprechaun
+78	Hold	The word cobblers already gives away the trade. Ask about the occupation instead.
+79	Approve	https://en.wikipedia.org/wiki/Questing_Beast
+80	Approve	https://en.wikipedia.org/wiki/Afanc
+81	Approve	https://www.britannica.com/topic/Nun-Egyptian-god
+82	Approve	https://en.wikipedia.org/wiki/Amun
+83	Approve	https://en.wikipedia.org/wiki/Iroquois_mythology https://en.wikipedia.org/wiki/Turtle_Island_(Native_American_folklore)
+84	Hold	Repeats Zeus and the thunderbolt in batch 1 row 25 in reverse.
+85	Hold	Ovid does not name the statue Galatea. Attribute the name to later retellings.
+86	Approve	https://en.wikipedia.org/wiki/Cronus
+87	Approve	https://en.wikipedia.org/wiki/Maenad
+88	Approve	https://en.wikipedia.org/wiki/Amalthea_(mythology)
+89	Approve	https://en.wikipedia.org/wiki/Thetis
+90	Approve	https://en.wikipedia.org/wiki/Tristan_and_Iseult
+91	Approve	https://en.wikipedia.org/wiki/Br%C3%A2n_the_Blessed
+92	Hold	Ancient divination by marked lots is attested, but identifying those marks as runic letters is uncertain.
+93	Approve	https://en.wikipedia.org/wiki/Kappa_(folklore)
+94	Approve	https://www.theoi.com/Georgikos/Aristaios.html
+95	Hold	Repeats the root-gnawing Nidhogg from batch 1 row 95 in reverse.
+96	Approve	https://en.wikipedia.org/wiki/Jack_Frost
+97	Approve	https://en.wikipedia.org/wiki/Mobil
+98	Approve	https://en.wikipedia.org/wiki/Satyr https://www.theoi.com/Georgikos/Satyroi.html
+99	Approve	https://en.wikipedia.org/wiki/Ancient_Egyptian_deities https://en.wikipedia.org/wiki/Ra https://en.wikipedia.org/wiki/Nut_(goddess) https://en.wikipedia.org/wiki/Horus
+100	Approve	https://www.merriam-webster.com/dictionary/theriomorphic
+101	Hold	The clue uses maze as a synonym for the answer. It also overlaps the Cretan Labyrinth in batch 1 row 166.
+102	Hold	Repeats the Psyche and Cupid marriage from batch 1 row 224.
+103	Hold	Repeats Zeus taking a swan's form with Leda from batch 1 row 232 in reverse.
+104	Hold	Repeats the forgetful crew and Lotus Eaters from batch 1 row 247.
+105	Approve	https://en.wikipedia.org/wiki/Eurydice
+106	Approve	https://www.theoi.com/Daimon/Nemesis.html https://www.merriam-webster.com/dictionary/nemesis
+107	Approve	https://en.wikipedia.org/wiki/Tiber_Island
+108	Approve	https://en.wikipedia.org/wiki/Midas
+109	Approve	https://en.wikipedia.org/wiki/Paul_Bunyan
+110	Hold	Repeats the Nemean lion as the first labour from batch 1 row 68 in reverse.
+111	Approve	https://en.wikipedia.org/wiki/Sigurd
+112	Hold	Pendragon is an epithet. The interpretation chief of warriors also needs to be considered.
+113	Approve	https://en.wikipedia.org/wiki/Gordian_Knot
+114	Hold	As written the question asks for a husband and a predecessor. Ask whose first wife Lilith was in the Alphabet of Ben Sira.
+115	Hold	Repeats the marriage of Odin and Frigg from row 29 in reverse.
+116	Approve	https://en.wikipedia.org/wiki/Ogre
+117	Hold	Repeats the stake through a vampire's heart from batch 1 row 198.
+118	Hold	The specific creature is the Tarasque. A generic dragon answer and the fire description need a particular retelling.
+119	Approve	https://www.merriam-webster.com/dictionary/amazon https://en.wikipedia.org/wiki/Amazons
+120	Approve	https://www.theoi.com/Ther/Minotauros.html
+121	Approve	https://en.wikipedia.org/wiki/Dragon%27s_teeth_(mythology)
+122	Hold	Naiads are freshwater nymphs. The wording also allows sea nymphs such as Nereids.
+123	Hold	The initial cosmic egg depends on the account of Dogon creation. Identify a particular source.
+124	Approve	https://en.wikipedia.org/wiki/Book_of_the_Heavenly_Cow
+125	Hold	Praying already supplies the usual name of the insect. Replace it with a less revealing clue.
+126	Hold	Repeats the meaning of Achilles' heel in batch 1 row 178.
+127	Approve	https://en.wikipedia.org/wiki/Adonis
+128	Hold	Distinguish the god Faunus from later goat-legged fauns and imagery borrowed from Pan.
+129	Approve	https://en.wikipedia.org/wiki/Penthesilea
+130	Approve	https://en.wikipedia.org/wiki/Hyacinth_(mythology) https://www.theoi.com/Heros/Hyakinthos.html
+131	Approve	https://en.wikipedia.org/wiki/Hecuba
+132	Hold	Repeats Mount Helicon and the Muses from batch 1 row 163.
+133	Approve	https://en.wikipedia.org/wiki/Phaedra_(mythology)
+134	Approve	https://en.wikipedia.org/wiki/Callisto_(mythology) https://en.wikipedia.org/wiki/Arcas
+135	Hold	The Graiae shared both one eye and one tooth. Specify the sense of sight.
+136	Approve	https://en.wikipedia.org/wiki/Geryon https://en.wikipedia.org/wiki/Chrysaor
+137	Approve	https://en.wikipedia.org/wiki/Knights_of_the_Round_Table
+138	Approve	https://www.gutenberg.org/files/1251/1251-h/1251-h.htm
+139	Approve	https://en.wikipedia.org/wiki/Jack_the_Giant_Killer
+140	Approve	https://en.wikipedia.org/wiki/Labours_of_Hercules
+141	Approve	https://en.wikipedia.org/wiki/Ulster_Cycle
+142	Hold	The nine diamond tournaments belong to Tennyson's Lancelot and Elaine. Check the attribution to Malory.
+143	Hold	Repeats the identification of Fenrir as a wolf given in batch 1 row 53.
+144	Hold	Repeats the eight-legged horse Sleipnir given in batch 1 row 30. Steed also signals horse.
+145	Approve	https://en.wikipedia.org/wiki/Vampire https://en.wikipedia.org/wiki/Strigoi
+146	Approve	https://en.wikipedia.org/wiki/Vampire_literature
+147	Approve	https://en.wikipedia.org/wiki/Banshee
+148	Hold	The transformation is told by Ovid using Roman names. Specify the version and rework the wording for a general audience.
+149	Approve	https://en.wikipedia.org/wiki/Siren_(mythology)
+150	Hold	Repeats the Sinbad and roc link from batch 1 row 123.
+151	Approve	https://en.wikipedia.org/wiki/Sopdet https://en.wikipedia.org/wiki/Sirius
+152	Approve	https://en.wikipedia.org/wiki/Chang%27e
+153	Approve	https://en.wikipedia.org/wiki/Romulus_and_Remus
+154	Hold	Repeats Helen and the cause of the Trojan War from batch 1 row 101.
+155	Hold	Repeats the Judgement of Paris from batch 1 row 246 with the judge as answer.
+156	Hold	Repeats the death of Eurydice by snakebite in row 105 in reverse.
+157	Approve	https://www.theoi.com/Text/HomerIliad3.html https://en.wikipedia.org/wiki/Castor_and_Pollux
+158	Hold	Charon is associated with both the Acheron and the Styx. Specify the text or accept both.
+159	Approve	https://en.wikipedia.org/wiki/Talaria
+160	Approve	https://www.gutenberg.org/files/31/31-h/31-h.htm
+161	Hold	Repeats the Hesperides guarding the golden apples with a dragon in batch 1 rows 162 and 188.
+162	Approve	https://en.wikipedia.org/wiki/Hyades_(mythology)
+163	Hold	Repeats the number of Muses from batch 1 row 28 with one subtracted.
+164	Approve	https://en.wikipedia.org/wiki/Oedipus_at_Colonus
+165	Approve	https://www.theoi.com/Text/HomerOdyssey4.html
+166	Approve	https://en.wikipedia.org/wiki/Odysseus https://en.wikipedia.org/wiki/Anticlea
+167	Approve	https://en.wikipedia.org/wiki/Night_Journey_(ballet)
+168	Hold	The spelling varies by manuscript and edition. Check Guanhumara against a named Geoffrey translation.
+169	Approve	https://en.wikipedia.org/wiki/Antigone_(Honegger) https://en.wikipedia.org/wiki/Antigone_(Sophocles_play)
+170	Approve	https://en.wikipedia.org/wiki/Odin https://en.wikipedia.org/wiki/List_of_names_of_Odin
+171	Approve	https://en.wikipedia.org/wiki/Ratatoskr
+172	Approve	https://www.english-heritage.org.uk/visit/whats-on/st-georges-day/9-things-you-didnt-know-about-st-george/
+173	Hold	Repeats the beheaded snake-haired Gorgon from batch 1 row 186.
+174	Approve	https://en.wikipedia.org/wiki/Rainbow_Serpent
+175	Approve	https://en.wikipedia.org/wiki/Arion
+176	Approve	https://en.wikipedia.org/wiki/Izanagi
+177	Hold	The ninth avatar differs by tradition. Specify a Dashavatara list including Buddha.
+178	Hold	Mercury has several roles, including patron of trade and guide of souls. Ask about conveying the gods' messages.
+179	Approve	https://en.wikipedia.org/wiki/Adonis
+180	Hold	Repeats the connection between Oedipus and Thebes given in batch 1 rows 66 and 213.
+181	Approve	https://en.wikipedia.org/wiki/Pandora https://www.theoi.com/Heroine/Pandora.html
+182	Approve	https://www.theoi.com/Georgikos/Britomartis.html
+183	Approve	https://en.wikipedia.org/wiki/Cassandra
+184	Approve	https://en.wikipedia.org/wiki/Helen_of_Troy
+185	Hold	Repeats Rama rescuing Sita in the Ramayana in batch 1 rows 15 and 69.
+186	Hold	Snorri wrote the Prose Edda in Iceland. The claim that he wrote down most Norse myths is too broad.
+187	Hold	The little body derivation is disputed by more recent linguistic research. Qualify the etymology.
+188	Approve	https://en.wikipedia.org/wiki/Hummingbird https://en.wikipedia.org/wiki/Huitzilopochtli
+189	Hold	The deity is linked to thunderstones and axes as well as lightning. Specify a tradition.
+190	Approve	https://en.wikipedia.org/wiki/Quetzalcoatl https://en.wikipedia.org/wiki/Resplendent_quetzal
+191	Hold	The twins are generally dated to the late fifteenth century. The specific date needs a source.
+192	Hold	Repeats Echo's love for Narcissus from batch 1 row 154 in reverse.
+193	Hold	Priapus was also worshipped by Romans. The clue does not distinguish Greece.
+194	Approve	https://www.theoi.com/Ther/Karkinos.html
+195	Hold	A cave named for Merlin is documented at Tintagel. His resting place varies by legend.
+196	Approve	https://en.wikipedia.org/wiki/Merry_Men
+197	Approve	https://en.wikipedia.org/wiki/Brunhild
+198	Hold	Repeats Jack Frost from row 96 with a less specific clue.
+199	Hold	Repeats the Sphinx, Thebes and the riddle from batch 1 rows 103 and 213.
+200	Hold	Repeats the Egyptian pantheon and Nut in row 99.
+201	Hold	Rain, fertility, water and thunder are all associated with Tlaloc. Ask about a type of precipitation.
+202	Hold	Repeats identifying the Greek pantheon through Poseidon from row 2.
+203	Approve	https://en.wikipedia.org/wiki/Antigone_(Sophocles_play) https://en.wikipedia.org/wiki/Antigone
+204	Hold	Repeats Persephone and the pomegranate from batch 1 row 94.
+205	Approve	https://www.theoi.com/Ouranios/MousaTerpsikhore.html
+206	Hold	Malory places the anvil on the stone. The question reverses them.
+207	Hold	Bellerophon survives the fall in familiar versions. Specify a source for the claimed death.
+208	Hold	The Norns are associated with fate. The wording risks assigning them the specific roles of the Greek Fates.
+209	Hold	The specific nymph bound to the life of a tree is a hamadryad. Dryad is broader.
+210	Hold	Viracocha was also worshipped in pre-Inca Peru. Add a distinguishing clue such as the capital at Cusco.
+211	Approve	https://en.wikipedia.org/wiki/Icarus
+212	Hold	Repeats Castor and Pollux as Gemini in batch 1 row 86.
+213	Approve	https://en.wikipedia.org/wiki/Orpheus
+214	Approve	https://www.theoi.com/Heros/Salmoneus.html
+215	Approve	https://en.wikipedia.org/wiki/Perseus
+216	Approve	https://en.wikipedia.org/wiki/Atlas_(mythology)
+217	Approve	https://www.worldhistory.org/Idunn/
+218	Hold	Repeats the leprechaun and hidden gold from batch 1 row 218 in reverse.
+219	Hold	Distinguish Greek satyrs from Roman fauns. The leg and horn imagery varies by period.
+220	Approve	https://en.wikipedia.org/wiki/Jade_Emperor
+221	Hold	Maize in the clue gives away the synonym corn. Ask for the crop without the synonym.
+222	Hold	Repeats Hippolyta's Amazon belt and Heracles from batch 1 row 129.
+223	Approve	https://en.wikipedia.org/wiki/Odyssey https://en.wikipedia.org/wiki/Circe
+224	Hold	Repeats Arthur's journey to Avalon from batch 1 row 110 in reverse.
+225	Approve	https://en.wikipedia.org/wiki/M%C4%81ui_(M%C4%81ori_mythology)
+226	Hold	Repeats Ratatoskr as a squirrel in row 171.
+227	Approve	https://www.theoi.com/Georgikos/KentaurosKheiron.html
+228	Approve	https://en.wikipedia.org/wiki/Silver_bullet
+229	Hold	Repeats Hotei and the seven lucky gods from batch 1 row 210 in reverse.
+230	Hold	Repeats Pandora opening the jar from batch 1 row 104 and adds a commercial clue.
+231	Approve	https://en.wikipedia.org/wiki/Muses
+232	Approve	https://en.wikipedia.org/wiki/Medea https://www.worldhistory.org/Medea/
+233	Approve	https://en.wikipedia.org/wiki/Heliades
+234	Approve	https://en.wikipedia.org/wiki/Hanuman https://en.wikipedia.org/wiki/Vanara
+235	Approve	https://en.wikipedia.org/wiki/Ymir
+236	Hold	Repeats the bronze automaton Talos from batch 1 row 77 in reverse.
+237	Hold	Tiki is the first man in some traditions. The creator role varies and needs a specific tradition.
+238	Approve	https://whc.unesco.org/en/list/246/
+239	Hold	Repeats Augeas and the stables from batch 1 row 233. Eurystheus set the labour.
+240	Approve	https://en.wikipedia.org/wiki/Siren_(alarm)
+241	Approve	https://en.wikipedia.org/wiki/Veritas
+242	Approve	https://en.wikipedia.org/wiki/Golden_Fleece
+243	Hold	Jebel Musa is one candidate for the southern pillar. Qualify the location.
+244	Hold	Repeats the fairy ring of mushrooms in batch 1 row 118 in reverse.
+245	Approve	https://www.worldhistory.org/Apophis/
+246	Hold	Repeats the oath by the Styx from batch 1 row 105.
+247	Approve	https://en.wikipedia.org/wiki/Arcadia_(utopia) https://en.wikipedia.org/wiki/Arcadia_(region)
+248	Approve	https://en.wikipedia.org/wiki/Melpomene
+249	Approve	https://en.wikipedia.org/wiki/Polyphemus
+250	Approve	https://en.wikipedia.org/wiki/Women_of_Trachis

@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { mythologyDecisions, reviewedMythology } from './category-decisions';
+import { mythologyDecisions, mythologyName, reviewedMythology, reviewedMythologyCount, reviewedMythologyIds } from './category-decisions';
 import { bodyDecisions, bodyName, pilotDecisions, reviewedBody, reviewedBodyCount, reviewedPilot } from './science-pilot';
 import { reviewedScience, scienceHolds } from './science-decisions';
 import { parseNouns, scienceCandidate, scienceFollowUp, sciencePilotSymbols, scienceSample, scienceSearch } from './science-search';
@@ -756,6 +756,27 @@ test('Mythology ties decisions to one ordered export and records evidence or a r
   assert.match(reviewed[26].reason!, /Hephaestus/);
   assert.ok(reviewed[204].links.some(url => url.includes('critias.html')));
   for (const r of reviewed) {
+    if (r.recommendation === 'Hold') assert.ok(r.reason && !r.links.length);
+    else assert.ok(r.links.length && r.links.every(link => new URL(link).protocol === 'https:'));
+  }
+});
+
+test('Second Mythology review separates its sources and holds and refuses substitute exports', () => {
+  assert.equal(mythologyName(1), 'category-mythology');
+  assert.equal(mythologyName(2), 'category-mythology-2');
+  assert.throws(() => mythologyDecisions(reviewedMythologyCount + 1), /No decisions/);
+  const rows = Array.from({ length: 250 }, (_, id) => ({ id, question: 'Substitute' }));
+  const fake = JSON.stringify({ category: 'MYTHOLOGY', rows });
+  assert.throws(() => reviewedMythology(fake, 2), /category-mythology-2.json/);
+  assert.throws(() => reviewedMythologyIds(() => fake), /category-mythology.json/);
+  const checked = mythologyDecisions(2);
+  assert.equal(checked.filter(r => r.recommendation === 'Approve').length, 144);
+  assert.equal(checked.filter(r => r.recommendation === 'Hold').length, 106);
+  assert.equal(checked.filter(r => r.reason?.startsWith('Repeats')).length, 56);
+  assert.match(checked[0].reason!, /batch 1 row 1/);
+  assert.match(checked[134].reason!, /tooth/);
+  assert.ok(checked[237].links.some(link => link.includes('unesco.org')));
+  for (const r of checked) {
     if (r.recommendation === 'Hold') assert.ok(r.reason && !r.links.length);
     else assert.ok(r.links.length && r.links.every(link => new URL(link).protocol === 'https:'));
   }

@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import { parseArgs } from 'node:util';
 import { connect, readSettings } from '../db/lib/db';
-import { mythologyFile, reviewedMythology } from './category-decisions';
+import { mythologyName, reviewedMythologyCount, reviewedMythologyIds } from './category-decisions';
 import { loadFactCheckConfig } from './config';
 import { loadBankQuestions } from './db';
 import { FactChecker } from './engine';
@@ -15,11 +15,12 @@ async function main() {
     throw new Error('Supply a stock category code, for example --category MYTHOLOGY.');
 
   if (values.next && category !== 'MYTHOLOGY')
-    throw new Error('Only MYTHOLOGY has a reviewed first sample for --next.');
-  if (!values.next && category === 'MYTHOLOGY' && fs.existsSync(mythologyFile))
-    throw new Error('Keeping the original Mythology export. Use --next for the second sample.');
-  const previous = new Set(values.next
-    ? reviewedMythology(fs.readFileSync(mythologyFile, 'utf8')).map(r => r.id) : []);
+    throw new Error('Only MYTHOLOGY has reviewed samples for --next.');
+  const name = values.next ? mythologyName(reviewedMythologyCount + 1) : 'category-' + category.toLowerCase();
+  const output = 'out/factcheck/' + name + '.json';
+  if (!values.next && category === 'MYTHOLOGY' && fs.existsSync(output))
+    throw new Error('Keeping the original Mythology export. Use --next for the next sample.');
+  const previous = values.next ? reviewedMythologyIds(file => fs.readFileSync(file, 'utf8')) : new Set<number>();
 
   const cfg = loadFactCheckConfig();
   const checker = new FactChecker({ ...cfg, offline: true });
@@ -50,7 +51,6 @@ async function main() {
   const rows = scienceSample(eligible, 250);
   const report = { review: 'Unverified questions for review only.', category, scanned,
     skipped: scanned - eligible.length, eligible: eligible.length, rows };
-  const output = 'out/factcheck/category-' + category.toLowerCase() + (values.next ? '-2' : '') + '.json';
   fs.mkdirSync('out/factcheck', { recursive: true });
   fs.writeFileSync(output + '.tmp', JSON.stringify(report, null, 2) + '\n');
   fs.renameSync(output + '.tmp', output);

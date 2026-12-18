@@ -977,15 +977,41 @@ and compare the selected rows with the current database. Commit skips
 verified ready rows, leaves holds unchanged and records sources with each
 new approval. A changed question or failed save aborts the transaction.
 
-To sample up to 250 more questions, run
+### Mythology review 2
+
+Keep both original exports in `out/factcheck`. The first review remains the
+default. To preview the second export, run
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category MYTHOLOGY --batch 2
+```
+
+This checks `category-mythology-2.json` against its own fingerprint and
+decisions. Inspect `category-mythology-2-decisions.json` for the sources
+behind 144 recommendations and the reasons for 106 holds. Of the holds,
+49 revisit facts in the first review and seven repeat facts within this
+sample. Row numbers in the reasons refer to positions in the named sample,
+starting at 1. The review covers the questions and answers only.
+
+To approve those recommendations after inspecting the preview, run
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category MYTHOLOGY --batch 2 --commit
+```
+
+### Next Mythology sample
+
+The read-only sampler checks both `category-mythology.json` and
+`category-mythology-2.json`. It excludes all 500 IDs, including holds,
+before choosing up to 250 more questions. It cannot detect new wording
+of a previous fact. Check for these repeats during review.
 
 ```powershell
 npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category MYTHOLOGY --next
 ```
 
-This read-only scan excludes every ID from the original sample, including
-holds, before sampling. It writes `out/factcheck/category-mythology-2.json`.
-Repeating this command refreshes the second sample.
+The command now writes `out/factcheck/category-mythology-3.json`.
+Running it again refreshes that sample and preserves the two reviewed files.
 
 ### YouTube batch reports
 
