@@ -24,17 +24,42 @@ export function pilotDecisions() {
   return decisions('science-pilot.tsv', 150, '567f6b9587277848aee6ebc01166c3b870b1787026b3ab79355e31d25cb46f88');
 }
 
-export function bodyDecisions() {
-  return decisions('science-body.tsv', 250, '208096c7de43e11811d0f5a4709de6fc30eabfeeecd8a7d52b188a68f45a3416');
+// Each batch has a separate ordered export and matching decision file.
+const batches = [
+  {
+    exportHash: '4539f9bc0ceaa6cafb69e09ebe3e4b1136a6ee15acf139fcf1acfab6d4f6f2d0',
+    decisionHash: '208096c7de43e11811d0f5a4709de6fc30eabfeeecd8a7d52b188a68f45a3416',
+  },
+  {
+    exportHash: '723132fe3b6e39fc8539a93f08f300a17bca46cbcc74b1822075f92dfbea845d',
+    decisionHash: '44f1eb7d780b57390b15548a0857d31817a74a3bcc85a69eb265de4ff197ad31',
+  },
+];
+
+export function bodyName(batch: number) {
+  return batch === 1 ? 'body' : 'body-' + batch;
 }
 
-export function reviewedBody(text: string) {
+export const reviewedBodyCount = batches.length;
+
+function batchInfo(batch: number) {
+  const info = batches[batch - 1];
+  if (!info) throw new Error('No decisions for this Human Body batch.');
+  return info;
+}
+
+export function bodyDecisions(batch = 1) {
+  return decisions('science-' + bodyName(batch) + '.tsv', 250, batchInfo(batch).decisionHash);
+}
+
+export function reviewedBody(text: string, batch = 1) {
+  const info = batchInfo(batch);
   const report = JSON.parse(text.replace(/^\uFEFF/, ''));
   const body: Item[] = report?.humanBody;
   if (!Array.isArray(body) || body.length !== 250 || !Array.isArray(report.elements) || report.elements.length !== 0 ||
-      hash(JSON.stringify([body, report.elements])) !== '4539f9bc0ceaa6cafb69e09ebe3e4b1136a6ee15acf139fcf1acfab6d4f6f2d0')
-    throw new Error('Expected the original 250 Human Body questions in science-body.json.');
-  const checked = bodyDecisions();
+      hash(JSON.stringify([body, report.elements])) !== info.exportHash)
+    throw new Error('Expected the original 250 Human Body questions in science-' + bodyName(batch) + '.json.');
+  const checked = bodyDecisions(batch);
   return body.map((row, i) => ({ ...row, ...checked[i] }));
 }
 

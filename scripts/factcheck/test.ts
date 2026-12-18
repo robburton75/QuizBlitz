@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { bodyDecisions, pilotDecisions, reviewedBody, reviewedPilot } from './science-pilot';
+import { bodyDecisions, bodyName, pilotDecisions, reviewedBody, reviewedBodyCount, reviewedPilot } from './science-pilot';
 import { reviewedScience, scienceHolds } from './science-decisions';
 import { parseNouns, scienceCandidate, scienceFollowUp, sciencePilotSymbols, scienceSample, scienceSearch } from './science-search';
 import { geographyHolds, reviewedGeography } from './geography-decisions';
@@ -673,6 +673,22 @@ test('Human Body requires the reviewed 250 questions and preserves exclusions an
   assert.equal(checks.filter(d => d.recommendation === 'Approve').length, 185);
   assert.equal(checks.filter(d => d.recommendation === 'Hold').length, 65);
   assert.match(checks[91].reason!, /ovalbumin/);
+  for (const row of checks) {
+    if (row.recommendation === 'Hold') assert.ok(row.reason && !row.links.length);
+    else assert.ok(row.links.length && row.links.every(link => new URL(link).protocol === 'https:'));
+  }
+});
+
+test('Second Human Body review keeps separate decisions and rejects unreviewed batches', () => {
+  assert.equal(bodyName(1), 'body');
+  assert.equal(bodyName(2), 'body-2');
+  assert.throws(() => bodyDecisions(reviewedBodyCount + 1), /No decisions/);
+  const humanBody = Array.from({ length: 250 }, (_, id) => ({ id, question: 'Another question' }));
+  assert.throws(() => reviewedBody(JSON.stringify({ humanBody, elements: [] }), 2), /science-body-2/);
+  const checks = bodyDecisions(2);
+  assert.equal(checks.filter(d => d.recommendation === 'Approve').length, 159);
+  assert.equal(checks.filter(d => d.recommendation === 'Hold').length, 91);
+  assert.match(checks[55].reason!, /1986/);
   for (const row of checks) {
     if (row.recommendation === 'Hold') assert.ok(row.reason && !row.links.length);
     else assert.ok(row.links.length && row.links.every(link => new URL(link).protocol === 'https:'));

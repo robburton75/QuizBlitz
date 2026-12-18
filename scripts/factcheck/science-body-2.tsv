@@ -1,0 +1,251 @@
+Position	Decision	Sources or reason
+1	Hold	The pancreas has several functions. Ask for the hormone produced by its beta cells.
+2	Hold	The vestibular apparatus and other structures also contribute to balance. Ask for the brain region involved in coordination.
+3	Hold	Atopic dermatitis is a type of eczema. Accept “atopic eczema” or ask for the broader group explicitly.
+4	Approve	https://en.wikipedia.org/wiki/Obstetrics
+5	Approve	https://en.wikipedia.org/wiki/Tuberculosis
+6	Approve	https://en.wikipedia.org/wiki/Pancreatic_islets
+7	Hold	The radial artery also passes through the wrist and hand. Specify the section between the elbow and wrist.
+8	Hold	The supraspinatus also abducts the arm. Ask for the main muscle after the initial phase.
+9	Approve	https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/ https://en.wikipedia.org/wiki/Chondrus_crispus
+10	Hold	The pilot already approved the urticaria and hives pairing.
+11	Hold	Specify the two branches of the trachea. Air passages could refer to several structures.
+12	Hold	Specify when the pattern first forms and distinguish that from when development is complete.
+13	Approve	https://en.wikipedia.org/wiki/Hyperplasia
+14	Approve	https://en.wikipedia.org/wiki/Folate https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/
+15	Approve	https://en.wikipedia.org/wiki/Androgen
+16	Hold	The median cubital vein is a common choice. Remove the unsupported frequency ranking.
+17	Approve	https://www.merriam-webster.com/medical/blephar-
+18	Approve	https://www.glasgowcomascale.org/ https://en.wikipedia.org/wiki/Glasgow_Coma_Scale
+19	Approve	https://en.wikipedia.org/wiki/Anne_Sullivan
+20	Approve	https://en.wikipedia.org/wiki/H%C3%BCrthle_cell
+21	Approve	https://en.wikipedia.org/wiki/Betz_cell
+22	Approve	https://en.wikipedia.org/wiki/Shin_splints
+23	Approve	https://www.hopkinsmedicine.org/health/conditions-and-diseases/how-to-ease-brain-freeze
+24	Hold	The earlier Science review already covered diaphragm spasm and closure of the glottis.
+25	Approve	https://medlineplus.gov/cesareansection.html
+26	Hold	The first Human Body batch already tested the two lower heart chambers.
+27	Hold	Latin nucleus means kernel. The related word nucula means little nut. Remove the etymology or clarify it.
+28	Hold	The earlier batch already connected mumps with swollen parotid glands. Keep the more specific gland question.
+29	Hold	The pilot already asked which fluid begins starch digestion.
+30	Approve	https://medlineplus.gov/refractiveerrors.html
+31	Approve	https://en.wikipedia.org/wiki/Thyroid
+32	Approve	https://en.wikipedia.org/wiki/Anatomical_terms_of_location
+33	Hold	Reverses the earlier question linking vitamin C deficiency with scurvy.
+34	Hold	Repeats the earlier question about orthodontics and straightening teeth.
+35	Hold	The paranoid and catatonic subtypes are historical classifications. Identify the former diagnostic system and period.
+36	Approve	https://en.wikipedia.org/wiki/Human_tooth
+37	Approve	https://www.nhs.uk/conditions/lazy-eye/
+38	Approve	https://en.wikipedia.org/wiki/Blood_plasma
+39	Hold	The first Human Body batch already located plantar warts on the soles of the feet.
+40	Approve	https://www.fda.gov/animal-veterinary/animal-health-literacy/pet-turtles-source-germs
+41	Hold	Mitosis divides a nucleus. Specify that cytokinesis has also completed to establish the number of cells.
+42	Approve	https://en.wikipedia.org/wiki/Urology
+43	Approve	https://en.wikipedia.org/wiki/X_chromosome
+44	Approve	https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/
+45	Hold	The Greek colour term has several translations. Raised eye pressure is not a requirement for glaucoma.
+46	Approve	https://en.wikipedia.org/wiki/White_blood_cell
+47	Approve	https://www.skincancer.org/blog/photoaging-what-you-need-to-know/
+48	Approve	https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/symptoms/
+49	Approve	https://en.wikipedia.org/wiki/Haemophilia_in_European_royalty
+50	Hold	Reverses the earlier question identifying the eye socket as the orbit.
+51	Approve	https://en.wikipedia.org/wiki/Systemic_lupus_erythematosus
+52	Approve	https://en.wikipedia.org/wiki/Otoplasty
+53	Approve	https://en.wikipedia.org/wiki/Koplik%27s_spots
+54	Hold	The gap is the synaptic cleft. The whole junction is a synapse, as in row 116.
+55	Approve	https://medlineplus.gov/ency/article/002399.htm
+56	Hold	The biographical source dates the donation to 1986. Check the date against a contemporary record or omit the year.
+57	Approve	https://medlineplus.gov/bursitis.html
+58	Hold	The test is named Hardy–Rand–Rittler. Correct the surname spelling.
+59	Hold	Bronchodilators also help with COPD. Add a distinguishing clue for asthma.
+60	Approve	https://en.wikipedia.org/wiki/Teething
+61	Approve	https://en.wikipedia.org/wiki/Adam%27s_apple
+62	Approve	https://en.wikipedia.org/wiki/Lobes_of_the_brain
+63	Approve	https://en.wikipedia.org/wiki/Decompression_sickness
+64	Approve	https://medlineplus.gov/heartattack.html
+65	Hold	The earlier Science review already connected ALS with Lou Gehrig.
+66	Hold	The earlier batch already asked about teeth using enamel, dentin and pulp.
+67	Approve	https://medlineplus.gov/adrenalglanddisorders.html
+68	Approve	https://www.genome.gov/genetics-glossary/Chromosome
+69	Approve	https://www.niams.nih.gov/health-topics/gout
+70	Approve	https://en.wikipedia.org/wiki/Sweat_gland
+71	Hold	Neck veins include several jugular pairs. Specify internal and external jugular veins to justify the count.
+72	Approve	https://en.wikipedia.org/wiki/Gallbladder
+73	Approve	https://www.cdc.gov/yellow-book/hcp/travel-air-sea/jet-lag-disorder.html
+74	Approve	https://medlineplus.gov/cholesterol.html
+75	Approve	https://en.wikipedia.org/wiki/Clavicle
+76	Hold	Valve leakage can produce a murmur. The wording assumes a single cause and overlaps the clearer sound clue in row 194.
+77	Approve	https://en.wikipedia.org/wiki/Thoracic_vertebrae
+78	Hold	The first batch already identified the specialty of orthodontics.
+79	Hold	The first Science review already tested endocrine glands releasing hormones into the bloodstream.
+80	Approve	https://en.wikipedia.org/wiki/Neuron
+81	Hold	This is plant biology. Reclassify before use.
+82	Hold	The pilot already tested friction as the cause of a callus.
+83	Approve	https://www.nhs.uk/conditions/phlebitis/
+84	Approve	https://en.wikipedia.org/wiki/Serum_(blood)
+85	Approve	https://www.etymonline.com/word/epilepsy https://en.wikipedia.org/wiki/Epilepsy
+86	Hold	This reverses the association. Ask which organs protrude in exophthalmos without implying that most people with hyperthyroidism develop it.
+87	Hold	This is amoeba biology. Reclassify before use.
+88	Approve	https://en.wikipedia.org/wiki/Locus_(genetics)
+89	Hold	The previous batch already covered labyrinthitis and the inner ear.
+90	Hold	Replace the first-aid instruction with a straightforward anatomy question about the main artery of the thigh.
+91	Hold	Atherosclerosis involves plaque in artery walls. Distinguish it from the broader term arteriosclerosis.
+92	Hold	Reverses the coal dust and black lung question from the first Science review.
+93	Approve	https://en.wikipedia.org/wiki/Optic_nerve
+94	Approve	https://en.wikipedia.org/wiki/Gums
+95	Hold	The earlier review already explained hiccups. Breath holding is not a reliable cure.
+96	Approve	https://en.wikipedia.org/wiki/Rib_cage
+97	Approve	https://en.wikipedia.org/wiki/Emergency_department
+98	Approve	https://en.wikipedia.org/wiki/Placenta
+99	Approve	https://en.wikipedia.org/wiki/Radiology
+100	Approve	https://en.wikipedia.org/wiki/Strabismus
+101	Hold	Reverses the earlier question about clouding of the lens in cataracts.
+102	Hold	Specify the mandible or lower jaw. “Jawbone” alone could also describe the upper jaw.
+103	Approve	https://medlineplus.gov/salmonellainfections.html https://www.cdc.gov/food-safety/foods/chicken.html https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-egg-safety
+104	Approve	https://en.wikipedia.org/wiki/Patellar_reflex
+105	Hold	The location of a fontanelle is tested more precisely in row 211.
+106	Approve	https://en.wikipedia.org/wiki/Digestive_enzyme
+107	Hold	Some healthy adult reference intervals start below four million. Avoid a universal minimum.
+108	Hold	The statement about stress programmes needs supporting evidence. Ask just about the historical personality label.
+109	Approve	https://en.wikipedia.org/wiki/Platelet
+110	Hold	The earlier batch covered the tear drainage ducts.
+111	Approve	https://www.britannica.com/biography/Saint-Damien-of-Molokai https://en.wikipedia.org/wiki/Leprosy
+112	Approve	https://en.wikipedia.org/wiki/Hemoglobin
+113	Hold	Tetanus prophylaxis depends on wound type and vaccination history. Rust alone cannot establish what is needed.
+114	Approve	https://en.wikipedia.org/wiki/Antibody
+115	Hold	The first Science review already identified the mandible as the lower jaw.
+116	Approve	https://en.wikipedia.org/wiki/Synapse
+117	Hold	Rewrite “sex types” as “sex chromosomes” and avoid giving the answer away.
+118	Approve	https://en.wikipedia.org/wiki/Venae_cavae https://en.wikipedia.org/wiki/Inferior_vena_cava
+119	Approve	https://en.wikipedia.org/wiki/Nevus_flammeus_nuchae
+120	Approve	https://en.wikipedia.org/wiki/Red_blood_cell
+121	Approve	https://www.nobelprize.org/prizes/medicine/1934/minot/facts/ https://www.nobelprize.org/prizes/medicine/1934/summary/
+122	Hold	The pilot already covered the orthopaedic specialty and the musculoskeletal system.
+123	Approve	https://en.wikipedia.org/wiki/Aversion_therapy
+124	Approve	https://en.wikipedia.org/wiki/Cardiology
+125	Hold	The earlier batch covered the appendix. The vestigial description also requires qualification.
+126	Approve	https://en.wikipedia.org/wiki/Canine_tooth
+127	Approve	https://medlineplus.gov/vasectomy.html
+128	Approve	https://en.wikipedia.org/wiki/Tourette_syndrome
+129	Approve	https://medlineplus.gov/hives.html
+130	Approve	https://en.wikipedia.org/wiki/Shell_shock
+131	Approve	https://en.wikipedia.org/wiki/Otology
+132	Approve	https://en.wikipedia.org/wiki/Amniotic_sac
+133	Hold	Some US veterinary schools award VMD. Specify the degree whose initials are sought.
+134	Approve	https://medlineplus.gov/osteoporosis.html
+135	Hold	Reverses the earlier question about bile emulsifying fats.
+136	Approve	https://en.wikipedia.org/wiki/Breech_birth
+137	Approve	https://en.wikipedia.org/wiki/Dental_plaque https://en.wikipedia.org/wiki/Atherosclerosis
+138	Hold	Distinguish the author Trota from the Trotula collection and cite the specific work.
+139	Hold	The shape term bacillus may be confused with a genus. Ask about cell shape directly in a Biology category.
+140	Approve	https://en.wikipedia.org/wiki/Sydenham%27s_chorea
+141	Approve	https://en.wikipedia.org/wiki/Rib_cage
+142	Approve	https://www.diabetes.org.uk/our-research/about-our-research/our-impact/discovery-of-insulin https://en.wikipedia.org/wiki/Type_1_diabetes
+143	Approve	https://en.wikipedia.org/wiki/Large_intestine
+144	Approve	https://en.wikipedia.org/wiki/Otitis_media
+145	Hold	The term can include sharp objects more broadly. Use a more specific clue for needle phobia.
+146	Hold	Energy bars have different formulations. Identify a specific product and serving size or remove the comparison.
+147	Approve	https://en.wikipedia.org/wiki/Postpartum_infections
+148	Approve	https://www.nhs.uk/conditions/teeth-grinding/
+149	Hold	Verify the exact synonym. The source uses periorbital hematoma. Prefer that wording.
+150	Approve	https://en.wikipedia.org/wiki/Typhoid_fever
+151	Hold	Several specialists treat bunions and hammer toes. Specify the foot-care profession being sought.
+152	Approve	https://en.wikipedia.org/wiki/Lobotomy
+153	Hold	Reverses the pilot question connecting sebaceous glands with sebum.
+154	Approve	https://en.wikipedia.org/wiki/Braxton_Hicks_contractions
+155	Approve	https://ods.od.nih.gov/factsheets/Riboflavin-HealthProfessional/
+156	Approve	https://en.wikipedia.org/wiki/Pronation_of_the_foot
+157	Approve	https://en.wikipedia.org/wiki/Diabetes
+158	Approve	https://medlineplus.gov/allergy.html
+159	Approve	https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/color-blindness/types-color-vision-deficiency
+160	Hold	Stents can also be used in veins and other structures. Specify coronary angioplasty. The pilot already covered this application.
+161	Approve	https://en.wikipedia.org/wiki/Trench_foot
+162	Hold	Specify the first human-to-human heart transplant. Earlier animal-to-human operations make “world’s first” too broad.
+163	Approve	https://en.wikipedia.org/wiki/Disease_vector
+164	Approve	https://en.wikipedia.org/wiki/Adipose_tissue
+165	Hold	Alprazolam has several brand names. Specify the market and give an additional clue.
+166	Approve	https://medlineplus.gov/chronicfatiguesyndrome.html
+167	Hold	Some variants affect axons. Specify the demyelinating form and peripheral nerves.
+168	Hold	The earlier Science review already covered the epiglottis during swallowing.
+169	Approve	https://en.wikipedia.org/wiki/Pons
+170	Approve	https://en.wikipedia.org/wiki/Parenting_styles
+171	Hold	Factor VIII levels can be reduced or absent. Replace “missing” with “deficient”.
+172	Hold	The first batch already used the same temple and place-of-worship clue.
+173	Hold	Specify distance visual acuity and the feet-based Snellen convention. The first batch already covered 20/20.
+174	Hold	This repeats the question about visual signals reaching the brain in row 93.
+175	Approve	https://en.wikipedia.org/wiki/Fight-or-flight_response
+176	Approve	https://medlineplus.gov/maculardegeneration.html https://en.wikipedia.org/wiki/Macular_degeneration
+177	Approve	https://en.wikipedia.org/wiki/John_Hancock
+178	Approve	https://en.wikipedia.org/wiki/Ribosome
+179	Approve	https://medlineplus.gov/pepticulcer.html
+180	Hold	Remove the disputed speed figure. A sneeze has no single standard droplet speed.
+181	Approve	https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/hangovers
+182	Approve	https://en.wikipedia.org/wiki/CT_scan
+183	Hold	The thalamus is in the diencephalon. Clarify the anatomical relationship to the brainstem.
+184	Approve	https://medlineplus.gov/lab-tests/albumin-blood-test/ https://en.wikipedia.org/wiki/Serum_albumin
+185	Approve	https://en.wikipedia.org/wiki/Ventricular_fibrillation
+186	Approve	https://en.wikipedia.org/wiki/Homeostasis
+187	Hold	Overlaps the pilot question about the crown and root and the earlier tooth tissue question.
+188	Approve	https://medlineplus.gov/diabeticeyeproblems.html
+189	Hold	The earlier batch already asked about swollen parotid glands in mumps.
+190	Hold	This repeats prefrontal lobotomy in row 152.
+191	Approve	https://en.wikipedia.org/wiki/Gay-related_immune_deficiency https://en.wikipedia.org/wiki/History_of_HIV/AIDS
+192	Approve	https://www.who.int/news-room/fact-sheets/detail/middle-east-respiratory-syndrome-coronavirus-(mers-cov)
+193	Hold	Tachycardia can have a regular rhythm. Use “abnormal heart rate or rhythm” in the clue.
+194	Approve	https://en.wikipedia.org/wiki/Heart_murmur
+195	Hold	Duplicates the leukocyte question in row 46.
+196	Approve	https://en.wikipedia.org/wiki/Eyelid
+197	Approve	https://medlineplus.gov/immunesystemanddisorders.html
+198	Approve	https://en.wikipedia.org/wiki/Thrombus
+199	Approve	https://www.nhs.uk/conditions/physiotherapy/ https://en.wikipedia.org/wiki/Physical_therapy
+200	Hold	Use a neutral anatomy clue about arterial supply to the head. Neck compression can involve several structures.
+201	Approve	https://en.wikipedia.org/wiki/Thrombosis
+202	Approve	https://en.wikipedia.org/wiki/Legionnaires%27_disease
+203	Approve	https://www.merriam-webster.com/dictionary/verruca https://www.nhs.uk/conditions/warts-and-verrucas/
+204	Approve	https://en.wikipedia.org/wiki/Ice_Bucket_Challenge
+205	Approve	https://en.wikipedia.org/wiki/Meninges
+206	Hold	OSA specifically means obstructive sleep apnoea. The supplied answer omits the subtype.
+207	Approve	https://en.wikipedia.org/wiki/Veneer_(dentistry)
+208	Hold	Facial pressure can have several causes including migraine. Specify sinus inflammation before attributing the headache.
+209	Approve	https://en.wikipedia.org/wiki/Haptic_technology
+210	Approve	https://en.wikipedia.org/wiki/Astraphobia
+211	Approve	https://en.wikipedia.org/wiki/Fontanelle
+212	Hold	Reverses the earlier Science question linking indigestion and dyspepsia.
+213	Approve	https://medlineplus.gov/dehydration.html
+214	Hold	Several brand names exist for mixed amphetamine salts. Add a distinguishing clue.
+215	Approve	https://en.wikipedia.org/wiki/Fear_of_dolls https://en.wikipedia.org/wiki/Annabelle_(doll) https://en.wikipedia.org/wiki/Chucky_(Child%27s_Play)
+216	Approve	https://en.wikipedia.org/wiki/Endodontics
+217	Approve	https://en.wikipedia.org/wiki/Percutaneous_nephrolithotomy
+218	Approve	https://en.wikipedia.org/wiki/Frozen_shoulder
+219	Approve	https://en.wikipedia.org/wiki/Core_(anatomy) https://en.wikipedia.org/wiki/Plank_(exercise) https://en.wikipedia.org/wiki/Sit-up
+220	Approve	https://medlineplus.gov/premenstrualsyndrome.html
+221	Approve	https://www.etymonline.com/word/benign https://en.wikipedia.org/wiki/Benign_tumor
+222	Approve	https://www.nhs.uk/conditions/hormone-replacement-therapy-hrt/
+223	Approve	https://en.wikipedia.org/wiki/Ball-and-socket_joint
+224	Hold	The literal Greek root refers to the cartilage below the ribs. Clarify the historical term and its meaning.
+225	Hold	Feeling well does not exclude unrecognised symptoms. Ask for the word meaning “without symptoms” and avoid the syllable clue.
+226	Approve	https://en.wikipedia.org/wiki/McMurray_test
+227	Approve	https://en.wikipedia.org/wiki/Hippocampus
+228	Hold	The earlier batch already asked about glucose as blood sugar.
+229	Approve	https://en.wikipedia.org/wiki/Artificial_heart
+230	Approve	https://en.wikipedia.org/wiki/Corneal_transplantation
+231	Approve	https://en.wikipedia.org/wiki/Compounding
+232	Hold	Reverses the pilot question about bilirubin from the breakdown of red blood cells.
+233	Approve	https://medlineplus.gov/drymouth.html
+234	Approve	https://en.wikipedia.org/wiki/Goitre
+235	Approve	https://medlineplus.gov/chronicpain.html
+236	Hold	Evidence for typing as a cause is mixed. Remove it and ask about median nerve compression.
+237	Approve	https://en.wikipedia.org/wiki/Dander
+238	Hold	MCL is the ligament abbreviation. Ask what the M in MCL stands for without calling it the injury.
+239	Hold	A definition specific to the term “thready pulse” is needed.
+240	Hold	The same osteoporosis risk fact appears in row 134. Keep one version.
+241	Approve	https://en.wikipedia.org/wiki/Hemolysis https://www.nhs.uk/conditions/rhesus-disease/
+242	Approve	https://en.wikipedia.org/wiki/Right_ventricle
+243	Approve	https://en.wikipedia.org/wiki/Control_of_ventilation
+244	Approve	https://en.wikipedia.org/wiki/Golgi_apparatus
+245	Hold	Reverses the pancreatic islets question in row 6.
+246	Hold	Use the full term “chronic bronchitis” to distinguish the COPD condition from acute bronchitis.
+247	Approve	https://en.wikipedia.org/wiki/Flashbulb_memory
+248	Approve	https://www.redcrossblood.org/donate-blood/blood-types/ab-blood-type.html https://en.wikipedia.org/wiki/ABO_blood_group_system
+249	Approve	https://en.wikipedia.org/wiki/Pia_mater
+250	Approve	https://en.wikipedia.org/wiki/Ossicles

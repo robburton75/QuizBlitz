@@ -2,20 +2,22 @@
 import fs from 'node:fs';
 import { parseArgs } from 'node:util';
 import { reviewedScience } from './science-decisions';
-import { reviewedBody, reviewedPilot } from './science-pilot';
+import { bodyName, reviewedBody, reviewedBodyCount, reviewedPilot } from './science-pilot';
 import { signOff } from './sign-off';
 
 async function main() {
-  const { values } = parseArgs({ options: {
-    commit: { type: 'boolean' }, 'follow-up': { type: 'boolean' }, pilot: { type: 'boolean' }, body: { type: 'boolean' },
-  } });
-  if ([values.pilot, values.body, values['follow-up']].filter(Boolean).length > 1)
+  const names = Array.from({ length: reviewedBodyCount }, (_, i) => bodyName(i + 1));
+  const options = Object.fromEntries(['commit', 'follow-up', 'pilot', ...names].map(name =>
+    [name, { type: 'boolean' as const }]));
+  const { values } = parseArgs({ options });
+  if (['pilot', 'follow-up', ...names].filter(name => values[name]).length > 1)
     throw new Error('Choose one Science batch at a time.');
-  if (values.pilot || values.body) {
-    const batch = values.body ? 'science-body' : 'science-pilot';
+  const number = names.findIndex(name => values[name]) + 1;
+  if (values.pilot || number) {
+    const batch = values.pilot ? 'science-pilot' : 'science-' + bodyName(number);
     const input = batch + '.json';
-    const read = values.body ? reviewedBody : reviewedPilot;
-    const rows = read(fs.readFileSync('out/factcheck/' + input, 'utf8'));
+    const text = fs.readFileSync('out/factcheck/' + input, 'utf8');
+    const rows = values.pilot ? reviewedPilot(text) : reviewedBody(text, number);
     const selected = rows.filter(r => r.recommendation === 'Approve');
     const hold = rows.length - selected.length;
     const file = 'out/factcheck/' + batch + '-decisions.json';
@@ -24,7 +26,7 @@ async function main() {
       approve: selected.length, hold, rows,
     }, null, 2) + '\n');
     console.log('Science recommendations only. See', file);
-    const label = values.body ? 'Science review (Human Body 1)' : 'Science review (Human Body pilot)';
+    const label = values.pilot ? 'Science review (Human Body pilot)' : 'Science review (Human Body ' + number + ')';
     await signOff('SCIENCE', label, selected, hold, !!values.commit);
     return;
   }

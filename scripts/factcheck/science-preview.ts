@@ -6,7 +6,7 @@ import { connect, readSettings } from '../db/lib/db';
 import { loadFactCheckConfig } from './config';
 import { loadBankQuestions } from './db';
 import { FactChecker } from './engine';
-import { reviewedBody, reviewedPilot } from './science-pilot';
+import { bodyName, reviewedBody, reviewedBodyCount, reviewedPilot } from './science-pilot';
 import { reviewedScience } from './science-decisions';
 import { parseNouns, scienceCandidate, scienceFollowUp, sciencePilotSymbols, scienceSample, scienceSearch } from './science-search';
 
@@ -43,9 +43,11 @@ async function dictionary() {
 
 async function main() {
   const mode = process.argv[2];
-  if (process.argv.length > 3 || (mode !== undefined && !['--follow-up', '--pilot', '--body', '--body-2'].includes(mode)))
-    throw new Error('Science preview accepts one of --follow-up, --pilot, --body or --body-2 and cannot approve questions.');
-  const followUp = mode === '--follow-up', pilot = mode === '--pilot', body = mode === '--body' || mode === '--body-2';
+  const modes = Array.from({ length: reviewedBodyCount + 1 }, (_, i) => '--' + bodyName(i + 1));
+  const number = mode ? modes.indexOf(mode) + 1 : 0;
+  const followUp = mode === '--follow-up', pilot = mode === '--pilot', body = number > 0;
+  if (process.argv.length > 3 || (mode !== undefined && !followUp && !pilot && !body))
+    throw new Error('Science preview accepts one of --follow-up, --pilot, ' + modes.join(', ') + ' and cannot approve questions.');
   fs.mkdirSync(dir, { recursive: true });
   const output = dir + '/science-' + (mode?.slice(2) ?? 'review') + '.json';
   // Exclude every prior decision, including questions held back for future correction.
@@ -56,8 +58,9 @@ async function main() {
   if (body) {
     for (const row of reviewedPilot(fs.readFileSync(dir + '/science-pilot.json', 'utf8'))) prior.add(row.id);
   }
-  if (mode === '--body-2') {
-    for (const row of reviewedBody(fs.readFileSync(dir + '/science-body.json', 'utf8'))) prior.add(row.id);
+  for (let i = 1; i < number; i++) {
+    const text = fs.readFileSync(dir + '/science-' + bodyName(i) + '.json', 'utf8');
+    for (const row of reviewedBody(text, i)) prior.add(row.id);
   }
   const { nouns, license } = mode ? { nouns: [], license: undefined } : await dictionary();
   if (!mode) console.log('Indexing', nouns.length, 'definitions locally. No questions are sent out.');
