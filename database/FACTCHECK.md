@@ -1025,20 +1025,44 @@ npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category MYTH
 The command skips already verified ready questions. The 117 excluded records
 retain their existing status.
 
+### Mythology review 4
+
+Preview the fourth sample with
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category MYTHOLOGY --batch 4
+```
+
+The preview checks the original export, decisions and current SQL records.
+Inspect the sources and reasons in `out/factcheck/category-mythology-4-decisions.json`.
+The review recommends 118 approvals and 132 holds. Of the holds, 80 revisit
+earlier batches, 12 repeat facts within this sample and 40 need clarification
+or further evidence. Row numbers start at 1 in the indicated export.
+The review covers the question and answer. Check generated choices separately.
+
+To record the recommendations after inspecting the preview, run
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category MYTHOLOGY --batch 4 --commit
+```
+
+The command skips already verified ready questions and leaves the 132
+excluded records unchanged.
+
 ### Next Mythology sample
 
-Keep `category-mythology.json`, `category-mythology-2.json` and
-`category-mythology-3.json` in `out/factcheck`. The read-only sampler checks
-all three files and excludes all 750 reviewed IDs, including holds, before
-choosing up to 250 more questions. Review these for different wordings of
-earlier facts.
+Keep `category-mythology.json`, `category-mythology-2.json`,
+`category-mythology-3.json` and `category-mythology-4.json` in
+`out/factcheck`. The read-only sampler checks all four files and excludes
+all 1,000 reviewed IDs, including holds, before choosing up to 250 more
+questions. Review these for different wordings of earlier facts.
 
 ```powershell
 npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category MYTHOLOGY --next
 ```
 
-The command now writes `out/factcheck/category-mythology-4.json`.
-Running it again refreshes that sample and preserves the three reviewed files.
+The command now writes `out/factcheck/category-mythology-5.json`.
+Running it again refreshes that sample and preserves the four reviewed files.
 
 ### YouTube batch reports
 

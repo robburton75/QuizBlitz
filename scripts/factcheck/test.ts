@@ -801,6 +801,25 @@ test('Third Mythology review preserves sources, prior repeats and within-batch r
   }
 });
 
+test('Fourth Mythology review keeps the supported Damon account and holds the reversed claim', () => {
+  assert.equal(mythologyName(4), 'category-mythology-4');
+  const rows = Array.from({ length: 250 }, (_, id) => ({ id, question: 'Replacement' }));
+  assert.throws(() => reviewedMythology(JSON.stringify({ category: 'MYTHOLOGY', rows }), 4), /category-mythology-4/);
+  const checked = mythologyDecisions(4);
+  const repeats = checked.filter(r => r.reason?.startsWith('Repeats'));
+  assert.equal(checked.filter(r => r.recommendation === 'Approve').length, 118);
+  assert.equal(checked.filter(r => r.recommendation === 'Hold').length, 132);
+  assert.equal(repeats.length, 92);
+  assert.equal(repeats.filter(r => /batch [123]/.test(r.reason!)).length, 80);
+  assert.ok(checked[90].links.some(link => link.includes('Damon_and_Pythias')));
+  assert.match(checked[206].reason!, /Damon offered himself/);
+  assert.match(checked[142].reason!, /row 92/);
+  for (const r of checked) {
+    if (r.recommendation === 'Hold') assert.ok(r.reason && !r.links.length);
+    else assert.ok(r.links.length && r.links.every(link => new URL(link).protocol === 'https:'));
+  }
+});
+
 test('Science pilot rejects substitute reports and records evidence or a reason for all 150 decisions', () => {
   const humanBody = Array.from({ length: 150 }, (_, id) => ({ id }));
   const elements = Array.from({ length: 37 }, (_, id) => ({ id: 200 + id }));

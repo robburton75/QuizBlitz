@@ -16,6 +16,10 @@ const batches = [
     exportHash: 'aa1e80b7a7453e0667feb69cf84d376f1b142b7e210e53a334931b6ec5a244ec',
     decisionHash: '2322ef10209ffd787eed48d1444d5ab70d2b9850c7b5f69b1ff474df6579e4a8',
   },
+  {
+    exportHash: '0a112613d11df45b17cd7fbb8a8bdcb1e9366771720c750b9e59b37e7ba6813c',
+    decisionHash: '19bf3d92109c04796c476a8b36b90be94166a2950bdebeb529aba8e613a1a9c8',
+  },
 ];
 
 export const reviewedMythologyCount = batches.length;
