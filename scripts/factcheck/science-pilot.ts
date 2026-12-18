@@ -1,24 +1,6 @@
-import { createHash } from 'node:crypto';
-import fs from 'node:fs';
+import { decisions, hash } from './review-file';
 
 type Item = { id: number; topic: string; question: string; answer: string; wrongOptions: string[] };
-const hash = (text: string) => createHash('sha256').update(text).digest('hex');
-
-// Position numbers are specific to one ordered export. Normalise Windows line endings.
-function decisions(file: string, count: number, digest: string) {
-  const text = fs.readFileSync('scripts/factcheck/' + file, 'utf8')
-    .trim().replace(/\r\n/g, '\n').split('\n').slice(1);
-  if (text.length !== count || hash(text.join('\n')) !== digest)
-    throw new Error('Science decisions have changed. Restore the reviewed ' + file + '.');
-  return text.map((line, i) => {
-    const [position, recommendation, detail] = line.split('\t');
-    if (+position !== i + 1 || !detail || !['Hold', 'Approve'].includes(recommendation))
-      throw new Error('Invalid Science decision at position ' + (i + 1));
-    return recommendation === 'Approve'
-      ? { recommendation, links: detail.split(' '), reason: undefined }
-      : { recommendation, links: [], reason: detail };
-  });
-}
 
 export function pilotDecisions() {
   return decisions('science-pilot.tsv', 150, '567f6b9587277848aee6ebc01166c3b870b1787026b3ab79355e31d25cb46f88');

@@ -1,17 +1,25 @@
-/** First sample for an unreviewed category. Read-only, with local checks only. */
+/** Sample a category for review. Read-only, with local checks only. */
 import fs from 'node:fs';
 import { parseArgs } from 'node:util';
 import { connect, readSettings } from '../db/lib/db';
+import { mythologyFile, reviewedMythology } from './category-decisions';
 import { loadFactCheckConfig } from './config';
 import { loadBankQuestions } from './db';
 import { FactChecker } from './engine';
 import { scienceSample } from './science-search';
 
 async function main() {
-  const { values } = parseArgs({ options: { category: { type: 'string' } } });
+  const { values } = parseArgs({ options: { category: { type: 'string' }, next: { type: 'boolean' } } });
   const category = values.category?.trim().toUpperCase();
   if (!category || !/^[A-Z][A-Z0-9_]{0,63}$/.test(category))
     throw new Error('Supply a stock category code, for example --category MYTHOLOGY.');
+
+  if (values.next && category !== 'MYTHOLOGY')
+    throw new Error('Only MYTHOLOGY has a reviewed first sample for --next.');
+  if (!values.next && category === 'MYTHOLOGY' && fs.existsSync(mythologyFile))
+    throw new Error('Keeping the original Mythology export. Use --next for the second sample.');
+  const previous = new Set(values.next
+    ? reviewedMythology(fs.readFileSync(mythologyFile, 'utf8')).map(r => r.id) : []);
 
   const cfg = loadFactCheckConfig();
   const checker = new FactChecker({ ...cfg, offline: true });
@@ -27,6 +35,7 @@ async function main() {
       for (const q of page) {
         afterId = q.id;
         scanned++;
+        if (previous.has(q.id)) continue;
         const gate = await checker.check(q, true);
         if (gate.status !== 'Unsupported' || gate.timeSensitive || q.isTimeSensitive) continue;
         eligible.push({ id: q.id, topic: q.subCategory ?? null, question: q.question,
@@ -41,7 +50,7 @@ async function main() {
   const rows = scienceSample(eligible, 250);
   const report = { review: 'Unverified questions for review only.', category, scanned,
     skipped: scanned - eligible.length, eligible: eligible.length, rows };
-  const output = 'out/factcheck/category-' + category.toLowerCase() + '.json';
+  const output = 'out/factcheck/category-' + category.toLowerCase() + (values.next ? '-2' : '') + '.json';
   fs.mkdirSync('out/factcheck', { recursive: true });
   fs.writeFileSync(output + '.tmp', JSON.stringify(report, null, 2) + '\n');
   fs.renameSync(output + '.tmp', output);

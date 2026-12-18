@@ -948,9 +948,44 @@ npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category MYTHO
 This command reads active selectable Unsupported rows, repeats the local
 eligibility checks and samples up to 250 questions at evenly spaced positions
 in ID order. It makes no SQL changes or online lookups. The sample includes
-the topic, answer and existing alternatives for review. This is a first sample,
-so it does not exclude IDs from previous exports. Running it again replaces
-the local sample for that category.
+the topic, answer and existing alternatives for review. The first sample
+does not exclude previous IDs. For Mythology the command protects an existing
+first export from replacement. For other categories it replaces the sample.
+
+### Mythology review 1
+
+Keep the original `out/factcheck/category-mythology.json`. Preview with
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category MYTHOLOGY
+```
+
+The first 250 questions have 200 recommended approvals and 50 holds, including
+14 repeated or reversed facts. Inspect the sources and reasons in
+`out/factcheck/category-mythology-decisions.json`. This output is for review
+only. The recommendations cover questions and answers. Check generated
+alternatives separately.
+
+To record the recommended approvals after inspecting the preview, run
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category MYTHOLOGY --commit
+```
+
+Both commands check the category, ordered export and decision fingerprints
+and compare the selected rows with the current database. Commit skips
+verified ready rows, leaves holds unchanged and records sources with each
+new approval. A changed question or failed save aborts the transaction.
+
+To sample up to 250 more questions, run
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category MYTHOLOGY --next
+```
+
+This read-only scan excludes every ID from the original sample, including
+holds, before sampling. It writes `out/factcheck/category-mythology-2.json`.
+Repeating this command refreshes the second sample.
 
 ### YouTube batch reports
 

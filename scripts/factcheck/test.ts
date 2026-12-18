@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { mythologyDecisions, reviewedMythology } from './category-decisions';
 import { bodyDecisions, bodyName, pilotDecisions, reviewedBody, reviewedBodyCount, reviewedPilot } from './science-pilot';
 import { reviewedScience, scienceHolds } from './science-decisions';
 import { parseNouns, scienceCandidate, scienceFollowUp, sciencePilotSymbols, scienceSample, scienceSearch } from './science-search';
@@ -740,6 +741,23 @@ test('Fifth Human Body review checks the batch and preserves evidence and exclus
   for (const row of rows) {
     if (row.recommendation === 'Hold') assert.ok(row.reason && !row.links.length);
     else assert.ok(row.links.length && row.links.every(link => new URL(link).protocol === 'https:'));
+  }
+});
+
+test('Mythology ties decisions to one ordered export and records evidence or a reason for every row', () => {
+  const rows = Array.from({ length: 250 }, (_, id) => ({ id, question: 'Substitute' }));
+  for (const input of [{}, { category: 'SCIENCE', rows }, { category: 'MYTHOLOGY', rows },
+    { category: 'MYTHOLOGY', rows: rows.slice(1) }])
+    assert.throws(() => reviewedMythology(JSON.stringify(input)), /original 250/);
+  const reviewed = mythologyDecisions();
+  assert.equal(reviewed.filter(r => r.recommendation === 'Approve').length, 200);
+  assert.equal(reviewed.filter(r => r.recommendation === 'Hold').length, 50);
+  assert.equal(reviewed.filter(r => r.reason?.startsWith('Repeats')).length, 14);
+  assert.match(reviewed[26].reason!, /Hephaestus/);
+  assert.ok(reviewed[204].links.some(url => url.includes('critias.html')));
+  for (const r of reviewed) {
+    if (r.recommendation === 'Hold') assert.ok(r.reason && !r.links.length);
+    else assert.ok(r.links.length && r.links.every(link => new URL(link).protocol === 'https:'));
   }
 });
 
