@@ -1,0 +1,251 @@
+Position	Decision	Sources or reason
+1	Hold	Repeats the kidney filtration question in Human Body 1, row 1, in reverse.
+2	Hold	Repeats the iris and light control question in the original Science review, row 5.
+3	Approve	https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/the-vegetarian-diet/ https://en.wikipedia.org/wiki/Protein_(nutrient)
+4	Approve	https://www.nhs.uk/conditions/rickets-and-osteomalacia/
+5	Approve	https://en.wikipedia.org/wiki/Fallopian_tube
+6	Approve	https://en.wikipedia.org/wiki/Liver_(food) https://ods.od.nih.gov/factsheets/Iron-Consumer/
+7	Approve	https://www.britannica.com/science/hippocampus https://en.wikipedia.org/wiki/Hippocampus
+8	Approve	https://en.wikipedia.org/wiki/Nephrology
+9	Approve	https://www.nhs.uk/conditions/spleen-problems-and-spleen-removal/
+10	Approve	https://en.wikipedia.org/wiki/Carpal_bones
+11	Approve	https://en.wikipedia.org/wiki/S_phase
+12	Approve	https://www.merriam-webster.com/dictionary/lacrimation
+13	Hold	Repeats the Adam's apple identification in Human Body 2, row 61, in reverse.
+14	Approve	https://en.wikipedia.org/wiki/Cell_membrane
+15	Approve	https://en.wikipedia.org/wiki/McBurney%27s_point
+16	Approve	https://en.wikipedia.org/wiki/Vagus_nerve
+17	Approve	https://en.wikipedia.org/wiki/Circle_of_Willis
+18	Hold	Repeats the whooshing sound and heart murmur pairing in Human Body 2, row 194.
+19	Approve	https://www.dictionary.com/browse/strabotomy https://en.wikipedia.org/wiki/Strabismus_surgery
+20	Approve	https://en.wikipedia.org/wiki/Serratus_anterior_muscle
+21	Approve	https://en.wikipedia.org/wiki/Von_Ebner%27s_gland
+22	Hold	Repeats Human Body 2, row 30. Nearsightedness and short-sightedness are synonyms.
+23	Approve	https://en.wikipedia.org/wiki/Malaria
+24	Hold	Repeats the appendix location in Human Body 1, row 172. The evolutionary explanation is also speculative.
+25	Hold	Remove the reference to taking dentures out before meals. Many people wear them to eat.
+26	Approve	https://en.wikipedia.org/wiki/Skeletal_muscle
+27	Hold	Opposite-sex identical twins are rare but possible. Ask which kind typically develops from two fertilised eggs, as in row 99.
+28	Approve	https://www.who.int/news-room/fact-sheets/detail/diabetes
+29	Hold	Repeats the dental tissues question in Human Body 1, row 145.
+30	Approve	https://en.wikipedia.org/wiki/Egg_cell
+31	Hold	The evidence on diet and acne does not support dismissing chocolate so categorically.
+32	Approve	https://en.wikipedia.org/wiki/Haploid https://www.genome.gov/genetics-glossary/Gamete
+33	Hold	Repeats the chromosome count in Human Body 2, row 68, in pairs. Specify a typical nucleated diploid cell.
+34	Approve	https://medlineplus.gov/edema.html
+35	Approve	https://www.nhs.uk/conditions/stem-cell-transplant/what-happens/ https://en.wikipedia.org/wiki/Bone_marrow_transplant
+36	Approve	https://en.wikipedia.org/wiki/Otorhinolaryngology
+37	Approve	https://www.nhs.uk/conditions/varicose-veins/
+38	Approve	https://en.wikipedia.org/wiki/Heart_valve_replacement
+39	Hold	Wound management depends on vaccination history and wound type. A booster may be unnecessary or immune globulin may also be indicated.
+40	Hold	Specify the protein capsid. Some viruses also have an outer lipid envelope.
+41	Hold	Repeats the pilot question about antiseptics on living tissue, row 106.
+42	Approve	https://en.wikipedia.org/wiki/Aorta https://my.clevelandclinic.org/health/body/17058-aorta-anatomy
+43	Approve	https://en.wikipedia.org/wiki/Epidermis
+44	Hold	Reflux is another possible answer. Specify the lining lesion and avoid a blanket dietary claim.
+45	Approve	https://en.wikipedia.org/wiki/David_Vetter
+46	Hold	Repeats the bile and gallbladder pairing in the original Science review, row 140, in reverse.
+47	Approve	https://en.wikipedia.org/wiki/Rocky_Mountain_spotted_fever
+48	Approve	https://en.wikipedia.org/wiki/Calculus_(dental) https://en.wikipedia.org/wiki/Calculus
+49	Approve	https://en.wikipedia.org/wiki/Allergen
+50	Approve	https://ods.od.nih.gov/factsheets/VitaminK-Consumer/
+51	Hold	Ask what the ration was intended to prevent. Stored or processed lime juice did not consistently protect sailors.
+52	Approve	https://en.wikipedia.org/wiki/Streptococcal_pharyngitis
+53	Hold	Repeats the Falloppio and Fallopian tubes pairing from pilot row 29 in reverse.
+54	Hold	The question asks for a pathologist and supplies his name. Ask what disease Virchow named.
+55	Approve	https://www.nhs.uk/conditions/adenoidectomy/
+56	Hold	Tocopherols are only some of the forms of vitamin E. Include tocotrienols or say “among the forms”.
+57	Hold	This is a veterinary question about cats. Review under animal health.
+58	Hold	The references describe strip harvesting and punch extraction. Check the historical graft terminology or update the wording.
+59	Hold	Several other injuries, including sprains, also use three degrees. Add a heat or skin clue.
+60	Hold	Both stomach and intestinal contractions can produce these noises. Ask for the term for the sound.
+61	Approve	https://en.wikipedia.org/wiki/Tympanic_membrane
+62	Hold	Repeats the swallowed food and stomach route in pilot row 46.
+63	Approve	https://en.wikipedia.org/wiki/Vertebral_column
+64	Approve	https://en.wikipedia.org/wiki/DNA
+65	Approve	https://medlineplus.gov/coronaryarterybypasssurgery.html
+66	Approve	https://en.wikipedia.org/wiki/Little_finger
+67	Approve	https://en.wikipedia.org/wiki/Thumb
+68	Hold	Specify the usual cell lineage. Some rare leukaemias involve red cell or platelet precursors.
+69	Hold	Replace “can trigger” with “is linked to an increased risk of”. The cause of Reye's syndrome is unknown.
+70	Hold	Repeats the histamine and allergy question in the original Science review, row 330. The drug name also supplies the answer.
+71	Approve	https://en.wikipedia.org/wiki/Tricuspid_valve
+72	Approve	https://my.clevelandclinic.org/health/symptoms/24527-second-degree-burn
+73	Hold	Unequal pupils after a head injury are a danger sign for more serious injury. Do not present them as a typical concussion finding.
+74	Approve	https://ods.od.nih.gov/factsheets/Iodine-Consumer/
+75	Approve	https://en.wikipedia.org/wiki/Humorism
+76	Approve	https://my.clevelandclinic.org/health/articles/22278-cervical-spine
+77	Hold	Repeats the vitreous humour and eye association in row 117, which gives the more precise location.
+78	Hold	Repeats pilot row 126 about herpes simplex and cold sores in reverse.
+79	Approve	https://en.wikipedia.org/wiki/Lumbar_vertebrae
+80	Hold	Hair also fits much of the clue. Specify the hard plates on fingers and toes.
+81	Approve	https://www.hopkinsmedicine.org/health/conditions-and-diseases/anatomy-of-the-brain
+82	Approve	https://en.wikipedia.org/wiki/Ingrown_nail
+83	Hold	Repeats the retinal light detection question in the original Science review, row 93.
+84	Approve	https://en.wikipedia.org/wiki/Nasal_cavity https://en.wikipedia.org/wiki/Cilium
+85	Approve	https://en.wikipedia.org/wiki/Endocardium
+86	Hold	B12 malabsorption has several causes. Specify loss of intrinsic factor due to autoimmune gastritis.
+87	Approve	https://en.wikipedia.org/wiki/Mitral_valve
+88	Hold	Fortified foods can supply B12 and cyanocobalamin is only one form. Remove the dietary premise.
+89	Approve	https://en.wikipedia.org/wiki/Pulmonary_alveolus
+90	Approve	https://en.wikipedia.org/wiki/Amylase https://en.wikipedia.org/wiki/Starch
+91	Hold	Repeats the oxygen-carrying haemoglobin clue in Human Body 2, row 112.
+92	Approve	https://www.bmj.com/content/2/1871/1378 https://en.wikipedia.org/wiki/History_of_dyslexia_research
+93	Approve	https://www.nhs.uk/conditions/stammering/ https://en.wikipedia.org/wiki/Stuttering
+94	Approve	https://www.nhs.uk/conditions/high-cholesterol/how-to-lower-your-cholesterol/ https://www.heart.org/en/healthy-living/healthy-eating/eat-smart/fats/saturated-fats
+95	Approve	https://www.nhs.uk/conditions/asbestosis/
+96	Hold	Specify a dated four-taste model or include umami and ask for the missing member of the standard five.
+97	Approve	https://www.nhs.uk/conditions/gum-disease/
+98	Approve	https://www.nhs.uk/conditions/whiplash/
+99	Approve	https://en.wikipedia.org/wiki/Dizygotic_twin
+100	Approve	https://en.wikipedia.org/wiki/Cartilage
+101	Hold	Repeats the cataract and cloudy lens definition in the original Science review, row 323.
+102	Hold	There are many classes of RNA. Specify the three major types involved in protein synthesis.
+103	Hold	The tubes are not directly joined to the ovaries. Ask which tubes are blocked in tubal ligation.
+104	Approve	https://www.nhs.uk/conditions/pericarditis/
+105	Hold	Repeats the podiatry and foot disorders question in pilot row 124.
+106	Hold	Repeats the diastolic blood pressure association in Human Body 1, row 146, in reverse.
+107	Hold	Several hormones contribute to the response, including noradrenaline. Add a distinguishing clue.
+108	Hold	Gold alloys are possible. The claim about common use on back teeth needs a date and setting.
+109	Hold	Smokers' additional vitamin C needs are usually given as an absolute intake. The percentage depends on the baseline.
+110	Hold	Repeats the ovaries and egg production question in Human Body 1, row 124.
+111	Approve	https://en.wikipedia.org/wiki/Down_syndrome
+112	Approve	https://en.wikipedia.org/wiki/Ferritin
+113	Hold	Clarify the distinction between nutritive yolk and ooplasm and document the human comparison.
+114	Approve	https://en.wikipedia.org/wiki/Soleus_muscle
+115	Hold	Repeats the thyroid and iodine pairing in row 74 in reverse.
+116	Hold	Specify a serving or drop “rich”. Vitamin C content differs substantially between radishes and oranges.
+117	Approve	https://en.wikipedia.org/wiki/Vitreous_body
+118	Approve	https://www.merriam-webster.com/dictionary/rhinology
+119	Approve	https://www.genome.gov/genetics-glossary/Meiosis
+120	Approve	https://en.wikipedia.org/wiki/Hiccup
+121	Approve	https://medlineplus.gov/infectiousmononucleosis.html
+122	Hold	Repeats the red cell destruction clue in Human Body 2, row 241.
+123	Hold	Repeats the master gland clue in the original Science review, row 95. Ask about the posterior lobe for a distinct question.
+124	Approve	https://medlineplus.gov/viralinfections.html
+125	Approve	https://ods.od.nih.gov/factsheets/Calcium-Consumer/
+126	Hold	Repeats the signal-carrying neuron definition in Human Body 2, row 80.
+127	Hold	Repeats the coronary artery bypass question in row 65 in reverse.
+128	Hold	Nail growth varies. Use a range and specify complete fingernail regrowth after loss.
+129	Hold	Specify inherited red-green deficiency. The genetic explanation does not cover all colour vision deficiencies.
+130	Hold	Repeats pilot row 74 on hair follicles as pockets in the skin.
+131	Hold	Repeats the classification of starches as carbohydrates in pilot row 40.
+132	Approve	https://en.wikipedia.org/wiki/Bronchus
+133	Hold	The historical furniture claim needs a dated museum or catalogue reference for the specific design.
+134	Approve	https://en.wikipedia.org/wiki/Caffeine
+135	Approve	https://en.wikipedia.org/wiki/Oncology
+136	Hold	Repeats Human Body 1, row 79, about neonatologists and newborns in reverse.
+137	Approve	https://en.wikipedia.org/wiki/Paresthesia
+138	Approve	https://en.wikipedia.org/wiki/Gastroenterology
+139	Approve	https://www.nhs.uk/conditions/psoriasis/
+140	Hold	Identify the historical author or classification. Modern classifications of skin sensation differ.
+141	Approve	https://en.wikipedia.org/wiki/Wrist
+142	Approve	https://en.wikipedia.org/wiki/Somatosensory_system
+143	Approve	https://www.nhs.uk/conditions/heartburn-and-acid-reflux/
+144	Approve	https://en.wikipedia.org/wiki/Human_skull
+145	Approve	https://en.wikipedia.org/wiki/Estradiol
+146	Hold	Heatstroke can occur with heavy sweating. Avoid presenting the absence of sweating as a diagnostic criterion.
+147	Hold	The unusual phobia term needs a reliable dictionary citation and clearer topic placement.
+148	Approve	https://www.nhs.uk/pregnancy/labour-and-birth/signs-of-labour/signs-that-labour-has-begun/
+149	Approve	https://www.nhs.uk/conditions/osteoarthritis/
+150	Hold	Repeats the peristalsis and oesophagus pairing in pilot row 46 in reverse.
+151	Approve	https://en.wikipedia.org/wiki/Premolar
+152	Hold	Repeats the thyroxine and thyroid question in Human Body 2, row 31.
+153	Hold	Repeats the missing diphtheria component of a tetanus combination vaccine in pilot row 139.
+154	Hold	The subject is frog anatomy. Review under animal biology.
+155	Approve	https://en.wikipedia.org/wiki/Aqueous_humour
+156	Approve	https://www.merriam-webster.com/dictionary/rapture%20of%20the%20deep https://en.wikipedia.org/wiki/Nitrogen_narcosis
+157	Approve	https://en.wikipedia.org/wiki/Heartburn
+158	Hold	Repeats the brain and lobotomy connection from Human Body 2, row 152, in reverse.
+159	Hold	Repeats the B cell and antibody question in pilot row 105.
+160	Hold	Repeats the radiology and X-rays association in Human Body 2, row 99.
+161	Approve	https://en.wikipedia.org/wiki/Metabolism
+162	Hold	The historical account describes sepsis. Distinguish it from septicaemia before asking about the old expression.
+163	Hold	Repeats Human Body 2, row 6, on the pancreas and islets of Langerhans.
+164	Approve	https://en.wikipedia.org/wiki/Tendinitis https://www.nhs.uk/conditions/tendonitis/
+165	Hold	Repeats the identification of the aorta in row 42.
+166	Approve	https://en.wikipedia.org/wiki/Milton_H._Erickson
+167	Hold	Repeats the triangular bone at the base of the spine from the original Science review, row 197.
+168	Hold	Repeats the cataract definition in the original Science review, row 323. Ask for the inventor to make this distinct.
+169	Approve	https://en.wikipedia.org/wiki/Positron_emission_tomography
+170	Approve	https://en.wikipedia.org/wiki/List_of_skeletal_muscles_of_the_human_body
+171	Approve	https://en.wikipedia.org/wiki/Occlusion_(dentistry)
+172	Approve	https://en.wikipedia.org/wiki/Concussion https://www.mayoclinic.org/diseases-conditions/concussion/symptoms-causes/syc-20355594
+173	Hold	Repeats the tissue surrounding teeth question in Human Body 2, row 94.
+174	Hold	The accounts checked establish peritonitis but differ on the events leading to it. Source the rupture specifically.
+175	Approve	https://en.wikipedia.org/wiki/2009_swine_flu_pandemic
+176	Approve	https://en.wikipedia.org/wiki/Frontal_bone
+177	Hold	Repeats consumption and tuberculosis from Human Body 2, row 5, in reverse.
+178	Approve	https://en.wikipedia.org/wiki/Trichinosis https://www.mayoclinic.org/diseases-conditions/trichinosis/symptoms-causes/syc-20378583
+179	Hold	Repeats the glaucoma and optic nerve link in Human Body 1, row 198. Glaucoma can occur at normal eye pressure.
+180	Approve	https://en.wikipedia.org/wiki/Protein https://en.wikipedia.org/wiki/Fibrous_protein
+181	Hold	Accounts differ about separation at birth versus four weeks. Say “raised apart from infancy” to avoid a disputed detail.
+182	Hold	Repeats the age-related loss of central vision question in Human Body 2, row 176.
+183	Hold	Repeats the beta-carotene and vitamin A pairing in Human Body 1, row 120, in reverse.
+184	Approve	https://en.wikipedia.org/wiki/Radial_keratotomy
+185	Approve	https://en.wikipedia.org/wiki/Separated_shoulder
+186	Approve	https://en.wikipedia.org/wiki/Tooth_decay https://www.merriam-webster.com/dictionary/caries
+187	Approve	https://en.wikipedia.org/wiki/Aerobic_exercise
+188	Approve	https://en.wikipedia.org/wiki/Stanford%E2%80%93Binet_Intelligence_Scales
+189	Hold	Both the stomach and the intestines contribute to these sounds. See row 60.
+190	Approve	https://en.wikipedia.org/wiki/Vocal_cords
+191	Approve	https://en.wikipedia.org/wiki/Metatarsal_bones
+192	Hold	Repeats the sweat gland and perspiration pairing in Human Body 2, row 70.
+193	Hold	Repeats the gamete chromosome question in row 32 in reverse.
+194	Approve	https://en.wikipedia.org/wiki/Fingerprint
+195	Hold	Transplant rankings can change. Supply a reporting year and the relevant US transplant data.
+196	Hold	The clue gives away the answer through closed eyelids and invites pressure on the eyes. Ask for the name of the visual phenomenon instead.
+197	Approve	https://www.nhs.uk/conditions/biopsy/
+198	Hold	Repeats the pig valve question in row 38 in reverse. Cattle also supply tissue for replacement valves.
+199	Approve	https://en.wikipedia.org/wiki/Kayan_people_(Myanmar) https://en.wikipedia.org/wiki/Neck_ring
+200	Approve	https://en.wikipedia.org/wiki/Rib_cage
+201	Hold	Repeats the H. pylori and peptic ulcer question in Human Body 2, row 179.
+202	Hold	HAV expands to hepatitis A virus. The stored answer names the disease. Ask which disease HAV causes.
+203	Hold	Repeats the pupil response to dim light in Human Body 1, row 48, in reverse.
+204	Approve	https://en.wikipedia.org/wiki/Fever
+205	Hold	This is bacterial locomotion. Review under microbiology.
+206	Hold	Repeats the heart murmur question in Human Body 2, row 194.
+207	Approve	https://www.nhs.uk/conditions/hysterectomy/
+208	Approve	https://www.nhs.uk/conditions/osteoporosis/prevention/
+209	Approve	https://medlineplus.gov/gallstones.html https://en.wikipedia.org/wiki/Gallbladder
+210	Approve	https://en.wikipedia.org/wiki/Cerebellum
+211	Hold	Several different corticosteroids are used. Ask for the drug class or specify a compound.
+212	Hold	Fortified foods can supply vitamin B12. Ask which vitamin needs a reliable fortified food or supplement source.
+213	Approve	https://en.wikipedia.org/wiki/Alzheimer%27s_disease
+214	Approve	https://en.wikipedia.org/wiki/Nucleolus
+215	Hold	Asthma can also cause inflammation, mucus and cough. Specify the lining of the bronchial tubes.
+216	Approve	https://www.nhs.uk/conditions/cirrhosis/
+217	Hold	The diagnosis is retrospective and unconfirmed. Ask which syndrome was proposed and specify who proposed it.
+218	Hold	Specify the distance sphere field. A positive near addition or cylinder has a different meaning.
+219	Approve	https://en.wikipedia.org/wiki/Kidney_bean https://www.nhs.uk/conditions/kidney-stones/
+220	Approve	https://www.merriam-webster.com/dictionary/plantar https://en.wikipedia.org/wiki/Plantar_fasciitis
+221	Approve	https://en.wikipedia.org/wiki/Barrett%27s_esophagus
+222	Approve	https://en.wikipedia.org/wiki/Presbyopia https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/presbyopia
+223	Hold	Repeats the H. pylori and peptic ulcer question in Human Body 2, row 179.
+224	Hold	Repeats the location and filtering role of the spleen in row 9.
+225	Approve	https://www.nhs.uk/conditions/osteophyte/ https://en.wikipedia.org/wiki/Osteophyte
+226	Approve	https://en.wikipedia.org/wiki/Skeletal_muscle
+227	Approve	https://www.who.int/health-topics/severe-acute-respiratory-syndrome https://en.wikipedia.org/wiki/2002%E2%80%932004_SARS_outbreak
+228	Approve	https://en.wikipedia.org/wiki/Escherichia_coli https://en.wikipedia.org/wiki/Escherichia
+229	Approve	https://en.wikipedia.org/wiki/Magnetic_resonance_imaging
+230	Hold	This asks about single-celled organisms. Review under cell biology.
+231	Approve	https://en.wikipedia.org/wiki/Cryosurgery
+232	Approve	https://www.nhs.uk/conditions/sleep-apnoea/
+233	Hold	Repeats the sebaceous gland and sebum pairing in pilot row 5 in reverse.
+234	Approve	https://en.wikipedia.org/wiki/White_coat_hypertension
+235	Hold	Repeats the cold stimulus headache example in Human Body 2, row 23. Other common names also fit.
+236	Approve	https://www.nhs.uk/conditions/flu/
+237	Approve	https://en.wikipedia.org/wiki/Neurotransmitter
+238	Approve	https://my.clevelandclinic.org/health/articles/22278-cervical-spine
+239	Approve	https://en.wikipedia.org/wiki/Stem_cell
+240	Hold	Elimination of dissolved gas is off-gassing. Decompression refers to the reduction in pressure and the wider ascent process.
+241	Approve	https://www.nhs.uk/conditions/blood-pressure-test/
+242	Hold	Other autoimmune arthritides also attack joints. Include a more specific feature or the rheumatoid factor clue.
+243	Hold	Repeats the encephalitis definition from the original Science review, row 268.
+244	Approve	https://en.wikipedia.org/wiki/Gardasil
+245	Hold	Repeats Human Body 1, row 184, on the temporal lobes and memory.
+246	Approve	https://en.wikipedia.org/wiki/Palpation
+247	Hold	Repeats pilot row 72 about Broca's area and the frontal lobe in reverse.
+248	Hold	Repeats the Hansen's disease and leprosy clue in Human Body 2, row 111. Ask for Alice Ball to use the historical detail.
+249	Hold	Both villi and microvilli increase absorptive surface area. Specify finger-like folds projecting from the intestinal lining.
+250	Approve	https://en.wikipedia.org/wiki/C._Walton_Lillehei

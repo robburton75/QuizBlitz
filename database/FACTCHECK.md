@@ -846,6 +846,36 @@ npm exec --offline -- tsx scripts/factcheck/science-preview.ts --body-3
 This read-only scan excludes all IDs from the four files listed above, including
 holds. It writes `out/factcheck/science-body-3.json` for a separate review.
 
+### Third Human Body review and fourth sample
+
+Keep the original Science review, pilot and all three Human Body exports in
+`out/factcheck`. Preview the decisions for the original `science-body-3.json` with
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/science-reviewed.ts --body-3
+```
+
+Check `out/factcheck/science-body-3-decisions.json` before committing. It lists
+references for 141 recommended approvals and reasons for 109 holds, including
+58 repeated or reversed facts. These are editorial decisions for this sample.
+The review covers the questions and answers only. Check any generated
+alternatives separately. To record the approvals, run
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/science-reviewed.ts --body-3 --commit
+```
+
+The usual fingerprint and eligibility checks apply. Held rows keep their
+existing status. For a fresh sample of up to 250 questions, run
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/science-preview.ts --body-4
+```
+
+This read-only scan skips previously reviewed IDs, including holds, and
+writes `out/factcheck/science-body-4.json`. Different IDs can still ask about
+the same fact, so review the new sample for overlap.
+
 ### YouTube batch reports
 
 Run `npm run factcheck -- --youtube-batch <export-uuid> --only unchecked --dry-run --report out/youtube/check.csv`
