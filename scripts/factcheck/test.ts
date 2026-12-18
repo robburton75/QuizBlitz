@@ -711,6 +711,22 @@ test('Third Human Body review checks the export and keeps repeated facts on hold
   }
 });
 
+test('Fourth Human Body review separates approvals from repeated and inaccurate clues', () => {
+  assert.equal(bodyName(4), 'body-4');
+  const humanBody = Array.from({ length: 250 }, (_, id) => ({ id, question: 'Another question' }));
+  assert.throws(() => reviewedBody(JSON.stringify({ humanBody, elements: [] }), 4), /science-body-4/);
+  const rows = bodyDecisions(4);
+  assert.equal(rows.filter(r => r.recommendation === 'Approve').length, 133);
+  assert.equal(rows.filter(r => r.recommendation === 'Hold').length, 117);
+  assert.match(rows[0].reason!, /pancreas/);
+  assert.match(rows[165].reason!, /external/);
+  assert.equal(rows[55].recommendation, 'Approve');
+  for (const row of rows) {
+    if (row.recommendation === 'Hold') assert.ok(row.reason && !row.links.length);
+    else assert.ok(row.links.length && row.links.every(link => new URL(link).protocol === 'https:'));
+  }
+});
+
 test('Science pilot rejects substitute reports and records evidence or a reason for all 150 decisions', () => {
   const humanBody = Array.from({ length: 150 }, (_, id) => ({ id }));
   const elements = Array.from({ length: 37 }, (_, id) => ({ id: 200 + id }));

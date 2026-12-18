@@ -1,0 +1,251 @@
+Position	Decision	Sources or reason
+1	Hold	Repeats the insulin-producing pancreas clue from Human Body 2, row 6.
+2	Hold	Repeats the cerebellum and balance question in Human Body 3, row 210, in reverse.
+3	Approve	https://en.wikipedia.org/wiki/Auscultation
+4	Hold	Repeats the clavicle and collarbone pairing in the original Science review, row 146, in reverse.
+5	Approve	https://en.wikipedia.org/wiki/Bowman%27s_capsule
+6	Hold	Repeats the vivid dreams and REM question in pilot row 134.
+7	Hold	Both the immune system and the lymphatic system are valid. Ask which system includes lymph vessels, nodes and the thymus.
+8	Approve	https://en.wikipedia.org/wiki/Skeletal_system https://en.wikipedia.org/wiki/Bone_marrow
+9	Approve	https://www.britannica.com/biography/Emil-Kraepelin https://en.wikipedia.org/wiki/Dementia_praecox
+10	Approve	https://en.wikipedia.org/wiki/Fibrinogen
+11	Hold	Repeats the definition of metabolism in Human Body 3, row 161.
+12	Approve	https://en.wikipedia.org/wiki/Methemoglobinemia
+13	Approve	https://en.wikipedia.org/wiki/Latex_allergy
+14	Approve	https://en.wikipedia.org/wiki/History_of_HIV/AIDS
+15	Approve	https://en.wikipedia.org/wiki/Organ_of_Corti
+16	Approve	https://en.wikipedia.org/wiki/Sigmoidoscopy
+17	Approve	https://en.wikipedia.org/wiki/Stroke
+18	Approve	https://en.wikipedia.org/wiki/Rheumatology
+19	Hold	The question asks for a neurologist's name but the answer gives the sign. Ask what the sensation is called or give Jean Lhermitte as the answer.
+20	Approve	https://en.wikipedia.org/wiki/Presbycusis
+21	Hold	Widespread ST elevation can have multiple causes. Specify acute pericarditis with a distinguishing clue and avoid inferring a diagnosis from this description alone.
+22	Approve	https://en.wikipedia.org/wiki/Taste
+23	Approve	https://en.wikipedia.org/wiki/Gluteus_maximus_muscle
+24	Approve	https://www.nhs.uk/conditions/ingrown-toenail/
+25	Approve	https://en.wikipedia.org/wiki/Blood
+26	Hold	Repeats the dietary iron and anaemia clue from Human Body 3, row 6.
+27	Approve	https://medlineplus.gov/druginfo/meds/a607046.html
+28	Approve	https://en.wikipedia.org/wiki/Pectoral_muscles
+29	Hold	The Latin verb scalpere means to scratch or carve. The cited root meaning “to cut” is older. Revise the etymology.
+30	Hold	Repeats the olfactory nerve and smell question in pilot row 30 in reverse.
+31	Hold	Repeats the protection of the brain in the original Science review, row 194. Cranium also fits the new wording.
+32	Approve	https://www.nhs.uk/conditions/baby/babys-development/teething/baby-teething-symptoms/
+33	Hold	Repeats the tympanic membrane and eardrum pairing in the original Science review, row 191, in reverse.
+34	Hold	Repeats the location of the adrenal glands from Human Body 2, row 67, in reverse. Remove the location to focus on the hormone.
+35	Approve	https://en.wikipedia.org/wiki/Rib_cage
+36	Approve	https://www.merriam-webster.com/dictionary/autoclave https://www.britannica.com/technology/autoclave
+37	Approve	https://en.wikipedia.org/wiki/Malaria
+38	Approve	https://en.wikipedia.org/wiki/XY_sex-determination_system
+39	Approve	https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/color-blindness/causes-color-blindness https://medlineplus.gov/genetics/condition/color-vision-deficiency/
+40	Hold	Repeats the protein and amino acid association in Human Body 3, row 180, in reverse.
+41	Hold	The temperature claim is too broad and normal human temperature varies. Drop the bacterial growth comparison.
+42	Approve	https://en.wikipedia.org/wiki/Auricle_(anatomy)
+43	Hold	Repeats the rubella and German measles pairing in the original Science review, row 195, in reverse.
+44	Approve	https://en.wikipedia.org/wiki/Parietal_cell
+45	Hold	Repeats the appendix location in Human Body 1, row 172. The vestigial description also needs context.
+46	Approve	https://my.clevelandclinic.org/health/body/21618-sciatic-nerve
+47	Approve	https://www.nhs.uk/conditions/ringworm/
+48	Hold	Repeats the pertussis and whooping cough pairing in the original Science review, row 358, in reverse.
+49	Approve	https://en.wikipedia.org/wiki/Blood_plasma
+50	Approve	https://www.merriam-webster.com/dictionary/cephalic
+51	Approve	https://en.wikipedia.org/wiki/Taenia_saginata
+52	Approve	https://en.wikipedia.org/wiki/Gigantism https://www.niddk.nih.gov/health-information/endocrine-diseases/acromegaly
+53	Hold	Repeats the definition of biofeedback from Human Body 1, row 128.
+54	Hold	Check both ratios against a reference for measured infant and adult proportions. Artistic conventions differ.
+55	Hold	The age of peak taste bud count needs a reliable source. Distinguish total number from density and sensitivity.
+56	Approve	https://www.eyedonation.org/ https://en.wikipedia.org/wiki/Eye_bank
+57	Hold	Repeats the funny bone and ulnar nerve pairing in the original Science review, row 262, in reverse.
+58	Approve	https://en.wikipedia.org/wiki/Cirrhosis
+59	Hold	Repeats the 20/20 example from Human Body 1, row 77. Specify distance acuity on a feet-based Snellen chart.
+60	Approve	https://en.wikipedia.org/wiki/Braille
+61	Hold	Repeats the insulin and diabetes association in Human Body 3, row 28, in reverse.
+62	Approve	https://www.nhs.uk/conditions/hypothermia/
+63	Hold	Repeats the inflamed voice box and loss of voice question in Human Body 1, row 110.
+64	Approve	https://www.nhs.uk/conditions/high-blood-pressure/
+65	Approve	https://en.wikipedia.org/wiki/Pediatrics
+66	Hold	Specify neuronal cell bodies and predominantly myelinated axons. Whole neurons contribute to both types of matter.
+67	Hold	The absolute instruction needs context. Ask about the name of the skin lesion without giving treatment advice.
+68	Hold	The thorax includes the wall as well as the thoracic cavity. Ask for the region or change the answer to thoracic cavity.
+69	Hold	Repeats the yellow fever vector in Human Body 1, row 85. Aedes aegypti also spreads other diseases, including chikungunya.
+70	Hold	Repeats the sex chromosome clue in row 38. The categorical wording ignores exceptions.
+71	Approve	https://www.nhs.uk/conditions/sleep-apnoea/
+72	Hold	Repeats the orbit and eye socket association in the original Science review, row 266, in reverse.
+73	Approve	https://ods.od.nih.gov/factsheets/Iron-Consumer/ https://www.nhs.uk/conditions/haemochromatosis/
+74	Approve	https://www.nhs.uk/conditions/bronchitis/ https://en.wikipedia.org/wiki/Bronchitis
+75	Approve	https://en.wikipedia.org/wiki/Integumentary_system
+76	Approve	https://en.wikipedia.org/wiki/Larynx
+77	Hold	The “last resort” advice is too broad for life-threatening limb bleeding. Use a neutral definition of the device.
+78	Approve	https://www.merriam-webster.com/dictionary/encephalon
+79	Hold	Swallowed air is common but burping is not always necessary. Remove the blanket claim.
+80	Approve	https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-a/ https://ods.od.nih.gov/factsheets/VitaminA-Consumer/
+81	Approve	https://en.wikipedia.org/wiki/Flat_feet
+82	Approve	https://en.wikipedia.org/wiki/Septum https://en.wikipedia.org/wiki/Nasal_septum
+83	Hold	Repeats the shinbone and tibia pairing in the original Science review, row 127, which also covers the adjacent fibula in row 198.
+84	Approve	https://ods.od.nih.gov/factsheets/VitaminC-Consumer/
+85	Approve	https://en.wikipedia.org/wiki/Red_blood_cell
+86	Hold	Clarify that people can live without a spleen but have increased infection risk. Keep the more specific platelet storage clue in row 205.
+87	Hold	This asks about fish and amphibians. Review in comparative anatomy and check the developmental stage.
+88	Hold	Repeats the outermost brain membrane question in Human Body 1, row 119. Ask instead for the literal translation.
+89	Approve	https://www.nhs.uk/conditions/narcolepsy/ https://en.wikipedia.org/wiki/Narcolepsy https://www.mayoclinic.org/diseases-conditions/narcolepsy/symptoms-causes/syc-20375497
+90	Approve	https://en.wikipedia.org/wiki/Stapedius_muscle
+91	Hold	Repeats the nasal septum clue in row 82. The septum also includes bone.
+92	Approve	https://en.wikipedia.org/wiki/Nostril
+93	Approve	https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/
+94	Approve	https://en.wikipedia.org/wiki/Triceps_brachii_muscle
+95	Hold	Wheezing and breathlessness can occur in other respiratory conditions, including COPD. Add a more specific clue.
+96	Hold	Repeats the early pregnancy nausea question in the original Science review, row 263.
+97	Hold	Repeats the nail and keratin association in the original Science review, row 92, in reverse.
+98	Hold	Repeats the vitamin C deficiency and scurvy question in Human Body 1, row 157.
+99	Approve	https://www.nhs.uk/conditions/gum-disease/
+100	Hold	Repeats the scarlatina and scarlet fever pairing in Human Body 1, row 131.
+101	Approve	https://en.wikipedia.org/wiki/Rhinoscopy
+102	Approve	https://www.nhs.uk/conditions/coronary-angioplasty/
+103	Hold	Repeats the tics and involuntary swearing question in Human Body 2, row 128.
+104	Approve	https://en.wikipedia.org/wiki/Atrial_septal_defect https://en.wikipedia.org/wiki/Ventricular_septal_defect
+105	Hold	The specific diagnosis is dissociative amnesia. The answer is too broad and other types of amnesia have physical causes.
+106	Hold	Repeats the lower jaw and mandible pairing in pilot row 114. A complete adult dentition is also assumed.
+107	Approve	https://en.wikipedia.org/wiki/Hemoglobin https://medlineplus.gov/lab-tests/hemoglobin-test/
+108	Hold	Divers using different breathing mixtures can develop bubbles of other inert gases. Specify a diver breathing compressed air.
+109	Hold	Repeats the tooth grinding and bruxism question in the original Science review, row 313, in reverse.
+110	Approve	https://www.hematology.org/education/patients/blood-basics
+111	Approve	https://ods.od.nih.gov/factsheets/Biotin-HealthProfessional/
+112	Hold	Repeats the dangling tissue at the back of the throat clue in Human Body 1, row 242.
+113	Hold	Repeats the protein and amino acid association from Human Body 3, row 180.
+114	Approve	https://www.nhs.uk/conditions/blue-skin-or-lips-cyanosis/
+115	Approve	https://en.wikipedia.org/wiki/Sublingual_administration
+116	Hold	Repeats the cloudy lens and cataract definition in the original Science review, row 323. Ask for Daviel to test the historical fact.
+117	Hold	The wording spells out REM and asks for “non-what” while the stored answer includes “sleep”. Ask for the sleep stage directly.
+118	Hold	Repeats the peristalsis and food propulsion association in pilot row 46 in reverse.
+119	Approve	https://en.wikipedia.org/wiki/Electrocautery
+120	Hold	The sources checked describe the tibia as second largest. Confirm the length ranking specifically.
+121	Approve	https://en.wikipedia.org/wiki/Oculomotor_nerve
+122	Approve	https://en.wikipedia.org/wiki/Folate
+123	Approve	https://en.wikipedia.org/wiki/Colostomy
+124	Approve	https://en.wikipedia.org/wiki/Rhodopsin
+125	Hold	Avoid implying aspirin is appropriate for all suspected heart attacks. Ask about the Bayer brand or antiplatelet action separately.
+126	Approve	https://en.wikipedia.org/wiki/Human_digestive_system
+127	Hold	Repeats the anaesthesia specialty and surgical role in Human Body 1, row 135.
+128	Hold	Repeats the goitre and thyroid association in Human Body 1, row 71.
+129	Approve	https://en.wikipedia.org/wiki/Cone_cell
+130	Approve	https://www.nhs.uk/conditions/birthmarks/ https://en.wikipedia.org/wiki/Nevus_simplex
+131	Approve	https://en.wikipedia.org/wiki/RICE_(medicine)
+132	Hold	The nickname gives away the answer. Use the Mary Mallon question at row 198.
+133	Approve	https://en.wikipedia.org/wiki/Lip_augmentation
+134	Hold	Adrenaline also acts as a neurotransmitter. Keep row 135, which uses two clearer examples of hormones.
+135	Approve	https://en.wikipedia.org/wiki/Hormone https://en.wikipedia.org/wiki/Thyroid-stimulating_hormone
+136	Hold	Lower leg pain in runners has several possible causes, including stress fractures. Add a distinguishing clue along the shin bone.
+137	Hold	A crown covers the visible portion of a tooth. “Entire” incorrectly includes its root.
+138	Hold	Repeats the radial keratotomy and corneal cuts clue in Human Body 3, row 184.
+139	Approve	https://en.wikipedia.org/wiki/Rotator_cuff https://orthoinfo.aaos.org/en/diseases--conditions/rotator-cuff-tears/
+140	Hold	Distinguish the minimum effective stimulus from the threshold membrane potential. Specify which term is required.
+141	Hold	Repeats the protective rib cage clue in Human Body 2, row 96.
+142	Hold	Repeats the dental floss question in the original Science review, row 225.
+143	Hold	Repeats the units of heredity question in the original Science review, row 208.
+144	Approve	https://en.wikipedia.org/wiki/Blood_phobia
+145	Hold	Repeats the tricuspid valve and heart pairing in Human Body 3, row 71.
+146	Approve	https://medlineplus.gov/lymphaticdiseases.html
+147	Approve	https://en.wikipedia.org/wiki/Achilles_tendon
+148	Hold	Other inflammatory arthritides can also affect the hands and wrists. Add a distinguishing feature or a more specific clinical clue.
+149	Approve	https://en.wikipedia.org/wiki/Intestinal_villus
+150	Approve	https://en.wikipedia.org/wiki/Fenfluramine/phentermine
+151	Hold	Repeats the white coat hypertension and blood pressure pairing in Human Body 3, row 234, in reverse.
+152	Hold	Distinguish a phobia from the clinical use of thermophobia for heat intolerance. Source the intended meaning.
+153	Approve	https://en.wikipedia.org/wiki/ABC_(medicine)
+154	Approve	https://www.merriam-webster.com/dictionary/ossification
+155	Approve	https://en.wikipedia.org/wiki/Leukopoiesis
+156	Hold	Repeats the saliva and starch digestion question in pilot row 63.
+157	Hold	Repeats the pecs and pectorals question in row 28 in reverse.
+158	Hold	Improvement after a dummy pill can also reflect natural recovery. Keep row 209, which adds the nocebo contrast.
+159	Hold	Repeats the hip bone and marrow transplant clue in Human Body 3, row 35.
+160	Approve	https://www.nhs.uk/conditions/anorexia/ https://medlineplus.gov/eatingdisorders.html
+161	Hold	The foods contain multiple classes of compounds. Specify protection against oxidation to identify antioxidants.
+162	Approve	https://en.wikipedia.org/wiki/Lobar_pneumonia https://www.nhs.uk/conditions/pneumonia/
+163	Approve	https://en.wikipedia.org/wiki/Arteriosclerosis
+164	Hold	Evidence for the euphoria of a runner's high also implicates endocannabinoids. Avoid implying a single settled explanation.
+165	Hold	Repeats the magnetic imaging question in Human Body 3, row 229.
+166	Hold	Zoll's 1952 pacemaker was external. The first fully implantable device came later. Remove “implanted” and correct the priority claim.
+167	Hold	Repeats the bursitis and inflamed bursa definition in Human Body 2, row 57.
+168	Hold	Specify oral metronidazole and the source of the warning. Advice varies with the formulation.
+169	Approve	https://www.mayoclinic.org/diseases-conditions/depression/in-depth/ssris/art-20044825
+170	Approve	https://en.wikipedia.org/wiki/Periosteum
+171	Approve	https://medlineplus.gov/lab-tests/lung-function-tests/
+172	Hold	Repeats the windpipe and trachea pairing in the original Science review, row 199, in reverse.
+173	Approve	https://en.wikipedia.org/wiki/Forehead
+174	Approve	https://en.wikipedia.org/wiki/Stomach
+175	Hold	Repeats the German namesake of Alzheimer's disease from Human Body 1, row 158.
+176	Approve	https://www.folger.edu/explore/shakespeares-works/julius-caesar/read/1/2/ https://www.merriam-webster.com/dictionary/falling%20sickness
+177	Hold	Repeats the bronchi and lungs connection in Human Body 1, row 50. Human Body 3, row 89 also places alveoli in the lungs.
+178	Hold	Repeats the B9 and folic acid pairing in Human Body 2, row 14. Remove B9 to test the birth defect prevention clue independently.
+179	Approve	https://en.wikipedia.org/wiki/Interferon
+180	Approve	https://en.wikipedia.org/wiki/Hepatitis
+181	Approve	https://en.wiktionary.org/wiki/rhytidoplasty https://en.wikipedia.org/wiki/Rhytidectomy
+182	Hold	Repeats the association of the heart and its surrounding membrane in Human Body 3, row 104, in reverse.
+183	Approve	https://en.wikipedia.org/wiki/Femoral_artery https://www.merriam-webster.com/dictionary/femur
+184	Approve	https://en.wikipedia.org/wiki/Hypoglossal_nerve
+185	Approve	https://en.wikipedia.org/wiki/Prostate https://www.merriam-webster.com/dictionary/prostate
+186	Hold	Multiple brands of botulinum toxin are used cosmetically. Add the manufacturer or a trademark-specific clue.
+187	Hold	Repeats the small and large intestine comparison in Human Body 1, row 134.
+188	Hold	Repeats the skin and dermatologist pairing in Human Body 1, row 188, in reverse.
+189	Hold	Repeats the sweat gland and perspiration clue in Human Body 2, row 70. Ask specifically for eccrine glands to use the distribution clue.
+190	Hold	Only particular examination drops dilate the pupils. Others can constrict them or have no effect on size.
+191	Approve	https://www.nhs.uk/conditions/burns-and-scalds/
+192	Approve	https://en.wikipedia.org/wiki/Vitamin
+193	Approve	https://en.wikipedia.org/wiki/Drug_tolerance https://www.merriam-webster.com/dictionary/tolerance https://www.healthline.com/health/drug-tolerance
+194	Approve	https://en.wikipedia.org/wiki/Bariatric_surgery
+195	Hold	Allergy rankings depend on age, population and study. Specify cow's milk and a dated source or remove the ranking.
+196	Hold	Repeats the radiology and X-ray association in Human Body 2, row 99. Also distinguish image acquisition by radiographers from medical interpretation.
+197	Approve	https://en.wikipedia.org/wiki/Endometrium
+198	Approve	https://en.wikipedia.org/wiki/Mary_Mallon
+199	Approve	https://en.wikipedia.org/wiki/Parkinson%27s_disease
+200	Hold	Repeats the dorsal and ventral pairing in Human Body 2, row 32, in reverse.
+201	Approve	https://medlineplus.gov/lab-tests/electromyography-emg-and-nerve-conduction-studies/
+202	Approve	https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/causes/
+203	Hold	Repeats the trunk muscles and core question in Human Body 2, row 219.
+204	Approve	https://www.cancer.gov/about-cancer/diagnosis-staging/prognosis
+205	Approve	https://en.wikipedia.org/wiki/Spleen
+206	Hold	Repeats the animal bite and rabies clue in the original Science review, row 325. Dog vaccination also protects against other infections.
+207	Hold	Calamine preparations vary. The common formulation uses zinc oxide and iron oxide. Drop the zinc carbonate requirement.
+208	Hold	Repeats the cataract and cloudy lens association in the original Science review, row 323. Ask what replaces the lens instead.
+209	Approve	https://en.wikipedia.org/wiki/Nocebo https://en.wikipedia.org/wiki/Placebo
+210	Hold	Repeats the dialysis and waste filtration question in pilot row 115. The machine clue points specifically to haemodialysis.
+211	Hold	Repeats the consumption and tuberculosis pairing in Human Body 2, row 5. Remove the alias to focus on the historical clue.
+212	Hold	Repeats the thyroid and windpipe location in pilot row 47 in reverse.
+213	Approve	https://www.genome.gov/genetics-glossary/Nucleotide
+214	Approve	https://en.wikipedia.org/wiki/Carpometacarpal_joint https://en.wikipedia.org/wiki/Saddle_joint
+215	Hold	Activated charcoal adsorbs certain substances. Correct “absorb” and avoid suggesting it is a general treatment for poisoning.
+216	Hold	Repeats the corneal graft question from Human Body 2, row 230, and the eye bank history from row 56.
+217	Hold	Damage to Broca's area is linked specifically to expressive aphasia. Ask about damage and use the specific subtype.
+218	Approve	https://medlineplus.gov/gerd.html
+219	Hold	Repeats the abs and abdominals pairing in pilot row 79.
+220	Hold	The disease name supplies the answer. The original Science review, row 150, covers the coal dust connection.
+221	Approve	https://en.wikipedia.org/wiki/Scalp_cooling
+222	Approve	https://en.wikipedia.org/wiki/Dopamine
+223	Approve	https://en.wikipedia.org/wiki/Prognathism https://en.wikipedia.org/wiki/Malocclusion
+224	Approve	https://en.wikipedia.org/wiki/Capillary
+225	Hold	Repeats the group O and absent A and B antigens question in the original Science review, row 287.
+226	Approve	https://en.wikipedia.org/wiki/Cornea
+227	Hold	The question concerns a cattle disease. Review the historical outbreak dates under animal health.
+228	Hold	Specify the adult BMI classification and an inclusive threshold of 30. The answer also needs a named standard.
+229	Hold	Repeats the metabolism definition and Greek origin in Human Body 3, row 161.
+230	Approve	https://www.merriam-webster.com/dictionary/hyperextension https://my.clevelandclinic.org/health/diseases/22481-hyperextended-knee
+231	Approve	https://en.wikipedia.org/wiki/Typhoid_fever https://en.wikipedia.org/wiki/Typhoid_vaccine
+232	Approve	https://www.merriam-webster.com/dictionary/buccal
+233	Approve	https://en.wikipedia.org/wiki/Helen_B._Taussig
+234	Approve	https://medlineplus.gov/atrialfibrillation.html
+235	Approve	https://en.wikipedia.org/wiki/Psychiatry
+236	Approve	https://en.wikipedia.org/wiki/Push-up
+237	Approve	https://en.wikipedia.org/wiki/Buckley%27s
+238	Hold	Repeats the severe allergic reaction and anaphylaxis definition in Human Body 1, row 178.
+239	Hold	The question gives away both parts of the answer. Use the tunnel of light clue without saying “experiences” and “nearly died”.
+240	Hold	Arthur had Bright's disease but suffered a cerebral haemorrhage before death. Remove the disputed cause of death attribution.
+241	Approve	https://www.heart.org/en/healthy-living/healthy-eating/eat-smart/fats/saturated-fats
+242	Hold	Repeats the adhesive capsulitis and shoulder pairing in Human Body 2, row 218. Test a different feature of the condition.
+243	Approve	https://en.wikipedia.org/wiki/Synesthesia
+244	Approve	https://www.cff.org/about-us/65-roses-story
+245	Approve	https://en.wikipedia.org/wiki/Photoreceptor_cell
+246	Hold	The maternal immune tolerance concept is supported but the named paradox needs a direct citation. Specify the maternal immune system.
+247	Approve	https://en.wikipedia.org/wiki/Ganglion_cyst
+248	Hold	Repeats the identification of the pharynx as a throat passage in pilot row 34.
+249	Approve	https://www.nhs.uk/conditions/high-blood-sugar-hyperglycaemia/
+250	Hold	Repeats the three-bone order tested in the original Science review, row 96, with a different missing bone.

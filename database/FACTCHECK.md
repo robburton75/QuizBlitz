@@ -876,6 +876,37 @@ This read-only scan skips previously reviewed IDs, including holds, and
 writes `out/factcheck/science-body-4.json`. Different IDs can still ask about
 the same fact, so review the new sample for overlap.
 
+### Fourth Human Body review and fifth sample
+
+Keep the original Science review, pilot and all four Human Body exports in
+`out/factcheck`. Preview the decisions for the original `science-body-4.json` with
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/science-reviewed.ts --body-4
+```
+
+Check `out/factcheck/science-body-4-decisions.json` before committing. It lists
+references for 133 recommended approvals and reasons for 117 holds, including
+73 repeated or reversed facts. These are editorial decisions for this sample.
+The review covers the questions and answers only. Check any generated
+alternatives separately. To record the approvals, run
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/science-reviewed.ts --body-4 --commit
+```
+
+The script checks the original export and the decision table before applying
+the usual eligibility checks. Excluded rows keep their existing status. To
+request a fresh sample of up to 250 questions, run
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/science-preview.ts --body-5
+```
+
+This read-only scan skips previously reviewed IDs, including holds, and
+writes `out/factcheck/science-body-5.json`. Different IDs can still ask about
+the same fact, so review the new sample for overlap.
+
 ### YouTube batch reports
 
 Run `npm run factcheck -- --youtube-batch <export-uuid> --only unchecked --dry-run --report out/youtube/check.csv`
