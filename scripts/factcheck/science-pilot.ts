@@ -42,6 +42,10 @@ const batches = [
     exportHash: 'a4febc6a5f7b187bb922e9729c29396bfff620ffdfa187ee2d71aeba503cca7e',
     decisionHash: '2004659aff3ae37c6dd05c525563a0dd9aea72fcc09c89efda040ca06fcd57e3',
   },
+  {
+    exportHash: '2297e4d958b748a4fd15bca91fbb0a81e4c5b0d12143aed0faf55b523f6b76e2',
+    decisionHash: '263225f82fd76b2caaaa4569b40b49f848e9d1ae63513b1729c58fd21d312cfb',
+  },
 ];
 
 export function bodyName(batch: number) {

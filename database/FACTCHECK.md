@@ -907,6 +907,51 @@ This read-only scan skips previously reviewed IDs, including holds, and
 writes `out/factcheck/science-body-5.json`. Different IDs can still ask about
 the same fact, so review the new sample for overlap.
 
+### Fifth Human Body review
+
+Keep the original `out/factcheck/science-body-5.json`. Run the preview and
+inspect `out/factcheck/science-body-5-decisions.json` before approving.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/science-reviewed.ts --body-5
+```
+
+The reviewed export contains 136 recommended approvals with sources and 114
+holds with reasons. Of those holds, 79 repeat or reverse previously tested
+facts. The review covers the questions and answers only. Check generated
+alternatives separately. To record the approvals, run
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/science-reviewed.ts --body-5 --commit
+```
+
+Both commands check the export and decision fingerprints. The commit skips
+already verified ready rows and leaves excluded records unchanged.
+
+To continue Human Body, retain the original Science review, pilot and all
+five Human Body exports. The following read-only scan excludes their IDs,
+including holds, and writes up to 250 rows to `out/factcheck/science-body-6.json`.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/science-preview.ts --body-6
+```
+
+### First sample for another category
+
+To explore a category without an existing review, use its code from the stock
+report. For example, this command creates `out/factcheck/category-mythology.json`.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category MYTHOLOGY
+```
+
+This command reads active selectable Unsupported rows, repeats the local
+eligibility checks and samples up to 250 questions at evenly spaced positions
+in ID order. It makes no SQL changes or online lookups. The sample includes
+the topic, answer and existing alternatives for review. This is a first sample,
+so it does not exclude IDs from previous exports. Running it again replaces
+the local sample for that category.
+
 ### YouTube batch reports
 
 Run `npm run factcheck -- --youtube-batch <export-uuid> --only unchecked --dry-run --report out/youtube/check.csv`
