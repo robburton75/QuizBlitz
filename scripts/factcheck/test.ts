@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { pilotDecisions, reviewedPilot } from './science-pilot';
+import { bodyDecisions, pilotDecisions, reviewedBody, reviewedPilot } from './science-pilot';
 import { reviewedScience, scienceHolds } from './science-decisions';
 import { parseNouns, scienceCandidate, scienceFollowUp, sciencePilotSymbols, scienceSample, scienceSearch } from './science-search';
 import { geographyHolds, reviewedGeography } from './geography-decisions';
@@ -661,6 +661,21 @@ test('Science follow-up accepts only the original element report, never a sample
     const rows = Array.from({ length: count }, (_, id) => ({ id, question: 'Other clue', answer: 'Other' }));
     assert.throws(() => reviewedScience(JSON.stringify({ rows }), true), /original 37/);
     assert.throws(() => reviewedScience(JSON.stringify({ sample: rows }), true), /original 37/);
+  }
+});
+
+test('Human Body requires the reviewed 250 questions and preserves exclusions and sources', () => {
+  for (const count of [0, 150, 249, 250, 251]) {
+    const humanBody = Array.from({ length: count }, (_, id) => ({ id, question: 'Unrelated' }));
+    assert.throws(() => reviewedBody(JSON.stringify({ humanBody, elements: [] })), /original 250/);
+  }
+  const checks = bodyDecisions();
+  assert.equal(checks.filter(d => d.recommendation === 'Approve').length, 185);
+  assert.equal(checks.filter(d => d.recommendation === 'Hold').length, 65);
+  assert.match(checks[91].reason!, /ovalbumin/);
+  for (const row of checks) {
+    if (row.recommendation === 'Hold') assert.ok(row.reason && !row.links.length);
+    else assert.ok(row.links.length && row.links.every(link => new URL(link).protocol === 'https:'));
   }
 });
 

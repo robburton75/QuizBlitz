@@ -6,7 +6,7 @@ import { connect, readSettings } from '../db/lib/db';
 import { loadFactCheckConfig } from './config';
 import { loadBankQuestions } from './db';
 import { FactChecker } from './engine';
-import { reviewedPilot } from './science-pilot';
+import { reviewedBody, reviewedPilot } from './science-pilot';
 import { reviewedScience } from './science-decisions';
 import { parseNouns, scienceCandidate, scienceFollowUp, sciencePilotSymbols, scienceSample, scienceSearch } from './science-search';
 
@@ -43,9 +43,9 @@ async function dictionary() {
 
 async function main() {
   const mode = process.argv[2];
-  if (process.argv.length > 3 || (mode !== undefined && !['--follow-up', '--pilot', '--body'].includes(mode)))
-    throw new Error('Science preview accepts one of --follow-up, --pilot or --body and cannot approve questions.');
-  const followUp = mode === '--follow-up', pilot = mode === '--pilot', body = mode === '--body';
+  if (process.argv.length > 3 || (mode !== undefined && !['--follow-up', '--pilot', '--body', '--body-2'].includes(mode)))
+    throw new Error('Science preview accepts one of --follow-up, --pilot, --body or --body-2 and cannot approve questions.');
+  const followUp = mode === '--follow-up', pilot = mode === '--pilot', body = mode === '--body' || mode === '--body-2';
   fs.mkdirSync(dir, { recursive: true });
   const output = dir + '/science-' + (mode?.slice(2) ?? 'review') + '.json';
   // Exclude every prior decision, including questions held back for future correction.
@@ -55,6 +55,9 @@ async function main() {
   }
   if (body) {
     for (const row of reviewedPilot(fs.readFileSync(dir + '/science-pilot.json', 'utf8'))) prior.add(row.id);
+  }
+  if (mode === '--body-2') {
+    for (const row of reviewedBody(fs.readFileSync(dir + '/science-body.json', 'utf8'))) prior.add(row.id);
   }
   const { nouns, license } = mode ? { nouns: [], license: undefined } : await dictionary();
   if (!mode) console.log('Indexing', nouns.length, 'definitions locally. No questions are sent out.');

@@ -4,12 +4,12 @@ import fs from 'node:fs';
 type Item = { id: number; topic: string; question: string; answer: string; wrongOptions: string[] };
 const hash = (text: string) => createHash('sha256').update(text).digest('hex');
 
-// Position numbers are meaningful only within the exact ordered pilot sample.
-export function pilotDecisions() {
-  const text = fs.readFileSync('scripts/factcheck/science-pilot.tsv', 'utf8')
+// Position numbers are specific to one ordered export. Normalise Windows line endings.
+function decisions(file: string, count: number, digest: string) {
+  const text = fs.readFileSync('scripts/factcheck/' + file, 'utf8')
     .trim().replace(/\r\n/g, '\n').split('\n').slice(1);
-  if (text.length !== 150 || hash(text.join('\n')) !== '567f6b9587277848aee6ebc01166c3b870b1787026b3ab79355e31d25cb46f88')
-    throw new Error('Science pilot decisions have changed. Restore the reviewed file.');
+  if (text.length !== count || hash(text.join('\n')) !== digest)
+    throw new Error('Science decisions have changed. Restore the reviewed ' + file + '.');
   return text.map((line, i) => {
     const [position, recommendation, detail] = line.split('\t');
     if (+position !== i + 1 || !detail || !['Hold', 'Approve'].includes(recommendation))
@@ -18,6 +18,24 @@ export function pilotDecisions() {
       ? { recommendation, links: detail.split(' '), reason: undefined }
       : { recommendation, links: [], reason: detail };
   });
+}
+
+export function pilotDecisions() {
+  return decisions('science-pilot.tsv', 150, '567f6b9587277848aee6ebc01166c3b870b1787026b3ab79355e31d25cb46f88');
+}
+
+export function bodyDecisions() {
+  return decisions('science-body.tsv', 250, '208096c7de43e11811d0f5a4709de6fc30eabfeeecd8a7d52b188a68f45a3416');
+}
+
+export function reviewedBody(text: string) {
+  const report = JSON.parse(text.replace(/^\uFEFF/, ''));
+  const body: Item[] = report?.humanBody;
+  if (!Array.isArray(body) || body.length !== 250 || !Array.isArray(report.elements) || report.elements.length !== 0 ||
+      hash(JSON.stringify([body, report.elements])) !== '4539f9bc0ceaa6cafb69e09ebe3e4b1136a6ee15acf139fcf1acfab6d4f6f2d0')
+    throw new Error('Expected the original 250 Human Body questions in science-body.json.');
+  const checked = bodyDecisions();
+  return body.map((row, i) => ({ ...row, ...checked[i] }));
 }
 
 export function reviewedPilot(text: string) {

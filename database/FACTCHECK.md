@@ -778,6 +778,42 @@ from eligible Human Body records. It excludes the original Science review
 and the whole pilot by ID, including holds. Review `out/factcheck/science-body.json`
 separately. No questions from this file qualify for pilot approval.
 
+### Approve the first 250-question Human Body review
+
+Keep the original `science-review.json`, `science-pilot.json` and
+`science-body.json` in `out/factcheck`. Repeating earlier exports after an
+approval can change the set of questions. Run the read-only check first.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/science-reviewed.ts --body
+```
+
+Review `out/factcheck/science-body-decisions.json`. It contains 185
+recommendations with sources and 65 holds with reasons. The export included
+no wrong options. Check generated alternatives separately. The ordered
+questions and the decision table have separate SHA-256 fingerprints.
+The dry run checks the selected rows against SQL and skips matching rows
+that are already Ready and Verified. To record the manual approvals, run
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/science-reviewed.ts --body --commit
+```
+
+This uses the existing approval procedure and validity period. The 65
+excluded records keep their current status. A change to a selected question
+or a failure to record any approval causes a rollback.
+
+### Second Human Body sample
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/science-preview.ts --body-2
+```
+
+This read-only command samples up to 250 more eligible questions across the
+remaining Human Body IDs. It excludes all rows from the three earlier files
+above, including holds. It writes `out/factcheck/science-body-2.json` for a
+separate review and preserves the earlier exports.
+
 ### YouTube batch reports
 
 Run `npm run factcheck -- --youtube-batch <export-uuid> --only unchecked --dry-run --report out/youtube/check.csv`

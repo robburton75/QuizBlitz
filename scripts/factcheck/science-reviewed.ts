@@ -2,26 +2,30 @@
 import fs from 'node:fs';
 import { parseArgs } from 'node:util';
 import { reviewedScience } from './science-decisions';
-import { reviewedPilot } from './science-pilot';
+import { reviewedBody, reviewedPilot } from './science-pilot';
 import { signOff } from './sign-off';
 
 async function main() {
   const { values } = parseArgs({ options: {
-    commit: { type: 'boolean' }, 'follow-up': { type: 'boolean' }, pilot: { type: 'boolean' },
+    commit: { type: 'boolean' }, 'follow-up': { type: 'boolean' }, pilot: { type: 'boolean' }, body: { type: 'boolean' },
   } });
-  if (values.pilot) {
-    if (values['follow-up']) throw new Error('Choose one Science batch at a time.');
-    const input = 'science-pilot.json';
-    const rows = reviewedPilot(fs.readFileSync('out/factcheck/' + input, 'utf8'));
+  if ([values.pilot, values.body, values['follow-up']].filter(Boolean).length > 1)
+    throw new Error('Choose one Science batch at a time.');
+  if (values.pilot || values.body) {
+    const batch = values.body ? 'science-body' : 'science-pilot';
+    const input = batch + '.json';
+    const read = values.body ? reviewedBody : reviewedPilot;
+    const rows = read(fs.readFileSync('out/factcheck/' + input, 'utf8'));
     const selected = rows.filter(r => r.recommendation === 'Approve');
     const hold = rows.length - selected.length;
-    const file = 'out/factcheck/science-pilot-decisions.json';
+    const file = 'out/factcheck/' + batch + '-decisions.json';
     fs.writeFileSync(file, JSON.stringify({
       input, review: 'Questions and answers only. Check any generated options separately.',
       approve: selected.length, hold, rows,
     }, null, 2) + '\n');
-    console.log('Science pilot recommendations only. See', file);
-    await signOff('SCIENCE', 'Science review (Human Body pilot)', selected, hold, !!values.commit);
+    console.log('Science recommendations only. See', file);
+    const label = values.body ? 'Science review (Human Body 1)' : 'Science review (Human Body pilot)';
+    await signOff('SCIENCE', label, selected, hold, !!values.commit);
     return;
   }
   const followUp = !!values['follow-up'];
