@@ -30,6 +30,7 @@
  *   --name name               batch name (default produce-<start>-<days>d)
  *   --factcheck enforce|warn|off, --no-factcheck   override config/factcheck.config.json build.mode
  *   --concurrency n           Remotion tabs per render
+ *   --force                   render again even if a video file already exists (e.g. after a layout change)
  *   --plan-only               stop after writing quiz JSON and the manifest
  *   --no-covers               skip the cover images
  *   --dry-run                 print the slots and exit (no database)
@@ -168,6 +169,7 @@ const main = async () => {
       factcheck: { type: 'string' },
       'no-factcheck': { type: 'boolean', default: false },
       concurrency: { type: 'string' },
+      force: { type: 'boolean', default: false },
       'plan-only': { type: 'boolean', default: false },
       'no-covers': { type: 'boolean', default: false },
       'dry-run': { type: 'boolean', default: false },
@@ -300,6 +302,7 @@ const main = async () => {
       outputName: s.video!.OutputName,
       quiz: posix(workDir, s.quizFile!),
       theme: themeFor(s.themeCode!),
+      ...(s.slot.formatConfig.configOverrides ? { configOverrides: s.slot.formatConfig.configOverrides } : {}),
     }));
     const manifestPath = path.join(workDir, 'manifest.json');
     fs.writeFileSync(
@@ -319,6 +322,7 @@ const main = async () => {
     const tsxCli = require.resolve('tsx/cli');
     const args = [tsxCli, path.join(PROJECT_ROOT, 'scripts', 'batch-render.ts'), '--manifest', manifestPath];
     if (values.concurrency) args.push('--concurrency', values.concurrency);
+    if (values.force) args.push('--force');
     const child = spawnSync(process.execPath, args, { stdio: 'inherit', cwd: PROJECT_ROOT });
     const rendererExit = child.status ?? 1;
     const reportPath = path.join(renderDir, 'batch-report.json');

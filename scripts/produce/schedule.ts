@@ -8,6 +8,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import type { DeepPartial, VideoConfig } from '../../src/types';
 import { PROJECT_ROOT } from '../lib/content';
 
 export const DEFAULT_PRODUCTION_CONFIG = path.join(PROJECT_ROOT, 'config', 'production.config.json');
@@ -32,6 +33,8 @@ export interface FormatConfig {
   strictDifficulty?: boolean;
   /** Theme code to use instead of each category's default theme. */
   theme?: string;
+  /** Video config overrides for this format, e.g. { "video": { "width": 1920, "height": 1080 } } for widescreen. */
+  configOverrides?: DeepPartial<VideoConfig>;
 }
 
 export interface PlatformCaptionConfig {

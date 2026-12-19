@@ -151,7 +151,13 @@ npm run produce -- --start 2026-12-21 --days 7 --formats long10
 | --- | --- | --- | --- | --- |
 | `short3` | 3 | 42 s | YouTube Shorts, TikTok, Instagram Reels, Facebook Reels | every day, 12:00 and 18:00 |
 | `short5` | 5 | 67 s | YouTube Shorts, TikTok, Instagram Reels, Facebook Reels | every day, 20:00 |
-| `long10` | 10 | 122 s | YouTube | Sundays, 17:00 |
+| `long10` | 10 | 122 s | YouTube (1920 x 1080 widescreen) | Sundays, 17:00 |
+
+The 10-question quiz is rendered widescreen, because YouTube files any vertical video of up to 3 minutes as
+a Short. Its format sets `configOverrides` (`video.width` 1920, `video.height` 1080 and a smaller safe area);
+any format can override the video config the same way. In widescreen the question screen puts the question
+and timer on the left and the options on the right, and the answer screen puts the answer on the left and
+the explanation and fun fact on the right. Portrait videos look exactly as before.
 
 That is 22 videos a week. Change the times, days (`weekdays`), category lists, difficulty, theme or
 platforms per format there; add a format by adding an entry (its id starts every video name).
@@ -182,7 +188,7 @@ out/publish/produce-2026-12-21-7d/
 ├── publish-queue.json       the same as JSON, for a future uploader
 ├── production-report.json   every slot: video, category, status, fallbacks and replans
 └── short3-20261221-1-geography/
-    ├── video.mp4            1080 x 1920 H.264 with music
+    ├── video.mp4            H.264 with music: 1080 x 1920 (shorts) or 1920 x 1080 (long10)
     ├── cover.jpg            the hook screen, for a cover or thumbnail
     ├── metadata.json        format, duration, music track, posting time, per-platform posts, answer key
     ├── youtube_shorts.txt   title + description
@@ -194,7 +200,8 @@ platform (`captions.platforms.<PLATFORM>.maxHashtags`): Instagram allows at most
 2025, so it gets 5. The 10-question YouTube description lists chapters (`0:00 Question 1` ...), one per
 question, because YouTube needs each chapter to be at least 10 seconds.
 
-Batch name: `produce-<start>-<days>d` (`--name` to change it). Exit code 1 if any slot needs attention, so
+Batch name: `produce-<start>-<days>d` (`--name` to change it). `--force` renders again even where a video
+file already exists (for example after changing a layout). Exit code 1 if any slot needs attention, so
 it can run from a scheduler. `--concurrency n` and `REMOTION_BROWSER_EXECUTABLE` work as for `npm run batch`.
 
 ## Using a local Chrome

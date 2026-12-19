@@ -24,7 +24,11 @@
       "platforms": ["YOUTUBE"],
       "postTimes": ["17:00"],
       "weekdays": ["Sun"],
-      "categories": ["GEOGRAPHY", "HISTORY", "SCIENCE", "SPORT", "GENERAL_KNOWLEDGE"]
+      "categories": ["GEOGRAPHY", "HISTORY", "SCIENCE", "SPORT", "GENERAL_KNOWLEDGE"],
+      "configOverrides": {
+        "video": { "width": 1920, "height": 1080 },
+        "layout": { "safeArea": { "top": 70, "right": 120, "bottom": 70, "left": 120 } }
+      }
     }
   },
 

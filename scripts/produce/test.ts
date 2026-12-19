@@ -37,6 +37,15 @@ test('the shipped production config is valid', () => {
   assert.deepEqual(real.formats.long10.platforms, ['YOUTUBE']);
 });
 
+test('the 10-question format renders widescreen 1920x1080, the shorts vertical', () => {
+  const real = loadProductionConfig();
+  const long = loadConfig(undefined, real.formats.long10.configOverrides);
+  assert.equal(long.video.width, 1920);
+  assert.equal(long.video.height, 1080);
+  const short = loadConfig(undefined, real.formats.short3.configOverrides);
+  assert.ok(short.video.height > short.video.width);
+});
+
 test('slots: daily shorts, weekly long quiz, posting order', () => {
   const slots = buildSlots(cfg, { start: '2026-12-21', days: 7 });
   assert.equal(slots.filter((s) => s.format === 'short3').length, 14);
