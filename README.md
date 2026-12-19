@@ -37,6 +37,8 @@ Requires Node 18.17+. On first render Remotion downloads Chrome Headless Shell a
 | `npm run batch:sample` | Renders those 100 sample videos (or `./batch/render-sample-100.sh`) |
 | `npm run validate` | Validates all config, themes, quizzes, jobs and music files without rendering |
 | `npm run music:compose` | Rebuilds the background-music library in `public/assets/music/` from code ([Background music](#background-music)) |
+| `npm run produce -- --start <date> --days 7` | **Database to publish-ready videos in one go** ([Producing videos](#producing-videos-from-the-database)) |
+| `npm run produce:test` | Checks the production schedule and captions |
 | `npm run typecheck` | `tsc --noEmit` |
 
 Every script prints its full options with `--help`.
@@ -128,6 +130,72 @@ so it replaces the sample generator. See [database/README.md](database/README.md
 | `npm run db:export -- --start <date> --days 7 --per-day 3` | Plans videos, fact-checks every question again (swapping any that fail), writes quiz JSON + manifest |
 | `npm run db:sync -- <batch-report.json>` | Records rendered / failed videos |
 | `npm run db:test` | End-to-end test against a scratch database |
+
+## Producing videos from the database
+
+`npm run produce` runs the whole chain: it picks questions from the question bank, fills the quiz
+templates, renders the MP4s and packs everything needed to post them. It reads the database only through
+its existing procedures and views (`video.usp_PlanVideo`, `video.usp_GetVideoJson`, `video.usp_SetVideoStatus`,
+`video.vVideoSummary`) and posts nothing.
+
+```bash
+npm run produce -- --start 2026-12-21 --days 7              # a week of videos, rendered and packaged
+npm run produce -- --start 2026-12-21 --days 7 --dry-run    # just show the slots
+npm run produce -- --start 2026-12-21 --days 7 --plan-only  # select + quiz JSON, render later
+npm run produce -- --start 2026-12-21 --days 7 --formats long10
+```
+
+**What gets made** is set in `config/production.config.json`:
+
+| Format | Questions | Length | Platforms | Default schedule (Europe/London) |
+| --- | --- | --- | --- | --- |
+| `short3` | 3 | 42 s | YouTube Shorts, TikTok, Instagram Reels, Facebook Reels | every day, 12:00 and 18:00 |
+| `short5` | 5 | 67 s | YouTube Shorts, TikTok, Instagram Reels, Facebook Reels | every day, 20:00 |
+| `long10` | 10 | 122 s | YouTube | Sundays, 17:00 |
+
+That is 22 videos a week. Change the times, days (`weekdays`), category lists, difficulty, theme or
+platforms per format there; add a format by adding an entry (its id starts every video name).
+
+**Steps** (all safe to run again):
+
+1. **Slots.** Every posting time in the date range is a slot, named `<format>-<yyyymmdd>-<n>`. Categories
+   take turns in a rotation counted from the calendar, so the same slot always gets the same first choice,
+   and one day's videos start on different categories.
+2. **Select.** `video.usp_PlanVideo` picks the questions (cooldowns, no repeated answers or Related
+   questions, least used first). A category without enough eligible questions falls back to the next one,
+   avoiding categories the day already has. The video is named `<slot>-<category>`, e.g.
+   `short3-20261221-1-geography`. A slot that already has a video from an earlier run keeps it.
+3. **Check.** The build-time fact check (`config/factcheck.config.json`, or `--factcheck`) swaps questions a
+   source disagrees with. A video it drops is planned again.
+4. **Fill.** `video.usp_GetVideoJson` gives the quiz JSON, checked by the renderer's own validator, in
+   `batch/<batch>/quizzes/`. If the database refuses to export a planned video (for example a question has
+   since been held for review), that video is cancelled, which frees its questions, and the slot is planned
+   again.
+5. **Render.** `npm run batch` renders the manifest in posting order, so the music rotation never gives two
+   neighbouring posts the same track. Finished videos are skipped on a re-run.
+6. **Record.** Each video is marked Rendered or Failed in the database.
+7. **Package.** `out/publish/<batch>/`:
+
+```
+out/publish/produce-2026-12-21-7d/
+├── publish-queue.csv        every post in posting order: local + UTC time, platform, file, title, caption
+├── publish-queue.json       the same as JSON, for a future uploader
+├── production-report.json   every slot: video, category, status, fallbacks and replans
+└── short3-20261221-1-geography/
+    ├── video.mp4            1080 x 1920 H.264 with music
+    ├── cover.jpg            the hook screen, for a cover or thumbnail
+    ├── metadata.json        format, duration, music track, posting time, per-platform posts, answer key
+    ├── youtube_shorts.txt   title + description
+    ├── tiktok.txt  instagram_reels.txt  facebook_reels.txt   captions
+```
+
+Captions never give answers away (the answer key is only in `metadata.json`). Hashtags are capped per
+platform (`captions.platforms.<PLATFORM>.maxHashtags`): Instagram allows at most 5 per post since December
+2025, so it gets 5. The 10-question YouTube description lists chapters (`0:00 Question 1` ...), one per
+question, because YouTube needs each chapter to be at least 10 seconds.
+
+Batch name: `produce-<start>-<days>d` (`--name` to change it). Exit code 1 if any slot needs attention, so
+it can run from a scheduler. `--concurrency n` and `REMOTION_BROWSER_EXECUTABLE` work as for `npm run batch`.
 
 ## Using a local Chrome
 
