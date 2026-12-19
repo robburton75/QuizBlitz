@@ -886,6 +886,41 @@ test('Second Hobbies and Pastimes review rejects substitute samples and links re
   assert.ok(second[65].links.some(link => new URL(link).hostname === 'media.wizards.com'));
 });
 
+test('Third Hobbies and Pastimes review separates new facts, repeats and ambiguous game rules', () => {
+  const review = reviewFor('HOBBIES_PASTIMES')!;
+  const rows = Array.from({ length: 250 }, (_, id) => ({ id }));
+  assert.throws(() => review.reviewed(JSON.stringify({ category: review.category, rows }), 3),
+    /category-hobbies_pastimes-3.json/);
+  const batches = [1, 2, 3].map(batch => review.getDecisions(batch));
+  const third = batches[2];
+  assert.equal(third.filter(r => r.recommendation === 'Approve').length, 151);
+  assert.equal(third.filter(r => r.recommendation === 'Hold').length, 99);
+  const repeats = third.filter(r => r.reason?.startsWith('Repeats'));
+  assert.equal(repeats.length, 38);
+  assert.equal(repeats.filter(r => r.reason!.includes('batch 1')).length, 13);
+  assert.equal(repeats.filter(r => r.reason!.includes('batch 2')).length, 15);
+  for (const [i, r] of third.entries()) {
+    if (r.recommendation === 'Approve') {
+      assert.ok(r.links.length && r.links.every(link => new URL(link).protocol === 'https:'));
+    } else {
+      assert.ok(r.reason && !r.links.length);
+      if (!r.reason.startsWith('Repeats')) continue;
+      const refs = Array.from(r.reason.matchAll(/(?:batch (\d+) )?row (\d+)/g));
+      assert.ok(refs.length);
+      for (const [, batch, row] of refs) {
+        const original = batches[Number(batch ?? 3) - 1][Number(row) - 1];
+        assert.ok(original && original !== r);
+        // Both sticker counts and both dice-bubble clues need clarification.
+        const sharedAmbiguity = (i === 59 && row === '37') || (i === 178 && row === '236');
+        assert.equal(original.recommendation, sharedAmbiguity ? 'Hold' : 'Approve');
+      }
+    }
+  }
+  assert.match(third[75].reason!, /euchre/);
+  assert.match(third[235].reason!, /Headache/);
+  assert.ok(third[166].links.some(link => link.endsWith('/life.pdf')));
+});
+
 test('Science pilot rejects substitute reports and records evidence or a reason for all 150 decisions', () => {
   const humanBody = Array.from({ length: 150 }, (_, id) => ({ id }));
   const elements = Array.from({ length: 37 }, (_, id) => ({ id: 200 + id }));

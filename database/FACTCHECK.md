@@ -1115,6 +1115,31 @@ npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category HOBB
 The command checks the second export and its decisions, checks the selected
 database records, skips verified ready rows and leaves all holds unchanged.
 
+### Hobbies & Pastimes review 3
+
+Keep all three original exports in `out/factcheck`. Preview the third batch with
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category HOBBIES_PASTIMES --batch 3
+```
+
+Inspect the sources and reasons in
+`out/factcheck/category-hobbies_pastimes-3-decisions.json`. Of 250 questions,
+151 are recommended for approval. Of the 99 holds, 13 revisit the first batch,
+15 revisit the second, 10 repeat clues in this sample and 61 need clarification
+or stronger evidence. Row numbers start at 1. Both versions of the sticker
+count (37 and 60) and the dice bubble (179 and 236) remain held.
+
+The review covers the question and answer. Check any generated choices
+separately. After reviewing the preview, record the approvals with
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category HOBBIES_PASTIMES --batch 3 --commit
+```
+
+The command checks the original export, decisions and selected database
+records. It skips verified ready rows and leaves all holds unchanged.
+
 ### Next Hobbies & Pastimes sample
 
 To sample up to 250 more questions, run
@@ -1123,12 +1148,12 @@ To sample up to 250 more questions, run
 npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category HOBBIES_PASTIMES --next
 ```
 
-The read-only scan checks `category-hobbies_pastimes.json` and
-`category-hobbies_pastimes-2.json` in `out/factcheck`. It excludes all 500
-reviewed IDs, including holds, and writes `category-hobbies_pastimes-3.json`
-in the same folder. Rerunning the scan refreshes this third file.
-Different IDs can still cover the same fact, so compare new clues with
-earlier samples.
+The read-only scan checks `category-hobbies_pastimes.json`,
+`category-hobbies_pastimes-2.json` and `category-hobbies_pastimes-3.json`
+in `out/factcheck`. It excludes all 750 reviewed IDs, including holds, and
+writes `category-hobbies_pastimes-4.json` in the same folder. Rerunning the
+scan refreshes the fourth file. Compare new clues with prior samples to
+catch facts that recur under different IDs.
 
 ### YouTube batch reports
 
