@@ -1,0 +1,55 @@
+{
+  "$comment": "Production schedule for npm run produce: which quiz formats are made, how often, for which platforms, and the captions that go with them. See README.md > Producing videos from the database.",
+
+  "timezone": "Europe/London",
+
+  "categories": ["GEOGRAPHY", "HISTORY", "SCIENCE", "SPORT", "GENERAL_KNOWLEDGE", "MYTHOLOGY", "FILM", "MUSIC"],
+
+  "formats": {
+    "short3": {
+      "label": "3-question short",
+      "questions": 3,
+      "platforms": ["YOUTUBE_SHORTS", "TIKTOK", "INSTAGRAM_REELS", "FACEBOOK_REELS"],
+      "postTimes": ["12:00", "18:00"]
+    },
+    "short5": {
+      "label": "5-question short",
+      "questions": 5,
+      "platforms": ["YOUTUBE_SHORTS", "TIKTOK", "INSTAGRAM_REELS", "FACEBOOK_REELS"],
+      "postTimes": ["20:00"]
+    },
+    "long10": {
+      "label": "10-question YouTube quiz",
+      "questions": 10,
+      "platforms": ["YOUTUBE"],
+      "postTimes": ["17:00"],
+      "weekdays": ["Sun"],
+      "categories": ["GEOGRAPHY", "HISTORY", "SCIENCE", "SPORT", "GENERAL_KNOWLEDGE"],
+      "configOverrides": {
+        "video": { "width": 1920, "height": 1080 },
+        "layout": { "safeArea": { "top": 70, "right": 120, "bottom": 70, "left": 120 } }
+      }
+    }
+  },
+
+  "captions": {
+    "hashtags": ["quiz", "trivia", "quiztime"],
+    "categoryHashtags": {
+      "Geography": ["geography", "geographyquiz"],
+      "History": ["history", "historyquiz"],
+      "Science": ["science", "sciencequiz"],
+      "Sport": ["sports", "sportsquiz"],
+      "General Knowledge": ["generalknowledge", "pubquiz"],
+      "Mythology": ["mythology", "greekmythology"],
+      "Film": ["movies", "moviequiz"],
+      "Music": ["music", "musicquiz"]
+    },
+    "platforms": {
+      "YOUTUBE_SHORTS": { "maxHashtags": 3, "extraHashtags": ["shorts"], "titleMax": 100 },
+      "YOUTUBE":        { "maxHashtags": 3, "titleMax": 100, "chapters": true },
+      "TIKTOK":         { "maxHashtags": 5, "extraHashtags": ["fyp"] },
+      "INSTAGRAM_REELS":{ "maxHashtags": 5 },
+      "FACEBOOK_REELS": { "maxHashtags": 3 }
+    }
+  }
+}

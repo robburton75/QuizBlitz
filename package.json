@@ -16,6 +16,8 @@
     "batch": "tsx scripts/batch-render.ts",
     "batch:generate": "tsx scripts/generate-sample-batch.ts",
     "batch:sample": "tsx scripts/batch-render.ts --manifest batch/sample-100/manifest.json",
+    "produce": "tsx scripts/produce/run.ts",
+    "produce:test": "tsx scripts/produce/test.ts",
     "db:build": "tsx scripts/db/build.ts",
     "db:ingest": "tsx scripts/db/ingest.ts",
     "db:export": "tsx scripts/db/export.ts",
