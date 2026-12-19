@@ -921,6 +921,40 @@ test('Third Hobbies and Pastimes review separates new facts, repeats and ambiguo
   assert.ok(third[166].links.some(link => link.endsWith('/life.pdf')));
 });
 
+test('Fourth Hobbies and Pastimes review checks references across all four samples', () => {
+  const review = reviewFor('HOBBIES_PASTIMES')!;
+  const rows = Array.from({ length: 250 }, (_, id) => ({ id }));
+  assert.throws(() => review.reviewed(JSON.stringify({ category: review.category, rows }), 4),
+    /category-hobbies_pastimes-4.json/);
+  const batches = [1, 2, 3, 4].map(batch => review.getDecisions(batch));
+  const fourth = batches[3];
+  assert.equal(fourth.filter(r => r.recommendation === 'Approve').length, 140);
+  assert.equal(fourth.filter(r => r.recommendation === 'Hold').length, 110);
+  const repeats = fourth.filter(r => r.reason?.startsWith('Repeats'));
+  assert.equal(repeats.length, 53);
+  assert.deepEqual([1, 2, 3].map(n => repeats.filter(r => r.reason!.includes('batch ' + n)).length), [16, 16, 13]);
+  for (const [i, r] of fourth.entries()) {
+    if (r.recommendation === 'Approve') {
+      assert.ok(r.links.length && r.links.every(link => new URL(link).protocol === 'https:'));
+    } else {
+      assert.ok(r.reason && !r.links.length);
+      if (!r.reason.startsWith('Repeats')) continue;
+      const refs = Array.from(r.reason.matchAll(/(?:batch (\d+) )?row (\d+)/g));
+      assert.ok(refs.length);
+      for (const [, batch, row] of refs) {
+        const original = batches[Number(batch ?? 4) - 1][Number(row) - 1];
+        assert.ok(original && original !== r);
+        // Both questions about the board illustration need a specific edition.
+        const sameIllustration = i === 101 && !batch && row === '101';
+        assert.equal(original.recommendation, sameIllustration ? 'Hold' : 'Approve');
+      }
+    }
+  }
+  assert.match(fourth[39].reason!, /extra occurrence/);
+  assert.match(fourth[65].reason!, /2014/);
+  assert.ok(fourth[190].links.some(link => link.endsWith('/monins.pdf')));
+});
+
 test('Science pilot rejects substitute reports and records evidence or a reason for all 150 decisions', () => {
   const humanBody = Array.from({ length: 150 }, (_, id) => ({ id }));
   const elements = Array.from({ length: 37 }, (_, id) => ({ id: 200 + id }));

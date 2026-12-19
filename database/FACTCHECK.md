@@ -939,10 +939,10 @@ npm exec --offline -- tsx scripts/factcheck/science-preview.ts --body-6
 ### First sample for another category
 
 To explore a category without an existing review, use its code from the stock
-report. For example, this command creates `out/factcheck/category-mythology.json`.
+report. For example, this command creates `out/factcheck/category-technology.json`.
 
 ```powershell
-npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category MYTHOLOGY
+npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category TECHNOLOGY
 ```
 
 This command reads active selectable Unsupported rows, repeats the local
@@ -1140,6 +1140,31 @@ npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category HOBB
 The command checks the original export, decisions and selected database
 records. It skips verified ready rows and leaves all holds unchanged.
 
+### Hobbies & Pastimes review 4
+
+Keep the four original exports in `out/factcheck`. Preview the fourth batch with
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category HOBBIES_PASTIMES --batch 4
+```
+
+Inspect the sources and reasons in
+`out/factcheck/category-hobbies_pastimes-4-decisions.json`. Of 250 questions,
+140 are recommended for approval and 110 stay held. The holds include 45 facts
+from previous samples (16, 16 and 13 respectively), eight repeats within this
+sample and 57 other issues. For example, row 40 overlooks duplicate letters in
+Wordle and row 66 dates a 2014 promotion to 2016. Row numbers start at 1.
+The export contained no alternative answers. Check generated choices separately.
+
+To apply the approvals after checking the preview, run
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category HOBBIES_PASTIMES --batch 4 --commit
+```
+
+The command checks the original export, decisions and selected database
+records. It skips verified ready rows and leaves all holds unchanged.
+
 ### Next Hobbies & Pastimes sample
 
 To sample up to 250 more questions, run
@@ -1148,12 +1173,12 @@ To sample up to 250 more questions, run
 npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category HOBBIES_PASTIMES --next
 ```
 
-The read-only scan checks `category-hobbies_pastimes.json`,
-`category-hobbies_pastimes-2.json` and `category-hobbies_pastimes-3.json`
-in `out/factcheck`. It excludes all 750 reviewed IDs, including holds, and
-writes `category-hobbies_pastimes-4.json` in the same folder. Rerunning the
-scan refreshes the fourth file. Compare new clues with prior samples to
-catch facts that recur under different IDs.
+The read-only scan checks `category-hobbies_pastimes.json` and the files
+ending in `-2.json`, `-3.json` and `-4.json` in `out/factcheck`. It excludes
+all 1,000 reviewed IDs, including holds, and writes
+`category-hobbies_pastimes-5.json` in the same folder. Rerunning the scan
+refreshes the fifth file. Compare clues across samples to catch facts that
+recur under different IDs.
 
 ### YouTube batch reports
 
