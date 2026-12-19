@@ -856,6 +856,36 @@ test('Hobbies and Pastimes records evidence, holds ambiguous clues and excludes 
   }
 });
 
+test('Second Hobbies and Pastimes review rejects substitute samples and links repeats to approved facts', () => {
+  const review = reviewFor('HOBBIES_PASTIMES')!;
+  const rows = Array.from({ length: 250 }, (_, id) => ({ id }));
+  const fake = JSON.stringify({ category: review.category, rows });
+  assert.throws(() => review.reviewed(fake, 2), /category-hobbies_pastimes-2.json/);
+  const first = review.getDecisions(1);
+  const second = review.getDecisions(2);
+  assert.equal(second.filter(r => r.recommendation === 'Approve').length, 175);
+  assert.equal(second.filter(r => r.recommendation === 'Hold').length, 75);
+  const repeats = second.filter(r => r.reason?.startsWith('Repeats'));
+  assert.equal(repeats.length, 21);
+  assert.equal(repeats.filter(r => r.reason!.includes('batch 1')).length, 14);
+  for (const r of second) {
+    if (r.recommendation === 'Approve') {
+      assert.ok(r.links.length && r.links.every(link => new URL(link).protocol === 'https:'));
+    } else {
+      assert.ok(r.reason && !r.links.length);
+      if (r.reason.startsWith('Repeats')) {
+        const refs = Array.from(r.reason.matchAll(/(batch 1 )?row (\d+)/g));
+        assert.ok(refs.length);
+        for (const [, prior, row] of refs)
+          assert.equal((prior ? first : second)[Number(row) - 1]?.recommendation, 'Approve');
+      }
+    }
+  }
+  assert.match(second[52].reason!, /compression/);
+  assert.match(second[171].reason!, /Castling/);
+  assert.ok(second[65].links.some(link => new URL(link).hostname === 'media.wizards.com'));
+});
+
 test('Science pilot rejects substitute reports and records evidence or a reason for all 150 decisions', () => {
   const humanBody = Array.from({ length: 150 }, (_, id) => ({ id }));
   const elements = Array.from({ length: 37 }, (_, id) => ({ id: 200 + id }));

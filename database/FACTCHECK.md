@@ -1090,16 +1090,45 @@ Both commands check the ordered export and decision fingerprints and
 compare the selected records with the database. Commit skips already
 verified ready rows and leaves all excluded records unchanged.
 
+### Hobbies & Pastimes review 2
+
+Keep both original exports in `out/factcheck`. Preview the second batch with
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category HOBBIES_PASTIMES --batch 2
+```
+
+Inspect the evidence and hold reasons in
+`out/factcheck/category-hobbies_pastimes-2-decisions.json`. Of the 250
+questions, 175 are recommended for approval and 75 remain held. Fourteen
+repeat facts from the first batch, seven repeat facts in this sample and
+54 need clarification or stronger evidence. Row numbers start at 1.
+The review covers the question and answer only. Check any generated
+answer choices separately.
+
+To record the recommendations after inspecting the preview, run
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category HOBBIES_PASTIMES --batch 2 --commit
+```
+
+The command checks the second export and its decisions, checks the selected
+database records, skips verified ready rows and leaves all holds unchanged.
+
+### Next Hobbies & Pastimes sample
+
 To sample up to 250 more questions, run
 
 ```powershell
 npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category HOBBIES_PASTIMES --next
 ```
 
-The read-only scan checks the first export and excludes all 250 IDs,
-including holds. It writes `out/factcheck/category-hobbies_pastimes-2.json`.
-Rerunning the scan refreshes this second file. Different IDs can still
-cover the same fact, so compare new clues with earlier samples.
+The read-only scan checks `category-hobbies_pastimes.json` and
+`category-hobbies_pastimes-2.json` in `out/factcheck`. It excludes all 500
+reviewed IDs, including holds, and writes `category-hobbies_pastimes-3.json`
+in the same folder. Rerunning the scan refreshes this third file.
+Different IDs can still cover the same fact, so compare new clues with
+earlier samples.
 
 ### YouTube batch reports
 

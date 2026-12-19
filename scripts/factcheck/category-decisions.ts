@@ -67,6 +67,10 @@ const hobbies = createReview('HOBBIES_PASTIMES', 'Hobbies & Pastimes', [
     exportHash: '0250dd0c1ef6851480c7a1c11bb7e832a3316666fb5d3a14da538b26b3302bf0',
     decisionHash: '41f846e0c67f855792109e3465d249bde7cb8a30abac556a5d9b91733cc4d507',
   },
+  {
+    exportHash: '15c93efbe751cce4cc32a4621008913e8a5f5ab1767072b8b636f925ce481075',
+    decisionHash: '3f0ccd6f1156ab045a6627fd2d485ad096b59cb461c42da63cc05904e3b297f6',
+  },
 ]);
 
 export function reviewFor(category: string) {
