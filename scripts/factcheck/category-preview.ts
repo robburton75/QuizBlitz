@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import { parseArgs } from 'node:util';
 import { connect, readSettings } from '../db/lib/db';
-import { mythologyName, reviewedMythologyCount, reviewedMythologyIds } from './category-decisions';
+import { reviewFor } from './category-decisions';
 import { loadFactCheckConfig } from './config';
 import { loadBankQuestions } from './db';
 import { FactChecker } from './engine';
@@ -14,13 +14,13 @@ async function main() {
   if (!category || !/^[A-Z][A-Z0-9_]{0,63}$/.test(category))
     throw new Error('Supply a stock category code, for example --category MYTHOLOGY.');
 
-  if (values.next && category !== 'MYTHOLOGY')
-    throw new Error('Only MYTHOLOGY has reviewed samples for --next.');
-  const name = values.next ? mythologyName(reviewedMythologyCount + 1) : 'category-' + category.toLowerCase();
+  const review = reviewFor(category);
+  if (values.next && !review) throw new Error('No reviewed samples for ' + category + '. Omit --next.');
+  const name = values.next && review ? review.name(review.count + 1) : 'category-' + category.toLowerCase();
   const output = 'out/factcheck/' + name + '.json';
-  if (!values.next && category === 'MYTHOLOGY' && fs.existsSync(output))
-    throw new Error('Keeping the original Mythology export. Use --next for the next sample.');
-  const previous = values.next ? reviewedMythologyIds(file => fs.readFileSync(file, 'utf8')) : new Set<number>();
+  if (!values.next && review && fs.existsSync(output))
+    throw new Error('Keeping the original ' + review.label + ' export. Use --next for the next sample.');
+  const previous = values.next && review ? review.previousIds(file => fs.readFileSync(file, 'utf8')) : new Set<number>();
 
   const cfg = loadFactCheckConfig();
   const checker = new FactChecker({ ...cfg, offline: true });

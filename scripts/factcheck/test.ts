@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { mythologyDecisions, mythologyName, reviewedMythology, reviewedMythologyCount, reviewedMythologyIds } from './category-decisions';
+import { reviewFor, mythologyDecisions, mythologyName, reviewedMythology, reviewedMythologyCount, reviewedMythologyIds } from './category-decisions';
 import { bodyDecisions, bodyName, pilotDecisions, reviewedBody, reviewedBodyCount, reviewedPilot } from './science-pilot';
 import { reviewedScience, scienceHolds } from './science-decisions';
 import { parseNouns, scienceCandidate, scienceFollowUp, sciencePilotSymbols, scienceSample, scienceSearch } from './science-search';
@@ -817,6 +817,42 @@ test('Fourth Mythology review keeps the supported Damon account and holds the re
   for (const r of checked) {
     if (r.recommendation === 'Hold') assert.ok(r.reason && !r.links.length);
     else assert.ok(r.links.length && r.links.every(link => new URL(link).protocol === 'https:'));
+  }
+});
+
+test('Hobbies and Pastimes uses its own export and rejects substitute questions or batches', () => {
+  const review = reviewFor('HOBBIES_PASTIMES')!;
+  assert.equal(review.name(1), 'category-hobbies_pastimes');
+  assert.equal(review.name(2), 'category-hobbies_pastimes-2');
+  assert.equal(reviewFor('MYTHOLOGY')?.name(1), 'category-mythology');
+  assert.equal(reviewFor('OTHER'), undefined);
+  assert.throws(() => review.getDecisions(review.count + 1), /No decisions/);
+  const rows = Array.from({ length: 250 }, (_, id) => ({ id, question: 'Replacement' }));
+  for (const category of ['MYTHOLOGY', 'HOBBIES_PASTIMES']) {
+    const fake = JSON.stringify({ category, rows });
+    assert.throws(() => review.reviewed(fake), /category-hobbies_pastimes.json/);
+    assert.throws(() => review.previousIds(() => fake), /original 250/);
+  }
+});
+
+test('Hobbies and Pastimes records evidence, holds ambiguous clues and excludes repeated facts', () => {
+  const checked = reviewFor('HOBBIES_PASTIMES')!.getDecisions();
+  assert.equal(checked.filter(r => r.recommendation === 'Approve').length, 177);
+  assert.equal(checked.filter(r => r.recommendation === 'Hold').length, 73);
+  assert.equal(checked.filter(r => r.reason?.startsWith('Repeats')).length, 9);
+  assert.match(checked[30].reason!, /queen/);
+  assert.match(checked[179].reason!, /Omaha/);
+  assert.ok(checked[123].links.some(link => link.includes('pagat.com')));
+  for (const r of checked) {
+    if (r.recommendation === 'Approve') {
+      assert.ok(r.links.length && r.links.every(link => new URL(link).protocol === 'https:'));
+    } else {
+      assert.ok(r.reason && !r.links.length);
+      if (r.reason.startsWith('Repeats')) {
+        const row = Number(/row (\d+)/.exec(r.reason)?.[1]);
+        assert.equal(checked[row - 1]?.recommendation, 'Approve');
+      }
+    }
   }
 });
 

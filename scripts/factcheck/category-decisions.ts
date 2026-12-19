@@ -2,8 +2,48 @@ import { decisions, hash } from './review-file';
 
 type Item = { id: number; topic: string; question: string; answer: string; wrongOptions: string[] };
 
-// Each decision position belongs to exactly one ordered export.
-const batches = [
+type Batch = { exportHash: string; decisionHash: string };
+
+// Each decision position belongs to exactly one category and ordered export.
+function createReview<C extends string>(category: C, label: string, batches: Batch[]) {
+  function name(batch: number) {
+    return 'category-' + category.toLowerCase() + (batch === 1 ? '' : '-' + batch);
+  }
+
+  function batchInfo(batch: number) {
+    const info = batches[batch - 1];
+    if (!info) throw new Error('No decisions for this ' + label + ' batch.');
+    return info;
+  }
+
+  function getDecisions(batch = 1) {
+    return decisions(name(batch) + '.tsv', 250, batchInfo(batch).decisionHash);
+  }
+
+  function reviewed(text: string, batch = 1) {
+    const info = batchInfo(batch);
+    const report = JSON.parse(text.replace(/^\uFEFF/, ''));
+    const rows: Item[] = report?.rows;
+    if (report?.category !== category || !Array.isArray(rows) || rows.length !== 250 ||
+        hash(JSON.stringify([report.category, rows])) !== info.exportHash)
+      throw new Error('Expected the original 250 questions in ' + name(batch) + '.json.');
+    const checked = getDecisions(batch);
+    return rows.map((row, i) => ({ ...row, ...checked[i] }));
+  }
+
+  function previousIds(read: (file: string) => string) {
+    const ids = new Set<number>();
+    for (let batch = 1; batch <= batches.length; batch++) {
+      const text = read('out/factcheck/' + name(batch) + '.json');
+      for (const row of reviewed(text, batch)) ids.add(row.id);
+    }
+    return ids;
+  }
+
+  return { category, label, count: batches.length, name, getDecisions, reviewed, previousIds };
+}
+
+const mythology = createReview('MYTHOLOGY', 'Mythology', [
   {
     exportHash: '806fe508839778f45f04a4a5ef3f419222992d2abcad6a0a93749810d9e8a200',
     decisionHash: '5e641026958f5411228376f89d6672823dcec17955fba261ad7291095dfdb07a',
@@ -20,40 +60,20 @@ const batches = [
     exportHash: '0a112613d11df45b17cd7fbb8a8bdcb1e9366771720c750b9e59b37e7ba6813c',
     decisionHash: '19bf3d92109c04796c476a8b36b90be94166a2950bdebeb529aba8e613a1a9c8',
   },
-];
+]);
 
-export const reviewedMythologyCount = batches.length;
+const hobbies = createReview('HOBBIES_PASTIMES', 'Hobbies & Pastimes', [
+  {
+    exportHash: '0250dd0c1ef6851480c7a1c11bb7e832a3316666fb5d3a14da538b26b3302bf0',
+    decisionHash: '41f846e0c67f855792109e3465d249bde7cb8a30abac556a5d9b91733cc4d507',
+  },
+]);
 
-export function mythologyName(batch: number) {
-  return batch === 1 ? 'category-mythology' : 'category-mythology-' + batch;
+export function reviewFor(category: string) {
+  return [mythology, hobbies].find(review => review.category === category);
 }
 
-function batchInfo(batch: number) {
-  const info = batches[batch - 1];
-  if (!info) throw new Error('No decisions for this Mythology batch.');
-  return info;
-}
-
-export function mythologyDecisions(batch = 1) {
-  return decisions(mythologyName(batch) + '.tsv', 250, batchInfo(batch).decisionHash);
-}
-
-export function reviewedMythology(text: string, batch = 1) {
-  const info = batchInfo(batch);
-  const report = JSON.parse(text.replace(/^\uFEFF/, ''));
-  const rows: Item[] = report?.rows;
-  if (report?.category !== 'MYTHOLOGY' || !Array.isArray(rows) || rows.length !== 250 ||
-      hash(JSON.stringify([report.category, rows])) !== info.exportHash)
-    throw new Error('Expected the original 250 questions in ' + mythologyName(batch) + '.json.');
-  const checked = mythologyDecisions(batch);
-  return rows.map((row, i) => ({ ...row, ...checked[i] }));
-}
-
-export function reviewedMythologyIds(read: (file: string) => string) {
-  const ids = new Set<number>();
-  for (let batch = 1; batch <= reviewedMythologyCount; batch++) {
-    const text = read('out/factcheck/' + mythologyName(batch) + '.json');
-    for (const row of reviewedMythology(text, batch)) ids.add(row.id);
-  }
-  return ids;
-}
+export const {
+  name: mythologyName, count: reviewedMythologyCount, getDecisions: mythologyDecisions,
+  reviewed: reviewedMythology, previousIds: reviewedMythologyIds,
+} = mythology;

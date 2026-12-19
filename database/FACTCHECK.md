@@ -949,8 +949,9 @@ This command reads active selectable Unsupported rows, repeats the local
 eligibility checks and samples up to 250 questions at evenly spaced positions
 in ID order. It makes no SQL changes or online lookups. The sample includes
 the topic, answer and existing alternatives for review. The first sample
-does not exclude previous IDs. For Mythology the command protects an existing
-first export from replacement. For other categories it replaces the sample.
+does not exclude previous IDs. The command protects the original
+first exports for Mythology and Hobbies & Pastimes. For other categories
+it replaces the sample.
 
 ### Mythology review 1
 
@@ -1063,6 +1064,42 @@ npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category MYTHO
 
 The command now writes `out/factcheck/category-mythology-5.json`.
 Running it again refreshes that sample and preserves the four reviewed files.
+
+### Hobbies & Pastimes review 1
+
+Keep the original `out/factcheck/category-hobbies_pastimes.json`. To preview
+the recommendations without changing SQL, run
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category HOBBIES_PASTIMES
+```
+
+Inspect `out/factcheck/category-hobbies_pastimes-decisions.json` for the
+sources and reasons. The review recommends 177 approvals and 73 holds.
+Nine holds repeat another fact in this sample and 64 need clearer wording
+or stronger evidence. Row numbers start at 1. The sample contained no
+answer choices. Check generated alternatives separately.
+
+To approve the recommended questions after checking the preview, run
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category HOBBIES_PASTIMES --commit
+```
+
+Both commands check the ordered export and decision fingerprints and
+compare the selected records with the database. Commit skips already
+verified ready rows and leaves all excluded records unchanged.
+
+To sample up to 250 more questions, run
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category HOBBIES_PASTIMES --next
+```
+
+The read-only scan checks the first export and excludes all 250 IDs,
+including holds. It writes `out/factcheck/category-hobbies_pastimes-2.json`.
+Rerunning the scan refreshes this second file. Different IDs can still
+cover the same fact, so compare new clues with earlier samples.
 
 ### YouTube batch reports
 

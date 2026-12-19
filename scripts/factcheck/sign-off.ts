@@ -14,10 +14,11 @@ interface ReviewedQuestion {
 }
 
 export async function signOff(
-  category: 'FILM' | 'LITERATURE' | 'MUSIC' | 'TELEVISION' | 'GEOGRAPHY' | 'SCIENCE' | 'MYTHOLOGY', review: string, selected: ReviewedQuestion[], excluded: number, commit: boolean,
+  category: 'FILM' | 'LITERATURE' | 'MUSIC' | 'TELEVISION' | 'GEOGRAPHY' | 'SCIENCE' | 'MYTHOLOGY' | 'HOBBIES_PASTIMES',
+  review: string, selected: ReviewedQuestion[], excluded: number, commit: boolean,
 ) {
   const topic = {
-    MYTHOLOGY: undefined, SCIENCE: undefined, GEOGRAPHY: undefined, FILM: undefined, LITERATURE: 'Books & Authors', MUSIC: 'Songs & Artists', TELEVISION: 'TV Shows & Series',
+    HOBBIES_PASTIMES: undefined, MYTHOLOGY: undefined, SCIENCE: undefined, GEOGRAPHY: undefined, FILM: undefined, LITERATURE: 'Books & Authors', MUSIC: 'Songs & Artists', TELEVISION: 'TV Shows & Series',
   }[category];
   const ids = selected.map((r) => r.id);
   const checker = new FactChecker({ ...loadFactCheckConfig(), offline: true });
@@ -42,7 +43,8 @@ export async function signOff(
     for (const r of selected) {
       const q = questions.get(r.id);
       const state = byId.get(r.id);
-      const expectedTopic = category === 'GEOGRAPHY' || category === 'SCIENCE' || category === 'MYTHOLOGY' ? r.topic : topic;
+      const expectedTopic = category === 'GEOGRAPHY' || category === 'SCIENCE' || category === 'MYTHOLOGY' ||
+        category === 'HOBBIES_PASTIMES' ? r.topic : topic;
       if (!state || !q || (expectedTopic && q.subCategory !== expectedTopic) ||
           q.question !== r.question || q.answer !== r.answer ||
           JSON.stringify(q.wrongOptions) !== JSON.stringify(r.wrongOptions))
