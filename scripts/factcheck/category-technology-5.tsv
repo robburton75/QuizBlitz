@@ -1,0 +1,251 @@
+Position	Decision	Sources or reason
+1	Approve	https://developer.mozilla.org/en-US/docs/Web/HTML
+2	Hold	Repeats the expansion of GPU in batch 3 row 2.
+3	Approve	https://www.britannica.com/topic/Wikipedia https://en.wikipedia.org/wiki/History_of_Wikipedia
+4	Approve	https://en.wikipedia.org/wiki/Brendan_Eich https://en.wikipedia.org/wiki/JavaScript
+5	Hold	Repeats the Turing test and machine intelligence association in batch 3 row 5 in reverse.
+6	Approve	https://www.cloudflare.com/learning/ddos/what-is-a-ddos-botnet/ https://en.wikipedia.org/wiki/Botnet
+7	Approve	https://developer.mozilla.org/en-US/docs/Glossary/HTTPS https://en.wikipedia.org/wiki/HTTPS
+8	Approve	https://en.wikipedia.org/wiki/Arm_Holdings https://en.wikipedia.org/wiki/ARM_architecture_family
+9	Approve	https://en.wikipedia.org/wiki/Amazon_Alexa https://developer.amazon.com/en-US/alexa
+10	Approve	https://www.microsoft.com/en-us/microsoft-365/excel https://en.wikipedia.org/wiki/Microsoft_Excel
+11	Approve	https://www.britannica.com/money/Bitcoin https://en.wikipedia.org/wiki/Bitcoin
+12	Approve	https://www.ibm.com/history/deep-blue
+13	Approve	https://history.nasa.gov/sputnik.html
+14	Hold	Both Mario and Luigi are plumbers. Add a distinguishing clue for Mario.
+15	Approve	https://en.wikipedia.org/wiki/Master_Chief_(Halo) https://en.wikipedia.org/wiki/Halo_(franchise)
+16	Approve	https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a380 https://en.wikipedia.org/wiki/Airbus_A380
+17	Approve	https://en.wikipedia.org/wiki/ThrustSSC https://en.wikipedia.org/wiki/Land_speed_record
+18	Hold	The tallest-building ranking needs a date or a fixed architectural clue.
+19	Approve	https://en.wikipedia.org/wiki/Harry_Beck https://en.wikipedia.org/wiki/Tube_map
+20	Approve	https://www.britannica.com/technology/personal-computer https://en.wikipedia.org/wiki/Personal_computer
+21	Approve	https://en.wikipedia.org/wiki/Project_HARP https://en.wikipedia.org/wiki/Gerald_Bull
+22	Approve	https://en.wikipedia.org/wiki/Web_browser https://en.wikipedia.org/wiki/List_of_web_browsers
+23	Hold	IBM marketed the PCjr but Teledyne manufactured it. Ask for the brand or the company that introduced it.
+24	Approve	https://www.invent.org/inductees/steve-wozniak https://en.wikipedia.org/wiki/Steve_Wozniak
+25	Approve	https://en.wikipedia.org/wiki/Messaging_spam
+26	Approve	https://en.wikipedia.org/wiki/MOS_Technology_6581 https://en.wikipedia.org/wiki/Commodore_64
+27	Approve	https://en.wikipedia.org/wiki/Fuselage
+28	Approve	https://en.wikipedia.org/wiki/Hull_loss
+29	Hold	SpaceShipOne achieved the first privately funded human spaceflight. The uncrewed GoFast rocket reached space earlier in 2004.
+30	Approve	https://www.britannica.com/technology/SpaceShipOne https://en.wikipedia.org/wiki/SpaceShipOne_flight_15P https://en.wikipedia.org/wiki/Mike_Melvill
+31	Approve	https://en.wikipedia.org/wiki/Videotape_format_war https://en.wikipedia.org/wiki/Betamax
+32	Hold	Repeats the 1886 Benz Motorwagen patent in batch 2 row 213 in reverse.
+33	Approve	https://en.wikipedia.org/wiki/Microwave_oven https://en.wikipedia.org/wiki/Amana_Corporation
+34	Approve	https://en.wikipedia.org/wiki/Paint_roller
+35	Approve	https://en.wikipedia.org/wiki/Cyanoacrylate https://en.wikipedia.org/wiki/Harry_Coover
+36	Hold	Rotheim applied in 1926. His Norwegian aerosol patent was granted in 1929.
+37	Hold	Bellamy used the term credit card for a system resembling prepaid credit. The claim to the first modern credit card idea is too broad.
+38	Approve	https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-iaas
+39	Approve	https://www.rfc-editor.org/rfc/rfc2328.html
+40	Approve	https://nodejs.org/en/about
+41	Approve	https://learn.microsoft.com/en-us/sql/t-sql/queries/select-transact-sql https://www.postgresql.org/docs/current/sql-select.html
+42	Approve	https://www.apple.com/newsroom/2011/10/04Apple-Launches-iPhone-4S-iOS-5-iCloud/ https://en.wikipedia.org/wiki/IPhone_4s
+43	Approve	https://www.intel.com/content/www/us/en/newsroom/resources/moores-law.html https://en.wikipedia.org/wiki/Moore%27s_law
+44	Approve	https://www.iana.org/domains/root/db/fm.html https://en.wikipedia.org/wiki/.fm
+45	Approve	https://www.iana.org/domains/root/db/rs.html https://en.wikipedia.org/wiki/.rs
+46	Approve	https://en.wikipedia.org/wiki/Volvo_Cars https://en.wikipedia.org/wiki/Volvo
+47	Approve	https://en.wikipedia.org/wiki/Fiat_Automobiles https://en.wikipedia.org/wiki/Fiat_S.p.A.
+48	Approve	https://en.wikipedia.org/wiki/M1_Garand https://en.wikipedia.org/wiki/.30-06_Springfield
+49	Approve	https://en.wikipedia.org/wiki/Fax https://www.britannica.com/technology/fax
+50	Approve	https://en.wikipedia.org/wiki/Telephone_keypad https://en.wikipedia.org/wiki/E.161
+51	Approve	https://en.wikipedia.org/wiki/Silicon_Valley https://en.wikipedia.org/wiki/History_of_the_transistor
+52	Approve	https://en.wikipedia.org/wiki/Arithmetic_shift https://en.wikipedia.org/wiki/Bitwise_operation
+53	Approve	https://www.britannica.com/technology/Concorde https://en.wikipedia.org/wiki/Concorde
+54	Approve	https://en.wikipedia.org/wiki/Recoil
+55	Approve	https://en.wikipedia.org/wiki/Hull_classification_symbol https://en.wikipedia.org/wiki/List_of_aircraft_carriers_of_the_United_States_Navy
+56	Hold	Repeats the valve-operating camshaft question in batch 1 row 47.
+57	Hold	Walther Bauersfeld designed an earlier geodesic dome. Describe Fuller as a populariser instead of the inventor.
+58	Approve	https://en.wikipedia.org/wiki/Signal_lamp https://en.wikipedia.org/wiki/Morse_code
+59	Approve	https://en.wikipedia.org/wiki/Viewfinder https://www.britannica.com/technology/viewfinder
+60	Hold	Distinguish the 1938 announcement of nylon from the 1939 sale of nylon stockings and the later nationwide launch.
+61	Hold	Earlier water-resistant watches existed. Ask about the construction of the Oyster without implying it introduced waterproof cases to all wristwatches.
+62	Approve	https://en.wikipedia.org/wiki/Sonar https://en.wikipedia.org/wiki/Reginald_Fessenden
+63	Approve	https://en.wikipedia.org/wiki/Ferris_Wheel_(1893) https://en.wikipedia.org/wiki/George_Washington_Gale_Ferris_Jr.
+64	Approve	https://en.wikipedia.org/wiki/Fred_Waring https://en.wikipedia.org/wiki/Margarita
+65	Hold	Repeats the identification of the swinging clock regulator in batch 3 row 229.
+66	Approve	https://en.wikipedia.org/wiki/Willys_MB https://en.wikipedia.org/wiki/Jeep
+67	Approve	https://en.wikipedia.org/wiki/Subaru_BRAT https://en.wikipedia.org/wiki/Subaru_Leone
+68	Approve	https://en.wikipedia.org/wiki/Security_hologram https://en.wikipedia.org/wiki/Holography
+69	Hold	Velocipede covered several early vehicles. Specify a country, period and design for the first-sales claim.
+70	Approve	https://en.wikipedia.org/wiki/Beta_cloth https://en.wikipedia.org/wiki/Polytetrafluoroethylene
+71	Approve	https://en.wikipedia.org/wiki/Steam_digester https://en.wikipedia.org/wiki/Pressure_cooking
+72	Approve	https://en.wikipedia.org/wiki/American_Motors_Corporation https://en.wikipedia.org/wiki/Hudson_Motor_Car_Company
+73	Hold	The clues give away both sports through the equipment names. Ask about the designer or his innovations.
+74	Hold	The sequence is reversed. Carlson had demonstrated the process before the later rejections while seeking backing.
+75	Approve	https://www.metmuseum.org/essays/kodak-and-the-rise-of-amateur-photography https://americanhistory.si.edu/collections/object/nmah_760118
+76	Approve	https://en.wikipedia.org/wiki/Single-lens_reflex_camera
+77	Approve	https://www.wordperfect.com/en/product/office-suite/ https://en.wikipedia.org/wiki/WordPerfect
+78	Approve	https://en.wikipedia.org/wiki/Pentode
+79	Approve	https://spaceplace.nasa.gov/what-powers-a-spacecraft/en/ https://en.wikipedia.org/wiki/Solar_panels_on_spacecraft
+80	Approve	https://en.wikipedia.org/wiki/Water_main https://www.merriam-webster.com/dictionary/water%20main
+81	Hold	Repeats the catalytic converter function in batch 3 row 80.
+82	Hold	Dymaxion House dates vary by concept, design and prototype. Specify the milestone before using 1927.
+83	Hold	The filament is plausible but the exact duration and the meaning of perfected need a dated account.
+84	Approve	https://en.wikipedia.org/wiki/Thor_washing_machine https://en.wikipedia.org/wiki/Washing_machine
+85	Hold	Repeats the Schick electric razor identification in batch 2 row 159.
+86	Approve	https://en.wikipedia.org/wiki/DMC_DeLorean https://en.wikipedia.org/wiki/John_DeLorean
+87	Approve	https://en.wikipedia.org/wiki/Party_line_(telephony) https://www.merriam-webster.com/dictionary/party%20line
+88	Approve	https://en.wikipedia.org/wiki/Phonograph_cylinder https://en.wikipedia.org/wiki/Phonograph
+89	Approve	https://en.wikipedia.org/wiki/Alec_Jeffreys https://en.wikipedia.org/wiki/DNA_profiling
+90	Hold	Repeats the catalytic converter function in batch 3 row 80.
+91	Approve	https://en.wikipedia.org/wiki/Bricklin_SV-1 https://en.wikipedia.org/wiki/Malcolm_Bricklin
+92	Approve	https://www.invent.org/inductees/wallace-hume-carothers https://en.wikipedia.org/wiki/Wallace_Carothers
+93	Approve	https://en.wikipedia.org/wiki/Flash_(photography)
+94	Hold	Earlier hydrofoil designs and experiments predate Forlanini's trials. Remove the claim of absolute priority.
+95	Approve	https://en.wikipedia.org/wiki/Fluorescent_lamp
+96	Hold	Repeats the expansion of DPI in batch 4 row 178.
+97	Approve	https://en.wikipedia.org/wiki/Super_Nintendo_Entertainment_System
+98	Approve	https://en.wikipedia.org/wiki/Surge_protector
+99	Approve	https://en.wikipedia.org/wiki/Lotus_1-2-3 https://en.wikipedia.org/wiki/Lotus_Software
+100	Approve	https://en.wikipedia.org/wiki/List_of_Ferrari_road_cars https://en.wikipedia.org/wiki/Ferrari_348 https://en.wikipedia.org/wiki/Ferrari_Mondial https://en.wikipedia.org/wiki/Ferrari_Testarossa
+101	Hold	Nuclear propulsion did not universally replace diesel-electric propulsion. Ask what powered Nautilus on its 1955 voyage.
+102	Approve	https://en.wikipedia.org/wiki/Disneyland_Monorail_System https://en.wikipedia.org/wiki/Seattle_Center_Monorail
+103	Hold	Repeats the flight recorder nickname in batch 4 row 136.
+104	Approve	https://en.wikipedia.org/wiki/Charles_Strite https://en.wikipedia.org/wiki/Toaster
+105	Hold	Dripps is credited with an early practical cowcatcher, while Babbage had proposed an earlier design. Specify the John Bull installation.
+106	Hold	Repeats the catalytic converter function in batch 3 row 80.
+107	Hold	Both Linus Yale Sr. and Jr. worked on locks. Identify the son's specific contribution or ask for the surname.
+108	Hold	Repeats the power source of the Gossamer Albatross in batch 4 row 122.
+109	Hold	Repeats the flight recorder and black box identification in batch 4 row 136 in reverse.
+110	Approve	https://en.wikipedia.org/wiki/Telstar_1 https://en.wikipedia.org/wiki/Telstar
+111	Hold	Rohwedder built a prototype before 1928. That year marks the commercial sale of machine-sliced bread.
+112	Hold	Paying air passengers predate 1910. Narrow the claim to DELAG's commercial Zeppelin operations.
+113	Approve	https://www.britannica.com/technology/ICBM https://en.wikipedia.org/wiki/Intercontinental_ballistic_missile
+114	Hold	The wording is incomplete and the result varies by Windows version. Ask for the key in the Windows security screen shortcut.
+115	Approve	https://en.wikipedia.org/wiki/Windows_95 https://en.wikipedia.org/wiki/Start_Me_Up
+116	Approve	https://www.etymonline.com/word/encrypt https://en.wikipedia.org/wiki/Encryption
+117	Approve	https://www.goldengate.org/bridge/history-research/statistics-data/design-construction-stats/ https://en.wikipedia.org/wiki/Golden_Gate_Bridge
+118	Approve	https://en.wikipedia.org/wiki/Airbus https://www.airbus.com/en/our-worldwide-presence/airbus-in-europe/airbus-in-france
+119	Approve	https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/aircraft-rotations/ https://en.wikipedia.org/wiki/Aircraft_principal_axes
+120	Approve	https://en.wikipedia.org/wiki/Aircraft_catapult https://en.wikipedia.org/wiki/Catapult
+121	Approve	https://en.wikipedia.org/wiki/Mason_jar https://en.wikipedia.org/wiki/John_Landis_Mason
+122	Approve	https://en.wikipedia.org/wiki/Tail_rotor https://en.wikipedia.org/wiki/Helicopter
+123	Hold	Telegraph lines existed before 1844. Limit the claim to Morse's experimental line between Washington and Baltimore.
+124	Approve	https://en.wikipedia.org/wiki/Dandy_horse
+125	Approve	https://en.wikipedia.org/wiki/Douglas_DC-2 https://en.wikipedia.org/wiki/Douglas_Aircraft_Company https://en.wikipedia.org/wiki/MacRobertson_Air_Race
+126	Hold	DELAG began commercial operations in 1910. Distinguish the Deutschland publicity flight with journalists from paying passenger service.
+127	Approve	https://en.wikipedia.org/wiki/JVC
+128	Hold	Repeats the Google founders in batch 3 row 179 in reverse.
+129	Approve	https://en.wikipedia.org/wiki/.org https://www.amnesty.org/en/
+130	Approve	https://www.intel.com/content/www/us/en/history/museum-story-of-intel-4004.html https://en.wikipedia.org/wiki/Intel_4004
+131	Hold	Repeats the large central mainframe identification in batch 4 row 24.
+132	Hold	Submarine tubes can also launch mines and missiles. Add a clue specific to a self-propelled underwater torpedo.
+133	Approve	https://en.wikipedia.org/wiki/Henry_Royce https://en.wikipedia.org/wiki/Charles_Rolls
+134	Approve	https://en.wikipedia.org/wiki/Halftone
+135	Hold	Amphibious is an adjective. The animal class is Amphibia and a member is an amphibian.
+136	Approve	https://www.britannica.com/technology/Model-T https://en.wikipedia.org/wiki/Ford_Model_T
+137	Hold	Galvin Manufacturing initially made battery eliminators. The Motorola car radio followed later.
+138	Approve	https://en.wikipedia.org/wiki/Michelin https://en.wikipedia.org/wiki/Paris%E2%80%93Bordeaux%E2%80%93Paris
+139	Hold	Repeats Cochrane's dishwasher patent in batch 1 row 231.
+140	Approve	https://en.wikipedia.org/wiki/Neon_sign https://en.wikipedia.org/wiki/Geissler_tube
+141	Hold	Ballas marketed the original trimmer as Weed Eater. Weed Whacker is a different name.
+142	Hold	The exact 1937 launch needs a market and source. Distinguish the German Plexiglas origin from US production.
+143	Approve	https://en.wikipedia.org/wiki/Peer-to-peer https://en.wikipedia.org/wiki/File_sharing
+144	Approve	https://www.iaea.org/about
+145	Hold	BB is not an unambiguous standard abbreviation. Remove it and distinguish modern broadband access from multichannel signalling.
+146	Approve	https://www.computerhope.com/jargon/a/alt.htm https://en.wikipedia.org/wiki/Alt_key
+147	Hold	Repeats the student founder of Dell in batch 1 row 203.
+148	Hold	Repeated addition explains whole-number multiplication. Calculators use different algorithms and the statement is too general.
+149	Hold	Control Video Corporation predates the Quantum Computer Services name. Ask for the company renamed America Online.
+150	Approve	https://en.wikipedia.org/wiki/Thermostat https://en.wikipedia.org/wiki/Radiator_(engine_cooling)
+151	Approve	https://en.wikipedia.org/wiki/Storm_Shadow
+152	Hold	Repeats the contact lens identification in batch 2 row 250.
+153	Hold	Repeats Budding's lawnmower invention in batch 1 row 229.
+154	Hold	Repeats the Hoover and Spangler connection in batch 1 row 67.
+155	Hold	Repeats the moving staircase identification in batch 4 row 174.
+156	Approve	https://en.wikipedia.org/wiki/Abacus https://en.wikipedia.org/wiki/Suanpan https://en.wikipedia.org/wiki/Soroban
+157	Hold	Earlier electric organs existed. Ask who developed the Hammond tonewheel organ and specify the 1935 launch.
+158	Hold	Purple copies are associated with spirit duplicators. The stencil clue points to a different process.
+159	Hold	The Leica I was presented in 1925 by Ernst Leitz. Distinguish the production decision from the public introduction.
+160	Hold	Repeats part of the USB expansion in batch 2 row 1.
+161	Approve	https://en.wikipedia.org/wiki/Google_Search
+162	Approve	https://en.wikipedia.org/wiki/Internet_caf%C3%A9
+163	Hold	Symantec is a historical publisher of Norton AntiVirus. Specify the period or ask whose surname appears in the product name.
+164	Approve	https://en.wikipedia.org/wiki/Digital_subscriber_line
+165	Approve	https://en.wikipedia.org/wiki/Zappos
+166	Approve	https://en.wikipedia.org/wiki/Gawker https://en.wikipedia.org/wiki/Bollea_v._Gawker
+167	Approve	https://en.wikipedia.org/wiki/M16_rifle https://en.wikipedia.org/wiki/Colt%27s_Manufacturing_Company https://en.wikipedia.org/wiki/Colt_Single_Action_Army
+168	Approve	https://en.wikipedia.org/wiki/Honda_Odyssey_(North_America) https://www.merriam-webster.com/dictionary/odyssey
+169	Approve	https://www.britannica.com/topic/US-Army-Corps-of-Engineers https://en.wikipedia.org/wiki/United_States_Army_Corps_of_Engineers
+170	Approve	https://en.wikipedia.org/wiki/Conference_call
+171	Approve	https://en.wikipedia.org/wiki/Turbosail https://en.wikipedia.org/wiki/Alcyone_(ship)
+172	Approve	https://en.wikipedia.org/wiki/General_Motors_EV1
+173	Approve	https://www.nobelprize.org/prizes/physics/1909/marconi/biographical/ https://en.wikipedia.org/wiki/Guglielmo_Marconi
+174	Approve	https://www.kawasaki.com/en-us/motorcycle/ninja https://en.wikipedia.org/wiki/Kawasaki_Ninja
+175	Hold	Repeats the bicycle's development from an earlier pedal-less machine in row 124.
+176	Hold	Evans explored the idea earlier but built working high-pressure engines in the early 1800s. Specify a documented event.
+177	Hold	Repeats the engine air restriction clue for choke in batch 3 row 135.
+178	Approve	https://www.w3.org/Graphics/GIF/spec-gif89a.txt https://en.wikipedia.org/wiki/GIF
+179	Approve	https://www.rottentomatoes.com/about https://en.wikipedia.org/wiki/Rotten_Tomatoes
+180	Approve	https://en.wikipedia.org/wiki/YouTube https://en.wikipedia.org/wiki/Blogger_(service)
+181	Hold	Repeats the Samsung and Galaxy Note association in batch 4 row 223.
+182	Hold	Repeats the BuzzFeed lists and quizzes identification in batch 4 row 204.
+183	Approve	https://en.wikipedia.org/wiki/Android_Jelly_Bean https://www.reaganlibrary.gov/reagans/ronald-reagan/jelly-bellyr-jelly-beans-and-ronald-reagan
+184	Approve	https://en.wikipedia.org/wiki/Pandora_(service) https://en.wikipedia.org/wiki/Music_Genome_Project
+185	Approve	https://en.wikipedia.org/wiki/Cisco https://en.wikipedia.org/wiki/John_T._Chambers
+186	Approve	https://en.wikipedia.org/wiki/Computer_architecture https://en.wikipedia.org/wiki/Instruction_set_architecture
+187	Approve	https://www.britannica.com/technology/Shinkansen https://en.wikipedia.org/wiki/Tokaido_Shinkansen
+188	Approve	https://en.wikipedia.org/wiki/Ratchet_(device)
+189	Approve	https://en.wikipedia.org/wiki/Telemetry https://www.britannica.com/technology/telemetry
+190	Hold	The oldest operating river steamboat claim depends on current operating status and the definition of the category.
+191	Approve	https://en.wikipedia.org/wiki/Ren%C3%A9_Laennec https://en.wikipedia.org/wiki/Stethoscope
+192	Approve	https://en.wikipedia.org/wiki/Flashlight https://en.wikipedia.org/wiki/Dry_cell
+193	Hold	Jacobson's sit-down design was associated with Bombardier. The early Kawasaki Jet Ski was a stand-up craft.
+194	Approve	https://en.wikipedia.org/wiki/Synchronization_gear https://en.wikipedia.org/wiki/Fokker_Eindecker_fighters
+195	Approve	https://www.adobe.com/creativecloud/video/discover/how-to-use-green-screen.html https://en.wikipedia.org/wiki/Chroma_key
+196	Hold	Repeats the identification of Jacquard from his loom in batch 1 row 112.
+197	Approve	https://en.wikipedia.org/wiki/Heating,_ventilation,_and_air_conditioning
+198	Approve	https://en.wikipedia.org/wiki/Signal-to-noise_ratio
+199	Hold	Use the published biography title or year instead of relying on current executive positions.
+200	Approve	https://www.britannica.com/technology/e-book https://en.wikipedia.org/wiki/Ebook
+201	Hold	Repeats the JPEG and naming committee association in batch 1 row 131.
+202	Approve	https://www.cloudflare.com/learning/email-security/what-is-email-spoofing/ https://en.wikipedia.org/wiki/Email_spoofing
+203	Hold	Larry the Bird refers to a particular Twitter logo design. Avoid calling it the original bird without specifying the version.
+204	Hold	Snap Inc. launched Spectacles. Snapchat is the linked app. Ask which app the glasses recorded video for.
+205	Approve	https://en.wikipedia.org/wiki/Disruptive_innovation https://en.wikipedia.org/wiki/Clayton_Christensen
+206	Hold	Newtoy originally developed Words With Friends. Zynga acquired the studio later.
+207	Hold	Repeats the crash-energy function of crumple zones in batch 2 row 150.
+208	Hold	Repeats the magnetic levitation and floating train association in batch 1 row 76.
+209	Hold	Repeats the pop-up toaster identification in row 104.
+210	Hold	Repeats the dot-and-dash identification of Morse code in row 58.
+211	Hold	Repeats the gull-wing sports car and John DeLorean identification in row 86.
+212	Approve	https://www.etymonline.com/word/android https://en.wikipedia.org/wiki/Android_(robot)
+213	Approve	https://en.wikipedia.org/wiki/F-number https://en.wikipedia.org/wiki/Aperture
+214	Hold	Repeats the Gremlin and American Motors pairing in batch 2 row 100.
+215	Hold	Repeats Aspdin's 1824 Portland cement patent in batch 3 row 138.
+216	Hold	Modern addresses commonly use HTTPS. Ask for the four-letter protocol name without claiming it starts most URLs.
+217	Approve	https://www.britannica.com/technology/STOL-airplane https://en.wikipedia.org/wiki/STOL
+218	Hold	The free storage allowance is a service policy that may change. Date the offer or drop the amount.
+219	Hold	An email address, phone number or username may be accepted. Specify the kind of account identifier required.
+220	Approve	https://en.wikipedia.org/wiki/Share_icon https://raw.githubusercontent.com/google/material-design-icons/master/src/social/share/materialicons/24px.svg
+221	Approve	https://www.britannica.com/topic/uncanny-valley https://en.wikipedia.org/wiki/Uncanny_valley
+222	Hold	On-screen alerts can also be scheduled locally. Specify delivery from a remote server to distinguish push notifications.
+223	Approve	https://en.wikipedia.org/wiki/Wayback_Machine
+224	Hold	IBM confirms the checkers match but describes Nealey as a self-described master. Verify the specific computer and championship claim.
+225	Approve	https://en.wikipedia.org/wiki/Volkswagen_Golf https://en.wikipedia.org/wiki/Golf
+226	Approve	https://en.wikipedia.org/wiki/Kill_switch
+227	Approve	https://www.britannica.com/technology/airship https://en.wikipedia.org/wiki/Airship
+228	Approve	https://en.wikipedia.org/wiki/The_Twilight_Zone_Tower_of_Terror https://www.otis.com/en/us/our-company/history
+229	Hold	Repeats Eastman's 1888 Kodak camera introduction in batch 4 row 173.
+230	Approve	https://www.invent.org/inductees/steven-sasson https://en.wikipedia.org/wiki/Steven_Sasson
+231	Approve	https://en.wikipedia.org/wiki/Hydraulic_rescue_tool https://en.wikipedia.org/wiki/Vehicle_extrication
+232	Approve	https://en.wikipedia.org/wiki/Duct_tape https://en.wikipedia.org/wiki/Vesta_Stoudt
+233	Hold	The Bendix Electrojector preceded Jetronic. Limit the claim to Bosch's 1967 system or its commercial adoption.
+234	Approve	https://en.wikipedia.org/wiki/Radar
+235	Approve	https://en.wikipedia.org/wiki/Non-fungible_token
+236	Approve	https://www.britannica.com/technology/virtual-reality https://en.wikipedia.org/wiki/Virtual_reality
+237	Approve	https://en.wikipedia.org/wiki/Peloton_Interactive
+238	Approve	https://en.wikipedia.org/wiki/White_hat_(computer_security)
+239	Approve	https://en.wikipedia.org/wiki/Web_scraping
+240	Hold	The specific ranking feature needs a source that documents the Top 8 functionality beyond the redirect title.
+241	Approve	https://en.wikipedia.org/wiki/FLOPS https://www.nist.gov/pml/owm/metric-si-prefixes
+242	Approve	https://en.wikipedia.org/wiki/Solar_panel https://en.wikipedia.org/wiki/Photovoltaics
+243	Approve	https://en.wikipedia.org/wiki/Crosswind
+244	Approve	https://en.wikipedia.org/wiki/SAE_J300 https://en.wikipedia.org/wiki/Motor_oil
+245	Approve	https://sites.astro.caltech.edu/palomar/about/telescopes/hale.html https://en.wikipedia.org/wiki/Hale_Telescope
+246	Approve	https://en.wikipedia.org/wiki/Dehumidifier
+247	Approve	https://en.wikipedia.org/wiki/Disposable_camera
+248	Approve	https://en.wikipedia.org/wiki/Slide_projector https://en.wikipedia.org/wiki/Photographic_slide
+249	Approve	https://en.wikipedia.org/wiki/Lawrence_Hargrave https://en.wikipedia.org/wiki/Box_kite
+250	Approve	https://en.wikipedia.org/wiki/Mixer_(appliance)
