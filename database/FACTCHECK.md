@@ -1316,6 +1316,33 @@ npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category TECH
 The command checks the original export, decisions and selected database
 records. It skips verified ready rows and leaves all holds unchanged.
 
+### Technology review 6
+
+Keep the six original Technology exports in `out/factcheck`. Preview batch 6 with
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category TECHNOLOGY --batch 6
+```
+
+Inspect `out/factcheck/category-technology-6-decisions.json` for the source
+links and hold reasons. The review recommends 164 of 250 questions. Of the
+86 holds, 39 repeat earlier batches, five repeat this sample and 42 need
+correction, clarification or more evidence. Row numbers start at 1.
+
+For example, row 7 describes cloud storage. Row 43 also fits the
+[Cherry MX Green](https://www.cherry.de/en-gb/product/mx-green).
+Row 214 asks for Bill Lear but supplies the brand Learjet.
+
+The sample contained no alternative answers. Check generated choices
+separately. To save the approvals after checking the preview, run
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category TECHNOLOGY --batch 6 --commit
+```
+
+The command checks the original export, decisions and selected database
+records. It skips verified ready rows and leaves all holds unchanged.
+
 ### Next Technology sample
 
 To sample up to 250 more questions without changing SQL, run
@@ -1325,9 +1352,9 @@ npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category TECHN
 ```
 
 The scan checks `category-technology.json` and files `category-technology-2.json`
-through `category-technology-5.json` in `out/factcheck`. It excludes all 1,250
-reviewed IDs, including holds, and writes `category-technology-6.json` in
-the same folder. Running the scan again refreshes the sixth file. Compare
+through `category-technology-6.json` in `out/factcheck`. It excludes all 1,500
+reviewed IDs, including holds, and writes `category-technology-7.json` in
+the same folder. Running the scan again refreshes the seventh file. Compare
 new questions with earlier batches to catch repeat facts with different IDs.
 
 ### YouTube batch reports

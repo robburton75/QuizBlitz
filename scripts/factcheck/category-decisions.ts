@@ -102,6 +102,10 @@ const technology = createReview('TECHNOLOGY', 'Technology', [
     exportHash: 'ee9161ec4cfc80a88b973e9153796138fc3a84767dc6244597660fdf04205e4e',
     decisionHash: '66ad20878742c52d9157b4cdf41f136b1d57241341510ff4290a9c5eacb0dda8',
   },
+  {
+    exportHash: '98cc41ab9c316dc49553e77e0dca0ee9f3f5545e405138e0ffdb400f6923e28b',
+    decisionHash: '72d878a0c28a61b3fec3f8c13775603ef4d55714554687f617622e4655892468',
+  },
 ]);
 
 const reviews = [mythology, hobbies, technology];

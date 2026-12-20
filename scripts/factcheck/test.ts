@@ -1119,6 +1119,41 @@ test('Fifth Technology review checks original rows, earlier approvals and patent
   assert.match(fifth[205].reason!, /Newtoy/);
 });
 
+test('Sixth Technology review checks sources, repeat references and ambiguous clues', () => {
+  const review = reviewFor('TECHNOLOGY')!;
+  const rows = Array.from({ length: 250 }, (_, id) => ({ id, question: 'Replacement' }));
+  assert.throws(() => review.reviewed(JSON.stringify({ category: review.category, rows }), 6),
+    /category-technology-6\.json/);
+  const batches = [1, 2, 3, 4, 5, 6].map(batch => review.getDecisions(batch));
+  const sixth = batches[5];
+  assert.equal(sixth.filter(r => r.recommendation === 'Approve').length, 164);
+  assert.equal(sixth.filter(r => r.recommendation === 'Hold').length, 86);
+  const repeats = sixth.filter(r => r.reason?.startsWith('Repeats'));
+  assert.equal(repeats.length, 44);
+  const counts = batches.map(() => 0);
+  for (const [index, r] of sixth.entries()) {
+    if (r.recommendation === 'Approve') {
+      assert.ok(r.links.length && r.links.every(link => new URL(link).protocol === 'https:'));
+    } else {
+      assert.ok(r.reason && !r.links.length);
+      if (!r.reason.startsWith('Repeats')) continue;
+      const ref = /(?:batch (\d+) )?row (\d+)/.exec(r.reason);
+      assert.ok(ref);
+      const batch = Number(ref[1] ?? 6);
+      const row = Number(ref[2]);
+      assert.ok(batch >= 1 && batch <= 6 && (batch < 6 || row <= index));
+      counts[batch - 1]++;
+      const original = batches[batch - 1][row - 1];
+      assert.equal(original?.recommendation, 'Approve');
+    }
+  }
+  assert.deepEqual(counts, [8, 8, 7, 6, 10, 5]);
+  assert.match(sixth[6].reason!, /Cloud storage/);
+  assert.match(sixth[42].reason!, /Blue and Green/);
+  assert.match(sixth[213].reason!, /Bill Lear/);
+  assert.ok(sixth[238].links.some(link => link.includes('projectceti.org')));
+});
+
 test('Science pilot rejects substitute reports and records evidence or a reason for all 150 decisions', () => {
   const humanBody = Array.from({ length: 150 }, (_, id) => ({ id }));
   const elements = Array.from({ length: 37 }, (_, id) => ({ id: 200 + id }));
