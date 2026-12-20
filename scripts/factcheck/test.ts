@@ -990,6 +990,36 @@ test('Technology records sources, distinguishes patent dates and holds reversed 
   }
 });
 
+test('Second Technology review checks repeat references and separates invention from patent dates', () => {
+  const review = reviewFor('TECHNOLOGY')!;
+  const rows = Array.from({ length: 250 }, (_, id) => ({ id, question: 'Replacement' }));
+  assert.throws(() => review.reviewed(JSON.stringify({ category: review.category, rows }), 2),
+    /category-technology-2\.json/);
+  const first = review.getDecisions();
+  const second = review.getDecisions(2);
+  assert.equal(second.filter(r => r.recommendation === 'Approve').length, 186);
+  assert.equal(second.filter(r => r.recommendation === 'Hold').length, 64);
+  const repeats = second.filter(r => r.reason?.startsWith('Repeats'));
+  assert.equal(repeats.length, 17);
+  assert.equal(repeats.filter(r => r.reason!.includes('batch 1')).length, 13);
+  for (const r of second) {
+    if (r.recommendation === 'Approve') {
+      assert.ok(r.links.length && r.links.every(link => new URL(link).protocol === 'https:'));
+    } else {
+      assert.ok(r.reason && !r.links.length);
+      if (!r.reason.startsWith('Repeats')) continue;
+      const ref = /(batch 1 )?row (\d+)/.exec(r.reason);
+      assert.ok(ref);
+      const original = (ref[1] ? first : second)[Number(ref[2]) - 1];
+      assert.equal(original?.recommendation, 'Approve');
+    }
+  }
+  assert.match(second[62].reason!, /1947/);
+  assert.ok(second[119].links.some(link => link.includes('US223898A')));
+  assert.match(first[135].reason!, /1878/);
+  assert.equal(second[190].recommendation, 'Approve');
+});
+
 test('Science pilot rejects substitute reports and records evidence or a reason for all 150 decisions', () => {
   const humanBody = Array.from({ length: 150 }, (_, id) => ({ id }));
   const elements = Array.from({ length: 37 }, (_, id) => ({ id: 200 + id }));

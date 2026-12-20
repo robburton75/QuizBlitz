@@ -1205,6 +1205,33 @@ npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category TECH
 The command checks the original export, decisions and selected database
 records before saving. It skips verified ready rows and leaves all holds unchanged.
 
+### Technology review 2
+
+Keep both original exports in `out/factcheck`. Preview the second batch with
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category TECHNOLOGY --batch 2
+```
+
+Inspect the sources and reasons in
+`out/factcheck/category-technology-2-decisions.json`. Of 250 questions,
+186 are recommended for approval. Of the 64 holds, 13 repeat facts from
+batch 1, four repeat facts within batch 2 and 47 need clarification,
+corrections or stronger evidence. Positions start at 1.
+
+Row 191 correctly dates the invention of the phonograph to 1877. The
+question about the patent date in batch 1 remains held. This export
+contained no alternative answers. Check generated choices separately.
+
+To record the approvals after checking the preview, run
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category TECHNOLOGY --batch 2 --commit
+```
+
+The command checks the original export, decisions and selected database
+records. It skips verified ready rows and leaves all holds unchanged.
+
 ### Next Technology sample
 
 To sample up to 250 more questions without changing SQL, run
@@ -1213,10 +1240,11 @@ To sample up to 250 more questions without changing SQL, run
 npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category TECHNOLOGY --next
 ```
 
-The scan checks the first export and excludes all 250 reviewed IDs,
-including holds. It writes `out/factcheck/category-technology-2.json`.
-Running the scan again refreshes that file. Check the new clues for
-repeated facts under different IDs.
+The scan checks `category-technology.json` and `category-technology-2.json`
+in `out/factcheck`. It excludes all 500 reviewed IDs, including holds, and
+writes `category-technology-3.json` in the same folder. Running the scan
+again refreshes the third file. Compare clues with both earlier batches
+to catch facts that recur under different IDs.
 
 ### YouTube batch reports
 
