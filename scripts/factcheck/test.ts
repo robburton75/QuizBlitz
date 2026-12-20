@@ -1051,6 +1051,39 @@ test('Third Technology review checks references across all three samples and hol
   assert.equal(third[244].recommendation, 'Approve');
 });
 
+test('Fourth Technology review traces repeats to approved questions and holds disputed dates', () => {
+  const review = reviewFor('TECHNOLOGY')!;
+  const rows = Array.from({ length: 250 }, (_, id) => ({ id, question: 'Replacement' }));
+  assert.throws(() => review.reviewed(JSON.stringify({ category: review.category, rows }), 4),
+    /category-technology-4\.json/);
+  const batches = [1, 2, 3, 4].map(batch => review.getDecisions(batch));
+  const fourth = batches[3];
+  assert.equal(fourth.filter(r => r.recommendation === 'Approve').length, 174);
+  assert.equal(fourth.filter(r => r.recommendation === 'Hold').length, 76);
+  const repeats = fourth.filter(r => r.reason?.startsWith('Repeats'));
+  assert.equal(repeats.length, 24);
+  assert.equal(repeats.filter(r => r.reason!.includes('batch 1')).length, 7);
+  assert.equal(repeats.filter(r => r.reason!.includes('batch 2')).length, 3);
+  assert.equal(repeats.filter(r => r.reason!.includes('batch 3')).length, 8);
+  for (const [index, r] of fourth.entries()) {
+    if (r.recommendation === 'Approve') {
+      assert.ok(r.links.length && r.links.every(link => new URL(link).protocol === 'https:'));
+    } else {
+      assert.ok(r.reason && !r.links.length);
+      if (!r.reason.startsWith('Repeats')) continue;
+      const ref = /(?:batch (\d+) )?row (\d+)/.exec(r.reason);
+      assert.ok(ref);
+      if (!ref[1]) assert.ok(Number(ref[2]) <= index);
+      const original = batches[Number(ref[1] ?? 4) - 1][Number(ref[2]) - 1];
+      assert.equal(original?.recommendation, 'Approve');
+    }
+  }
+  assert.ok(fourth[2].links.some(link => link.includes('www.w3.org/People/Berners-Lee/')));
+  assert.match(fourth[108].reason!, /1917/);
+  assert.match(fourth[205].reason!, /1997/);
+  assert.match(fourth[208].reason!, /pre-ignition/);
+});
+
 test('Science pilot rejects substitute reports and records evidence or a reason for all 150 decisions', () => {
   const humanBody = Array.from({ length: 150 }, (_, id) => ({ id }));
   const elements = Array.from({ length: 37 }, (_, id) => ({ id: 200 + id }));

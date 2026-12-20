@@ -1,0 +1,251 @@
+Position	Decision	Sources or reason
+1	Hold	Repeats the expansion of USB in batch 2 row 1.
+2	Approve	https://www.cisco.com/c/en/us/products/switches/what-is-a-lan-local-area-network.html https://en.wikipedia.org/wiki/Local_area_network
+3	Approve	https://www.w3.org/People/Berners-Lee/ https://en.wikipedia.org/wiki/Tim_Berners-Lee
+4	Approve	https://en.wikipedia.org/wiki/Linux_kernel https://www.kernel.org/linux.html
+5	Approve	https://www.tnmoc.org/colossus https://en.wikipedia.org/wiki/Colossus_computer
+6	Approve	https://www.fbi.gov/how-we-can-help-you/scams-and-safety/common-frauds-and-scams/ransomware https://en.wikipedia.org/wiki/Ransomware
+7	Hold	Repeats the meaning of HTTP 404 in batch 1 row 114 in reverse.
+8	Hold	Gordon Moore co-founded both Fairchild Semiconductor and Intel. Add the year 1968 to distinguish Intel.
+9	Approve	https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec
+10	Approve	https://www.playstation.com/en-us/corporate/about-us/ https://en.wikipedia.org/wiki/PlayStation
+11	Approve	https://www.internethalloffame.org/inductee/raymond-tomlinson/ https://en.wikipedia.org/wiki/Ray_Tomlinson
+12	Approve	https://en.wikipedia.org/wiki/Robot https://en.wikipedia.org/wiki/R.U.R.
+13	Approve	https://www.britannica.com/biography/Dmitri-Mendeleev https://en.wikipedia.org/wiki/History_of_the_periodic_table
+14	Approve	https://en.wikipedia.org/wiki/Pac-Man https://en.wikipedia.org/wiki/Namco
+15	Approve	https://en.wikipedia.org/wiki/Gameplay_of_Pok%C3%A9mon
+16	Approve	https://en.wikipedia.org/wiki/Joseph_Bazalgette
+17	Approve	https://en.wikipedia.org/wiki/Ferrari
+18	Approve	https://www.britannica.com/technology/Falcon-launch-vehicle https://en.wikipedia.org/wiki/Falcon_9
+19	Approve	https://en.wikipedia.org/wiki/Metropolitan_Railway https://en.wikipedia.org/wiki/London_Underground
+20	Approve	https://www.rfc-editor.org/rfc/rfc959.html
+21	Approve	https://en.wikipedia.org/wiki/General_Packet_Radio_Service
+22	Approve	https://en.wikipedia.org/wiki/Microsoft_Windows https://en.wikipedia.org/wiki/Window
+23	Approve	https://en.wikipedia.org/wiki/Java_(programming_language) https://en.wikipedia.org/wiki/Java
+24	Approve	https://en.wikipedia.org/wiki/Mainframe_computer
+25	Approve	https://en.wikipedia.org/wiki/Nero_Burning_ROM https://en.wikipedia.org/wiki/Nero
+26	Approve	https://en.wikipedia.org/wiki/Prolog https://en.wikipedia.org/wiki/Horn_clause
+27	Approve	https://en.wikipedia.org/wiki/Carburetor
+28	Approve	https://en.wikipedia.org/wiki/Soviet_submarine_K-19 https://en.wikipedia.org/wiki/K-19:_The_Widowmaker
+29	Approve	https://en.wikipedia.org/wiki/Toyota_T100
+30	Approve	https://en.wikipedia.org/wiki/Dihedral_(aeronautics)
+31	Approve	https://en.wikipedia.org/wiki/Ear_trumpet https://en.wikipedia.org/wiki/Hearing_aid
+32	Approve	https://www.apple.com/newsroom/2007/09/05Apple-Unveils-iPod-touch/ https://en.wikipedia.org/wiki/IPod_Touch_(1st_generation)
+33	Approve	https://www.invent.org/inductees/willem-j-kolff https://en.wikipedia.org/wiki/Willem_Johan_Kolff
+34	Approve	https://en.wikipedia.org/wiki/Global_Positioning_System https://en.wikipedia.org/wiki/Ivan_A._Getting https://en.wikipedia.org/wiki/Bradford_Parkinson
+35	Hold	Repeats the link between Judson and the zipper in batch 3 row 105.
+36	Approve	https://en.wikipedia.org/wiki/Telephone_exchange https://en.wikipedia.org/wiki/New_Haven,_Connecticut
+37	Hold	The Lunar Rover was a team project. The specific design attribution to Eduardo San Juan needs primary evidence.
+38	Approve	https://en.wikipedia.org/wiki/Hertz https://www.nist.gov/pml/owm/metric-si-prefixes
+39	Approve	https://en.wikipedia.org/wiki/CMOS
+40	Approve	https://en.wikipedia.org/wiki/Acorn_Electron
+41	Approve	https://en.wikipedia.org/wiki/Development_of_Windows_XP https://en.wikipedia.org/wiki/Windows_XP
+42	Hold	Repeats the Tuvalu domain question in batch 3 row 223.
+43	Approve	https://www.apple.com/contact/ https://en.wikipedia.org/wiki/Apple_Park
+44	Approve	https://en.wikipedia.org/wiki/C_Sharp_(programming_language)
+45	Approve	https://en.wikipedia.org/wiki/Quantum_Link https://en.wikipedia.org/wiki/AOL
+46	Hold	Repeats the Bell Labs transistor invention in batch 1 row 106.
+47	Approve	https://www.evergreenmuseum.org/exhibit/the-spruce-goose/ https://en.wikipedia.org/wiki/Hughes_H-4_Hercules
+48	Approve	https://en.wikipedia.org/wiki/Abarth https://en.wikipedia.org/wiki/Carlo_Abarth
+49	Approve	https://en.wikipedia.org/wiki/NORAD
+50	Approve	https://en.wikipedia.org/wiki/Computer_virus
+51	Hold	Repeats the THINK and IBM association in batch 1 row 42 in reverse.
+52	Approve	https://en.wikipedia.org/wiki/Punched_card
+53	Approve	https://www.amtrak.com/train-routes https://en.wikipedia.org/wiki/List_of_Amtrak_routes
+54	Hold	Bridge classifications vary. Cable-stayed and truss bridges are also recognised types.
+55	Approve	https://en.wikipedia.org/wiki/Typhoon-class_submarine https://en.wikipedia.org/wiki/Ohio-class_submarine
+56	Approve	https://en.wikipedia.org/wiki/Home_Insurance_Building
+57	Approve	https://en.wikipedia.org/wiki/Combine_harvester https://en.wikipedia.org/wiki/Threshing_machine https://en.wikipedia.org/wiki/Reaper
+58	Hold	The ranking has no date and the reference to pontoons largely supplies the answer.
+59	Approve	https://en.wikipedia.org/wiki/Christopher_Cockerell https://en.wikipedia.org/wiki/Hovercraft
+60	Approve	https://en.wikipedia.org/wiki/Quartz_clock https://en.wikipedia.org/wiki/Quartz_oscillator
+61	Approve	https://www.britannica.com/technology/Gatling-gun https://en.wikipedia.org/wiki/Gatling_gun
+62	Hold	Repeats the Armstrong and FM radio connection in batch 1 row 35.
+63	Hold	The Thunderbird was unveiled and went on sale in 1954 for the 1955 model year.
+64	Hold	The brothers experimented in 1782. Date the public demonstration or crewed flight to 1783.
+65	Hold	Repeats the link between Morse code and the telegraph in batch 1 row 170.
+66	Hold	A CD never used a needle. Ask what reads the disc and credit both Philips and Sony if the developers are mentioned.
+67	Approve	https://en.wikipedia.org/wiki/John_Wesley_Hyatt https://en.wikipedia.org/wiki/Celluloid
+68	Hold	An octant can also measure altitude above the horizon. Add a clue specific to a sextant.
+69	Approve	https://en.wikipedia.org/wiki/Loudspeaker
+70	Approve	https://en.wikipedia.org/wiki/Film_speed
+71	Hold	Selenium drums are a historical example. Modern copiers also use other photoconductors.
+72	Hold	The sources support the match but do not securely date the first sale under the Lucifer name to 1829.
+73	Approve	https://en.wikipedia.org/wiki/Digital_camera https://en.wikipedia.org/wiki/Charge-coupled_device
+74	Approve	https://en.wikipedia.org/wiki/Single_(music) https://en.wikipedia.org/wiki/Phonograph_record
+75	Hold	A dirigible can also be non-rigid. The frame is a clue specifically to a rigid airship.
+76	Approve	https://en.wikipedia.org/wiki/Federal_Aviation_Administration https://www.faa.gov/about/mission/activities
+77	Approve	https://en.wikipedia.org/wiki/MacPaint
+78	Approve	https://www.britannica.com/technology/desktop-publishing https://en.wikipedia.org/wiki/Desktop_publishing
+79	Approve	https://en.wikipedia.org/wiki/Mexico_City_Metro
+80	Hold	A downdraft is a real current of air. Clarify that the question wants the colloquial expression for the sensation.
+81	Approve	https://en.wikipedia.org/wiki/Glasgow_Railroad_Bridge
+82	Approve	https://en.wikipedia.org/wiki/Kodak https://en.wikipedia.org/wiki/George_Eastman
+83	Hold	Repeats the submarine periscope question in batch 2 row 152.
+84	Hold	Charles Wheatstone had already used the word microphone in 1827, before Hughes applied it to his device.
+85	Hold	Olivetti founded a typewriter company in 1908. The wording implies that this existing company switched products.
+86	Approve	https://en.wikipedia.org/wiki/Airbag
+87	Approve	https://en.wikipedia.org/wiki/Stephenson%27s_Rocket https://en.wikipedia.org/wiki/Rainhill_Trials
+88	Approve	https://www.britannica.com/technology/automation https://en.wikipedia.org/wiki/Automation
+89	Hold	Distinguish Eastman Chemical and its parent Eastman Kodak and verify the precise launch credit for Kodel.
+90	Hold	The device is an echo sounder. Sonar names the broader technology and is less specific than the question.
+91	Approve	https://www.pulitzer.org/winners/carleton-mabee https://en.wikipedia.org/wiki/Samuel_Morse
+92	Approve	https://en.wikipedia.org/wiki/Parker_Pen_Company
+93	Hold	American pencil production predates 1861. Narrow the factory claim and verify the location and priority.
+94	Hold	Nimbus 1 was a weather satellite. The specific photograph of Hurricane Cleo needs a dated image record.
+95	Hold	The Delmonico is associated with fine dining on trains. The broader claim that it was the first dining car needs a defined scope.
+96	Approve	https://www.computerhope.com/jargon/e/esc.htm https://en.wikipedia.org/wiki/Esc_key
+97	Approve	https://en.wikipedia.org/wiki/Herman_Hollerith https://en.wikipedia.org/wiki/Computing-Tabulating-Recording_Company
+98	Hold	Clip art may be copyrighted and licensed. Remove the copyright-free requirement.
+99	Hold	Nanoseconds measure a time interval. Ask about memory access time to distinguish it from data rate or clock frequency.
+100	Approve	https://en.wikipedia.org/wiki/Woofer https://en.wikipedia.org/wiki/Tweeter
+101	Approve	https://en.wikipedia.org/wiki/Grand_Coulee_Dam
+102	Hold	Earlier suspended railways existed. The Wuppertal record needs the electric and operational qualifications.
+103	Hold	The record concerns suspended electric trains. Earlier electric monorails existed and the clue omits the suspended design.
+104	Approve	https://en.wikipedia.org/wiki/Space_Shuttle_Enterprise https://en.wikipedia.org/wiki/Approach_and_Landing_Tests
+105	Hold	The 1860 popularity claim is too early for the later Yale flat-key lock improvements. Use a documented patent date.
+106	Hold	The precise Baltimore route and its opening in 1885 need a reliable dated reference.
+107	Hold	Define the camera population and period for the claim that most traditional SLRs use 35 mm film.
+108	Approve	https://en.wikipedia.org/wiki/Safety_pin https://en.wikipedia.org/wiki/Walter_Hunt_(inventor)
+109	Hold	Black & Decker patented the portable drill in 1917. The question gives 1916.
+110	Hold	Sunbeam was the brand. The Chicago Flexible Shaft Company did not take the Sunbeam corporate name until 1946.
+111	Approve	https://en.wikipedia.org/wiki/Carbon_paper https://en.wikipedia.org/wiki/Ralph_Wedgwood_(inventor)
+112	Hold	Weather balloons also lifted instruments around this time. Add the tethered kite design or a specific documented flight.
+113	Hold	The steam-powered Resurgam was launched in 1879 and sank in 1880. Identify the second boat by its launch year.
+114	Hold	The Pentium brand has been phased out in some markets. Use the historical launch in 1993 to avoid a current production claim.
+115	Approve	https://en.wikipedia.org/wiki/Webmaster
+116	Approve	https://en.wikipedia.org/wiki/Haptic_technology
+117	Approve	https://www.britannica.com/technology/USENET https://en.wikipedia.org/wiki/Usenet
+118	Approve	https://en.wikipedia.org/wiki/Suspension_(vehicle) https://en.wikipedia.org/wiki/Torsion_bar_suspension
+119	Hold	The undated volume ranking can change. Describe the Everett plant using a fixed date or aircraft model.
+120	Approve	https://en.wikipedia.org/wiki/Phonograph
+121	Approve	https://en.wikipedia.org/wiki/Franklin_stove https://en.wikipedia.org/wiki/Benjamin_Franklin
+122	Approve	https://en.wikipedia.org/wiki/MacCready_Gossamer_Albatross https://airandspace.si.edu/collection-objects/maccready-gossamer-albatross-ii/nasm_A19810428000
+123	Approve	https://en.wikipedia.org/wiki/Sholes_and_Glidden_typewriter
+124	Hold	The Bic Cristal launched in 1950, only 25 years before 1975. The question also gives away part of the answer.
+125	Approve	https://en.wikipedia.org/wiki/Melitta_Bentz
+126	Approve	https://en.wikipedia.org/wiki/Stuart_W._Cramer https://en.wikipedia.org/wiki/Air_conditioning
+127	Hold	Both Transit and GPS have served US naval navigation. Add a clue that distinguishes the systems.
+128	Approve	https://en.wikipedia.org/wiki/Hard_disk_drive
+129	Approve	https://en.wikipedia.org/wiki/Analytical_engine https://en.wikipedia.org/wiki/Jacquard_machine
+130	Approve	https://en.wikipedia.org/wiki/Plug_and_play
+131	Hold	Repeats the VisiCalc and spreadsheet identification in batch 1 row 224 in reverse.
+132	Approve	https://en.wikipedia.org/wiki/Bus_(computing)
+133	Approve	https://en.wikipedia.org/wiki/Compressor
+134	Approve	https://en.wikipedia.org/wiki/Skunk_Works
+135	Approve	https://en.wikipedia.org/wiki/Buoyancy_compensator_(diving) https://en.wikipedia.org/wiki/Scuba_set
+136	Approve	https://en.wikipedia.org/wiki/Flight_recorder
+137	Approve	https://en.wikipedia.org/wiki/Shopping_cart
+138	Approve	https://en.wikipedia.org/wiki/Dassault_Mirage https://en.wikipedia.org/wiki/Mirage
+139	Approve	https://www.britannica.com/technology/integrated-circuit https://en.wikipedia.org/wiki/Integrated_circuit
+140	Approve	https://en.wikipedia.org/wiki/AC_Cobra https://en.wikipedia.org/wiki/Carroll_Shelby
+141	Hold	The question supplies Douglas and Aircraft in its clues. Reword to test the maker without naming it.
+142	Hold	The proposed tree origin of the Saran brand name lacks reliable support.
+143	Approve	https://www.isbn-international.org/content/what-isbn/10 https://en.wikipedia.org/wiki/ISBN
+144	Hold	Repeats the pixel dimensions and screen resolution pairing in batch 3 row 97 in reverse.
+145	Approve	https://en.wikipedia.org/wiki/Avatar_(computing) https://en.wikipedia.org/wiki/Avatar
+146	Approve	https://www.adobe.com/acrobat.html https://en.wikipedia.org/wiki/Adobe_Acrobat
+147	Approve	https://en.wikipedia.org/wiki/N-Gage_(device)
+148	Approve	https://en.wikipedia.org/wiki/Texas_Instruments https://en.wikipedia.org/wiki/TI-83_series
+149	Approve	https://en.wikipedia.org/wiki/John_Draper https://en.wikipedia.org/wiki/Phreaking
+150	Approve	https://en.wikipedia.org/wiki/Lockheed_C-130_Hercules https://en.wikipedia.org/wiki/Hercules
+151	Approve	https://en.wikipedia.org/wiki/Flywheel
+152	Approve	https://en.wikipedia.org/wiki/Paper_shredder
+153	Approve	https://en.wikipedia.org/wiki/Tesla_coil https://en.wikipedia.org/wiki/History_of_the_Tesla_coil
+154	Hold	The 1837 perfection claim oversimplifies the collaborative development of the telegraph. Specify a demonstrated milestone.
+155	Hold	Row 123 names Remington in its clue about the same typewriter. Avoid giving away the answer within the sample.
+156	Hold	Specify a cassette format and launch market. Several manufacturers introduced competing recorders at different times.
+157	Approve	https://www.boeing.com/commercial/787 https://en.wikipedia.org/wiki/Boeing_787_Dreamliner
+158	Approve	https://en.wikipedia.org/wiki/Alexander_Graham_Bell
+159	Hold	The Learjet 23 was an early light business jet. The broader first mass-produced private jet claim needs a definition and evidence.
+160	Approve	https://en.wikipedia.org/wiki/AT%26T_Corporation https://en.wikipedia.org/wiki/History_of_AT%26T
+161	Approve	https://en.wikipedia.org/wiki/Joystick https://en.wikipedia.org/wiki/USB_human_interface_device_class
+162	Hold	Repeats the self-replicating computer virus identification in row 50.
+163	Approve	https://en.wikipedia.org/wiki/TomTom
+164	Hold	Stroustrup began work on C with Classes in 1979. Distinguish that from the C++ name in 1983 and release in 1985.
+165	Approve	https://en.wikipedia.org/wiki/Adobe_Inc. https://en.wikipedia.org/wiki/Adobe_Acrobat
+166	Approve	https://en.wikipedia.org/wiki/Boeing_747
+167	Approve	https://en.wikipedia.org/wiki/Rivet
+168	Approve	https://en.wikipedia.org/wiki/Hydraulic_brake https://en.wikipedia.org/wiki/Disc_brake
+169	Approve	https://en.wikipedia.org/wiki/Caisson_(engineering)
+170	Hold	Repeats the inflatable vehicle restraint in row 86.
+171	Approve	https://en.wikipedia.org/wiki/North_River_Steamboat https://en.wikipedia.org/wiki/Robert_Fulton
+172	Approve	https://en.wikipedia.org/wiki/Diesel_engine
+173	Approve	https://en.wikipedia.org/wiki/George_Eastman https://en.wikipedia.org/wiki/Kodak
+174	Approve	https://en.wikipedia.org/wiki/Escalator
+175	Approve	https://en.wikipedia.org/wiki/Windmill https://en.wikipedia.org/wiki/History_of_wind_power
+176	Approve	https://en.wikipedia.org/wiki/Henry_F._Phillips
+177	Approve	https://www.britannica.com/biography/William-Symington https://www.britannica.com/topic/Charlotte-Dundas
+178	Approve	https://en.wikipedia.org/wiki/Dots_per_inch
+179	Approve	https://en.wikipedia.org/wiki/Hotspot_(Wi-Fi)
+180	Approve	https://news.microsoft.com/2009/05/28/microsofts-new-search-at-bing-com-helps-people-make-better-decisions/ https://en.wikipedia.org/wiki/Microsoft_Bing
+181	Approve	https://en.wikipedia.org/wiki/Kinect
+182	Approve	https://www.britannica.com/technology/Wi-Fi https://en.wikipedia.org/wiki/Wi-Fi
+183	Hold	Other 1990s audio codecs also offer roughly tenfold compression. Add a clue specific to MPEG Audio Layer III.
+184	Approve	https://en.wikipedia.org/wiki/Binary_number https://en.wikipedia.org/wiki/26_(number)
+185	Approve	https://en.wikipedia.org/wiki/Chronology_of_computation_of_%CF%80 https://en.wikipedia.org/wiki/ENIAC
+186	Approve	https://en.wikipedia.org/wiki/Nail_gun
+187	Approve	https://en.wikipedia.org/wiki/Distribution_transformer
+188	Hold	Several large hydroelectric dams span the Yangtze. Specify the site at Sandouping or the reservoir by Yichang.
+189	Approve	https://www.airforce-technology.com/projects/b2/ https://en.wikipedia.org/wiki/Northrop_B-2_Spirit
+190	Approve	https://en.wikipedia.org/wiki/General_Dynamics_F-16_Fighting_Falcon
+191	Approve	https://en.wikipedia.org/wiki/Remote_control https://zenith.com/heritage/remote-background/
+192	Approve	https://en.wikipedia.org/wiki/Station_wagon
+193	Hold	Distinguish the blender patent filing from the grant date before using 1922.
+194	Hold	JumboTron was a Sony display brand. The direct naming after the elephant needs evidence.
+195	Approve	https://en.wikipedia.org/wiki/Ballpoint_pen https://en.wikipedia.org/wiki/John_J._Loud
+196	Hold	The electric dental drill patent is associated with Green. His description as a dentist needs stronger evidence.
+197	Approve	https://en.wikipedia.org/wiki/Supersonic_transport https://en.wikipedia.org/wiki/Concorde
+198	Approve	https://www.iana.org/domains/root/db/bo.html
+199	Approve	https://en.wikipedia.org/wiki/Twitter
+200	Approve	https://en.wikipedia.org/wiki/Area_codes_212,_646,_and_332 https://en.wikipedia.org/wiki/Original_North_American_area_codes
+201	Approve	https://en.wikipedia.org/wiki/Carbon_copy https://en.wikipedia.org/wiki/Email
+202	Approve	https://en.wikipedia.org/wiki/Qi_(standard) https://www.wirelesspowerconsortium.com/standards/qi-wireless-charging/
+203	Hold	TomTom also made GPS navigation devices and sports watches. Add a distinctive Garmin product line.
+204	Approve	https://en.wikipedia.org/wiki/BuzzFeed https://en.wikipedia.org/wiki/Jonah_Peretti
+205	Hold	Repeats the definition of computer peripherals in batch 3 row 116.
+206	Hold	SoftBank released an earlier emoji set in 1997. Limit the question to Kurita's 1999 set for NTT DoCoMo.
+207	Approve	https://en.wikipedia.org/wiki/Gigafactory_Nevada
+208	Hold	Wheels may also use lug bolts. Specify threaded studs to make nuts the only answer.
+209	Hold	Early ignition describes pre-ignition. Engine knock involves abnormal combustion and the two events are distinct.
+210	Approve	https://en.wikipedia.org/wiki/Selfie_stick
+211	Hold	Repeats Zenith's pioneering television remote in row 191.
+212	Approve	https://www.invent.org/inductees/clarence-birdseye https://en.wikipedia.org/wiki/Clarence_Birdseye
+213	Approve	https://en.wikipedia.org/wiki/Fisheye_lens
+214	Approve	https://en.wikipedia.org/wiki/De_Havilland_Comet
+215	Hold	Booth developed an early powered suction cleaner. Narrow the invention claim and distinguish the cleaning date from the coronation.
+216	Approve	https://en.wikipedia.org/wiki/Match https://en.wikipedia.org/wiki/Johan_Edvard_Lundstr%C3%B6m
+217	Hold	Repeats the identification of ROM as memory in batch 3 row 128.
+218	Hold	Repeats the disguised Trojan horse malware question in batch 1 row 6.
+219	Approve	https://en.wikipedia.org/wiki/Intel_Core
+220	Approve	https://en.wikipedia.org/wiki/Cryptocurrency_wallet https://www.coinbase.com/learn/crypto-basics/what-is-a-crypto-wallet
+221	Hold	Repeats the Python and Monty Python naming connection in batch 3 row 4 in reverse.
+222	Approve	https://www.bemyeyes.com/ https://en.wikipedia.org/wiki/Be_My_Eyes
+223	Approve	https://en.wikipedia.org/wiki/Samsung_Galaxy_Note_7
+224	Approve	https://en.wikipedia.org/wiki/Stablecoin
+225	Approve	https://en.wikipedia.org/wiki/Ferrari_488
+226	Approve	https://en.wikipedia.org/wiki/Navigation_light https://www.law.cornell.edu/cfr/text/14/25.1385
+227	Hold	Repeats the steep cable railway definition in batch 3 row 187 with a different example.
+228	Approve	https://en.wikipedia.org/wiki/Weather_radar
+229	Approve	https://en.wikipedia.org/wiki/Iron_horse https://en.wikipedia.org/wiki/Steam_locomotive
+230	Hold	Repeats the Phillips cross-head screw identification in row 176.
+231	Approve	https://en.wikipedia.org/wiki/Taser https://en.wikipedia.org/wiki/Jack_Cover
+232	Hold	Repeats the 1979 Dustbuster and Black & Decker pairing in batch 2 row 66 in reverse.
+233	Approve	https://en.wikipedia.org/wiki/Arlene_Harris_(inventor) https://en.wikipedia.org/wiki/Lively_(company)
+234	Approve	https://en.wikipedia.org/wiki/Leonarde_Keeler https://en.wikipedia.org/wiki/Polygraph
+235	Approve	https://www.computerhope.com/jargon/s/spacebar.htm https://en.wikipedia.org/wiki/Space_bar
+236	Approve	https://en.wikipedia.org/wiki/Arrow_keys
+237	Hold	Jason Citron co-founded Discord with Stanislav Vishnevskiy. Use co-founded to avoid suggesting sole credit.
+238	Hold	Repeats the definition of ransomware in row 6.
+239	Approve	https://en.wikipedia.org/wiki/Encryption
+240	Approve	https://en.wikipedia.org/wiki/Paywall
+241	Approve	https://en.wikipedia.org/wiki/Freemium
+242	Approve	https://en.wikipedia.org/wiki/Touch-and-go_landing
+243	Approve	https://en.wikipedia.org/wiki/Starter_(engine)
+244	Approve	https://afdc.energy.gov/fuels/biodiesel-basics https://en.wikipedia.org/wiki/Biodiesel
+245	Approve	https://en.wikipedia.org/wiki/Mortise_lock
+246	Approve	https://en.wikipedia.org/wiki/Head_gasket
+247	Hold	Repeats the combine harvester and threshing relationship in row 57 in reverse.
+248	Hold	Repeats the pilot ejection device in batch 3 row 120.
+249	Approve	https://en.wikipedia.org/wiki/Sunroof
+250	Approve	https://en.wikipedia.org/wiki/John_Tawell https://en.wikipedia.org/wiki/Cooke_and_Wheatstone_telegraph

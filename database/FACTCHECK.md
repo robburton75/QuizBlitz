@@ -1261,6 +1261,33 @@ npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category TECH
 The command checks the original export, decisions and selected database
 records. It skips verified ready rows and leaves all holds unchanged.
 
+### Technology review 4
+
+Keep the four original Technology exports in `out/factcheck`. Preview the
+decisions for `category-technology-4.json` before saving anything to SQL.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category TECHNOLOGY --batch 4
+```
+
+The review recommends 174 of 250 questions. Of the 76 holds, 24 repeat
+facts (seven from batch 1, three from batch 2, eight from batch 3 and six
+within batch 4). The other 52 need clarification, correction or stronger
+evidence. Row numbers start at 1. For example, row 8 permits both Fairchild
+Semiconductor and Intel. Row 209 conflates [engine knock](https://en.wikipedia.org/wiki/Engine_knocking)
+with pre-ignition.
+
+Inspect the links and reasons in `out/factcheck/category-technology-4-decisions.json`.
+The sample had no alternative answers. Check generated options separately.
+To save the approvals after checking the preview, run
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category TECHNOLOGY --batch 4 --commit
+```
+
+The command checks the original export, decisions and selected database
+records. It skips verified ready rows and leaves all holds unchanged.
+
 ### Next Technology sample
 
 To sample up to 250 more questions without changing SQL, run
@@ -1269,11 +1296,12 @@ To sample up to 250 more questions without changing SQL, run
 npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category TECHNOLOGY --next
 ```
 
-The scan checks `category-technology.json`, `category-technology-2.json` and
-`category-technology-3.json` in `out/factcheck`. It excludes all 750 reviewed
-IDs, including holds, and writes `category-technology-4.json` in the same
-folder. Running the scan again refreshes the fourth file. Compare clues
-with earlier batches to catch facts that recur under different IDs.
+The scan checks `category-technology.json`, `category-technology-2.json`,
+`category-technology-3.json` and `category-technology-4.json` in `out/factcheck`.
+It excludes all 1,000 reviewed IDs, including holds, and writes
+`category-technology-5.json` in the same folder. Running the scan again
+refreshes the fifth file. Compare the new questions with earlier batches
+to catch repeat facts with different IDs.
 
 ### YouTube batch reports
 
