@@ -81,8 +81,19 @@ const hobbies = createReview('HOBBIES_PASTIMES', 'Hobbies & Pastimes', [
   },
 ]);
 
+const technology = createReview('TECHNOLOGY', 'Technology', [
+  {
+    exportHash: '888095fccd91530d94cc3cfa72a067e8a5f53a4bf29af92e5f066d7b88f3ac75',
+    decisionHash: '22cdb7e071c166feb2e2a3495b1d5a396107ef15bc70bd203ac143500e61fe03',
+  },
+]);
+
+const reviews = [mythology, hobbies, technology];
+export const reviewedCategories = reviews.map(review => review.category);
+export type ReviewedCategory = typeof reviewedCategories[number];
+
 export function reviewFor(category: string) {
-  return [mythology, hobbies].find(review => review.category === category);
+  return reviews.find(review => review.category === category);
 }
 
 export const {

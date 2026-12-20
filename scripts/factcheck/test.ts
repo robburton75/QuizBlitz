@@ -955,6 +955,41 @@ test('Fourth Hobbies and Pastimes review checks references across all four sampl
   assert.ok(fourth[190].links.some(link => link.endsWith('/monins.pdf')));
 });
 
+test('Technology review requires the original export and rejects other categories and batches', () => {
+  const review = reviewFor('TECHNOLOGY')!;
+  assert.equal(review.name(1), 'category-technology');
+  assert.equal(review.name(2), 'category-technology-2');
+  assert.throws(() => review.getDecisions(review.count + 1), /No decisions/);
+  const rows = Array.from({ length: 250 }, (_, id) => ({ id, question: 'Replacement' }));
+  for (const category of ['TECHNOLOGY', 'HOBBIES_PASTIMES', 'MYTHOLOGY']) {
+    const fake = JSON.stringify({ category, rows });
+    assert.throws(() => review.reviewed(fake), /category-technology\.json/);
+    assert.throws(() => review.previousIds(() => fake), /original 250/);
+  }
+});
+
+test('Technology records sources, distinguishes patent dates and holds reversed facts', () => {
+  const rows = reviewFor('TECHNOLOGY')!.getDecisions();
+  assert.equal(rows.filter(r => r.recommendation === 'Approve').length, 199);
+  assert.equal(rows.filter(r => r.recommendation === 'Hold').length, 51);
+  assert.equal(rows.filter(r => r.reason?.startsWith('Repeats')).length, 7);
+  assert.match(rows[47].reason!, /10\.5 and 15/);
+  assert.match(rows[135].reason!, /1878/);
+  assert.match(rows[196].reason!, /original post or original poster/);
+  assert.ok(rows[113].links.some(link => link.endsWith('rfc9110.html#section-15.5.5')));
+  for (const r of rows) {
+    if (r.recommendation === 'Approve') {
+      assert.ok(r.links.length && r.links.every(link => new URL(link).protocol === 'https:'));
+    } else {
+      assert.ok(r.reason && !r.links.length);
+      if (r.reason.startsWith('Repeats')) {
+        const row = Number(/row (\d+)/.exec(r.reason)?.[1]);
+        assert.equal(rows[row - 1]?.recommendation, 'Approve');
+      }
+    }
+  }
+});
+
 test('Science pilot rejects substitute reports and records evidence or a reason for all 150 decisions', () => {
   const humanBody = Array.from({ length: 150 }, (_, id) => ({ id }));
   const elements = Array.from({ length: 37 }, (_, id) => ({ id: 200 + id }));

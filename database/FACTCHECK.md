@@ -939,10 +939,10 @@ npm exec --offline -- tsx scripts/factcheck/science-preview.ts --body-6
 ### First sample for another category
 
 To explore a category without an existing review, use its code from the stock
-report. For example, this command creates `out/factcheck/category-technology.json`.
+report. For example, this command creates `out/factcheck/category-history.json`.
 
 ```powershell
-npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category TECHNOLOGY
+npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category HISTORY
 ```
 
 This command reads active selectable Unsupported rows, repeats the local
@@ -950,8 +950,8 @@ eligibility checks and samples up to 250 questions at evenly spaced positions
 in ID order. It makes no SQL changes or online lookups. The sample includes
 the topic, answer and existing alternatives for review. The first sample
 does not exclude previous IDs. The command protects the original
-first exports for Mythology and Hobbies & Pastimes. For other categories
-it replaces the sample.
+first exports for Mythology, Hobbies & Pastimes and Technology. For other
+categories it replaces the sample.
 
 ### Mythology review 1
 
@@ -1179,6 +1179,44 @@ all 1,000 reviewed IDs, including holds, and writes
 `category-hobbies_pastimes-5.json` in the same folder. Rerunning the scan
 refreshes the fifth file. Compare clues across samples to catch facts that
 recur under different IDs.
+
+### Technology review 1
+
+Keep the original `out/factcheck/category-technology.json`. Preview the review with
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category TECHNOLOGY
+```
+
+The first 250 questions have 199 recommended approvals and 51 holds.
+Seven holds repeat facts in this sample. The other 44 need clarification,
+updated wording or stronger evidence. For example, row 136 dates the
+phonograph patent to the demonstration year. [US patent 200521](https://patents.google.com/patent/US200521A/en)
+was granted on 19 February 1878.
+
+Check `out/factcheck/category-technology-decisions.json` for the sources
+and reasons. Positions start at 1. This review covers questions and answers
+only. Check any generated choices separately. To record the approvals, run
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category TECHNOLOGY --commit
+```
+
+The command checks the original export, decisions and selected database
+records before saving. It skips verified ready rows and leaves all holds unchanged.
+
+### Next Technology sample
+
+To sample up to 250 more questions without changing SQL, run
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category TECHNOLOGY --next
+```
+
+The scan checks the first export and excludes all 250 reviewed IDs,
+including holds. It writes `out/factcheck/category-technology-2.json`.
+Running the scan again refreshes that file. Check the new clues for
+repeated facts under different IDs.
 
 ### YouTube batch reports
 

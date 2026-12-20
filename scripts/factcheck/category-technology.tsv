@@ -1,0 +1,251 @@
+Position	Decision	Sources or reason
+1	Approve	https://www.rfc-editor.org/rfc/rfc1738 https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL
+2	Approve	https://www.adobe.com/acrobat/about-adobe-pdf.html
+3	Approve	https://www.britannica.com/topic/YouTube https://en.wikipedia.org/wiki/History_of_YouTube
+4	Approve	https://en.wikipedia.org/wiki/Java_(programming_language)
+5	Approve	https://en.wikipedia.org/wiki/Alan_Turing
+6	Approve	https://csrc.nist.gov/glossary/term/trojan_horse https://en.wikipedia.org/wiki/Trojan_horse_(computing)
+7	Approve	https://en.wikipedia.org/wiki/Web_crawler
+8	Hold	Nvidia designs the GeForce GPUs and also sells cards, but several partners make GeForce graphics cards. Ask who owns the brand.
+9	Hold	Ctrl + Alt + Delete opens the Windows security screen. Ask for that screen or use Ctrl + Shift + Esc to open Task Manager directly.
+10	Approve	https://www.apple.com/facetime/
+11	Approve	https://en.wikipedia.org/wiki/Twitch_(service)
+12	Approve	https://www.ibm.com/think/topics/neural-networks https://en.wikipedia.org/wiki/Neural_network_(machine_learning)
+13	Approve	https://en.wikipedia.org/wiki/Garrett_Morgan https://patents.google.com/patent/US1475024A/en
+14	Approve	https://en.wikipedia.org/wiki/Tetris_(Game_Boy_video_game)
+15	Approve	https://en.wikipedia.org/wiki/Grand_Theft_Auto
+16	Approve	https://en.wikipedia.org/wiki/Channel_Tunnel
+17	Approve	https://en.wikipedia.org/wiki/Mini
+18	Approve	https://en.wikipedia.org/wiki/James_Webb_Space_Telescope https://science.nasa.gov/mission/webb/
+19	Approve	https://en.wikipedia.org/wiki/Victoria_line
+20	Approve	https://en.wikipedia.org/wiki/Transportation_Security_Administration
+21	Approve	https://en.wikipedia.org/wiki/File_Allocation_Table https://learn.microsoft.com/en-us/troubleshoot/windows-client/backup-and-storage/fat-hpfs-and-ntfs-file-systems
+22	Approve	https://en.wikipedia.org/wiki/.eu
+23	Approve	https://en.wikipedia.org/wiki/Broadcast.com
+24	Approve	https://en.wikipedia.org/wiki/Difference_engine
+25	Approve	https://en.wikipedia.org/wiki/Ruby_(programming_language) https://www.ruby-lang.org/en/about/
+26	Approve	https://en.wikipedia.org/wiki/ICQ
+27	Hold	Horch set up the new company in 1909 under his own name. The Audi name was registered in 1910. Clarify which event the date describes.
+28	Approve	https://en.wikipedia.org/wiki/Lockheed_F-117_Nighthawk
+29	Approve	https://en.wikipedia.org/wiki/Fairchild_Republic_A-10_Thunderbolt_II
+30	Hold	The landmark was an oil discovery out of sight of land. A first discovery does not establish the date of the first drilling attempt.
+31	Hold	The brothers also ran a printing business in Dayton. Add a clue about cycles or repairs.
+32	Approve	https://en.wikipedia.org/wiki/L%C3%A1szl%C3%B3_B%C3%ADr%C3%B3
+33	Approve	https://en.wikipedia.org/wiki/Opel
+34	Approve	https://en.wikipedia.org/wiki/Mitsubishi_Motors
+35	Approve	https://en.wikipedia.org/wiki/Edwin_Howard_Armstrong https://en.wikipedia.org/wiki/FM_broadcasting
+36	Approve	https://en.wikipedia.org/wiki/Levi_Hutchins
+37	Approve	https://en.wikipedia.org/wiki/Hudson_Motor_Car_Company
+38	Approve	https://www.w3.org/Style/CSS/
+39	Approve	https://www.rfc-editor.org/rfc/rfc1058 https://www.rfc-editor.org/rfc/rfc2453
+40	Approve	https://www.microsoft.com/en-us/microsoft-365/outlook/email-and-calendar-software-microsoft-outlook https://en.wikipedia.org/wiki/Outlook.com
+41	Approve	https://en.wikipedia.org/wiki/Me_at_the_zoo
+42	Approve	https://en.wikipedia.org/wiki/Think_(IBM)
+43	Approve	https://en.wikipedia.org/wiki/Standard_RAID_levels https://en.wikipedia.org/wiki/RAID
+44	Approve	https://en.wikipedia.org/wiki/Christopher_Poole
+45	Approve	https://en.wikipedia.org/wiki/Lenovo https://en.wikipedia.org/wiki/ThinkPad
+46	Approve	https://en.wikipedia.org/wiki/Sony_CDP-101
+47	Approve	https://en.wikipedia.org/wiki/Camshaft
+48	Hold	VR6 variants include both 10.5 and 15 degrees. Specify an engine version.
+49	Approve	https://en.wikipedia.org/wiki/VTOL
+50	Approve	https://en.wikipedia.org/wiki/Computer_hardware
+51	Approve	https://en.wikipedia.org/wiki/Software_bug https://en.wikipedia.org/wiki/Harvard_Mark_II
+52	Hold	The census was the exercise, not what was counted. Ask which national exercise used the machine or give the population as the answer.
+53	Approve	https://en.wikipedia.org/wiki/V8_engine https://en.wikipedia.org/wiki/V8_(drink)
+54	Approve	https://en.wikipedia.org/wiki/Differential_(mechanical_device)
+55	Approve	https://en.wikipedia.org/wiki/Bessemer_process
+56	Hold	Ethanol and petrol are blended in several proportions. Specify the conventional ten percent ethanol blend for gasohol.
+57	Approve	https://en.wikipedia.org/wiki/Distributor https://en.wikipedia.org/wiki/Contact_breaker
+58	Approve	https://www.law.cornell.edu/cfr/text/47/73.21 https://en.wikipedia.org/wiki/List_of_50_kW_AM_radio_stations_in_the_United_States
+59	Approve	https://en.wikipedia.org/wiki/Dipstick
+60	Hold	The fighter plane and the horse both feature in accounts of the name. Avoid presenting one origin as settled.
+61	Approve	https://photographylife.com/what-is-shutter-speed-in-photography https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/understanding-shutter-speed
+62	Approve	https://en.wikipedia.org/wiki/Spandex
+63	Hold	The lamp patent was filed in 1879 and granted in January 1880. Remove the implication that it had already been granted at the demonstration.
+64	Approve	https://en.wikipedia.org/wiki/Derailleur
+65	Approve	https://en.wikipedia.org/wiki/Slide_rule
+66	Approve	https://en.wikipedia.org/wiki/King_C._Gillette https://www.invent.org/inductees/king-camp-gillette
+67	Approve	https://en.wikipedia.org/wiki/The_Hoover_Company
+68	Approve	https://en.wikipedia.org/wiki/Hawker_Siddeley_Harrier
+69	Hold	Repeats the telegraph identification in row 170. The Greek roots also apply to non-electric telegraphs.
+70	Approve	https://en.wikipedia.org/wiki/Wow_and_flutter_measurement
+71	Approve	https://en.wikipedia.org/wiki/Roller_skates https://en.wikipedia.org/wiki/James_Leonard_Plimpton
+72	Hold	The 1884 concept, 1885 development and 1886 commercial use are different milestones. Remove the year or specify the event.
+73	Hold	The robot was Elektro. Sparko joined it in the 1940 season of the fair.
+74	Hold	Koenig and Andreas Bauer built the press together. Name Bauer in the clue and ask for his collaborator.
+75	Approve	https://en.wikipedia.org/wiki/Dewar_Trophy
+76	Approve	https://en.wikipedia.org/wiki/Maglev
+77	Approve	https://en.wikipedia.org/wiki/MacUser https://en.wikipedia.org/wiki/Macworld
+78	Approve	https://www.merriam-webster.com/dictionary/hard%20copy https://en.wikipedia.org/wiki/Hard_copy
+79	Hold	The Cologne to Bonn road opened in 1932 but was classified as an Autobahn later. Avoid the disputed first claim.
+80	Approve	https://en.wikipedia.org/wiki/Mikoyan https://www.britannica.com/technology/MiG-15
+81	Approve	https://en.wikipedia.org/wiki/Attitude_indicator
+82	Approve	https://www.aoc.gov/explore-capitol-campus/buildings-grounds/capitol-building/capitol-dome
+83	Approve	https://en.wikipedia.org/wiki/Elias_Howe
+84	Approve	https://en.wikipedia.org/wiki/Leica_Camera
+85	Approve	https://en.wikipedia.org/wiki/Guglielmo_Marconi
+86	Approve	https://en.wikipedia.org/wiki/Shutter_(photography)
+87	Approve	https://en.wikipedia.org/wiki/Helicopter https://en.wikipedia.org/wiki/Autogyro
+88	Hold	Repeats the slide rule identification in row 65. The exact date and priority of the invention are also disputed.
+89	Hold	Use the first century BC. The evidence does not establish the specific date of 30 BC.
+90	Approve	https://en.wikipedia.org/wiki/Glass_fiber https://en.wikipedia.org/wiki/Fishing_rod https://en.wikipedia.org/wiki/Chevrolet_Corvette
+91	Approve	https://en.wikipedia.org/wiki/Bulb_(photography)
+92	Hold	The attribution to Irene Castle needs evidence. Accounts also vary on the spelling of the inventor's name.
+93	Approve	https://en.wikipedia.org/wiki/Curtiss_JN-4
+94	Hold	The clue gives away the answer by naming the gas.
+95	Hold	Freon was a DuPont brand. Specify the historical period because the trademark now belongs to Chemours.
+96	Approve	https://csrc.nist.gov/glossary/term/password
+97	Approve	https://en.wikipedia.org/wiki/HP_2100 https://en.wikipedia.org/wiki/Hewlett-Packard
+98	Approve	https://en.wikipedia.org/wiki/Hertz https://en.wikipedia.org/wiki/Clock_rate
+99	Approve	https://en.wikipedia.org/wiki/Doom_(1993_video_game) https://en.wikipedia.org/wiki/Shareware
+100	Approve	https://en.wikipedia.org/wiki/Roof_shingle
+101	Approve	https://en.wikipedia.org/wiki/Submarine https://en.wikipedia.org/wiki/Diesel-electric_transmission
+102	Approve	https://en.wikipedia.org/wiki/Standard-gauge_railway
+103	Approve	https://en.wikipedia.org/wiki/Clothes_iron
+104	Approve	https://en.wikipedia.org/wiki/Snowmobile https://patents.google.com/patent/US1650334A/en
+105	Approve	https://en.wikipedia.org/wiki/Sonar
+106	Approve	https://en.wikipedia.org/wiki/History_of_the_transistor https://www.nobelprize.org/prizes/physics/1956/summary/
+107	Hold	The 1943 development date does not establish when the English trade name Aqua-Lung was first used. Ask what the device became known as.
+108	Approve	https://en.wikipedia.org/wiki/Detonator
+109	Hold	A small engine and a single seat do not uniquely identify an ultralight. The classification varies by jurisdiction.
+110	Approve	https://www.invent.org/inductees/william-seward-burroughs https://patents.google.com/patent/US388116A/en
+111	Approve	https://en.wikipedia.org/wiki/UHF_television_broadcasting https://en.wikipedia.org/wiki/All-Channel_Receiver_Act
+112	Approve	https://en.wikipedia.org/wiki/Jacquard_machine https://www.britannica.com/biography/Joseph-Marie-Jacquard
+113	Approve	https://en.wikipedia.org/wiki/Anti-lock_braking_system
+114	Approve	https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.5
+115	Approve	https://en.wikipedia.org/wiki/History_of_Yahoo!
+116	Hold	Both Bill Gates and Paul Allen were teenagers when they co-founded Traf-O-Data in 1972 and later co-founded Microsoft. Add a distinguishing clue.
+117	Approve	https://en.wikipedia.org/wiki/Dump_truck
+118	Approve	https://en.wikipedia.org/wiki/Rolling-element_bearing
+119	Approve	https://en.wikipedia.org/wiki/Pratt_%26_Whitney https://en.wikipedia.org/wiki/Pratt_%26_Whitney_Measurement_Systems https://en.wikipedia.org/wiki/Francis_A._Pratt
+120	Approve	https://en.wikipedia.org/wiki/Typewriter
+121	Approve	https://en.wikipedia.org/wiki/Sidecar
+122	Hold	Repeats the Bessemer steelmaking association in row 55 in reverse.
+123	Approve	https://en.wikipedia.org/wiki/Blimp
+124	Hold	Satellites are a broad class. Ask for a communications satellite or change the clue to ask what orbits Earth.
+125	Approve	https://en.wikipedia.org/wiki/Hex_key https://en.wikipedia.org/wiki/Allen_(brand)
+126	Approve	https://en.wikipedia.org/wiki/Volkswagen_Golf_Mk1
+127	Approve	https://en.wikipedia.org/wiki/Closed-circuit_television
+128	Approve	https://en.wikipedia.org/wiki/Bit
+129	Approve	https://www.merriam-webster.com/dictionary/cyberspace https://en.wikipedia.org/wiki/Cyberspace
+130	Approve	https://en.wikipedia.org/wiki/Digitization https://www.etymonline.com/word/digit
+131	Approve	https://en.wikipedia.org/wiki/JPEG
+132	Approve	https://en.wikipedia.org/wiki/Altair_8800
+133	Approve	https://en.wikipedia.org/wiki/Hyman_G._Rickover
+134	Hold	BMW worked on more than one type of aircraft engine. Specify the BMW 003 and ask for the engine type.
+135	Approve	https://en.wikipedia.org/wiki/Exhaust_manifold
+136	Hold	Edison demonstrated the phonograph in 1877. US patent 200521 was granted on 19 February 1878.
+137	Approve	https://en.wikipedia.org/wiki/Safety_bicycle
+138	Approve	https://en.wikipedia.org/wiki/Margaret_E._Knight
+139	Approve	https://www.xfinity.com/support/articles/identify-use-cable-splitter
+140	Approve	https://en.wikipedia.org/wiki/Ornithopter
+141	Hold	A conventional gyrocompass cannot determine true north at the geographic North Pole.
+142	Hold	Remington acquired the design in 1873 and marketed the typewriter in 1874. Separate those events.
+143	Approve	https://en.wikipedia.org/wiki/Graphical_user_interface
+144	Approve	https://en.wikipedia.org/wiki/CT_scan
+145	Hold	Priceline ended Name Your Own Price for flights, cars and hotels. Use the past tense throughout.
+146	Approve	https://en.wikipedia.org/wiki/iBook https://en.wikipedia.org/wiki/iMovie https://en.wikipedia.org/wiki/iPhoto
+147	Approve	https://en.wikipedia.org/wiki/Java_(programming_language) https://en.wikipedia.org/wiki/James_Gosling
+148	Approve	https://en.wikipedia.org/wiki/Intel
+149	Approve	https://en.wikipedia.org/wiki/ReadyBoost https://en.wikipedia.org/wiki/Windows_Vista
+150	Hold	Surface mining and overburden removal also fit. Add the defining detail of working in successive strips.
+151	Approve	https://en.wikipedia.org/wiki/Studebaker
+152	Approve	https://en.wikipedia.org/wiki/Television_antenna
+153	Approve	https://en.wikipedia.org/wiki/Paper_machine
+154	Approve	https://en.wikipedia.org/wiki/Kirkpatrick_Macmillan
+155	Hold	The Woods Dual Power predates the Insight. Qualify the claim as the first modern mass-produced hybrid offered in the US.
+156	Hold	The quoted speed needs a specific run and source. Speeds varied at the trials and later demonstrations.
+157	Approve	https://en.wikipedia.org/wiki/Palace_Hotel,_San_Francisco
+158	Approve	https://en.wikipedia.org/wiki/Owen_Maclaren https://en.wikipedia.org/wiki/Maclaren
+159	Approve	https://en.wikipedia.org/wiki/Philo_Farnsworth https://www.britannica.com/biography/Philo-Farnsworth
+160	Approve	https://en.wikipedia.org/wiki/Digital_Light_Processing
+161	Approve	https://en.wikipedia.org/wiki/Pixel https://www.merriam-webster.com/dictionary/pixel
+162	Approve	https://en.wikipedia.org/wiki/Function_key
+163	Hold	AT&T and Western Electric shared ownership of Bell Labs at formation. Identify Western Electric in the clue to distinguish its parent.
+164	Approve	https://en.wikipedia.org/wiki/Ripping
+165	Approve	https://en.wikipedia.org/wiki/Snopes
+166	Approve	https://www.rfc-editor.org/rfc/rfc1035.html#section-2.3.1 https://www.rfc-editor.org/rfc/rfc1123.html#section-2.1
+167	Approve	https://en.wikipedia.org/wiki/Chainsaw_safety_features
+168	Approve	https://en.wikipedia.org/wiki/Amtrak
+169	Approve	https://en.wikipedia.org/wiki/Ofeq https://en.wikipedia.org/wiki/Shavit
+170	Approve	https://en.wikipedia.org/wiki/Electrical_telegraph
+171	Hold	WD-40 confirms forty attempts by a team. Drop the claim that the search was one chemist's work because individual attribution is disputed.
+172	Approve	https://en.wikipedia.org/wiki/Blueprint
+173	Hold	Catherine's role in popularising forks in France is disputed. A claim about her entourage alone does not establish it.
+174	Approve	https://en.wikipedia.org/wiki/Breathalyzer
+175	Approve	https://www.nasa.gov/mission/quesst/
+176	Approve	https://www.carrier.com/carrier/en/worldwide/about/willis-carrier/ https://en.wikipedia.org/wiki/Willis_Carrier
+177	Hold	Specify full-power terrestrial TV. Some low-power analogue broadcasts continued after 2009.
+178	Approve	https://csrc.nist.gov/glossary/term/denial_of_service https://en.wikipedia.org/wiki/Denial-of-service_attack
+179	Approve	https://en.wikipedia.org/wiki/Bill_Gates%27s_house
+180	Approve	https://en.wikipedia.org/wiki/Hoodie https://en.wikipedia.org/wiki/Mark_Zuckerberg
+181	Approve	https://en.wikipedia.org/wiki/Dial-up_Internet_access
+182	Approve	https://en.wikipedia.org/wiki/Macintosh_128K
+183	Approve	https://en.wikipedia.org/wiki/Harvey_Levin https://en.wikipedia.org/wiki/TMZ
+184	Hold	Wikipedia uses .org, but the original catch-all domain was not specifically intended for non-profits. Remove that premise.
+185	Hold	Los Alamos had earlier supercomputers including a CDC 6600. Ask who designed the Cray-1 installed there in 1976.
+186	Approve	https://en.wikipedia.org/wiki/Cruise_control
+187	Approve	https://en.wikipedia.org/wiki/Head_gasket
+188	Approve	https://en.wikipedia.org/wiki/Optical_fiber
+189	Approve	https://en.wikipedia.org/wiki/North_American_F-86_Sabre
+190	Approve	https://en.wikipedia.org/wiki/Turbine
+191	Approve	https://en.wikipedia.org/wiki/Loom
+192	Hold	Thermostats predate Butz. Ask about his furnace damper regulator or specify the patented improvement.
+193	Approve	https://en.wikipedia.org/wiki/Hair_dryer
+194	Approve	https://en.wikipedia.org/wiki/Motorized_wheelchair https://en.wikipedia.org/wiki/George_Klein_(inventor)
+195	Approve	https://www.victor-victrola.com/History%20of%20the%20Victor%20Phonograph.htm https://en.wikipedia.org/wiki/Victor_Talking_Machine_Company
+196	Hold	The 1949 pager work supports the invention date and intended audience. Verify the date of marketing to doctors separately.
+197	Hold	OP can mean either original post or original poster. Ask who started the thread.
+198	Hold	A thumb drive is commonly compared to a thumb in size. The claim about the finger used to insert it needs evidence.
+199	Approve	https://en.wikipedia.org/wiki/Computer_network
+200	Hold	A worm can also spread between computers. Specify that a virus attaches to a host file or program.
+201	Approve	https://en.wikipedia.org/wiki/Venmo
+202	Approve	https://en.wikipedia.org/wiki/Mavis_Beacon_Teaches_Typing
+203	Approve	https://en.wikipedia.org/wiki/Michael_Dell
+204	Approve	https://en.wikipedia.org/wiki/DirecTV https://en.wikipedia.org/wiki/AT%26T
+205	Approve	https://www.rfc-editor.org/rfc/rfc7725 https://en.wikipedia.org/wiki/HTTP_451
+206	Approve	https://www.merriam-webster.com/dictionary/petaflop
+207	Approve	https://en.wikipedia.org/wiki/Building_implosion
+208	Approve	https://en.wikipedia.org/wiki/Tupolev_Tu-144
+209	Approve	https://en.wikipedia.org/wiki/MacPherson_strut
+210	Approve	https://en.wikipedia.org/wiki/Dimmer
+211	Approve	https://en.wikipedia.org/wiki/Rolodex
+212	Approve	https://en.wikipedia.org/wiki/Lighthouse https://www.nps.gov/caha/planyourvisit/chls.htm
+213	Hold	Repeats the Morse code and telegraph link in row 170 in reverse.
+214	Approve	https://en.wikipedia.org/wiki/Marine_chronometer https://en.wikipedia.org/wiki/John_Harrison
+215	Approve	https://en.wikipedia.org/wiki/Dremel
+216	Approve	https://en.wikipedia.org/wiki/Electronic_tagging https://en.wikipedia.org/wiki/Global_Positioning_System
+217	Approve	https://www.asml.com/en/products/euv-lithography-systems
+218	Approve	https://www.merriam-webster.com/dictionary/clickbait
+219	Approve	https://en.wikipedia.org/wiki/Move_fast_and_break_things
+220	Approve	https://en.wikipedia.org/wiki/Neuralink https://neuralink.com/
+221	Hold	This relies on a current executive role. Anchor it to a dated appointment so the clue remains accurate after a job change.
+222	Approve	https://en.wikipedia.org/wiki/Computing_Machinery_and_Intelligence
+223	Hold	Bumble introduced Opening Moves in 2024. A woman no longer always has to send the first message.
+224	Approve	https://en.wikipedia.org/wiki/VisiCalc
+225	Hold	Repeats the white-on-blue plan in row 172.
+226	Hold	Repeats the magnetic levitation fact in row 76 in reverse.
+227	Approve	https://en.wikipedia.org/wiki/BMW_i8
+228	Approve	https://en.wikipedia.org/wiki/Amplitude_modulation
+229	Approve	https://en.wikipedia.org/wiki/Edwin_Beard_Budding
+230	Approve	https://en.wikipedia.org/wiki/Fitbit
+231	Approve	https://www.invent.org/inductees/josephine-garis-cochran https://en.wikipedia.org/wiki/Josephine_Cochrane
+232	Approve	https://en.wikipedia.org/wiki/Underwire_bra
+233	Approve	https://en.wikipedia.org/wiki/Tiller
+234	Approve	https://en.wikipedia.org/wiki/Xerox
+235	Approve	https://en.wikipedia.org/wiki/COBOL
+236	Approve	https://en.wikipedia.org/wiki/Floppy_disk
+237	Approve	https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.4
+238	Hold	Repeats the dial-up connection and handshake sound in row 181 with the focus shifted to the modem.
+239	Approve	https://en.wikipedia.org/wiki/Fintech https://www.merriam-webster.com/dictionary/fintech
+240	Approve	https://en.wikipedia.org/wiki/SIM_card
+241	Approve	https://en.wikipedia.org/wiki/Palantir_Technologies
+242	Approve	https://en.wikipedia.org/wiki/Antifreeze
+243	Approve	https://www.itu.int/en/mediacentre/backgrounders/Pages/submarine-cable-resilience.aspx https://en.wikipedia.org/wiki/Submarine_communications_cable
+244	Approve	https://en.wikipedia.org/wiki/Car_suspension
+245	Approve	https://en.wikipedia.org/wiki/Alaska_Highway
+246	Approve	https://en.wikipedia.org/wiki/Amazon_Kindle https://www.merriam-webster.com/dictionary/kindle
+247	Approve	https://en.wikipedia.org/wiki/Cat%27s_eye_(road)
+248	Approve	https://en.wikipedia.org/wiki/Telephone_switchboard
+249	Hold	I-Pace production ended in 2024. Use past tense and ask which brand sold the vehicle.
+250	Approve	https://en.wikipedia.org/wiki/Rivian

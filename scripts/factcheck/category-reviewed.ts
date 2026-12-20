@@ -1,13 +1,13 @@
 /** The local decisions report is for inspection only. Preview unless explicitly committed. */
 import fs from 'node:fs';
 import { parseArgs } from 'node:util';
-import { reviewFor } from './category-decisions';
+import { reviewedCategories, reviewFor } from './category-decisions';
 import { signOff } from './sign-off';
 
 async function main() {
   const { values } = parseArgs({ options: { category: { type: 'string' }, batch: { type: 'string' }, commit: { type: 'boolean' } } });
   const review = reviewFor(values.category?.trim().toUpperCase() ?? '');
-  if (!review) throw new Error('Supply a reviewed category with --category MYTHOLOGY or --category HOBBIES_PASTIMES.');
+  if (!review) throw new Error('Choose a reviewed category with --category from ' + reviewedCategories.join(', ') + '.');
   const batch = Number(values.batch ?? '1');
   if (!Number.isInteger(batch) || batch < 1 || batch > review.count)
     throw new Error('Choose a reviewed ' + review.label + ' batch from 1 to ' + review.count + '.');
