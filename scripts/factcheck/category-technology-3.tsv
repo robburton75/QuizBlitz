@@ -1,0 +1,251 @@
+Position	Decision	Sources or reason
+1	Hold	Repeats the URL expansion in batch 1 row 1.
+2	Approve	https://en.wikipedia.org/wiki/Graphics_processing_unit https://www.ibm.com/think/topics/gpu
+3	Approve	https://en.wikipedia.org/wiki/Twitter https://en.wikipedia.org/wiki/History_of_Twitter
+4	Approve	https://docs.python.org/3/faq/general.html#why-is-it-called-python
+5	Approve	https://en.wikipedia.org/wiki/Turing_test
+6	Approve	https://csrc.nist.gov/glossary/term/worm
+7	Approve	https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies
+8	Hold	A world ranking needs a date, a measure such as foundry revenue and a dated source.
+9	Approve	https://www.apple.com/siri/
+10	Approve	https://www.microsoft.com/en-us/microsoft-365/powerpoint
+11	Approve	https://www.merriam-webster.com/dictionary/YouTuber
+12	Approve	https://www.ibm.com/history/watson-jeopardy https://en.wikipedia.org/wiki/Watson_(computer)
+13	Hold	Repeats the US military origin of GPS in batch 1 row 216 in reverse.
+14	Approve	https://en.wikipedia.org/wiki/Sonic_the_Hedgehog_(character) https://en.wikipedia.org/wiki/Sonic_the_Hedgehog
+15	Approve	https://en.wikipedia.org/wiki/Kratos_(God_of_War)
+16	Approve	https://en.wikipedia.org/wiki/Concorde
+17	Approve	https://en.wikipedia.org/wiki/ThrustSSC https://en.wikipedia.org/wiki/Andy_Green_(RAF_officer)
+18	Approve	https://home.cern/science/accelerators/large-hadron-collider
+19	Approve	https://en.wikipedia.org/wiki/Elizabeth_line
+20	Approve	https://en.wikipedia.org/wiki/IBM
+21	Approve	https://en.wikipedia.org/wiki/Auxiliary_power_unit https://en.wikipedia.org/wiki/Aircraft_engine_starting
+22	Approve	https://en.wikipedia.org/wiki/Optical_disc_drive
+23	Approve	https://en.wikipedia.org/wiki/NCSA_Mosaic https://www.ncsa.illinois.edu/research/project-highlights/ncsa-mosaic/
+24	Hold	The Blackcomb project renamed Vienna was cancelled. Ask which release followed Vista without treating those names as a continuous Windows 7 project.
+25	Approve	https://en.wikipedia.org/wiki/United_States_v._Microsoft_Corp. https://en.wikipedia.org/wiki/Microsoft_Java_Virtual_Machine
+26	Hold	Repeats the early Mosaic browser identification in row 23.
+27	Approve	https://en.wikipedia.org/wiki/Swallow_Sidecar_Company https://en.wikipedia.org/wiki/Jaguar_Cars
+28	Approve	https://en.wikipedia.org/wiki/Boeing_747 https://en.wikipedia.org/wiki/Juan_Trippe
+29	Approve	https://en.wikipedia.org/wiki/Audi_100 https://en.wikipedia.org/wiki/Audi
+30	Hold	Specify the first depressed urban freeway. Broader first claims depend on how a freeway is defined.
+31	Approve	https://global.honda/en/brand/
+32	Approve	https://en.wikipedia.org/wiki/Rudolf_Diesel https://en.wikipedia.org/wiki/Diesel_engine
+33	Approve	https://en.wikipedia.org/wiki/Moskvitch_400-420
+34	Approve	https://en.wikipedia.org/wiki/Carl_Magee https://en.wikipedia.org/wiki/Parking_meter
+35	Approve	https://www.britannica.com/biography/Nikolaus-Otto https://en.wikipedia.org/wiki/Nicolaus_Otto
+36	Hold	The answer names a modem class. The question asks for a standard. Distinguish the invention claim from the later V.90 standard.
+37	Approve	https://en.wikipedia.org/wiki/Hudson_Motor_Car_Company
+38	Approve	https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-1.html https://en.wikipedia.org/wiki/Java_virtual_machine
+39	Approve	https://en.wikipedia.org/wiki/MS-DOS https://en.wikipedia.org/wiki/DOS
+40	Approve	https://en.wikipedia.org/wiki/Tweet_(social_media) https://en.wikipedia.org/wiki/History_of_Twitter
+41	Hold	Repeats Amazon's original name in batch 2 row 25 in reverse.
+42	Approve	https://en.wikipedia.org/wiki/IPhone_7
+43	Approve	https://en.wikipedia.org/wiki/Stack_(abstract_data_type)
+44	Approve	https://en.wikipedia.org/wiki/Function_overloading https://learn.microsoft.com/en-us/cpp/cpp/function-overloading
+45	Hold	Nokia began with a ground wood pulp mill. Specify wood pulp or ask about its later paper production.
+46	Approve	https://en.wikipedia.org/wiki/Daguerreotype https://www.britannica.com/technology/photography/Development-of-the-daguerreotype
+47	Approve	https://www.pirelli.com/tyres/en-gb/car/catalogue/product-family/p-zero https://en.wikipedia.org/wiki/Pirelli
+48	Approve	https://en.wikipedia.org/wiki/AK-47
+49	Approve	https://en.wikipedia.org/wiki/Liquefied_petroleum_gas https://www.britannica.com/technology/liquefied-petroleum-gas
+50	Approve	https://en.wikipedia.org/wiki/List_of_programming_languages https://www.britannica.com/technology/computer-programming-language
+51	Approve	https://en.wikipedia.org/wiki/QWERTY
+52	Approve	https://en.wikipedia.org/wiki/Instructions_per_second
+53	Approve	https://www.merriam-webster.com/dictionary/ragtop
+54	Approve	https://en.wikipedia.org/wiki/Alternator_(automotive) https://www.howacarworks.com/basics/how-the-charging-system-works
+55	Approve	https://en.wikipedia.org/wiki/John_Deere
+56	Approve	https://en.wikipedia.org/wiki/Manual_transmission https://www.howacarworks.com/basics/how-manual-gearboxes-work
+57	Approve	https://en.wikipedia.org/wiki/McDonnell_Douglas https://en.wikipedia.org/wiki/McDonnell_Douglas_F-4_Phantom_II https://en.wikipedia.org/wiki/Douglas_DC-8
+58	Approve	https://en.wikipedia.org/wiki/AMC_Marlin https://en.wikipedia.org/wiki/Marlin
+59	Hold	Repeats the handheld two-way radio in batch 2 row 246.
+60	Approve	https://en.wikipedia.org/wiki/Potter%27s_wheel
+61	Approve	https://www.sciencehistory.org/stories/magazine/nylon-a-revolution-in-textiles/ https://en.wikipedia.org/wiki/Synthetic_fiber https://en.wikipedia.org/wiki/Nylon
+62	Approve	https://en.wikipedia.org/wiki/Vladimir_K._Zworykin https://www.britannica.com/biography/Vladimir-Zworykin
+63	Approve	https://en.wikipedia.org/wiki/Sewing_machine https://en.wikipedia.org/wiki/Feed_dog https://en.wikipedia.org/wiki/Presser_foot
+64	Approve	https://photographylife.com/what-is-exposure https://en.wikipedia.org/wiki/Exposure_(photography)
+65	Approve	https://en.wikipedia.org/wiki/Post-it_Note https://en.wikipedia.org/wiki/Arthur_Fry
+66	Hold	Earlier ships had refrigeration equipment. Separate an installation from a successful voyage carrying chilled meat.
+67	Approve	https://en.wikipedia.org/wiki/James_Murray_Spangler https://en.wikipedia.org/wiki/The_Hoover_Company
+68	Approve	https://en.wikipedia.org/wiki/Archimedes%27_screw
+69	Approve	https://en.wikipedia.org/wiki/Daimler_Reitwagen https://en.wikipedia.org/wiki/Gottlieb_Daimler
+70	Hold	Pin tumbler locks existed in antiquity. Specify Yale's modern cylinder lock design.
+71	Hold	Earlier petrol injection appeared on cars such as the Goliath GP700. Specify the 300 SL's four-stroke direct injection system.
+72	Hold	Repeats Jacob Schick's electric razor in batch 2 row 159 in reverse. The 1928 date refers to filing.
+73	Approve	https://en.wikipedia.org/wiki/Laminated_glass
+74	Approve	https://en.wikipedia.org/wiki/Cord_810/812 https://en.wikipedia.org/wiki/Cord_(automobile)
+75	Approve	https://www.britannica.com/technology/Gossamer-Condor https://en.wikipedia.org/wiki/MacCready_Gossamer_Condor
+76	Approve	https://www.merriam-webster.com/dictionary/hi-fi https://en.wikipedia.org/wiki/High_fidelity
+77	Approve	https://www.merriam-webster.com/dictionary/hacker
+78	Approve	https://en.wikipedia.org/wiki/Joystick
+79	Hold	Repeats the bicycle derailleur function in batch 1 row 64 in reverse.
+80	Approve	https://en.wikipedia.org/wiki/Catalytic_converter
+81	Hold	United was set up in 1931 to manage four airlines under common ownership. Clarify the corporate formation and merger dates.
+82	Approve	https://www.usbr.gov/history/ https://en.wikipedia.org/wiki/United_States_Bureau_of_Reclamation
+83	Approve	https://en.wikipedia.org/wiki/Horseless_carriage https://www.merriam-webster.com/dictionary/horseless%20carriage
+84	Approve	https://en.wikipedia.org/wiki/Mainspring https://en.wikipedia.org/wiki/Clock
+85	Hold	Otis publicly demonstrated the safety mechanism in 1854. Correct the demonstration year.
+86	Approve	https://en.wikipedia.org/wiki/First_transcontinental_telegraph https://en.wikipedia.org/wiki/Western_Union
+87	Hold	The transmission appeared in 1939 for the 1940 model year. Specify model year.
+88	Approve	https://en.wikipedia.org/wiki/Citro%C3%ABn_2CV
+89	Hold	Repeats the Porsche and Volkswagen Beetle design connection in batch 2 row 36.
+90	Approve	https://en.wikipedia.org/wiki/Laser https://en.wikipedia.org/wiki/Maser
+91	Hold	Verify General Electric's specific 1930 introduction separately from earlier flashbulb patents and products.
+92	Approve	https://en.wikipedia.org/wiki/Elias_Howe https://en.wikipedia.org/wiki/Isaac_Singer
+93	Approve	https://en.wikipedia.org/wiki/Hotpoint
+94	Hold	DELAG operated Zeppelins, but verify the exclusive fleet claim specifically for 1919 or ask about the Bodensee.
+95	Approve	https://en.wikipedia.org/wiki/Carbon_microphone https://www.britannica.com/biography/Thomas-Edison
+96	Approve	https://en.wikipedia.org/wiki/MCI_Communications
+97	Approve	https://en.wikipedia.org/wiki/Display_resolution
+98	Approve	https://en.wikipedia.org/wiki/Lotus_Software
+99	Hold	The A-0 system is also described as a loader or linker. Remove the disputed first practical compiler claim and make the answer more distinctive.
+100	Approve	https://en.wikipedia.org/wiki/Dry_stone
+101	Approve	https://en.wikipedia.org/wiki/George_Washington_Bridge
+102	Approve	https://en.wikipedia.org/wiki/Thomas_Midgley_Jr.
+103	Approve	https://en.wikipedia.org/wiki/Incubator_(egg)
+104	Approve	https://www.rolex.com/about-rolex/history/1905-1919 https://en.wikipedia.org/wiki/Rolex
+105	Approve	https://en.wikipedia.org/wiki/Zipper https://en.wikipedia.org/wiki/Gideon_Sundback
+106	Approve	https://en.wikipedia.org/wiki/Ultrasound https://en.wikipedia.org/wiki/Scaling_and_root_planing https://en.wikipedia.org/wiki/Medical_ultrasound
+107	Hold	Repeats Edwin Land's 1947 demonstration in batch 2 row 121 in reverse.
+108	Approve	https://en.wikipedia.org/wiki/Charles_Goodyear https://en.wikipedia.org/wiki/Thomas_Hancock_(inventor)
+109	Hold	Patent and Trademark Office gives away the answer. Ask which protection grants a limited right to exclude others from using an invention.
+110	Hold	Repeats the Niepce photograph in batch 2 row 90. Keep the approximate date in that version.
+111	Hold	The silk-like lustre under tension came with Horace Lowe's later improvement. Remove that result from the description of Mercer's 1844 work.
+112	Approve	https://www.mskcc.org/research/ski/about https://en.wikipedia.org/wiki/Charles_F._Kettering
+113	Hold	Repeats the expansion of MHz in batch 1 row 98.
+114	Hold	In standard binary units 1,024 bytes is a kibibyte. A kilobyte is 1,000 bytes in decimal usage. State the convention.
+115	Approve	https://en.wikipedia.org/wiki/Microprocessor
+116	Approve	https://en.wikipedia.org/wiki/Peripheral
+117	Hold	A pressurised expansion tank can also have a pressure cap and hoses. Add a clue about cooling fins.
+118	Approve	https://en.wikipedia.org/wiki/History_of_BMW https://en.wikipedia.org/wiki/BMW
+119	Hold	Throttle-body and multiport describe intake manifold injection. The broader classification also includes direct injection.
+120	Approve	https://en.wikipedia.org/wiki/Ejection_seat
+121	Approve	https://en.wikipedia.org/wiki/Gustavus_Franklin_Swift https://en.wikipedia.org/wiki/Refrigerator_car
+122	Approve	https://en.wikipedia.org/wiki/Vacuum_flask https://en.wikipedia.org/wiki/Thermos_LLC
+123	Approve	https://en.wikipedia.org/wiki/Bakelite https://en.wikipedia.org/wiki/Leo_Baekeland
+124	Hold	Repeats the zipper identification in row 105.
+125	Hold	Bucket seats predate the Corvette. Ask what type of seat the 1953 model had without claiming a debut.
+126	Approve	https://en.wikipedia.org/wiki/La_Jamais_Contente
+127	Approve	https://en.wikipedia.org/wiki/Bulletin_board_system
+128	Approve	https://en.wikipedia.org/wiki/Computer_memory https://en.wikipedia.org/wiki/Read-only_memory https://en.wikipedia.org/wiki/Random-access_memory
+129	Approve	https://en.wikipedia.org/wiki/EBay https://en.wikipedia.org/wiki/Pierre_Omidyar
+130	Approve	https://en.wikipedia.org/wiki/FileMaker
+131	Hold	Repeats Google's googol wordplay in batch 2 row 147.
+132	Approve	https://www.merriam-webster.com/dictionary/cog
+133	Approve	https://en.wikipedia.org/wiki/Oil_filter
+134	Approve	https://www.volkswagen.co.uk/en/new/touareg.html https://en.wikipedia.org/wiki/Volkswagen_Touareg
+135	Approve	https://en.wikipedia.org/wiki/Choke_valve
+136	Approve	https://en.wikipedia.org/wiki/Strobe_light
+137	Hold	Qualify this as the signal Marconi reported receiving. Reception of the single Morse letter in 1901 lacked independent confirmation.
+138	Approve	https://en.wikipedia.org/wiki/Joseph_Aspdin https://en.wikipedia.org/wiki/Portland_cement
+139	Approve	https://www.invent.org/inductees/mary-anderson https://en.wikipedia.org/wiki/Mary_Anderson_(inventor)
+140	Approve	https://en.wikipedia.org/wiki/Mimeograph https://en.wikipedia.org/wiki/A._B._Dick_Company
+141	Approve	https://en.wikipedia.org/wiki/Gatling_gun
+142	Approve	https://en.wikipedia.org/wiki/Emile_Berliner https://www.invent.org/inductees/emile-berliner
+143	Approve	https://en.wikipedia.org/wiki/National_Security_Agency
+144	Approve	https://www.thx.com/about/ https://en.wikipedia.org/wiki/THX
+145	Approve	https://en.wikipedia.org/wiki/Hexadecimal
+146	Approve	https://en.wikipedia.org/wiki/Free_and_open-source_software https://www.gimp.org/ https://en.wikipedia.org/wiki/Firefox
+147	Approve	https://en.wikipedia.org/wiki/Wi-Fi https://en.wikipedia.org/wiki/Wi-Fi_Alliance
+148	Approve	https://en.wikipedia.org/wiki/Sock_puppet_account
+149	Approve	https://en.wikipedia.org/wiki/Seymour_Cray https://en.wikipedia.org/wiki/Cray
+150	Approve	https://en.wikipedia.org/wiki/Boeing_AH-64_Apache
+151	Approve	https://www.amtrak.com/acela-train https://en.wikipedia.org/wiki/Acela
+152	Approve	https://en.wikipedia.org/wiki/Roomba
+153	Approve	https://en.wikipedia.org/wiki/Lawrence_Sperry https://en.wikipedia.org/wiki/Autopilot
+154	Approve	https://en.wikipedia.org/wiki/Subaru_Outback https://en.wikipedia.org/wiki/Subaru_Legacy_(second_generation)
+155	Approve	https://en.wikipedia.org/wiki/Carl_Zeiss_AG https://www.zeiss.com/consumer-products/int/photography.html
+156	Approve	https://en.wikipedia.org/wiki/8-track_cartridge https://en.wikipedia.org/wiki/Bill_Lear
+157	Approve	https://en.wikipedia.org/wiki/Nanocar
+158	Hold	The intended use in girdles and the first commercial use are different claims. Verify the latter and distinguish Fibre K from the Lycra brand.
+159	Approve	https://en.wikipedia.org/wiki/Parker_51
+160	Approve	https://en.wikipedia.org/wiki/Print_on_demand https://en.wikipedia.org/wiki/Self-publishing
+161	Hold	Ask which assembly varies the focal length. Optical quality depends on several design and performance factors.
+162	Approve	https://en.wikipedia.org/wiki/Mark_Zuckerberg https://en.wikipedia.org/wiki/Newark_Public_Schools
+163	Approve	https://en.wikipedia.org/wiki/Flickr
+164	Hold	Repeats eBay's 1995 origin in row 129. Retain AuctionWeb as an alternative clue for later use.
+165	Approve	https://www.apple.com/newsroom/2007/10/16Apple-to-Ship-Mac-OS-X-Leopard-on-October-26/ https://en.wikipedia.org/wiki/Time_Machine_(macOS)
+166	Approve	https://en.wikipedia.org/wiki/John_Tukey https://en.wikipedia.org/wiki/History_of_software
+167	Hold	The answer is too broad. Ask which rifle the M16 was developed from or identify the firearm by its service designation.
+168	Approve	https://en.wikipedia.org/wiki/Hoover_Dam https://en.wikipedia.org/wiki/Lake_Mead
+169	Approve	https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-10
+170	Hold	The early pictographs show wheeled wagons. The clue is broad enough to allow other depicted inventions.
+171	Approve	https://en.wikipedia.org/wiki/Alfred_Vail https://en.wikipedia.org/wiki/Speedwell_Ironworks
+172	Approve	https://en.wikipedia.org/wiki/Segway_PT https://en.wikipedia.org/wiki/Dean_Kamen
+173	Hold	The Ski-Doo was introduced in 1959. Replace the claim of popularisation in that decade with the dated launch.
+174	Approve	https://en.wikipedia.org/wiki/Running_board
+175	Hold	The A300 entered service in 1974. Programme launch and first flight both occurred earlier.
+176	Approve	https://en.wikipedia.org/wiki/Lockheed_Martin_F-22_Raptor
+177	Approve	https://en.wikipedia.org/wiki/Meyers_Manx https://en.wikipedia.org/wiki/Dune_buggy
+178	Approve	https://en.wikipedia.org/wiki/Ajay_Bhatt https://en.wikipedia.org/wiki/USB
+179	Approve	https://about.google/company-info/our-story/
+180	Hold	Photoshop, Lightroom and Photoshop Elements all support retouching. Add a distinguishing feature or use the PSD extension.
+181	Hold	Repeats the hashtag identification in batch 2 row 236. The symbol itself is the hash sign.
+182	Hold	The clue supplies Rift. Ask which company made the headset and use Oculus as the answer.
+183	Approve	https://en.wikipedia.org/wiki/DVD-RW https://www.britannica.com/technology/DVD
+184	Approve	https://en.wikipedia.org/wiki/Above_the_fold https://www.nngroup.com/articles/page-fold-manifesto/
+185	Approve	https://en.wikipedia.org/wiki/Video_Graphics_Array
+186	Hold	Exhaust ignition is also called afterfire. Some sources reserve backfire for ignition on the intake side. Specify the terminology.
+187	Approve	https://en.wikipedia.org/wiki/Angels_Flight
+188	Approve	https://en.wikipedia.org/wiki/Petroleum_engineering
+189	Hold	The US Air Force retired the MQ-1 in 2018. Use historical wording and specify the operator.
+190	Approve	https://en.wikipedia.org/wiki/BNSF_Railway https://en.wikipedia.org/wiki/Atchison,_Topeka_and_Santa_Fe_Railway
+191	Approve	https://en.wikipedia.org/wiki/Coffeemaker https://en.wikipedia.org/wiki/Drip_coffee
+192	Hold	Use past tense for Model S production so the clue remains accurate after manufacturing ends.
+193	Approve	https://en.wikipedia.org/wiki/Alarm_clock
+194	Hold	Verify the precise Maytag model and 1922 introduction of the agitator before approval.
+195	Hold	The 1967 Amana Radarange was a landmark US home model. Substantiate or qualify the worldwide first countertop claim.
+196	Approve	https://en.wikipedia.org/wiki/Douglas_DC-3
+197	Approve	https://en.wikipedia.org/wiki/Liquefied_natural_gas https://www.energy.gov/fecm/liquefied-natural-gas-lng
+198	Approve	https://en.wikipedia.org/wiki/Nuclear_electromagnetic_pulse https://en.wikipedia.org/wiki/Electromagnetic_pulse
+199	Approve	https://en.wikipedia.org/wiki/Google_Play
+200	Approve	https://en.wikipedia.org/wiki/Direct_message https://www.merriam-webster.com/dictionary/DM
+201	Approve	https://en.wikipedia.org/wiki/Nibble
+202	Hold	Repeats the try-before-buy shareware model in batch 1 row 99.
+203	Hold	Apple's first logo depicted Isaac Newton under a tree. The rainbow apple came later.
+204	Approve	https://en.wikipedia.org/wiki/Call_sign https://en.wikipedia.org/wiki/Call_signs_in_the_United_States
+205	Hold	The typeface was named for a messenger. The English word comes via French and Italian. Verify the specific Latin gloss or drop it.
+206	Hold	Earlier printed faces predate Fahlman. Ask about his 1982 proposal for marking jokes on an online bulletin board.
+207	Hold	Repeats the definition of building implosion in batch 1 row 207.
+208	Approve	https://en.wikipedia.org/wiki/Motor_oil https://en.wikipedia.org/wiki/SAE_J300
+209	Hold	Repeats the nuclear submarine power identification in batch 2 row 29 using a particular vessel.
+210	Approve	https://en.wikipedia.org/wiki/Jackhammer
+211	Approve	https://en.wikipedia.org/wiki/Precision-guided_munition
+212	Approve	https://en.wikipedia.org/wiki/Pulsar_(watch) https://en.wikipedia.org/wiki/Hamilton_Watch_Company
+213	Hold	Repeats the chainsaw identification from safety features in batch 1 row 167.
+214	Hold	Verify the US sales date separately from the Broxodent demonstration and earlier European production.
+215	Approve	https://en.wikipedia.org/wiki/Microform https://www.merriam-webster.com/dictionary/microfiche
+216	Hold	Repeats the CRT expansion in batch 2 row 51.
+217	Approve	https://en.wikipedia.org/wiki/Initial_coin_offering
+218	Approve	https://www.merriam-webster.com/wordplay/what-does-finsta-mean-fake-instagram https://en.wikipedia.org/wiki/Friending_and_following
+219	Approve	https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec
+220	Approve	https://www.britannica.com/biography/Marvin-Lee-Minsky https://en.wikipedia.org/wiki/Marvin_Minsky https://en.wikipedia.org/wiki/Turing_Award
+221	Hold	Specify the US service or exclude Japan. The Japanese GeoCities service continued until 2019.
+222	Hold	Repeats the floppy disk identification in batch 1 row 236.
+223	Approve	https://www.iana.org/domains/root/db/tv.html https://en.wikipedia.org/wiki/.tv
+224	Approve	https://en.wikipedia.org/wiki/Turing_Award https://en.wikipedia.org/wiki/Alan_Turing
+225	Approve	https://en.wikipedia.org/wiki/Robert_Moses_Niagara_Power_Plant https://en.wikipedia.org/wiki/Sir_Adam_Beck_Hydroelectric_Generating_Stations
+226	Approve	https://en.wikipedia.org/wiki/Engine_displacement https://en.wikipedia.org/wiki/Motorcycle_engine
+227	Approve	https://www.merriam-webster.com/dictionary/cruising%20altitude https://en.wikipedia.org/wiki/Cruise_(aeronautics)
+228	Approve	https://en.wikipedia.org/wiki/Pin_tumbler_lock https://en.wikipedia.org/wiki/Lever_tumbler_lock
+229	Approve	https://en.wikipedia.org/wiki/Pendulum_clock https://en.wikipedia.org/wiki/Christiaan_Huygens
+230	Approve	https://en.wikipedia.org/wiki/James_Henry_Atkinson https://en.wikipedia.org/wiki/Mousetrap
+231	Hold	The brand name is linked to a historical remark about stinginess. Replace the ambiguous Scottish word clue with the 1930 transparent tape launch.
+232	Approve	https://en.wikipedia.org/wiki/Martin_Cooper_(inventor) https://en.wikipedia.org/wiki/History_of_mobile_phones
+233	Approve	https://en.wikipedia.org/wiki/Alkaline_battery https://en.wikipedia.org/wiki/Duracell https://en.wikipedia.org/wiki/AA_battery
+234	Approve	https://en.wikipedia.org/wiki/Fuel_dispenser https://en.wikipedia.org/wiki/Sylvanus_Bowser
+235	Approve	https://www.gao.gov/products/gao-22-106118 https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface
+236	Approve	https://en.wikipedia.org/wiki/History_of_YouTube https://www.britannica.com/topic/YouTube
+237	Hold	Repeats the Yahoo founders in batch 1 row 115 in reverse.
+238	Approve	https://www.nasdaq.com/market-activity/stocks/dbx https://en.wikipedia.org/wiki/Dropbox,_Inc.
+239	Hold	SoundCloud was founded in Stockholm and later based in Berlin. Correct the location and verify the artist examples separately.
+240	Approve	https://www.ibm.com/think/topics/spear-phishing https://en.wikipedia.org/wiki/Phishing
+241	Approve	https://en.wikipedia.org/wiki/Tinder_(app)
+242	Hold	Repeats the aircraft carrier identification in batch 2 row 226 with a different ship.
+243	Approve	https://www.rac.co.uk/drive/advice/know-how/car-exhaust-smoke/
+244	Hold	A rotation about the longitudinal axis describes an aileron roll. A barrel roll also follows a helical path.
+245	Approve	https://en.wikipedia.org/wiki/Alvin_M._Johnston https://en.wikipedia.org/wiki/Boeing_367-80
+246	Approve	https://en.wikipedia.org/wiki/Remote_keyless_system https://www.merriam-webster.com/dictionary/key%20fob
+247	Approve	https://en.wikipedia.org/wiki/SS_Ideal_X https://en.wikipedia.org/wiki/Malcom_McLean
+248	Approve	https://en.wikipedia.org/wiki/Tesla_Cybertruck
+249	Approve	https://en.wikipedia.org/wiki/SS_Great_Western https://en.wikipedia.org/wiki/SS_Sirius_(1837)
+250	Approve	https://en.wikipedia.org/wiki/Roundup_(herbicide) https://en.wikipedia.org/wiki/Monsanto

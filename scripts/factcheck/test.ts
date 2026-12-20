@@ -1020,6 +1020,37 @@ test('Second Technology review checks repeat references and separates invention 
   assert.equal(second[190].recommendation, 'Approve');
 });
 
+test('Third Technology review checks references across all three samples and holds ambiguous units', () => {
+  const review = reviewFor('TECHNOLOGY')!;
+  const rows = Array.from({ length: 250 }, (_, id) => ({ id, question: 'Replacement' }));
+  assert.throws(() => review.reviewed(JSON.stringify({ category: review.category, rows }), 3),
+    /category-technology-3\.json/);
+  const batches = [1, 2, 3].map(batch => review.getDecisions(batch));
+  const third = batches[2];
+  assert.equal(third.filter(r => r.recommendation === 'Approve').length, 185);
+  assert.equal(third.filter(r => r.recommendation === 'Hold').length, 65);
+  const repeats = third.filter(r => r.reason?.startsWith('Repeats'));
+  assert.equal(repeats.length, 23);
+  assert.equal(repeats.filter(r => r.reason!.includes('batch 1')).length, 9);
+  assert.equal(repeats.filter(r => r.reason!.includes('batch 2')).length, 11);
+  for (const r of third) {
+    if (r.recommendation === 'Approve') {
+      assert.ok(r.links.length && r.links.every(link => new URL(link).protocol === 'https:'));
+    } else {
+      assert.ok(r.reason && !r.links.length);
+      if (!r.reason.startsWith('Repeats')) continue;
+      const ref = /(?:batch (\d+) )?row (\d+)/.exec(r.reason);
+      assert.ok(ref);
+      const original = batches[Number(ref[1] ?? 3) - 1][Number(ref[2]) - 1];
+      assert.equal(original?.recommendation, 'Approve');
+    }
+  }
+  assert.ok(third[11].links.some(link => link.includes('ibm.com/history/watson-jeopardy')));
+  assert.match(third[113].reason!, /kibibyte/);
+  assert.match(third[243].reason!, /aileron roll/);
+  assert.equal(third[244].recommendation, 'Approve');
+});
+
 test('Science pilot rejects substitute reports and records evidence or a reason for all 150 decisions', () => {
   const humanBody = Array.from({ length: 150 }, (_, id) => ({ id }));
   const elements = Array.from({ length: 37 }, (_, id) => ({ id: 200 + id }));
