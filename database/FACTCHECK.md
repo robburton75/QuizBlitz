@@ -1546,6 +1546,29 @@ It excludes all 1,500 reviewed IDs, including holds, and writes
 again before the seventh review refreshes that file. Check the new sample
 for repeated facts under different IDs.
 
+### History review 1
+
+Keep the original `out/factcheck/category-history.json`. The review checks the
+ordered export and its decision file. Preview the recommendations and inspect
+`out/factcheck/category-history-decisions.json` before applying them.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category HISTORY --batch 1
+```
+
+Of 250 questions, 203 have supporting references and 47 stay held, including
+five repeat facts, a disputed birthplace and an incomplete royal couple.
+Only the question and answer have been reviewed. Check any generated options
+separately. To apply the reviewed set and then sample the next questions, run
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category HISTORY --batch 1 --commit
+if ($LASTEXITCODE -eq 0) { npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category HISTORY --next }
+```
+
+The next sample excludes all 250 IDs, including held rows, and writes
+`out/factcheck/category-history-2.json`. The original remains available for rechecks.
+
 ### YouTube batch reports
 
 Run `npm run factcheck -- --youtube-batch <export-uuid> --only unchecked --dry-run --report out/youtube/check.csv`

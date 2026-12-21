@@ -1,0 +1,251 @@
+Position	Decision	Sources or reason
+1	Approve	https://en.wikipedia.org/wiki/World_War_II https://www.britannica.com/event/World-War-II
+2	Hold	Multiple pioneers fit, including Baird for mechanical television and Farnsworth for electronic television.
+3	Approve	https://en.wikipedia.org/wiki/Yuri_Gagarin
+4	Approve	https://en.wikipedia.org/wiki/North_Atlantic_Treaty https://www.nato.int/cps/en/natohq/official_texts_17120.htm
+5	Approve	https://en.wikipedia.org/wiki/John_Adams https://millercenter.org/president/adams
+6	Approve	https://en.wikipedia.org/wiki/Zachary_Taylor https://millercenter.org/president/taylor
+7	Approve	https://en.wikipedia.org/wiki/Grover_Cleveland https://millercenter.org/president/cleveland
+8	Approve	https://en.wikipedia.org/wiki/Franklin_D._Roosevelt https://millercenter.org/president/fdroosevelt
+9	Approve	https://en.wikipedia.org/wiki/Bill_Clinton https://millercenter.org/president/clinton
+10	Approve	https://en.wikipedia.org/wiki/Thomas_R._Marshall https://millercenter.org/president/wilson
+11	Approve	https://www.gov.uk/government/history/past-prime-ministers/harold-macmillan
+12	Approve	https://en.wikipedia.org/wiki/Boris_Johnson https://www.gov.uk/government/history/past-prime-ministers/theresa-may
+13	Hold	Specify England and the wider dynasty. John is also classified as an Angevin.
+14	Approve	https://en.wikipedia.org/wiki/James_VI_and_I https://www.royal.uk/james-i
+15	Approve	https://en.wikipedia.org/wiki/Charles_III https://www.royal.uk/the-king
+16	Approve	https://en.wikipedia.org/wiki/Handover_of_Hong_Kong https://www.britannica.com/place/Hong-Kong
+17	Approve	https://en.wikipedia.org/wiki/American_Civil_War https://www.nps.gov/fosu/learn/historyculture/index.htm
+18	Approve	https://en.wikipedia.org/wiki/1966_FIFA_World_Cup https://en.wikipedia.org/wiki/1966_FIFA_World_Cup_final
+19	Approve	https://en.wikipedia.org/wiki/Peace_of_Westphalia https://www.britannica.com/event/Peace-of-Westphalia
+20	Approve	https://en.wikipedia.org/wiki/Great_Smog_of_London https://www.britannica.com/event/Great-Smog-of-London
+21	Approve	https://en.wikipedia.org/wiki/Walkman https://www.sony.com/en/SonyInfo/CorporateInfo/History/sonyhistory-e.html
+22	Hold	The two-person framing overlooks Jean Purdy's contribution to the first successful IVF birth.
+23	Hold	Roman Gaul extended beyond modern France and did not coincide with its borders.
+24	Hold	Ashoka may already have been Buddhist before the Kalinga War. Distinguish conversion from the later renunciation of conquest.
+25	Approve	https://en.wikipedia.org/wiki/Richard_I_of_England https://www.royal.uk/richard-i
+26	Approve	https://en.wikipedia.org/wiki/%C3%86thelred_the_Unready https://www.britannica.com/biography/Ethelred-the-Unready
+27	Hold	Distinguish Raleigh's sponsorship from John White's leadership of the 1587 settlement.
+28	Approve	https://en.wikipedia.org/wiki/Charles_Howard,_1st_Earl_of_Nottingham https://en.wikipedia.org/wiki/Spanish_Armada
+29	Approve	https://en.wikipedia.org/wiki/I_Have_a_Dream https://kinginstitute.stanford.edu/i-have-dream
+30	Approve	https://en.wikipedia.org/wiki/Berlin_Blockade https://history.state.gov/milestones/1945-1952/berlin-airlift
+31	Approve	https://en.wikipedia.org/wiki/Sinking_of_the_RMS_Lusitania https://www.britannica.com/topic/Lusitania-British-ship
+32	Approve	https://en.wikipedia.org/wiki/Camp_David_Accords https://history.state.gov/milestones/1977-1980/camp-david
+33	Hold	Repeats the human-headed lion at Giza in Mythology batch 2 row 56.
+34	Approve	https://en.wikipedia.org/wiki/Lower_Egypt
+35	Approve	https://en.wikipedia.org/wiki/Code_of_Hammurabi
+36	Approve	https://en.wikipedia.org/wiki/Demosthenes https://www.britannica.com/biography/Demosthenes-Greek-statesman-and-orator
+37	Approve	https://en.wikipedia.org/wiki/Temple_of_Vespasian_and_Titus
+38	Approve	https://en.wikipedia.org/wiki/Luxor_Temple https://egymonuments.gov.eg/monuments/luxor-temple/
+39	Approve	https://en.wikipedia.org/wiki/Witch_trials_in_England https://en.wikipedia.org/wiki/Witchcraft_Acts
+40	Approve	https://en.wikipedia.org/wiki/Charles-Henri_Sanson
+41	Approve	https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Aztec_Empire https://www.britannica.com/biography/Hernan-Cortes
+42	Hold	The story of who first named or renamed the cape is disputed. Attribute the account.
+43	Approve	https://en.wikipedia.org/wiki/Christopher_Jones_(Mayflower_captain) https://en.wikipedia.org/wiki/Mayflower
+44	Approve	https://en.wikipedia.org/wiki/The_Clink
+45	Approve	https://en.wikipedia.org/wiki/Johnnie_Cochran https://en.wikipedia.org/wiki/Murder_trial_of_O._J._Simpson
+46	Approve	https://en.wikipedia.org/wiki/Lincoln%27s_ghost
+47	Approve	https://en.wikipedia.org/wiki/Blackbeard https://en.wikipedia.org/wiki/Charleston,_South_Carolina
+48	Hold	Specify a department-store parade. Other Thanksgiving processions predate the Philadelphia event.
+49	Approve	https://en.wikipedia.org/wiki/Reading_Is_Fundamental https://en.wikipedia.org/wiki/Margaret_McNamara
+50	Approve	https://en.wikipedia.org/wiki/Project_Gemini
+51	Approve	https://en.wikipedia.org/wiki/Cai_Lun https://www.britannica.com/biography/Cai-Lun
+52	Approve	https://en.wikipedia.org/wiki/Medieval_Latin
+53	Hold	Leo met Attila, but how far his intervention caused the withdrawal is disputed.
+54	Approve	https://en.wikipedia.org/wiki/Martin_Luther_King_Jr.
+55	Approve	https://en.wikipedia.org/wiki/Roswell_incident
+56	Approve	https://en.wikipedia.org/wiki/Black_Monday_(1987) https://www.federalreservehistory.org/essays/stock-market-crash-of-1987
+57	Hold	Fort Sumner was in New Mexico Territory in 1881. Ask for the present-day state.
+58	Approve	https://en.wikipedia.org/wiki/Saint_Petersburg https://www.britannica.com/place/St-Petersburg-Russia
+59	Approve	https://en.wikipedia.org/wiki/Rudolf_Abel https://en.wikipedia.org/wiki/Francis_Gary_Powers
+60	Approve	https://en.wikipedia.org/wiki/Krupp https://www.britannica.com/topic/Krupp-AG
+61	Approve	https://en.wikipedia.org/wiki/Project_Babylon
+62	Approve	https://en.wikipedia.org/wiki/Sitting_Bull https://www.britannica.com/biography/Sitting-Bull
+63	Hold	The hollow nickel opened the investigation, but the later defection of Hayhanen identified the spy. Ask which coin contained the microfilm.
+64	Approve	https://en.wikipedia.org/wiki/Jerusalem_Law
+65	Approve	https://en.wikipedia.org/wiki/Lady_Jane_Grey https://www.royal.uk/lady-jane-grey
+66	Hold	Stoker's use of the name is clearer than the claim that Vlad inspired the fictional character.
+67	Approve	https://en.wikipedia.org/wiki/Michael_of_Russia https://www.britannica.com/biography/Michael-tsar-of-Russia
+68	Approve	https://www.usa.gov/branches-of-government
+69	Approve	https://en.wikipedia.org/wiki/V%C3%A1clav_Havel https://www.britannica.com/biography/Vaclav-Havel
+70	Approve	https://en.wikipedia.org/wiki/Guerrillero_Heroico
+71	Approve	https://en.wikipedia.org/wiki/Salvador_Allende https://www.britannica.com/biography/Salvador-Allende
+72	Approve	https://en.wikipedia.org/wiki/Daniel_Inouye
+73	Approve	https://en.wikipedia.org/wiki/Meir_Dizengoff
+74	Approve	https://en.wikipedia.org/wiki/Edward_Bernays https://www.britannica.com/biography/Edward-Bernays
+75	Approve	https://en.wikipedia.org/wiki/Gilbert_du_Motier,_Marquis_de_Lafayette
+76	Approve	https://en.wikipedia.org/wiki/Sarah https://www.biblegateway.com/passage/?search=Genesis%2017%3A15&version=KJV
+77	Approve	https://en.wikipedia.org/wiki/Year_of_the_Elephant https://en.wikipedia.org/wiki/Muhammad
+78	Approve	https://en.wikipedia.org/wiki/Book_of_Daniel https://www.biblegateway.com/passage/?search=Daniel%201%3A1&version=KJV
+79	Approve	https://en.wikipedia.org/wiki/Wedding_at_Cana https://www.biblegateway.com/passage/?search=John%202%3A1-11&version=KJV
+80	Approve	https://en.wikipedia.org/wiki/Four_Noble_Truths https://www.britannica.com/topic/Four-Noble-Truths
+81	Approve	https://en.wikipedia.org/wiki/Vishuddha
+82	Hold	The account distinguishes living beings brought to Earth from their disembodied spirits.
+83	Approve	https://en.wikipedia.org/wiki/Simchat_Torah
+84	Approve	https://en.wikipedia.org/wiki/Baal_Shem_Tov https://www.britannica.com/biography/Baal-Shem-Tov
+85	Approve	https://en.wikipedia.org/wiki/Black_Stone https://www.britannica.com/topic/Black-Stone-of-Mecca
+86	Approve	https://en.wikipedia.org/wiki/Anthony_the_Great https://www.britannica.com/biography/Saint-Anthony-of-Egypt
+87	Approve	https://en.wikipedia.org/wiki/Treaty_of_Paris_(1951) https://european-union.europa.eu/principles-countries-history/history-eu/1945-59_en
+88	Approve	https://en.wikipedia.org/wiki/Atomic_bombings_of_Hiroshima_and_Nagasaki https://www.trumanlibrary.gov/education/presidential-inquiries/decision-drop-atomic-bomb
+89	Approve	https://en.wikipedia.org/wiki/Gerald_Ford https://millercenter.org/president/ford
+90	Hold	The alleged location of conception is unsupported. The child was born before Harding became president.
+91	Approve	https://en.wikipedia.org/wiki/Martha_Jefferson
+92	Approve	https://en.wikipedia.org/wiki/Jacqueline_Kennedy_Onassis https://www.jfklibrary.org/learn/about-jfk/life-of-jacqueline-b-kennedy
+93	Approve	https://en.wikipedia.org/wiki/Treaty_of_Brest-Litovsk https://en.wikipedia.org/wiki/Russian_Revolution
+94	Hold	Zhukov and Konev both led fronts involved in the assault. Specify the 1st Belorussian Front.
+95	Hold	Specify the Western Front. The usual period begins in September 1939 while fighting in Poland continued.
+96	Approve	https://en.wikipedia.org/wiki/Japanese_Instrument_of_Surrender https://www.archives.gov/milestone-documents/surrender-of-japan
+97	Approve	https://en.wikipedia.org/wiki/Day_of_Infamy_speech
+98	Approve	https://en.wikipedia.org/wiki/Tuskegee_Airmen https://www.nps.gov/tuai/learn/historyculture/index.htm
+99	Approve	https://en.wikipedia.org/wiki/German_surrender_at_L%C3%BCneburg_Heath
+100	Approve	https://en.wikipedia.org/wiki/Stonewall_Jackson
+101	Approve	https://en.wikipedia.org/wiki/Balkans_campaign_(World_War_II) https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia https://en.wikipedia.org/wiki/German_invasion_of_Greece
+102	Approve	https://en.wikipedia.org/wiki/John_Sedgwick
+103	Approve	https://en.wikipedia.org/wiki/Battle_of_Prokhorovka
+104	Approve	https://en.wikipedia.org/wiki/Battle_of_Kings_Mountain
+105	Hold	Repeats the Descartes quotation in General Knowledge batch 1 row 74 in Latin.
+106	Approve	https://en.wikipedia.org/wiki/Daughters_of_Bilitis
+107	Approve	https://en.wikipedia.org/wiki/Elizabeth_II
+108	Approve	https://en.wikipedia.org/wiki/Paul_Revere https://en.wikipedia.org/wiki/Midnight_Ride_of_Paul_Revere
+109	Approve	https://en.wikipedia.org/wiki/Battle_of_Gettysburg https://www.nps.gov/gett/learn/historyculture/index.htm
+110	Approve	https://en.wikipedia.org/wiki/Battle_of_Actium
+111	Approve	https://en.wikipedia.org/wiki/Attila
+112	Approve	https://en.wikipedia.org/wiki/Pliny_the_Younger_on_Christians https://en.wikipedia.org/wiki/Pliny_the_Younger
+113	Hold	Finland was then part of Sweden. Ask for the present-day country.
+114	Approve	https://en.wikipedia.org/wiki/Roanoke_Colony https://en.wikipedia.org/wiki/Francis_Drake
+115	Approve	https://en.wikipedia.org/wiki/Imperial_Trans-Antarctic_Expedition https://en.wikipedia.org/wiki/Ernest_Shackleton
+116	Approve	https://en.wikipedia.org/wiki/Friendship_7 https://en.wikipedia.org/wiki/John_Glenn
+117	Approve	https://en.wikipedia.org/wiki/Blackbeard
+118	Hold	The 1907 Brownsea camp and the establishment of the movement in 1908 need distinguishing.
+119	Approve	https://en.wikipedia.org/wiki/Christophe_Rocancourt
+120	Approve	https://en.wikipedia.org/wiki/Inventors%27_Day https://www.presidency.ucsb.edu/documents/proclamation-5013-national-inventors-day-1983
+121	Approve	https://en.wikipedia.org/wiki/Djinguereber_Mosque https://en.wikipedia.org/wiki/Mansa_Musa
+122	Approve	https://en.wikipedia.org/wiki/First_Crusade
+123	Approve	https://en.wikipedia.org/wiki/Dental_extraction https://en.wikipedia.org/wiki/Barber_surgeon
+124	Approve	https://en.wikipedia.org/wiki/Oregon_Trail https://www.nps.gov/oreg/learn/historyculture/index.htm
+125	Approve	https://en.wikipedia.org/wiki/Hawaii_Admission_Act
+126	Approve	https://en.wikipedia.org/wiki/Monongah_mining_disaster https://www.britannica.com/event/Monongah-mining-disaster-of-1907
+127	Approve	https://en.wikipedia.org/wiki/Boxer_Rebellion https://www.britannica.com/event/Boxer-Rebellion
+128	Hold	The wording implies an unclear last imprisonment. Hess was held elsewhere after the Tower.
+129	Approve	https://en.wikipedia.org/wiki/Cecil_Rhodes https://www.britannica.com/biography/Cecil-Rhodes
+130	Hold	The question asks for a vaccination campaign while the answer names the disease.
+131	Approve	https://en.wikipedia.org/wiki/Young_Turk_Revolution
+132	Approve	https://www.gutenberg.org/files/147/147-h/147-h.htm https://en.wikipedia.org/wiki/Common_Sense_(pamphlet)
+133	Approve	https://en.wikipedia.org/wiki/Saint_Petersburg https://en.wikipedia.org/wiki/Peter_the_Great
+134	Approve	https://en.wikipedia.org/wiki/Babur https://www.britannica.com/biography/Babur
+135	Approve	https://www.cbo.gov/about/overview https://en.wikipedia.org/wiki/Congressional_Budget_Office
+136	Hold	The agency's predecessor existed before 1906 and the FDA name was adopted later.
+137	Hold	Name the series and date before making a claim about every banknote.
+138	Approve	https://en.wikipedia.org/wiki/Janet_Napolitano
+139	Approve	https://en.wikipedia.org/wiki/Committee_for_the_First_Amendment https://en.wikipedia.org/wiki/Hollywood_blacklist
+140	Approve	https://en.wikipedia.org/wiki/Secret_Service_code_name https://www.britannica.com/list/secret-service-code-names-of-11-us-presidents
+141	Approve	https://en.wikipedia.org/wiki/Parable_of_the_Lost_Sheep https://www.biblegateway.com/passage/?search=Luke%2015%3A3-7&version=KJV
+142	Approve	https://en.wikipedia.org/wiki/Prayer_wheel https://www.britannica.com/topic/prayer-wheel
+143	Approve	https://en.wikipedia.org/wiki/Sign_of_the_cross
+144	Hold	The familiar expression comes from Samuel Butler. Proverbs 13:24 uses different wording.
+145	Approve	https://en.wikipedia.org/wiki/Pope_Leo_III https://en.wikipedia.org/wiki/Charlemagne
+146	Approve	https://en.wikipedia.org/wiki/Haitian_Vodou https://en.wikipedia.org/wiki/Houngan https://en.wikipedia.org/wiki/Manbo_(Vodou)
+147	Hold	Manmohan Singh died in 2024. Use the past tense.
+148	Hold	The prophet's name gives away the answer. Use a different clue.
+149	Hold	Protocol I Article 54 specifies a purpose and exceptions. The blanket ban needs qualification.
+150	Approve	https://en.wikipedia.org/wiki/Assassination_of_John_F._Kennedy https://en.wikipedia.org/wiki/C._S._Lewis https://en.wikipedia.org/wiki/Aldous_Huxley
+151	Approve	https://en.wikipedia.org/wiki/John_Quincy_Adams https://millercenter.org/president/jqadams
+152	Approve	https://en.wikipedia.org/wiki/James_K._Polk https://millercenter.org/president/polk https://en.wikipedia.org/wiki/Speaker_of_the_United_States_House_of_Representatives
+153	Approve	https://en.wikipedia.org/wiki/Memorial_Day
+154	Approve	https://en.wikipedia.org/wiki/George_S._Patton https://en.wikipedia.org/wiki/2nd_Armored_Division_(United_States)
+155	Approve	https://en.wikipedia.org/wiki/Continental_Army https://www.army.mil/1775/
+156	Approve	https://en.wikipedia.org/wiki/Tet_Offensive https://en.wikipedia.org/wiki/T%E1%BA%BFt
+157	Hold	Repeats the dates and identification of the Boxer Rebellion in row 127.
+158	Approve	https://en.wikipedia.org/wiki/J._E._B._Stuart https://en.wikipedia.org/wiki/Battle_of_Gettysburg
+159	Approve	https://en.wikipedia.org/wiki/Inca_Empire https://en.wikipedia.org/wiki/Inti
+160	Approve	https://en.wikipedia.org/wiki/Neolithic https://www.britannica.com/event/Neolithic
+161	Approve	https://en.wikipedia.org/wiki/Druid https://en.wikipedia.org/wiki/Roman_conquest_of_Anglesey
+162	Approve	https://en.wikipedia.org/wiki/Battle_of_the_Allia
+163	Approve	https://en.wikipedia.org/wiki/Pilgrims_(Plymouth_Colony) https://en.wikipedia.org/wiki/Mayflower
+164	Approve	https://en.wikipedia.org/wiki/Myles_Standish https://www.britannica.com/biography/Myles-Standish
+165	Approve	https://en.wikipedia.org/wiki/Stenka_Razin https://www.britannica.com/biography/Stenka-Razin
+166	Approve	https://en.wikipedia.org/wiki/Leif_Erikson https://en.wikipedia.org/wiki/Erik_the_Red
+167	Hold	Cabrillo's birthplace is disputed. Remove the claim of Portuguese birth.
+168	Approve	https://en.wikipedia.org/wiki/Harpers_Ferry,_West_Virginia https://www.nps.gov/hafe/learn/historyculture/index.htm
+169	Approve	https://en.wikipedia.org/wiki/Iroquois https://www.britannica.com/topic/Iroquois-Confederacy
+170	Hold	Distinguish the attempted cable laying in 1857 from the first completed connection in 1858.
+171	Hold	The precise origin and route of the Lindisfarne raiders are uncertain.
+172	Hold	Prince Edward led the victorious forces but Roger de Leybourne is credited with rescuing Henry in the fighting.
+173	Approve	https://en.wikipedia.org/wiki/Concordat_of_Worms https://www.britannica.com/event/Concordat-of-Worms
+174	Approve	https://en.wikipedia.org/wiki/Victorian_era https://en.wikipedia.org/wiki/Queen_Victoria
+175	Approve	https://en.wikipedia.org/wiki/Vladimir_Putin https://www.britannica.com/biography/Vladimir-Putin
+176	Approve	https://en.wikipedia.org/wiki/Dust_Bowl https://www.britannica.com/place/Dust-Bowl
+177	Hold	Repeats the US intercity rail operator in Technology batch 1 row 168.
+178	Approve	https://en.wikipedia.org/wiki/Regents_of_the_University_of_California_v._Bakke
+179	Approve	https://en.wikipedia.org/wiki/History_of_Laos
+180	Approve	https://en.wikipedia.org/wiki/Works_Progress_Administration https://www.britannica.com/topic/Works-Progress-Administration
+181	Approve	https://en.wikipedia.org/wiki/First_transcontinental_railroad https://www.nps.gov/gosp/learn/historyculture/index.htm
+182	Approve	https://en.wikipedia.org/wiki/Carisbrooke_Castle https://www.english-heritage.org.uk/visit/places/carisbrooke-castle/history/ https://www.english-heritage.org.uk/visit/places/carisbrooke-castle/history/charles-i-prisoner/
+183	Hold	The prompt asks for both guests. The answer omits Queen Elizabeth.
+184	Approve	https://www.usa.gov/branches-of-government https://www.uscourts.gov/about-federal-courts/about-federal-judges
+185	Approve	https://en.wikipedia.org/wiki/Sam_Houston
+186	Approve	https://en.wikipedia.org/wiki/Contract_with_America https://en.wikipedia.org/wiki/Newt_Gingrich
+187	Hold	The question asks for a state while the answer names an event. Nomination calendars also vary by party and year.
+188	Approve	https://en.wikipedia.org/wiki/William_H._Seward
+189	Approve	https://en.wikipedia.org/wiki/Charles_Goodell https://en.wikipedia.org/wiki/Roger_Goodell
+190	Hold	The first appearance as a friend of the court does not establish the first recorded written brief in 1821.
+191	Approve	https://en.wikipedia.org/wiki/Eucharist_in_the_Catholic_Church https://www.usccb.org/eucharist
+192	Approve	https://en.wikipedia.org/wiki/Jacob https://www.biblegateway.com/passage/?search=Genesis%2032%3A13-21&version=KJV
+193	Approve	https://en.wikipedia.org/wiki/Rapture https://www.britannica.com/topic/Rapture-the
+194	Hold	Specify the Church of Scotland or ask about the form of governance. Several churches are Presbyterian.
+195	Approve	https://en.wikipedia.org/wiki/Ralph_Waldo_Emerson https://www.britannica.com/biography/Ralph-Waldo-Emerson
+196	Approve	https://en.wikipedia.org/wiki/Arthur_Schopenhauer https://en.wikipedia.org/wiki/Upanishads
+197	Approve	https://www.law.cornell.edu/constitution/fourth_amendment
+198	Approve	https://www.law.cornell.edu/constitution/tenth_amendment
+199	Approve	https://en.wikipedia.org/wiki/Lady_Bird_Johnson_Wildflower_Center https://www.wildflower.org/about
+200	Approve	https://en.wikipedia.org/wiki/Ohio_Gang https://www.britannica.com/topic/Ohio-Gang
+201	Approve	https://en.wikipedia.org/wiki/Gallipoli_campaign https://en.wikipedia.org/wiki/Gallipoli_(1981_film)
+202	Hold	More than one relief organisation sent parcels to prisoners. Add a distinguishing clue.
+203	Hold	Correct the article before the height to 'an 85-metre statue'.
+204	Approve	https://en.wikipedia.org/wiki/Barbary_Wars https://history.state.gov/milestones/1801-1829/barbary-wars
+205	Approve	https://en.wikipedia.org/wiki/Rose_O%27Neal_Greenhow https://en.wikipedia.org/wiki/Allan_Pinkerton
+206	Approve	https://en.wikipedia.org/wiki/Nicias https://en.wikipedia.org/wiki/Sicilian_Expedition
+207	Approve	https://en.wikipedia.org/wiki/Nineveh https://www.britannica.com/place/Nineveh-ancient-city-Iraq
+208	Approve	https://en.wikipedia.org/wiki/Great_Torc_from_Snettisham https://en.wikipedia.org/wiki/Torc
+209	Approve	https://en.wikipedia.org/wiki/Electrum
+210	Approve	https://en.wikipedia.org/wiki/Golden_Age_of_Piracy https://www.rmg.co.uk/stories/topics/golden-age-piracy
+211	Approve	https://en.wikipedia.org/wiki/Isotta_Nogarola https://en.wikipedia.org/wiki/Renaissance_humanism
+212	Approve	https://en.wikipedia.org/wiki/Jacobean_era https://www.britannica.com/art/Jacobean-age
+213	Hold	Distinguish Cook's journal entry from the date the word entered published English usage.
+214	Hold	Specify sperm whales in the answer to distinguish them from whales generally.
+215	Approve	https://en.wikipedia.org/wiki/Fort_Bliss https://en.wikipedia.org/wiki/William_Wallace_Smith_Bliss
+216	Approve	https://en.wikipedia.org/wiki/Bathtub_hoax https://en.wikipedia.org/wiki/H._L._Mencken
+217	Approve	https://en.wikipedia.org/wiki/Zhang_Heng https://en.wikipedia.org/wiki/Seismometer
+218	Approve	https://en.wikipedia.org/wiki/Chivalry https://www.britannica.com/topic/chivalry
+219	Approve	https://en.wikipedia.org/wiki/Thirteen_Years%27_War_(1454%E2%80%931466) https://en.wikipedia.org/wiki/Teutonic_Order
+220	Hold	Swinging London is another alliterative answer. Specify a nickname that names the decade.
+221	Approve	https://en.wikipedia.org/wiki/Nationalization_of_the_Iranian_oil_industry https://en.wikipedia.org/wiki/Public_holidays_in_Iran
+222	Approve	https://en.wikipedia.org/wiki/Ellen_Church https://en.wikipedia.org/wiki/Flight_attendant
+223	Approve	https://en.wikipedia.org/wiki/Althorp https://en.wikipedia.org/wiki/Death_of_Diana,_Princess_of_Wales
+224	Approve	https://en.wikipedia.org/wiki/United_States_Railroad_Administration
+225	Approve	https://en.wikipedia.org/wiki/Pride_Month https://en.wikipedia.org/wiki/Stonewall_riots
+226	Approve	https://en.wikipedia.org/wiki/Chechen%E2%80%93Russian_conflict https://en.wikipedia.org/wiki/First_Chechen_War https://en.wikipedia.org/wiki/Second_Chechen_War
+227	Approve	https://en.wikipedia.org/wiki/Berlin_Crisis_of_1961 https://history.state.gov/milestones/1953-1960/berlin-crises
+228	Hold	Specify the US context. Other countries introduced no-fault divorce before California.
+229	Approve	https://en.wikipedia.org/wiki/First_Continental_Congress https://www.britannica.com/topic/Continental-Congress
+230	Approve	https://en.wikipedia.org/wiki/Abdication_of_Edward_VIII https://en.wikipedia.org/wiki/Abandoned_coronation_of_Edward_VIII
+231	Approve	https://en.wikipedia.org/wiki/Affordable_Care_Act https://www.healthcare.gov/glossary/affordable-care-act/
+232	Approve	https://en.wikipedia.org/wiki/Fran%C3%A7ois_Hollande https://en.wikipedia.org/wiki/Emmanuel_Macron
+233	Approve	https://en.wikipedia.org/wiki/Fidel_Castro
+234	Approve	https://en.wikipedia.org/wiki/Michel_Foucault https://www.britannica.com/biography/Michel-Foucault
+235	Approve	https://en.wikipedia.org/wiki/Caning_of_Charles_Sumner https://en.wikipedia.org/wiki/Charles_Sumner
+236	Approve	https://en.wikipedia.org/wiki/Seven_deadly_sins https://www.britannica.com/topic/seven-deadly-sins
+237	Approve	https://en.wikipedia.org/wiki/Four_Horsemen_of_the_Apocalypse https://www.biblegateway.com/passage/?search=Revelation%206%3A1-8&version=KJV
+238	Approve	https://en.wikipedia.org/wiki/Samson https://www.biblegateway.com/passage/?search=Judges%2016%3A18-21&version=KJV
+239	Approve	https://en.wikipedia.org/wiki/Esau https://www.biblegateway.com/passage/?search=Genesis%2025%3A24-26&version=KJV
+240	Approve	https://en.wikipedia.org/wiki/Coptic_Orthodox_Church https://en.wikipedia.org/wiki/Pope_of_the_Coptic_Orthodox_Church
+241	Approve	https://en.wikipedia.org/wiki/Stations_of_the_Cross
+242	Approve	https://en.wikipedia.org/wiki/John_of_Patmos https://en.wikipedia.org/wiki/Patmos
+243	Approve	https://en.wikipedia.org/wiki/Rescue_Agreement https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/rescueagreement.html
+244	Hold	Repeats the identification of the 12th US president in row 6. The surname clue could stand alone.
+245	Hold	Bush also earned Air Medals. Quote the award citation or add a more specific clue.
+246	Approve	https://en.wikipedia.org/wiki/Dwight_D._Eisenhower_Memorial https://www.nps.gov/ddem/index.htm
+247	Approve	https://en.wikipedia.org/wiki/Boer_Wars https://en.wikipedia.org/wiki/First_Boer_War https://en.wikipedia.org/wiki/Second_Boer_War
+248	Approve	https://en.wikipedia.org/wiki/Henry_Lee_III https://en.wikipedia.org/wiki/Lee%27s_Legion
+249	Approve	https://en.wikipedia.org/wiki/First_Battle_of_El_Alamein https://en.wikipedia.org/wiki/Second_Battle_of_El_Alamein
+250	Hold	The ship class was Forrestal. Supercarrier describes a type of carrier.

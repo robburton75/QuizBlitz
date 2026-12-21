@@ -1302,6 +1302,34 @@ test('Sixth General Knowledge review checks repeat facts, names and product date
   assert.ok(sixth[21].links.some(link => new URL(link).hostname === 'www.nobelprize.org'));
 });
 
+test('First History review protects the export and records evidence, exclusions and earlier matches', () => {
+  const review = reviewFor('HISTORY')!;
+  const rows = Array.from({ length: 250 }, (_, id) => ({ id, question: 'Replacement' }));
+  assert.throws(() => review.reviewed(JSON.stringify({ category: 'HISTORY', rows })), /category-history\.json/);
+  const first = review.getDecisions();
+  assert.equal(first.filter(r => r.recommendation === 'Approve').length, 203);
+  assert.equal(first.filter(r => r.recommendation === 'Hold').length, 47);
+  for (const r of first) {
+    if (r.recommendation === 'Approve') {
+      assert.ok(r.links.length && r.links.every(link => new URL(link).protocol === 'https:'));
+    } else {
+      assert.ok(r.reason && !r.links.length);
+    }
+  }
+  assert.match(first[1].reason!, /Farnsworth/);
+  assert.match(first[166].reason!, /birthplace/);
+  assert.ok(first[196].links.some(link => new URL(link).hostname === 'www.law.cornell.edu'));
+  for (const [position, category, batch, original] of [
+    [33, 'MYTHOLOGY', 2, 56], [105, 'GENERAL_KNOWLEDGE', 1, 74], [157, 'HISTORY', 1, 127],
+    [177, 'TECHNOLOGY', 1, 168], [244, 'HISTORY', 1, 6],
+  ] as const) {
+    const match = first[position - 1];
+    assert.equal(match.recommendation, 'Hold');
+    assert.ok(match.reason!.includes('row ' + original));
+    assert.equal(reviewFor(category)!.getDecisions(batch)[original - 1].recommendation, 'Approve');
+  }
+});
+
 test('Science pilot rejects substitute reports and records evidence or a reason for all 150 decisions', () => {
   const humanBody = Array.from({ length: 150 }, (_, id) => ({ id }));
   const elements = Array.from({ length: 37 }, (_, id) => ({ id: 200 + id }));
