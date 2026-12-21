@@ -125,6 +125,10 @@ const generalKnowledge = createReview('GENERAL_KNOWLEDGE', 'General Knowledge', 
     exportHash: '661f52fd7b6beb3ff88b9be66c75414bf705da64e4e78dd0e3534a362970930a',
     decisionHash: '634ef826f396ee8ac83aca69c2291d4c6f50a54bf35744994cc9e7dfbfe353cb',
   },
+  {
+    exportHash: '580c3fd2a1b104a5a6d6608abb0d4d095ce53bdcf873b4243bbf61aba9327f24',
+    decisionHash: 'f70540b8e0c1e1d3bea4d6b2f0c6d8d7ebc3776fcdb1d60e15533df3cfd1d665',
+  },
 ]);
 
 const reviews = [mythology, hobbies, technology, generalKnowledge];

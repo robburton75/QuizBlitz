@@ -1254,18 +1254,16 @@ test('Third General Knowledge review checks evidence, dated claims and earlier a
   }
 });
 
-test('Fourth General Knowledge review checks evidence, dates and repeat references', () => {
+function checkGeneralKnowledgeReview(batch: number, approvals: number, repeats: number) {
   const review = reviewFor('GENERAL_KNOWLEDGE')!;
   const rows = Array.from({ length: 250 }, (_, id) => ({ id, question: 'Replacement' }));
-  assert.throws(() => review.reviewed(JSON.stringify({ category: review.category, rows }), 4),
-    /category-general_knowledge-4\.json/);
-  const fourth = review.getDecisions(4);
-  assert.equal(fourth.filter(r => r.recommendation === 'Approve').length, 189);
-  assert.equal(fourth.filter(r => r.recommendation === 'Hold').length, 61);
-  assert.match(fourth[184].reason!, /1856/);
-  assert.match(fourth[207].reason!, /2020/);
-  assert.equal(fourth.filter(r => r.reason?.startsWith('Repeats')).length, 20);
-  for (const [index, r] of fourth.entries()) {
+  assert.throws(() => review.reviewed(JSON.stringify({ category: review.category, rows }), batch),
+    (error: Error) => error.message.includes(review.name(batch) + '.json'));
+  const decisions = review.getDecisions(batch);
+  assert.equal(decisions.filter(r => r.recommendation === 'Approve').length, approvals);
+  assert.equal(decisions.filter(r => r.recommendation === 'Hold').length, 250 - approvals);
+  assert.equal(decisions.filter(r => r.reason?.startsWith('Repeats')).length, repeats);
+  for (const [index, r] of decisions.entries()) {
     if (r.recommendation === 'Approve') {
       assert.ok(r.links.length && r.links.every(link => new URL(link).protocol === 'https:'));
       continue;
@@ -1276,10 +1274,24 @@ test('Fourth General Knowledge review checks evidence, dates and repeat referenc
     assert.ok(ref);
     const earlier = ref[1] === 'Technology' ? reviewFor('TECHNOLOGY')! :
       ref[1] === 'Hobbies & Pastimes' ? reviewFor('HOBBIES_PASTIMES')! : review;
-    const batch = Number(ref[2] ?? 4), position = Number(ref[3]);
-    if (earlier === review) assert.ok(batch < 4 || (batch === 4 && position <= index));
-    assert.equal(earlier.getDecisions(batch)[position - 1]?.recommendation, 'Approve');
+    const originalBatch = Number(ref[2] ?? batch), position = Number(ref[3]);
+    if (earlier === review) assert.ok(originalBatch < batch || (originalBatch === batch && position <= index));
+    assert.equal(earlier.getDecisions(originalBatch)[position - 1]?.recommendation, 'Approve');
   }
+  return decisions;
+}
+
+test('Fourth General Knowledge review checks evidence, dates and repeat references', () => {
+  const fourth = checkGeneralKnowledgeReview(4, 189, 20);
+  assert.match(fourth[184].reason!, /1856/);
+  assert.match(fourth[207].reason!, /2020/);
+});
+
+test('Fifth General Knowledge review checks repeats, model years and founder names', () => {
+  const fifth = checkGeneralKnowledgeReview(5, 180, 21);
+  assert.match(fifth[70].reason!, /1967 model year.*1966/);
+  assert.match(fifth[168].reason!, /Anna Mary Carty Shoen/);
+  assert.ok(fifth[128].links.some(link => new URL(link).hostname === 'www.nps.gov'));
 });
 
 test('Science pilot rejects substitute reports and records evidence or a reason for all 150 decisions', () => {

@@ -1472,6 +1472,36 @@ npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category GENE
 The command checks the batch 4 export, decisions and selected database records.
 It skips verified ready rows and leaves all holds unchanged.
 
+### General Knowledge review 5
+
+Keep all five original exports in `out/factcheck`. The fifth review uses
+`category-general_knowledge-5.json`. Run the preview before approving it.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category GENERAL_KNOWLEDGE --batch 5
+```
+
+Inspect `out/factcheck/category-general_knowledge-5-decisions.json` for the
+references and hold reasons. This review recommends 180 of 250 questions.
+Of the 70 holds, 17 repeat earlier batches, four repeat this sample and 49
+need clarification, correction or stronger evidence.
+
+Row 71 gives the model year as the launch year. The
+[1967 Mercury Cougar](https://en.wikipedia.org/wiki/Mercury_Cougar) went
+on sale in September 1966. Row 169 gives the wrong name for a co-founder.
+[U-Haul's history](https://www.uhaul.com/About/History/) identifies L.S. Shoen
+and Anna Mary Carty Shoen.
+
+The sample contained no alternative answers. Check generated choices separately.
+After checking the preview, save the recommended approvals with
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category GENERAL_KNOWLEDGE --batch 5 --commit
+```
+
+The command checks the batch 5 export, decisions and selected database records.
+It skips verified ready rows and leaves all holds unchanged.
+
 ### Next General Knowledge sample
 
 To sample up to 250 more questions without changing SQL, run
@@ -1480,11 +1510,11 @@ To sample up to 250 more questions without changing SQL, run
 npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category GENERAL_KNOWLEDGE --next
 ```
 
-The scan checks the four original exports in `out/factcheck`, from
-`category-general_knowledge.json` through `category-general_knowledge-4.json`.
-It excludes all 1,000 reviewed IDs, including holds, and writes
-`category-general_knowledge-5.json` in the same folder. Running the scan
-again before the fifth review refreshes that file. Check the new sample
+The scan checks the five original exports in `out/factcheck`, from
+`category-general_knowledge.json` through `category-general_knowledge-5.json`.
+It excludes all 1,250 reviewed IDs, including holds, and writes
+`category-general_knowledge-6.json` in the same folder. Running the scan
+again before the sixth review refreshes that file. Check the new sample
 for repeated facts under different IDs.
 
 ### YouTube batch reports
