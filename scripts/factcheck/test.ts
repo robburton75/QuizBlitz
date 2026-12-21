@@ -1254,6 +1254,34 @@ test('Third General Knowledge review checks evidence, dated claims and earlier a
   }
 });
 
+test('Fourth General Knowledge review checks evidence, dates and repeat references', () => {
+  const review = reviewFor('GENERAL_KNOWLEDGE')!;
+  const rows = Array.from({ length: 250 }, (_, id) => ({ id, question: 'Replacement' }));
+  assert.throws(() => review.reviewed(JSON.stringify({ category: review.category, rows }), 4),
+    /category-general_knowledge-4\.json/);
+  const fourth = review.getDecisions(4);
+  assert.equal(fourth.filter(r => r.recommendation === 'Approve').length, 189);
+  assert.equal(fourth.filter(r => r.recommendation === 'Hold').length, 61);
+  assert.match(fourth[184].reason!, /1856/);
+  assert.match(fourth[207].reason!, /2020/);
+  assert.equal(fourth.filter(r => r.reason?.startsWith('Repeats')).length, 20);
+  for (const [index, r] of fourth.entries()) {
+    if (r.recommendation === 'Approve') {
+      assert.ok(r.links.length && r.links.every(link => new URL(link).protocol === 'https:'));
+      continue;
+    }
+    assert.ok(r.reason && !r.links.length);
+    if (!r.reason.startsWith('Repeats')) continue;
+    const ref = /(?:(General Knowledge|Technology|Hobbies & Pastimes) batch (\d+) )?row (\d+)\b/.exec(r.reason);
+    assert.ok(ref);
+    const earlier = ref[1] === 'Technology' ? reviewFor('TECHNOLOGY')! :
+      ref[1] === 'Hobbies & Pastimes' ? reviewFor('HOBBIES_PASTIMES')! : review;
+    const batch = Number(ref[2] ?? 4), position = Number(ref[3]);
+    if (earlier === review) assert.ok(batch < 4 || (batch === 4 && position <= index));
+    assert.equal(earlier.getDecisions(batch)[position - 1]?.recommendation, 'Approve');
+  }
+});
+
 test('Science pilot rejects substitute reports and records evidence or a reason for all 150 decisions', () => {
   const humanBody = Array.from({ length: 150 }, (_, id) => ({ id }));
   const elements = Array.from({ length: 37 }, (_, id) => ({ id: 200 + id }));

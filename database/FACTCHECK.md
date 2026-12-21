@@ -1441,6 +1441,37 @@ npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category GENE
 The command checks the batch 3 export, decisions and selected database records.
 It skips verified ready rows and leaves all holds unchanged.
 
+### General Knowledge review 4
+
+Keep all four original exports in `out/factcheck`. The fourth review uses
+`category-general_knowledge-4.json`. Run the preview before approving it.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category GENERAL_KNOWLEDGE --batch 4
+```
+
+Inspect `out/factcheck/category-general_knowledge-4-decisions.json` for the
+references and hold reasons. This review recommends 189 of 250 questions.
+Of the 61 holds, 18 repeat earlier batches, two repeat this sample and 41
+need correction, clarification or stronger evidence.
+
+Row 39 lists six official languages shared by the United Nations and the
+[World Health Organization](https://www.who.int/about/policies/multilingualism).
+Row 185 confuses [Rand McNally's](https://en.wikipedia.org/wiki/Rand_McNally)
+1856 founding with its early map publishing in the 1870s.
+Row 208 uses the former name of [Princeton's public affairs school](https://en.wikipedia.org/wiki/Princeton_School_of_Public_and_International_Affairs),
+which changed in 2020.
+
+The sample contained no alternative answers. Check generated choices separately.
+After checking the preview, save the recommended approvals with
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category GENERAL_KNOWLEDGE --batch 4 --commit
+```
+
+The command checks the batch 4 export, decisions and selected database records.
+It skips verified ready rows and leaves all holds unchanged.
+
 ### Next General Knowledge sample
 
 To sample up to 250 more questions without changing SQL, run
@@ -1449,11 +1480,12 @@ To sample up to 250 more questions without changing SQL, run
 npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category GENERAL_KNOWLEDGE --next
 ```
 
-The scan checks `category-general_knowledge.json`, `category-general_knowledge-2.json`
-and `category-general_knowledge-3.json` in `out/factcheck`. It excludes all
-750 reviewed IDs, including holds, and writes `category-general_knowledge-4.json`
-in the same folder. Running the scan again before the fourth review refreshes
-that file. Check the new sample for repeated facts under different IDs.
+The scan checks the four original exports in `out/factcheck`, from
+`category-general_knowledge.json` through `category-general_knowledge-4.json`.
+It excludes all 1,000 reviewed IDs, including holds, and writes
+`category-general_knowledge-5.json` in the same folder. Running the scan
+again before the fifth review refreshes that file. Check the new sample
+for repeated facts under different IDs.
 
 ### YouTube batch reports
 
