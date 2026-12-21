@@ -1154,6 +1154,39 @@ test('Sixth Technology review checks sources, repeat references and ambiguous cl
   assert.ok(sixth[238].links.some(link => link.includes('projectceti.org')));
 });
 
+test('General Knowledge review binds the original sample and checks references and holds', () => {
+  const review = reviewFor('GENERAL_KNOWLEDGE')!;
+  assert.equal(review.name(1), 'category-general_knowledge');
+  assert.equal(review.name(2), 'category-general_knowledge-2');
+  const rows = Array.from({ length: 250 }, (_, id) => ({ id, question: 'Replacement' }));
+  const fake = JSON.stringify({ category: review.category, rows });
+  assert.throws(() => review.reviewed(fake), /category-general_knowledge\.json/);
+  assert.throws(() => review.previousIds(() => fake), /original 250/);
+  const first = review.getDecisions(1);
+  assert.equal(first.filter(r => r.recommendation === 'Approve').length, 203);
+  assert.equal(first.filter(r => r.recommendation === 'Hold').length, 47);
+  for (const r of first) {
+    if (r.recommendation === 'Approve') {
+      assert.ok(r.links.length && r.links.every(link => new URL(link).protocol === 'https:'));
+    } else {
+      assert.ok(r.reason && !r.links.length);
+    }
+  }
+  assert.match(first[126].reason!, /Barbara Bush/);
+  assert.match(first[149].reason!, /defense readiness condition/i);
+  assert.ok(first[243].links.some(link => new URL(link).hostname === 'www.scientificamerican.com'));
+  assert.equal(first.filter(r => r.reason?.startsWith('Repeats')).length, 5);
+  for (const [position, category, batch, original] of [
+    [56, 'HOBBIES_PASTIMES', 2, 155], [95, 'TECHNOLOGY', 1, 168],
+    [179, 'TECHNOLOGY', 6, 28], [196, 'HOBBIES_PASTIMES', 1, 157],
+    [231, 'GENERAL_KNOWLEDGE', 1, 135],
+  ] as const) {
+    const earlier = reviewFor(category)!;
+    assert.ok(first[position - 1].reason?.includes('row ' + original));
+    assert.equal(earlier.getDecisions(batch)[original - 1].recommendation, 'Approve');
+  }
+});
+
 test('Science pilot rejects substitute reports and records evidence or a reason for all 150 decisions', () => {
   const humanBody = Array.from({ length: 150 }, (_, id) => ({ id }));
   const elements = Array.from({ length: 37 }, (_, id) => ({ id: 200 + id }));

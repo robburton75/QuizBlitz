@@ -1357,6 +1357,45 @@ reviewed IDs, including holds, and writes `category-technology-7.json` in
 the same folder. Running the scan again refreshes the seventh file. Compare
 new questions with earlier batches to catch repeat facts with different IDs.
 
+### General Knowledge review 1
+
+Keep the original `out/factcheck/category-general_knowledge.json`. Preview the
+recommendations without saving anything to SQL.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category GENERAL_KNOWLEDGE --batch 1
+```
+
+Inspect `out/factcheck/category-general_knowledge-decisions.json` for sources
+and hold reasons. The review recommends 203 of 250 questions. Five of the 47
+holds repeat earlier clues, including four from Technology or Hobbies & Pastimes.
+The other 42 need a correction, clearer wording or more evidence. For example,
+row 127 asks for a First Lady but gives her dog's name. Row 150 omits
+“readiness” from the [expansion of DEFCON](https://en.wikipedia.org/wiki/DEFCON).
+
+The sample contained no alternative answers. Check generated choices separately.
+To approve the recommended questions after checking the preview, run
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category GENERAL_KNOWLEDGE --batch 1 --commit
+```
+
+The command checks the original export, decisions and selected database records.
+It skips verified ready rows and leaves all holds unchanged.
+
+### Next General Knowledge sample
+
+To sample up to 250 more questions without changing SQL, run
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category GENERAL_KNOWLEDGE --next
+```
+
+The scan checks the original export and excludes all 250 reviewed IDs, including
+holds. It writes `out/factcheck/category-general_knowledge-2.json`. Running
+the scan again before the second review refreshes that file. Check for repeat
+facts under different IDs when reviewing the next sample.
+
 ### YouTube batch reports
 
 Run `npm run factcheck -- --youtube-batch <export-uuid> --only unchecked --dry-run --report out/youtube/check.csv`

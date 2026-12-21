@@ -108,7 +108,14 @@ const technology = createReview('TECHNOLOGY', 'Technology', [
   },
 ]);
 
-const reviews = [mythology, hobbies, technology];
+const generalKnowledge = createReview('GENERAL_KNOWLEDGE', 'General Knowledge', [
+  {
+    exportHash: 'e75ecec5de2d2c56a7bec1c6cad8eb8198fe983a38e245fb349a59c406fdffff',
+    decisionHash: '01cfc7ed1dc72eb4af6ff2507a9b5517ca0bce3d090c176e306af36b6bca1a2f',
+  },
+]);
+
+const reviews = [mythology, hobbies, technology, generalKnowledge];
 export const reviewedCategories = reviews.map(review => review.category);
 export type ReviewedCategory = typeof reviewedCategories[number];
 
