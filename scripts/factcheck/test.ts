@@ -1219,6 +1219,41 @@ test('Second General Knowledge review checks the export, repeat facts and dated 
   }
 });
 
+test('Third General Knowledge review checks evidence, dated claims and earlier approvals', () => {
+  const review = reviewFor('GENERAL_KNOWLEDGE')!;
+  const rows = Array.from({ length: 250 }, (_, id) => ({ id, question: 'Replacement' }));
+  assert.throws(() => review.reviewed(JSON.stringify({ category: review.category, rows }), 3),
+    /category-general_knowledge-3\.json/);
+  const third = review.getDecisions(3);
+  assert.equal(third.filter(r => r.recommendation === 'Approve').length, 189);
+  assert.equal(third.filter(r => r.recommendation === 'Hold').length, 61);
+  for (const r of third) {
+    if (r.recommendation === 'Approve') {
+      assert.ok(r.links.length && r.links.every(link => new URL(link).protocol === 'https:'));
+    } else {
+      assert.ok(r.reason && !r.links.length);
+    }
+  }
+  assert.match(third[121].reason!, /1971.*1973/);
+  assert.match(third[208].reason!, /seal oil and whale blubber/);
+  assert.ok(third[0].links.some(link => new URL(link).hostname === 'science.nasa.gov'));
+  assert.equal(third.filter(r => r.reason?.startsWith('Repeats')).length, 13);
+  for (const [position, category, batch, original] of [
+    [3, 'GENERAL_KNOWLEDGE', 1, 3], [5, 'GENERAL_KNOWLEDGE', 1, 5],
+    [6, 'MYTHOLOGY', 1, 155], [16, 'GENERAL_KNOWLEDGE', 3, 10],
+    [38, 'GENERAL_KNOWLEDGE', 2, 133], [89, 'GENERAL_KNOWLEDGE', 2, 184],
+    [92, 'GENERAL_KNOWLEDGE', 1, 91], [110, 'GENERAL_KNOWLEDGE', 1, 142],
+    [122, 'GENERAL_KNOWLEDGE', 1, 167], [160, 'GENERAL_KNOWLEDGE', 1, 165],
+    [186, 'GENERAL_KNOWLEDGE', 3, 10], [241, 'GENERAL_KNOWLEDGE', 2, 65],
+    [246, 'HOBBIES_PASTIMES', 1, 245],
+  ] as const) {
+    const earlier = reviewFor(category)!;
+    const prefix = earlier === review && batch === 3 ? '' : earlier.label + ' batch ' + batch + ' ';
+    assert.ok(third[position - 1].reason?.includes(prefix + 'row ' + original));
+    assert.equal(earlier.getDecisions(batch)[original - 1].recommendation, 'Approve');
+  }
+});
+
 test('Science pilot rejects substitute reports and records evidence or a reason for all 150 decisions', () => {
   const humanBody = Array.from({ length: 150 }, (_, id) => ({ id }));
   const elements = Array.from({ length: 37 }, (_, id) => ({ id: 200 + id }));
