@@ -1502,6 +1502,35 @@ npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category GENE
 The command checks the batch 5 export, decisions and selected database records.
 It skips verified ready rows and leaves all holds unchanged.
 
+### General Knowledge review 6
+
+Keep all six original exports in `out/factcheck`. The sixth review uses
+`category-general_knowledge-6.json`. Run the preview before approving it.
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category GENERAL_KNOWLEDGE --batch 6
+```
+
+Inspect `out/factcheck/category-general_knowledge-6-decisions.json` for the
+references and hold reasons. This review recommends 178 of 250 questions.
+Of the 72 holds, 26 repeat earlier batches, one repeats this sample and 45
+need editing, correction or stronger evidence.
+
+Row 126 gives the wrong initials for [Charles Browne Fleet](https://en.wikipedia.org/wiki/Charles_Browne_Fleet).
+Row 135 mixes up the 1932 design work with the first lighter produced in 1933.
+[Zippo's history](https://www.zippo.com/pages/then-now) also supports the
+separate question in row 185 about the sound of the lighter.
+
+The sample contained no alternative answers. Check generated choices separately.
+After checking the preview, save the recommended approvals with
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category GENERAL_KNOWLEDGE --batch 6 --commit
+```
+
+The command checks the batch 6 export, decisions and selected database records.
+It skips verified ready rows and leaves all holds unchanged.
+
 ### Next General Knowledge sample
 
 To sample up to 250 more questions without changing SQL, run
@@ -1510,11 +1539,11 @@ To sample up to 250 more questions without changing SQL, run
 npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category GENERAL_KNOWLEDGE --next
 ```
 
-The scan checks the five original exports in `out/factcheck`, from
-`category-general_knowledge.json` through `category-general_knowledge-5.json`.
-It excludes all 1,250 reviewed IDs, including holds, and writes
-`category-general_knowledge-6.json` in the same folder. Running the scan
-again before the sixth review refreshes that file. Check the new sample
+The scan checks the six original exports in `out/factcheck`, from
+`category-general_knowledge.json` through `category-general_knowledge-6.json`.
+It excludes all 1,500 reviewed IDs, including holds, and writes
+`category-general_knowledge-7.json` in the same folder. Running the scan
+again before the seventh review refreshes that file. Check the new sample
 for repeated facts under different IDs.
 
 ### YouTube batch reports

@@ -1294,6 +1294,14 @@ test('Fifth General Knowledge review checks repeats, model years and founder nam
   assert.ok(fifth[128].links.some(link => new URL(link).hostname === 'www.nps.gov'));
 });
 
+test('Sixth General Knowledge review checks repeat facts, names and product dates', () => {
+  const sixth = checkGeneralKnowledgeReview(6, 178, 27);
+  assert.match(sixth[125].reason!, /Charles Browne Fleet/);
+  assert.match(sixth[134].reason!, /1933/);
+  assert.ok(sixth[184].links.some(link => new URL(link).hostname === 'www.zippo.com'));
+  assert.ok(sixth[21].links.some(link => new URL(link).hostname === 'www.nobelprize.org'));
+});
+
 test('Science pilot rejects substitute reports and records evidence or a reason for all 150 decisions', () => {
   const humanBody = Array.from({ length: 150 }, (_, id) => ({ id }));
   const elements = Array.from({ length: 37 }, (_, id) => ({ id: 200 + id }));
