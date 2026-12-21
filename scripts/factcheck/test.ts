@@ -1302,32 +1302,50 @@ test('Sixth General Knowledge review checks repeat facts, names and product date
   assert.ok(sixth[21].links.some(link => new URL(link).hostname === 'www.nobelprize.org'));
 });
 
-test('First History review protects the export and records evidence, exclusions and earlier matches', () => {
+function checkHistoryReview(batch: number, approvals: number, repeats: [number, string, number, number][]) {
   const review = reviewFor('HISTORY')!;
   const rows = Array.from({ length: 250 }, (_, id) => ({ id, question: 'Replacement' }));
-  assert.throws(() => review.reviewed(JSON.stringify({ category: 'HISTORY', rows })), /category-history\.json/);
-  const first = review.getDecisions();
-  assert.equal(first.filter(r => r.recommendation === 'Approve').length, 203);
-  assert.equal(first.filter(r => r.recommendation === 'Hold').length, 47);
-  for (const r of first) {
+  assert.throws(() => review.reviewed(JSON.stringify({ category: 'HISTORY', rows }), batch),
+    (error: Error) => error.message.includes(review.name(batch) + '.json'));
+  const decisions = review.getDecisions(batch);
+  assert.equal(decisions.filter(r => r.recommendation === 'Approve').length, approvals);
+  assert.equal(decisions.filter(r => r.recommendation === 'Hold').length, 250 - approvals);
+  for (const r of decisions) {
     if (r.recommendation === 'Approve') {
       assert.ok(r.links.length && r.links.every(link => new URL(link).protocol === 'https:'));
     } else {
       assert.ok(r.reason && !r.links.length);
     }
   }
+  assert.equal(decisions.filter(r => r.reason?.startsWith('Repeats')).length, repeats.length);
+  for (const [position, category, earlierBatch, original] of repeats) {
+    const match = decisions[position - 1];
+    assert.equal(match.recommendation, 'Hold');
+    assert.ok(match.reason!.startsWith('Repeats') && match.reason!.includes('row ' + original));
+    if (category === 'HISTORY') assert.ok(earlierBatch < batch || (earlierBatch === batch && original < position));
+    assert.equal(reviewFor(category)!.getDecisions(earlierBatch)[original - 1].recommendation, 'Approve');
+  }
+  return decisions;
+}
+
+test('First History review protects the export and records evidence, exclusions and earlier matches', () => {
+  const first = checkHistoryReview(1, 203, [
+    [33, 'MYTHOLOGY', 2, 56], [105, 'GENERAL_KNOWLEDGE', 1, 74], [157, 'HISTORY', 1, 127],
+    [177, 'TECHNOLOGY', 1, 168], [244, 'HISTORY', 1, 6],
+  ]);
   assert.match(first[1].reason!, /Farnsworth/);
   assert.match(first[166].reason!, /birthplace/);
   assert.ok(first[196].links.some(link => new URL(link).hostname === 'www.law.cornell.edu'));
-  for (const [position, category, batch, original] of [
-    [33, 'MYTHOLOGY', 2, 56], [105, 'GENERAL_KNOWLEDGE', 1, 74], [157, 'HISTORY', 1, 127],
-    [177, 'TECHNOLOGY', 1, 168], [244, 'HISTORY', 1, 6],
-  ] as const) {
-    const match = first[position - 1];
-    assert.equal(match.recommendation, 'Hold');
-    assert.ok(match.reason!.includes('row ' + original));
-    assert.equal(reviewFor(category)!.getDecisions(batch)[original - 1].recommendation, 'Approve');
-  }
+});
+
+test('Second History review checks references, repeat facts and the original batch', () => {
+  const second = checkHistoryReview(2, 195, [
+    [39, 'HISTORY', 1, 108], [69, 'HISTORY', 1, 186], [152, 'HISTORY', 2, 88],
+    [154, 'HISTORY', 2, 93], [201, 'HISTORY', 1, 98], [225, 'GENERAL_KNOWLEDGE', 4, 95],
+  ]);
+  assert.match(second[24].reason!, /sealed/);
+  assert.match(second[72].reason!, /William Safire/);
+  assert.ok(second[73].links.some(link => new URL(link).hostname === 'www.archives.gov'));
 });
 
 test('Science pilot rejects substitute reports and records evidence or a reason for all 150 decisions', () => {

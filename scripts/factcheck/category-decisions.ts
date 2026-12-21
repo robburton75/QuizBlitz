@@ -140,6 +140,10 @@ const history = createReview('HISTORY', 'History', [
     exportHash: 'ded3154e562843c3ee4eea0788985805d1b45c23753f6be1b5e8cdfbe8878b7a',
     decisionHash: '9caeab2e4122b3af4a78cb66b3d74e4b22f81f6c6bf9beb841df07f376a6b605',
   },
+  {
+    exportHash: 'a7cb5654391287ae84b57dd53f70c52bbec0b56b09e81689c8a96ac0104a017b',
+    decisionHash: 'e3c8343a409febfb9bfddd9ce8afb2a1399f6ff8c2d3f3f60e300f13826863e6',
+  },
 ]);
 
 const reviews = [mythology, hobbies, technology, generalKnowledge, history];

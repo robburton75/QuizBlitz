@@ -939,19 +939,19 @@ npm exec --offline -- tsx scripts/factcheck/science-preview.ts --body-6
 ### First sample for another category
 
 To explore a category without an existing review, use its code from the stock
-report. For example, this command creates `out/factcheck/category-history.json`.
+report. For example, this command creates `out/factcheck/category-sport.json`.
 
 ```powershell
-npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category HISTORY
+npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category SPORT
 ```
 
 This command reads active selectable Unsupported rows, repeats the local
 eligibility checks and samples up to 250 questions at evenly spaced positions
 in ID order. It makes no SQL changes or online lookups. The sample includes
 the topic, answer and existing alternatives for review. The first sample
-does not exclude previous IDs. The command protects the original
-first exports for Mythology, Hobbies & Pastimes and Technology. For other
-categories it replaces the sample.
+does not exclude previous IDs. For categories registered in `category-decisions.ts`,
+the command protects the original export. Use `--next` to exclude reviewed IDs.
+For unregistered categories, running it again replaces the first sample.
 
 ### Mythology review 1
 
@@ -1546,28 +1546,38 @@ It excludes all 1,500 reviewed IDs, including holds, and writes
 again before the seventh review refreshes that file. Check the new sample
 for repeated facts under different IDs.
 
-### History review 1
+### History reviews 1 and 2
 
-Keep the original `out/factcheck/category-history.json`. The review checks the
-ordered export and its decision file. Preview the recommendations and inspect
-`out/factcheck/category-history-decisions.json` before applying them.
+Keep both original exports in `out/factcheck`. Each review checks the category,
+ordered rows and corresponding decision file before consulting SQL Server.
+
+| Batch | Original export | Recommended | Held |
+| --- | --- | ---: | ---: |
+| 1 | `category-history.json` | 203 | 47 |
+| 2 | `category-history-2.json` | 195 | 55 |
+
+Batch 2 holds six repeat facts and 49 other questions. For example, King John
+sealed Magna Carta and William Safire wrote the phrase delivered by Spiro Agnew.
+Held questions remain available for future editing. The reviews cover questions
+and answers only. Check generated options separately.
+
+Preview the second batch and inspect `out/factcheck/category-history-2-decisions.json`.
+Use `--batch 1` to preview the first batch again.
 
 ```powershell
-npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category HISTORY --batch 1
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category HISTORY --batch 2
 ```
 
-Of 250 questions, 203 have supporting references and 47 stay held, including
-five repeat facts, a disputed birthplace and an incomplete royal couple.
-Only the question and answer have been reviewed. Check any generated options
-separately. To apply the reviewed set and then sample the next questions, run
+After reviewing the recommendations, apply them and sample the next questions.
 
 ```powershell
-npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category HISTORY --batch 1 --commit
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category HISTORY --batch 2 --commit
 if ($LASTEXITCODE -eq 0) { npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category HISTORY --next }
 ```
 
-The next sample excludes all 250 IDs, including held rows, and writes
-`out/factcheck/category-history-2.json`. The original remains available for rechecks.
+The next sample excludes all 500 reviewed IDs, including held rows, and writes
+`out/factcheck/category-history-3.json`. Both original exports are required for
+`--next`. An existing batch 2 export can no longer be regenerated with that flag.
 
 ### YouTube batch reports
 
