@@ -1383,6 +1383,35 @@ npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category GENE
 The command checks the original export, decisions and selected database records.
 It skips verified ready rows and leaves all holds unchanged.
 
+### General Knowledge review 2
+
+Keep both original files, `category-general_knowledge.json` and
+`category-general_knowledge-2.json`, in `out/factcheck`. Preview batch 2 with
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category GENERAL_KNOWLEDGE --batch 2
+```
+
+Inspect `out/factcheck/category-general_knowledge-2-decisions.json` for sources
+and hold reasons. The review recommends 196 of 250 questions. Eight of the
+54 holds repeat earlier facts, including one within this sample. The other
+46 need correction, clarification or stronger evidence.
+
+For example, row 54 describes the original use of
+[Kleenex](https://en.wikipedia.org/wiki/Kleenex) incorrectly. It was first
+marketed for removing cold cream. Row 189 uses a subdivision of the
+[Chilean peso](https://en.wikipedia.org/wiki/Chilean_peso) discontinued in 1996.
+
+The sample contained no alternative answers. Check generated choices separately.
+After checking the preview, save the recommended approvals with
+
+```powershell
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category GENERAL_KNOWLEDGE --batch 2 --commit
+```
+
+The command checks the batch 2 export, decisions and selected database records.
+It skips verified ready rows and leaves all holds unchanged.
+
 ### Next General Knowledge sample
 
 To sample up to 250 more questions without changing SQL, run
@@ -1391,10 +1420,10 @@ To sample up to 250 more questions without changing SQL, run
 npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category GENERAL_KNOWLEDGE --next
 ```
 
-The scan checks the original export and excludes all 250 reviewed IDs, including
-holds. It writes `out/factcheck/category-general_knowledge-2.json`. Running
-the scan again before the second review refreshes that file. Check for repeat
-facts under different IDs when reviewing the next sample.
+The scan checks both original exports and excludes all 500 reviewed IDs,
+including holds. It writes `out/factcheck/category-general_knowledge-3.json`.
+Running the scan again before the third review refreshes that file. Check
+for repeated facts under different IDs when reviewing the next sample.
 
 ### YouTube batch reports
 

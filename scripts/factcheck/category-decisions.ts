@@ -113,6 +113,10 @@ const generalKnowledge = createReview('GENERAL_KNOWLEDGE', 'General Knowledge', 
     exportHash: 'e75ecec5de2d2c56a7bec1c6cad8eb8198fe983a38e245fb349a59c406fdffff',
     decisionHash: '01cfc7ed1dc72eb4af6ff2507a9b5517ca0bce3d090c176e306af36b6bca1a2f',
   },
+  {
+    exportHash: '7414c8c377fa448a0c00ff9974a4977a57cd9eb4b76211b55b2a25932b9d4e02',
+    decisionHash: '8a5ca6ca98852c1750c37211a8291945dd4ae03a6d971b333d0f4d113b606165',
+  },
 ]);
 
 const reviews = [mythology, hobbies, technology, generalKnowledge];

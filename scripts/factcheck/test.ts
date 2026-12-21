@@ -1187,6 +1187,38 @@ test('General Knowledge review binds the original sample and checks references a
   }
 });
 
+test('Second General Knowledge review checks the export, repeat facts and dated claims', () => {
+  const review = reviewFor('GENERAL_KNOWLEDGE')!;
+  const rows = Array.from({ length: 250 }, (_, id) => ({ id, question: 'Replacement' }));
+  assert.throws(() => review.reviewed(JSON.stringify({ category: review.category, rows }), 2),
+    /category-general_knowledge-2\.json/);
+  const second = review.getDecisions(2);
+  assert.equal(second.filter(r => r.recommendation === 'Approve').length, 196);
+  assert.equal(second.filter(r => r.recommendation === 'Hold').length, 54);
+  for (const r of second) {
+    if (r.recommendation === 'Approve') {
+      assert.ok(r.links.length && r.links.every(link => new URL(link).protocol === 'https:'));
+    } else {
+      assert.ok(r.reason && !r.links.length);
+    }
+  }
+  assert.match(second[53].reason!, /cold cream/);
+  assert.match(second[188].reason!, /1996/);
+  assert.ok(second[168].links.some(link => new URL(link).hostname === 'www.nobelprize.org'));
+  assert.equal(second.filter(r => r.reason?.startsWith('Repeats')).length, 8);
+  for (const [position, category, batch, original] of [
+    [4, 'GENERAL_KNOWLEDGE', 1, 4], [69, 'GENERAL_KNOWLEDGE', 2, 63],
+    [84, 'GENERAL_KNOWLEDGE', 1, 250], [98, 'TECHNOLOGY', 6, 101],
+    [176, 'GENERAL_KNOWLEDGE', 1, 26], [201, 'HOBBIES_PASTIMES', 2, 155],
+    [204, 'GENERAL_KNOWLEDGE', 1, 66], [219, 'HOBBIES_PASTIMES', 4, 248],
+  ] as const) {
+    const earlier = reviewFor(category)!;
+    const prefix = earlier === review && batch === 2 ? '' : earlier.label + ' batch ' + batch + ' ';
+    assert.ok(second[position - 1].reason?.includes(prefix + 'row ' + original));
+    assert.equal(earlier.getDecisions(batch)[original - 1].recommendation, 'Approve');
+  }
+});
+
 test('Science pilot rejects substitute reports and records evidence or a reason for all 150 decisions', () => {
   const humanBody = Array.from({ length: 150 }, (_, id) => ({ id }));
   const elements = Array.from({ length: 37 }, (_, id) => ({ id: 200 + id }));
