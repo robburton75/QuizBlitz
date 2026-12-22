@@ -1361,6 +1361,20 @@ test('Third History review checks sources, chronology and previous approvals acr
   assert.ok(third[224].links.some(link => new URL(link).hostname === 'www.archives.gov'));
 });
 
+test('Fourth History review checks sources, earlier matches and misleading dates', () => {
+  const fourth = checkHistoryReview(4, 191, [
+    [15, 'HISTORY', 3, 52], [17, 'HISTORY', 3, 155], [27, 'GENERAL_KNOWLEDGE', 2, 11],
+    [33, 'HISTORY', 3, 33], [63, 'HISTORY', 3, 58], [75, 'HISTORY', 1, 76],
+    [79, 'HISTORY', 3, 80], [93, 'HISTORY', 3, 52], [94, 'HISTORY', 1, 204],
+    [97, 'HISTORY', 2, 93], [98, 'HISTORY', 1, 31], [99, 'HISTORY', 3, 109],
+    [113, 'HISTORY', 1, 41], [121, 'HISTORY', 3, 52], [133, 'HISTORY', 2, 182],
+    [141, 'HISTORY', 3, 192], [222, 'HISTORY', 2, 18], [246, 'HISTORY', 3, 52],
+  ]);
+  assert.match(fourth[123].reason!, /1948/);
+  assert.match(fourth[134].reason!, /1950/);
+  assert.ok(fourth[86].links.some(link => new URL(link).hostname === 'www.archives.gov'));
+});
+
 test('Science pilot rejects substitute reports and records evidence or a reason for all 150 decisions', () => {
   const humanBody = Array.from({ length: 150 }, (_, id) => ({ id }));
   const elements = Array.from({ length: 37 }, (_, id) => ({ id: 200 + id }));
