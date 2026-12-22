@@ -1,0 +1,251 @@
+Position	Decision	Sources or reason
+1	Approve	https://en.wikipedia.org/wiki/Armistice_of_11_November_1918 https://www.britannica.com/event/World-War-I
+2	Hold	Many people contributed to radio. Specify the achievement that identifies Marconi.
+3	Approve	https://en.wikipedia.org/wiki/Neil_Armstrong https://www.nasa.gov/history/july-20-1969-one-giant-leap-for-mankind/
+4	Approve	https://www.archives.gov/milestone-documents/13th-amendment https://en.wikipedia.org/wiki/Thirteenth_Amendment_to_the_United_States_Constitution
+5	Approve	https://millercenter.org/president/jefferson https://en.wikipedia.org/wiki/Thomas_Jefferson
+6	Hold	Repeats Polk's 1845 start date already given in History batch 2 row 244.
+7	Approve	https://millercenter.org/president/cleveland https://en.wikipedia.org/wiki/Grover_Cleveland
+8	Approve	https://millercenter.org/president/truman https://en.wikipedia.org/wiki/Harry_S._Truman
+9	Approve	https://millercenter.org/president/clinton https://en.wikipedia.org/wiki/Bill_Clinton
+10	Approve	https://en.wikipedia.org/wiki/Charles_Curtis https://millercenter.org/president/hoover
+11	Approve	https://www.gov.uk/government/history/past-prime-ministers/anthony-eden https://en.wikipedia.org/wiki/Anthony_Eden
+12	Approve	https://www.gov.uk/government/history/past-prime-ministers/theresa-may https://en.wikipedia.org/wiki/Theresa_May
+13	Approve	https://en.wikipedia.org/wiki/John,_King_of_England https://en.wikipedia.org/wiki/Henry_III_of_England
+14	Approve	https://en.wikipedia.org/wiki/James_VI_and_I https://www.royal.uk/james-i
+15	Approve	https://en.wikipedia.org/wiki/Elizabeth_II https://www.britannica.com/biography/Elizabeth-II
+16	Approve	https://en.wikipedia.org/wiki/Dissolution_of_the_Soviet_Union https://history.state.gov/milestones/1989-1992/collapse-soviet-union
+17	Approve	https://en.wikipedia.org/wiki/Canadian_Confederation
+18	Approve	https://en.wikipedia.org/wiki/Assassination_of_Martin_Luther_King_Jr. https://kinginstitute.stanford.edu/assassination-martin-luther-king-jr
+19	Approve	https://en.wikipedia.org/wiki/Thirty_Years%27_War https://www.britannica.com/event/Thirty-Years-War
+20	Approve	https://en.wikipedia.org/wiki/National_Health_Service https://www.england.nhs.uk/nhsbirthday/about-the-nhs-birthday/nhs-history/ https://en.wikipedia.org/wiki/History_of_the_National_Health_Service
+21	Approve	https://en.wikipedia.org/wiki/History_of_the_lithium-ion_battery https://www.nobelprize.org/prizes/chemistry/2019/popular-information/
+22	Hold	Wilmut led the team and credited Campbell with much of the science. Avoid assuming that they held identical leadership roles.
+23	Approve	https://en.wikipedia.org/wiki/Hispania
+24	Approve	https://www.britannica.com/topic/Silk-Road-trade-route https://en.wikipedia.org/wiki/Silk_Road
+25	Approve	https://www.britannica.com/topic/Domesday-Book https://en.wikipedia.org/wiki/Domesday_Book
+26	Approve	https://en.wikipedia.org/wiki/Granada_War https://www.britannica.com/event/Reconquista https://en.wikipedia.org/wiki/Catholic_Monarchs_of_Spain
+27	Approve	https://en.wikipedia.org/wiki/Voyages_of_Christopher_Columbus https://www.britannica.com/biography/Christopher-Columbus
+28	Approve	https://en.wikipedia.org/wiki/Frederick_the_Great https://www.britannica.com/biography/Frederick-II-king-of-Prussia
+29	Approve	https://en.wikipedia.org/wiki/Anne_Frank https://www.annefrank.org/en/anne-frank/who-was-anne-frank/
+30	Hold	Repeats the wartime identification of Bletchley Park in Technology batch 1 row 5.
+31	Approve	https://www.archives.gov/milestone-documents/zimmermann-telegram
+32	Approve	https://en.wikipedia.org/wiki/Yitzhak_Rabin https://www.nobelprize.org/prizes/peace/1994/rabin/biographical/
+33	Approve	https://en.wikipedia.org/wiki/Trial_of_Socrates https://www.britannica.com/biography/Socrates https://en.wikipedia.org/wiki/The_Death_of_Socrates
+34	Approve	https://en.wikipedia.org/wiki/Phoenician_alphabet https://www.britannica.com/topic/Phoenician-alphabet
+35	Approve	https://en.wikipedia.org/wiki/Qin_dynasty https://www.britannica.com/topic/Qin-dynasty https://en.wikipedia.org/wiki/Qin_Shi_Huang
+36	Hold	The comparison between Greek courtesans and Japanese geisha conflates different social roles. Remove the comparison.
+37	Approve	https://en.wikipedia.org/wiki/Bar_Kokhba_revolt https://en.wikipedia.org/wiki/Simon_bar_Kokhba
+38	Hold	The dating of the poet and the precise date of the list are uncertain. Ask who wrote the epigram instead.
+39	Approve	https://en.wikipedia.org/wiki/The_American_Crisis https://en.wikipedia.org/wiki/Thomas_Paine https://www.britannica.com/biography/Thomas-Paine
+40	Approve	https://en.wikipedia.org/wiki/Tulip_period https://en.wikipedia.org/wiki/Ahmed_III
+41	Approve	https://www.britannica.com/biography/Isabella-I-queen-of-Spain https://en.wikipedia.org/wiki/Isabella_I_of_Castile
+42	Approve	https://en.wikipedia.org/wiki/Kangaroo_Island https://en.wikipedia.org/wiki/Matthew_Flinders https://www.britannica.com/place/Kangaroo-Island
+43	Approve	https://en.wikipedia.org/wiki/Ren%C3%A9-Robert_Cavelier,_Sieur_de_La_Salle https://www.britannica.com/biography/Rene-Robert-Cavelier-sieur-de-La-Salle
+44	Approve	https://www.army.mil/ranks/ https://en.wikipedia.org/wiki/Captain_(United_States_O-3)
+45	Hold	Repeats the medical charity's Nobel Peace Prize in General Knowledge batch 2 row 169 under its English name.
+46	Hold	A guinea's value varied before it was fixed at 21 shillings in 1717. Give the period.
+47	Approve	https://en.wikipedia.org/wiki/Bartholomew_Roberts https://www.worldhistory.org/Bartholomew_Roberts/ https://en.wikipedia.org/wiki/Black_Bart_(pirate)
+48	Approve	https://en.wikipedia.org/wiki/Hermetic_Order_of_the_Golden_Dawn https://en.wikipedia.org/wiki/W._B._Yeats https://en.wikipedia.org/wiki/Aleister_Crowley
+49	Approve	https://www.afb.org/about-afb/history/helen-keller/biography-and-chronology/biography https://en.wikipedia.org/wiki/Helen_Keller
+50	Approve	https://en.wikipedia.org/wiki/Wernher_von_Braun https://www.britannica.com/biography/Wernher-von-Braun
+51	Hold	Sources differ between 1826 and 1827. Distinguish Walker's discovery from his first recorded sale.
+52	Approve	https://en.wikipedia.org/wiki/Battle_of_Hastings https://www.britannica.com/event/Battle-of-Hastings
+53	Approve	https://en.wikipedia.org/wiki/Godfrey_of_Bouillon https://www.britannica.com/biography/Godfrey-of-Bouillon https://en.wikipedia.org/wiki/Advocatus_Sancti_Sepulchri
+54	Approve	https://en.wikipedia.org/wiki/1906_San_Francisco_earthquake https://earthquake.usgs.gov/earthquakes/events/1906calif/18april/
+55	Hold	Liberia was independent before 1957. Narrow the colonial and geographical scope of the claim.
+56	Approve	https://en.wikipedia.org/wiki/Peace_for_our_time https://en.wikipedia.org/wiki/Munich_Agreement
+57	Approve	https://en.wikipedia.org/wiki/Emma,_Lady_Hamilton https://en.wikipedia.org/wiki/George_Romney_(painter)
+58	Approve	https://en.wikipedia.org/wiki/Dominican_War_of_Independence https://www.britannica.com/place/Dominican-Republic/Independence
+59	Approve	https://en.wikipedia.org/wiki/Attempted_assassination_of_Ronald_Reagan https://www.reaganlibrary.gov/permanent-exhibits/assassination-attempt
+60	Hold	Repeats Saddam Hussein's link to the Project Babylon supergun in History batch 1 row 61 in reverse.
+61	Approve	https://en.wikipedia.org/wiki/Genovese_crime_family https://en.wikipedia.org/wiki/Lucky_Luciano
+62	Approve	https://en.wikipedia.org/wiki/United_States_Air_Force https://en.wikipedia.org/wiki/National_Security_Act_of_1947
+63	Approve	https://www.womenshistory.org/education-resources/biographies/mary-harris-jones https://en.wikipedia.org/wiki/Mary_Harris_Jones
+64	Approve	https://research.un.org/en/maps/flags https://en.wikipedia.org/wiki/Flag_of_the_United_Nations
+65	Hold	Repeats the three kingdoms ruled by Cnut in History batch 2 row 26 under a different spelling.
+66	Approve	https://en.wikipedia.org/wiki/Queen_Victoria https://en.wikipedia.org/wiki/Royal_descendants_of_Queen_Victoria_and_of_King_Christian_IX
+67	Approve	https://en.wikipedia.org/wiki/Beatrix_of_the_Netherlands https://www.royal-house.nl/members-royal-house/princess-beatrix/education
+68	Approve	https://en.wikipedia.org/wiki/Kim_Jong_Il https://www.britannica.com/biography/Kim-Jong-Il
+69	Approve	https://en.wikipedia.org/wiki/Philippe_P%C3%A9tain https://www.britannica.com/biography/Philippe-Petain
+70	Hold	Repeats Thomas Paine's authorship of Common Sense in row 39.
+71	Approve	https://en.wikipedia.org/wiki/Quai_d%27Orsay https://en.wikipedia.org/wiki/Ministry_for_Europe_and_Foreign_Affairs_(France)
+72	Approve	https://en.wikipedia.org/wiki/Mahatma_Gandhi https://www.britannica.com/biography/Mahatma-Gandhi
+73	Approve	https://en.wikipedia.org/wiki/Chaim_Weizmann https://www.britannica.com/biography/Chaim-Weizmann
+74	Hold	Ask for the first elected woman governor who was neither the wife nor the widow of a former governor. Direct succession is a different criterion.
+75	Approve	https://en.wikipedia.org/wiki/Lee_Resolution https://www.archives.gov/milestone-documents/lee-resolution
+76	Approve	https://en.wikipedia.org/wiki/Saint_Joseph https://www.biblegateway.com/passage/?search=Matthew%201&version=KJV
+77	Hold	Specify a survey and year for the proportion of Argentina's population identifying as Catholic.
+78	Approve	https://en.wikipedia.org/wiki/Epiphany_(holiday) https://www.britannica.com/topic/Epiphany https://en.wikipedia.org/wiki/Biblical_Magi
+79	Approve	https://en.wikipedia.org/wiki/Gospel_of_Luke https://www.britannica.com/topic/Gospel-According-to-Luke
+80	Approve	https://en.wikipedia.org/wiki/Book_of_Ruth https://www.biblegateway.com/passage/?search=Ruth%204&version=KJV
+81	Approve	https://en.wikipedia.org/wiki/Shwedagon_Pagoda
+82	Approve	https://en.wikipedia.org/wiki/Orpah https://www.biblegateway.com/passage/?search=Ruth%201&version=KJV
+83	Approve	https://en.wikipedia.org/wiki/Jerome https://www.britannica.com/biography/Saint-Jerome
+84	Approve	https://en.wikipedia.org/wiki/Matthew_8 https://www.biblegateway.com/passage/?search=Matthew%208%3A14-15&version=KJV
+85	Approve	https://en.wikipedia.org/wiki/Bah%C3%A1%CA%BC%C3%AD_World_Centre https://whc.unesco.org/en/list/1220/
+86	Approve	https://en.wikipedia.org/wiki/Hillel_International
+87	Approve	https://en.wikipedia.org/wiki/Adams%E2%80%93On%C3%ADs_Treaty https://history.state.gov/milestones/1801-1829/florida
+88	Approve	https://en.wikipedia.org/wiki/Impeachment_trial_of_Bill_Clinton
+89	Approve	https://en.wikipedia.org/wiki/Pat_Nixon https://en.wikipedia.org/wiki/Richard_Nixon
+90	Approve	https://en.wikipedia.org/wiki/Oregon_Treaty https://history.state.gov/milestones/1830-1860/oregon-territory
+91	Approve	https://en.wikipedia.org/wiki/Giuseppe_Zangara https://en.wikipedia.org/wiki/Anton_Cermak
+92	Hold	Accounts differ over the quantity, recipients and whether individual slippers or pairs were counted.
+93	Approve	https://en.wikipedia.org/wiki/George_S._Patton
+94	Approve	https://en.wikipedia.org/wiki/First_Indochina_War https://history.state.gov/historicaldocuments/frus1950v06/ch5
+95	Approve	https://en.wikipedia.org/wiki/Stonewall_Jackson https://en.wikipedia.org/wiki/Battle_of_Chancellorsville
+96	Approve	https://en.wikipedia.org/wiki/Battle_of_Cr%C3%A9cy https://www.britannica.com/event/Battle-of-Crecy
+97	Approve	https://en.wikipedia.org/wiki/American_Expeditionary_Forces https://en.wikipedia.org/wiki/John_J._Pershing
+98	Approve	https://en.wikipedia.org/wiki/Battle_of_San_Jacinto https://www.tshaonline.org/handbook/entries/san-jacinto-battle-of
+99	Approve	https://en.wikipedia.org/wiki/Operation_Torch https://en.wikipedia.org/wiki/Dwight_D._Eisenhower
+100	Approve	https://en.wikipedia.org/wiki/Battle_of_Shiloh https://www.nps.gov/shil/learn/historyculture/shiloh-history.htm
+101	Approve	https://en.wikipedia.org/wiki/Simon_Bolivar_Buckner_Jr. https://en.wikipedia.org/wiki/Battle_of_Okinawa
+102	Approve	https://en.wikipedia.org/wiki/Operation_Opera
+103	Hold	The phrase 'struggle to unite Italy' supplies the answer. Ask for the Italian name Risorgimento or rework the clue.
+104	Approve	https://en.wikipedia.org/wiki/War_Governors%27_Conference https://en.wikipedia.org/wiki/Altoona,_Pennsylvania
+105	Approve	https://en.wikipedia.org/wiki/The_Pentagon https://www.britannica.com/topic/Pentagon
+106	Approve	https://en.wikipedia.org/wiki/Ghana https://www.britannica.com/place/Ghana/Independence
+107	Approve	https://en.wikipedia.org/wiki/Eleanor_of_Aquitaine https://www.britannica.com/biography/Eleanor-of-Aquitaine
+108	Hold	Naming the war is straightforward, but attributing its end solely to the bombs is too strong. Ask during which war they were dropped.
+109	Approve	https://en.wikipedia.org/wiki/Battle_of_the_Crater https://en.wikipedia.org/wiki/Siege_of_Petersburg
+110	Approve	https://en.wikipedia.org/wiki/Testudo_formation
+111	Approve	https://en.wikipedia.org/wiki/Hunter-gatherer https://www.britannica.com/topic/hunter-gatherer
+112	Approve	https://en.wikipedia.org/wiki/Cleopatra https://www.britannica.com/biography/Cleopatra-queen-of-Egypt
+113	Hold	Columbus brought sugar cane to the Caribbean in 1493. Separate its introduction from the later growth of plantations.
+114	Approve	https://en.wikipedia.org/wiki/Liberum_veto https://www.britannica.com/topic/liberum-veto
+115	Approve	https://en.wikipedia.org/wiki/War_hawk https://www.britannica.com/topic/War-Hawk
+116	Approve	https://en.wikipedia.org/wiki/Vitus_Bering https://en.wikipedia.org/wiki/Scurvy https://www.britannica.com/biography/Vitus-Bering
+117	Approve	https://www.nps.gov/articles/windmills.htm https://en.wikipedia.org/wiki/Windpump
+118	Approve	https://en.wikipedia.org/wiki/Gloria_Steinem https://en.wikipedia.org/wiki/Smith_College https://www.britannica.com/biography/Gloria-Steinem
+119	Approve	https://en.wikipedia.org/wiki/Clifford_Irving https://en.wikipedia.org/wiki/Howard_Hughes
+120	Approve	https://en.wikipedia.org/wiki/USS_Nautilus_(SSN-571) https://en.wikipedia.org/wiki/Operation_Sunshine https://www.britannica.com/topic/Nautilus-submarine
+121	Approve	https://en.wikipedia.org/wiki/Byzantine_Empire https://www.britannica.com/place/Byzantine-Empire
+122	Approve	https://en.wikipedia.org/wiki/Deus_vult https://en.wikipedia.org/wiki/First_Crusade
+123	Hold	The simplest explanation need not be best. State the preference for fewer assumptions when explanations otherwise perform equally well.
+124	Approve	https://en.wikipedia.org/wiki/Empire_State_Building https://www.esbnyc.com/about/history
+125	Approve	https://en.wikipedia.org/wiki/Execution_of_Louis_XVI https://www.britannica.com/biography/Louis-XVI
+126	Approve	https://en.wikipedia.org/wiki/Maria_Montessori https://montessori-ami.org/resource-library/facts/biography-maria-montessori
+127	Approve	https://www.history.com/this-day-in-history/june-23/hitler-takes-a-tour-of-paris https://en.wikipedia.org/wiki/German_occupation_of_Paris
+128	Approve	https://en.wikipedia.org/wiki/Boston_Police_Strike https://millercenter.org/president/coolidge/life-before-the-presidency
+129	Approve	https://en.wikipedia.org/wiki/Iran_hostage_crisis https://history.state.gov/departmenthistory/short-history/iraniancrises
+130	Approve	https://en.wikipedia.org/wiki/Austro-Hungarian_Compromise_of_1867 https://en.wikipedia.org/wiki/Austria-Hungary https://www.britannica.com/place/Austria-Hungary
+131	Approve	https://en.wikipedia.org/wiki/The_Cossacks_(novel) https://en.wikipedia.org/wiki/Cossacks https://en.wikipedia.org/wiki/Ataman
+132	Hold	Repeats James's accession to the English throne in 1603 in row 14 in reverse.
+133	Approve	https://en.wikipedia.org/wiki/George_VI https://www.royal.uk/george-vi
+134	Approve	https://www.kongehuset.dk/en/the-monarchy-in-denmark/the-royal-lineage/ https://en.wikipedia.org/wiki/List_of_Danish_monarchs
+135	Approve	https://en.wikipedia.org/wiki/Senate_of_Canada
+136	Hold	The author is already identified from The Feminine Mystique in Books review row 187. Remove the book clue and ask about NOW.
+137	Approve	https://en.wikipedia.org/wiki/First_inauguration_of_Barack_Obama https://en.wikipedia.org/wiki/John_Roberts
+138	Approve	https://en.wikipedia.org/wiki/Orrin_Hatch
+139	Hold	Distinguish the 1974 designation from the opening of the residence in 1975 and the first full-time occupants in 1977.
+140	Approve	https://en.wikipedia.org/wiki/Entitlement_program https://www.cbo.gov/publication/57420
+141	Approve	https://en.wikipedia.org/wiki/Adam_and_Eve https://www.biblegateway.com/passage/?search=Genesis%202%3A21-23&version=KJV
+142	Approve	https://en.wikipedia.org/wiki/Papal_infallibility https://www.britannica.com/topic/papal-infallibility
+143	Approve	https://www.biblegateway.com/passage/?search=Luke%208%3A1-3&version=KJV https://en.wikipedia.org/wiki/Luke_8
+144	Approve	https://en.wikipedia.org/wiki/Isra_and_Mi%27raj https://www.britannica.com/event/Isra
+145	Hold	Ezra left Babylon during Persian rule. Saying he returned from that city's empire confuses the chronology.
+146	Approve	https://en.wikipedia.org/wiki/Kaaba https://www.britannica.com/topic/Kaaba-shrine-Mecca-Saudi-Arabia
+147	Approve	https://en.wikipedia.org/wiki/Saint_Veronica https://www.britannica.com/biography/Saint-Veronica
+148	Approve	https://en.wikipedia.org/wiki/Bob_Jones_University https://en.wikipedia.org/wiki/Bob_Jones_Sr.
+149	Approve	https://www.archives.gov/milestone-documents/17th-amendment https://en.wikipedia.org/wiki/Seventeenth_Amendment_to_the_United_States_Constitution
+150	Approve	https://en.wikipedia.org/wiki/1968_United_States_presidential_election https://www.britannica.com/event/United-States-presidential-election-of-1968
+151	Approve	https://en.wikipedia.org/wiki/Louisa_Adams https://en.wikipedia.org/wiki/Louisa_May_Alcott
+152	Hold	The correspondence is documented but the wording links an unconfirmed affair to the 1912 campaign without adequate evidence.
+153	Approve	https://en.wikipedia.org/wiki/Battle_of_Waterloo https://www.britannica.com/event/Battle-of-Waterloo
+154	Approve	https://en.wikipedia.org/wiki/Battle_of_Verdun https://www.britannica.com/event/Battle-of-Verdun
+155	Approve	https://en.wikipedia.org/wiki/Charge_of_the_Light_Brigade https://en.wikipedia.org/wiki/Pierre_Bosquet
+156	Hold	Repeats the date and location of Japan's surrender from History batch 1 row 96.
+157	Approve	https://en.wikipedia.org/wiki/M2_Bradley https://en.wikipedia.org/wiki/Bradley_Fighting_Vehicle https://en.wikipedia.org/wiki/Omar_Bradley
+158	Approve	https://en.wikipedia.org/wiki/Kitty_Hawk-class_aircraft_carrier
+159	Approve	https://en.wikipedia.org/wiki/Acropolis_of_Athens https://en.wikipedia.org/wiki/Acropolis https://www.worldhistory.org/Acropolis/
+160	Approve	https://en.wikipedia.org/wiki/Aquilifer https://en.wikipedia.org/wiki/Aquila_(Roman)
+161	Hold	Repeats the composition of Lydian electrum in History batch 1 row 209 in reverse.
+162	Approve	https://en.wikipedia.org/wiki/Cisalpine_Gaul https://www.britannica.com/place/Cisalpine-Gaul
+163	Approve	https://en.wikipedia.org/wiki/Acts_of_Union_1707 https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/act-of-union-1707/
+164	Approve	https://en.wikipedia.org/wiki/Boston_Tea_Party https://www.britannica.com/event/Boston-Tea-Party
+165	Approve	https://en.wikipedia.org/wiki/Nation_of_shopkeepers https://www.gutenberg.org/files/3300/3300-h/3300-h.htm
+166	Approve	https://en.wikipedia.org/wiki/Capitulations_of_Santa_Fe https://en.wikipedia.org/wiki/Christopher_Columbus
+167	Approve	https://en.wikipedia.org/wiki/Mutiny_on_the_Bounty https://en.wikipedia.org/wiki/William_Bligh
+168	Approve	https://en.wikipedia.org/wiki/Jean_Lafitte https://en.wikipedia.org/wiki/Galveston_Island
+169	Approve	https://en.wikipedia.org/wiki/Edward_J._Flanagan https://en.wikipedia.org/wiki/Boys_Town_(organization)
+170	Approve	https://en.wikipedia.org/wiki/AEA_June_Bug https://en.wikipedia.org/wiki/Glenn_Curtiss
+171	Hold	Repeats the Portuguese Reconquista date in History batch 2 row 123. Conquest of territory and expulsion of its population are distinct.
+172	Approve	https://en.wikipedia.org/wiki/Petrarch https://www.britannica.com/biography/Petrarch
+173	Approve	https://en.wikipedia.org/wiki/Al-Mansur https://en.wikipedia.org/wiki/Baghdad https://www.britannica.com/place/Baghdad/History
+174	Hold	The commonly quoted estimates for population and land area refer to different years. Separate the figures.
+175	Approve	https://en.wikipedia.org/wiki/Expedition_of_the_Thousand https://en.wikipedia.org/wiki/Giuseppe_Garibaldi
+176	Approve	https://en.wikipedia.org/wiki/Grand_Duchess_Anastasia_Nikolaevna_of_Russia https://www.britannica.com/biography/Anastasia-Russian-grand-duchess
+177	Approve	https://en.wikipedia.org/wiki/Black_Dahlia https://www.fbi.gov/history/famous-cases/black-dahlia https://www.fbi.gov/history/field-office-histories/losangeles
+178	Hold	Both Butch Cassidy and the Sundance Kid travelled with Etta Place to Argentina in 1901.
+179	Approve	https://en.wikipedia.org/wiki/Up_from_Slavery https://en.wikipedia.org/wiki/Booker_T._Washington https://www.gutenberg.org/files/2376/2376-h/2376-h.htm
+180	Approve	https://en.wikipedia.org/wiki/Treaty_of_Payne%27s_Landing https://en.wikipedia.org/wiki/Seminole_Wars
+181	Approve	https://en.wikipedia.org/wiki/Svetlana_Alliluyeva https://www.britannica.com/biography/Svetlana-Alliluyeva
+182	Hold	Isabella returned to Spain for a time after her son's restoration. Remove the claim of uninterrupted exile.
+183	Hold	Repeats the identification of Richard by his Lionheart nickname in History batch 1 row 25. Use the castle clue alone.
+184	Approve	https://en.wikipedia.org/wiki/Miranda_warning
+185	Approve	https://en.wikipedia.org/wiki/Rob_Roy_MacGregor https://www.britannica.com/biography/Rob-Roy
+186	Hold	Repeats the employment and education policy in History batch 1 row 178.
+187	Approve	https://en.wikipedia.org/wiki/Elizabeth_Warren https://www.warren.senate.gov/about/about-elizabeth
+188	Approve	https://en.wikipedia.org/wiki/Whig_Party_(United_States) https://www.britannica.com/topic/Whig-Party
+189	Approve	https://en.wikipedia.org/wiki/Impeachment_of_Dilma_Rousseff https://en.wikipedia.org/wiki/Dilma_Rousseff https://en.wikipedia.org/wiki/Michel_Temer
+190	Approve	https://en.wikipedia.org/wiki/Adam https://www.biblegateway.com/passage/?search=Genesis%203&version=KJV
+191	Approve	https://en.wikipedia.org/wiki/John_Calvin https://www.britannica.com/biography/John-Calvin
+192	Approve	https://en.wikipedia.org/wiki/Tower_of_Babel https://www.biblegateway.com/passage/?search=Genesis%2011%3A1-9&version=KJV
+193	Approve	https://en.wikipedia.org/wiki/Yule https://en.wikipedia.org/wiki/Wheel_of_the_Year
+194	Approve	https://en.wikipedia.org/wiki/Grimk%C3%A9_sisters https://en.wikipedia.org/wiki/Quakers
+195	Approve	https://en.wikipedia.org/wiki/Mendicant_orders https://www.britannica.com/topic/mendicant-Roman-Catholicism
+196	Approve	https://www.biblegateway.com/passage/?search=Song%20of%20Solomon%202%3A1&version=KJV https://en.wikipedia.org/wiki/Song_of_Songs
+197	Approve	https://en.wikipedia.org/wiki/Molotov%E2%80%93Ribbentrop_Pact https://encyclopedia.ushmm.org/content/en/article/german-soviet-pact
+198	Hold	The agreement proposed zones of control and influence. Distinguish its plan from the postwar settlement.
+199	Hold	The evidence supports Kennedy playing golf but does not establish a place on the Harvard golf team.
+200	Approve	https://millercenter.org/president/arthur/life-before-the-presidency https://en.wikipedia.org/wiki/Chester_A._Arthur
+201	Hold	Repeats William's victory at Hastings in 1066 from row 52.
+202	Hold	Hyde Parker commanded the fleet and Nelson the attacking squadron. Specify which command the question means.
+203	Approve	https://en.wikipedia.org/wiki/Noble_train_of_artillery https://en.wikipedia.org/wiki/Henry_Knox
+204	Approve	https://en.wikipedia.org/wiki/Clara_Barton https://www.nps.gov/people/clara-barton.htm https://en.wikipedia.org/wiki/Dorence_Atwater
+205	Approve	https://en.wikipedia.org/wiki/Battle_of_San_Juan_Hill https://en.wikipedia.org/wiki/Rough_Riders
+206	Approve	https://en.wikipedia.org/wiki/Eye_for_an_eye https://en.wikipedia.org/wiki/Code_of_Hammurabi
+207	Approve	https://en.wikipedia.org/wiki/Londinium https://en.wikipedia.org/wiki/London_Bridge https://en.wikipedia.org/wiki/Roman_London
+208	Approve	https://en.wikipedia.org/wiki/Battle_of_the_Teutoburg_Forest https://www.britannica.com/biography/Arminius
+209	Approve	https://en.wikipedia.org/wiki/Pericles%27_Funeral_Oration https://en.wikipedia.org/wiki/Pericles
+210	Approve	https://en.wikipedia.org/wiki/William_Franklin
+211	Approve	https://en.wikipedia.org/wiki/The_Fronde https://www.biblegateway.com/passage/?search=1%20Samuel%2017&version=KJV https://en.wikipedia.org/wiki/Sling_(weapon)
+212	Approve	https://en.wikipedia.org/wiki/Pope_Julius_II https://en.wikipedia.org/wiki/Bologna
+213	Approve	https://en.wikipedia.org/wiki/Ackee
+214	Approve	https://en.wikipedia.org/wiki/Protectionism https://www.britannica.com/money/protectionism
+215	Approve	https://en.wikipedia.org/wiki/Crow_people https://www.britannica.com/topic/Crow-people
+216	Approve	https://en.wikipedia.org/wiki/Sleeve https://en.wikipedia.org/wiki/1890s_in_Western_fashion https://fashionhistory.fitnyc.edu/leg-of-mutton-sleeve/
+217	Hold	The memorial tower stands on Big Kill Devil Hill. Give the full name to distinguish it from the town and nearby dunes.
+218	Approve	https://en.wikipedia.org/wiki/Cosimo_de%27_Medici https://www.britannica.com/biography/Cosimo-de-Medici
+219	Approve	https://en.wikipedia.org/wiki/Kamikaze_(typhoon) https://en.wikipedia.org/wiki/Mongol_invasions_of_Japan
+220	Hold	Repeats the Cuban Missile Crisis and its year from History batch 2 row 18.
+221	Approve	https://en.wikipedia.org/wiki/Slave_Trade_Act_1807 https://en.wikipedia.org/wiki/William_Wilberforce
+222	Approve	https://en.wikipedia.org/wiki/Mahdist_War https://www.britannica.com/place/Sudan/The-Mahdiyyah-1885-98
+223	Approve	https://en.wikipedia.org/wiki/Dust_Bowl https://en.wikipedia.org/wiki/Great_Depression_in_Canada
+224	Approve	https://en.wikipedia.org/wiki/First_transcontinental_railroad https://www.nps.gov/gosp/learn/historyculture/index.htm
+225	Approve	https://www.archives.gov/milestone-documents/pacific-railway-act https://en.wikipedia.org/wiki/Pacific_Railroad_Acts
+226	Hold	Repeats Candy Lightner's founding of MADD in General Knowledge batch 2 row 106.
+227	Approve	https://en.wikipedia.org/wiki/Plessy_v._Ferguson https://www.archives.gov/milestone-documents/plessy-v-ferguson
+228	Approve	https://en.wikipedia.org/wiki/Large_denominations_of_United_States_currency https://en.wikipedia.org/wiki/Salmon_P._Chase
+229	Hold	SOS was already an international standard by 1908. Titanic used both CQD and SOS in 1912.
+230	Approve	https://en.wikipedia.org/wiki/Mary,_Queen_of_Scots https://www.britannica.com/biography/Mary-queen-of-Scotland
+231	Approve	https://www.law.cornell.edu/constitution/articleii https://en.wikipedia.org/wiki/Federal_pardons_in_the_United_States
+232	Approve	https://en.wikipedia.org/wiki/Amy_Coney_Barrett https://www.supremecourt.gov/about/biographies.aspx
+233	Hold	Franklin and Jefferson both served in France after the alliance. Specify the first minister appointed in 1778.
+234	Approve	https://en.wikipedia.org/wiki/Leviathan_(Hobbes_book) https://www.britannica.com/topic/Leviathan-by-Hobbes https://en.wikipedia.org/wiki/Thomas_Hobbes
+235	Approve	https://acf.gov/about https://en.wikipedia.org/wiki/Administration_for_Children_and_Families
+236	Approve	https://en.wikipedia.org/wiki/Feeding_the_multitude https://www.biblegateway.com/passage/?search=Matthew%2014%3A13-21&version=KJV
+237	Approve	https://en.wikipedia.org/wiki/Camino_de_Santiago https://en.wikipedia.org/wiki/Santiago_de_Compostela_Cathedral
+238	Approve	https://whc.unesco.org/en/list/1056/ https://en.wikipedia.org/wiki/Mahabodhi_Temple
+239	Approve	https://en.wikipedia.org/wiki/Serenity_Prayer
+240	Hold	Hola Mohalla usually follows Holi but can coincide with it. Qualify the calendar claim.
+241	Approve	https://en.wikipedia.org/wiki/Zipporah https://www.biblegateway.com/passage/?search=Exodus%202&version=KJV
+242	Approve	https://en.wikipedia.org/wiki/Mamertine_Prison https://en.wikipedia.org/wiki/Saint_Peter https://www.newadvent.org/cathen/09579a.htm
+243	Hold	The treaty also covered other Spanish islands in the West Indies. Ask for the two named major territories besides Guam.
+244	Approve	https://en.wikipedia.org/wiki/Montpelier_(Orange,_Virginia) https://www.montpelier.org/
+245	Hold	The account identifies Roosevelt in a white skirt with shoulder-length hair. The claim about long curls needs better evidence.
+246	Approve	https://en.wikipedia.org/wiki/George_Washington_Baines https://en.wikipedia.org/wiki/Lyndon_B._Johnson
+247	Approve	https://en.wikipedia.org/wiki/Hermann_G%C3%B6ring https://www.britannica.com/biography/Hermann-Goring
+248	Approve	https://en.wikipedia.org/wiki/USS_Constitution
+249	Approve	https://en.wikipedia.org/wiki/War_of_the_Spanish_Succession https://www.britannica.com/event/War-of-the-Spanish-Succession
+250	Approve	https://en.wikipedia.org/wiki/Star_of_the_West https://en.wikipedia.org/wiki/Fort_Sumter

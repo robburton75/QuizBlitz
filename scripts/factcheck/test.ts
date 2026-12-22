@@ -1348,6 +1348,19 @@ test('Second History review checks references, repeat facts and the original bat
   assert.ok(second[73].links.some(link => new URL(link).hostname === 'www.archives.gov'));
 });
 
+test('Third History review checks sources, chronology and previous approvals across categories', () => {
+  const third = checkHistoryReview(3, 205, [
+    [6, 'HISTORY', 2, 244], [30, 'TECHNOLOGY', 1, 5], [45, 'GENERAL_KNOWLEDGE', 2, 169],
+    [60, 'HISTORY', 1, 61], [65, 'HISTORY', 2, 26], [70, 'HISTORY', 3, 39],
+    [132, 'HISTORY', 3, 14], [156, 'HISTORY', 1, 96], [161, 'HISTORY', 1, 209],
+    [171, 'HISTORY', 2, 123], [183, 'HISTORY', 1, 25], [186, 'HISTORY', 1, 178],
+    [201, 'HISTORY', 3, 52], [220, 'HISTORY', 2, 18], [226, 'GENERAL_KNOWLEDGE', 2, 106],
+  ]);
+  assert.match(third[112].reason!, /1493/);
+  assert.match(third[228].reason!, /1908/);
+  assert.ok(third[224].links.some(link => new URL(link).hostname === 'www.archives.gov'));
+});
+
 test('Science pilot rejects substitute reports and records evidence or a reason for all 150 decisions', () => {
   const humanBody = Array.from({ length: 150 }, (_, id) => ({ id }));
   const elements = Array.from({ length: 37 }, (_, id) => ({ id: 200 + id }));
