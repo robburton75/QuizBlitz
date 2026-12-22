@@ -1,0 +1,130 @@
+[
+  {
+    "question": "In which country are the Royal Tasmanian Botanical Gardens?",
+    "answer": "Australia",
+    "category": "Geography",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Royal_Tasmanian_Botanical_Gardens",
+    "verified": true
+  },
+  {
+    "question": "In which decade did Tom Cruise star in the first Mission: Impossible film?",
+    "answer": "1990s",
+    "category": "Film",
+    "difficulty": "Easy",
+    "source": "https://www.britannica.com/biography/Tom-Cruise",
+    "verified": true
+  },
+  {
+    "question": "The chemical symbols for lead and antimony both end in which letter?",
+    "answer": "B",
+    "category": "Science",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Periodic_table",
+    "verified": true
+  },
+  {
+    "question": "Which Spanish Wimbledon singles champion is nicknamed Carlitos?",
+    "answer": "Carlos Alcaraz",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://www.britannica.com/biography/Carlos-Alcaraz",
+    "verified": true
+  },
+  {
+    "question": "Which British music prize did PJ Harvey win in both 2001 and 2011?",
+    "answer": "Mercury Prize",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://www.britannica.com/biography/PJ-Harvey",
+    "verified": true
+  },
+  {
+    "question": "Which traditional vinegar from Modena must mature for at least 12 years?",
+    "answer": "Traditional balsamic vinegar",
+    "category": "Food & Drink",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Traditional_balsamic_vinegar",
+    "verified": true
+  },
+  {
+    "question": "Besides Southampton, which Hampshire city lies on the River Itchen?",
+    "answer": "Winchester",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://www.britannica.com/place/Winchester-England",
+    "verified": true
+  },
+  {
+    "question": "Which fish costume did Samantha Barks wear to win The Masked Singer UK in 2025?",
+    "answer": "Pufferfish",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/The_Masked_Singer_(British_TV_series)_series_6",
+    "verified": true
+  },
+  {
+    "question": "What two words begin the titles in the companion series to the Mr Men books?",
+    "answer": "Little Miss",
+    "category": "Literature",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/List_of_Little_Miss_characters",
+    "verified": true
+  },
+  {
+    "question": "Whose first Harry Potter novel was published in Britain in 1997?",
+    "answer": "J. K. Rowling",
+    "category": "Literature",
+    "difficulty": "Easy",
+    "source": "https://www.britannica.com/biography/J-K-Rowling",
+    "verified": true
+  },
+  {
+    "question": "To enumerate items is to do what to them one by one?",
+    "answer": "List them",
+    "category": "Language",
+    "difficulty": "Easy",
+    "source": "https://www.merriam-webster.com/dictionary/enumerate",
+    "verified": true
+  },
+  {
+    "question": "Which Portugal player became the first man to reach 200 senior international football appearances in 2023?",
+    "answer": "Cristiano Ronaldo",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo",
+    "verified": true
+  },
+  {
+    "question": "On which day of the week was the UK general election of 27 October 1931 held?",
+    "answer": "Tuesday",
+    "category": "History",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/1931_United_Kingdom_general_election",
+    "verified": true
+  },
+  {
+    "question": "Which character in Pixar's Cars films uses the catchphrase \"Ka-chow!\"?",
+    "answer": "Lightning McQueen",
+    "category": "Film",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Lightning_McQueen",
+    "verified": true
+  },
+  {
+    "question": "Which world record did Baldwin Street in Dunedin regain in 2020?",
+    "answer": "World's steepest street",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Baldwin_Street",
+    "verified": true
+  },
+  {
+    "question": "Which of these actions uses the gastrocnemius muscle to push off the ground — blinking, waving or jumping?",
+    "answer": "Jumping",
+    "category": "Science",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Gastrocnemius_muscle",
+    "verified": true
+  }
+]

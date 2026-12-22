@@ -1,0 +1,282 @@
+[
+  {
+    "question": "Which language is spoken in a Hispanophone country?",
+    "answer": "Spanish",
+    "category": "Language",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Hispanophone",
+    "verified": true
+  },
+  {
+    "question": "Which fruit is traditionally layered with chocolate sponge and cream in a Black Forest gâteau?",
+    "answer": "Cherries",
+    "category": "Food & Drink",
+    "difficulty": "Easy",
+    "source": "https://www.bbcgoodfood.com/recipes/black-forest-gateau",
+    "verified": true
+  },
+  {
+    "question": "In which Brad Pitt film is \"No shirts, no shoes\" a rule for fighters?",
+    "answer": "Fight Club",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://www.imsdb.com/scripts/Fight-Club.html",
+    "verified": true
+  },
+  {
+    "question": "Which European country administered Macau until its handover to China in 1999?",
+    "answer": "Portugal",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Portuguese_Macau",
+    "verified": true
+  },
+  {
+    "question": "In which period drama is Daisy promoted from scullery maid to assistant cook?",
+    "answer": "Downton Abbey",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/List_of_Downton_Abbey_characters",
+    "verified": true
+  },
+  {
+    "question": "How many oxygen atoms are in one formula unit of chromium trioxide?",
+    "answer": "Three",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Chromium_trioxide",
+    "verified": true
+  },
+  {
+    "question": "Gilbert began supplying the men's World Cup match balls in 1995 in which sport?",
+    "answer": "Rugby union",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Gilbert_(sports_equipment)",
+    "verified": true
+  },
+  {
+    "question": "Which Harry Potter character is the son of the giantess Fridwulfa?",
+    "answer": "Rubeus Hagrid",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Rubeus_Hagrid",
+    "verified": true
+  },
+  {
+    "question": "Duncan James rose to fame as a member of which British boy band?",
+    "answer": "Blue",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Duncan_James",
+    "verified": true
+  },
+  {
+    "question": "Whose second law of motion is expressed as F = ma for constant mass?",
+    "answer": "Isaac Newton",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/",
+    "verified": true
+  },
+  {
+    "question": "Which Norwegian artist painted The Sick Child?",
+    "answer": "Edvard Munch",
+    "category": "Art",
+    "difficulty": "Medium",
+    "source": "https://www.tate.org.uk/art/artworks/munch-the-sick-child-n05035",
+    "verified": true
+  },
+  {
+    "question": "What type of vehicle is a Nissan Skyline?",
+    "answer": "A car",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Nissan_Skyline",
+    "verified": true
+  },
+  {
+    "question": "Which director created the Night of the Living Dead film series?",
+    "answer": "George A. Romero",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Night_of_the_Living_Dead_(film_series)",
+    "verified": true
+  },
+  {
+    "question": "What French name is commonly used for the French Riviera?",
+    "answer": "Côte d'Azur",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://www.britannica.com/place/Cote-dAzur",
+    "verified": true
+  },
+  {
+    "question": "Which marsupial is the only one native to North America north of Mexico?",
+    "answer": "Virginia opossum",
+    "category": "Natural World",
+    "difficulty": "Medium",
+    "source": "https://www.britannica.com/animal/Virginia-opossum",
+    "verified": true
+  },
+  {
+    "question": "Which flat-topped hat takes its name from a British meat pie?",
+    "answer": "Pork pie hat",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://www.merriam-webster.com/dictionary/porkpie",
+    "verified": true
+  },
+  {
+    "question": "Which six-pointed symbol is called Magen David in Hebrew?",
+    "answer": "Star of David",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://www.britannica.com/topic/Star-of-David",
+    "verified": true
+  },
+  {
+    "question": "Which Dutch artist painted Wheatfield with Crows in 1890?",
+    "answer": "Vincent van Gogh",
+    "category": "Art",
+    "difficulty": "Medium",
+    "source": "https://www.vangoghmuseum.nl/en/collection/s0149V1962",
+    "verified": true
+  },
+  {
+    "question": "Which chemical element has the symbol Ra?",
+    "answer": "Radium",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://www.britannica.com/science/radium",
+    "verified": true
+  },
+  {
+    "question": "What is the name of the fictional prison in the BBC sitcom Porridge?",
+    "answer": "Slade",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Porridge_(1974_TV_series)",
+    "verified": true
+  },
+  {
+    "question": "Which word completes the expression \"huff and …\" meaning to show annoyance?",
+    "answer": "Puff",
+    "category": "Language",
+    "difficulty": "Easy",
+    "source": "https://www.merriam-webster.com/dictionary/huff%20and%20puff",
+    "verified": true
+  },
+  {
+    "question": "Focaccia is an Italian variety of which staple food?",
+    "answer": "Bread",
+    "category": "Food & Drink",
+    "difficulty": "Easy",
+    "source": "https://www.britannica.com/topic/focaccia",
+    "verified": true
+  },
+  {
+    "question": "Which country won the 2024 Eurovision Song Contest with Nemo's song The Code?",
+    "answer": "Switzerland",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Eurovision_Song_Contest_2024",
+    "verified": true
+  },
+  {
+    "question": "Which American denim brand makes the 512 Slim Taper jeans?",
+    "answer": "Levi's",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://www.levi.com/GB/en_GB/clothing/men/jeans/512/c/levi_clothing_men_jeans_512",
+    "verified": true
+  },
+  {
+    "question": "Which half-vampire hero did Wesley Snipes play in a 1998 film?",
+    "answer": "Blade",
+    "category": "Film",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Blade_(1998_film)",
+    "verified": true
+  },
+  {
+    "question": "Which British unit of weight is approximately 6.35 kilograms?",
+    "answer": "Stone",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://www.britannica.com/science/stone-unit-of-weight",
+    "verified": true
+  },
+  {
+    "question": "In which sport did China's Peng Shuai win Grand Slam doubles titles?",
+    "answer": "Tennis",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Peng_Shuai",
+    "verified": true
+  },
+  {
+    "question": "Which a-ha hit has a music video combining live action with pencil-sketch animation?",
+    "answer": "Take On Me",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Take_On_Me",
+    "verified": true
+  },
+  {
+    "question": "In physics, an antiatom is an atom of what kind of matter?",
+    "answer": "Antimatter",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Antimatter",
+    "verified": true
+  },
+  {
+    "question": "In the usual spelling of the name of Apple’s smartphone, which letter is capitalised?",
+    "answer": "P",
+    "category": "Technology",
+    "difficulty": "Easy",
+    "source": "https://www.apple.com/iphone/",
+    "verified": true
+  },
+  {
+    "question": "Which Mexican artist painted Portrait of Frida's Family?",
+    "answer": "Frida Kahlo",
+    "category": "Art",
+    "difficulty": "Medium",
+    "source": "https://www.fridakahlo.org/portrait-of-frida-family.jsp",
+    "verified": true
+  },
+  {
+    "question": "Which type of ship offers holidays at sea with the option of a private balcony cabin?",
+    "answer": "A cruise ship",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Cruise_ship",
+    "verified": true
+  },
+  {
+    "question": "Who directed the 1959 comedy Some Like It Hot?",
+    "answer": "Billy Wilder",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://www.britannica.com/topic/Some-Like-It-Hot",
+    "verified": true
+  },
+  {
+    "question": "Which US state has a name suggesting that it is entirely surrounded by water even though most of it is on the mainland?",
+    "answer": "Rhode Island",
+    "category": "Geography",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Rhode_Island",
+    "verified": true
+  },
+  {
+    "question": "Which slender high heel takes its name from a dagger?",
+    "answer": "Stiletto",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://www.etymonline.com/word/stiletto",
+    "verified": true
+  }
+]

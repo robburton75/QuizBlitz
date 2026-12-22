@@ -1,0 +1,306 @@
+[
+  {
+    "question": "Which month is called janeiro in Portuguese?",
+    "answer": "January",
+    "category": "Language",
+    "difficulty": "Easy",
+    "source": "https://en.wiktionary.org/wiki/janeiro",
+    "verified": true
+  },
+  {
+    "question": "What kind of animal is a snow petrel?",
+    "answer": "Bird",
+    "category": "Natural World",
+    "difficulty": "Easy",
+    "source": "https://www.antarctica.gov.au/about-antarctica/animals/flying-birds/snow-petrel/",
+    "verified": true
+  },
+  {
+    "question": "In which British soap opera does Paul Bradley play Nigel Bates?",
+    "answer": "EastEnders",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Nigel_Bates",
+    "verified": true
+  },
+  {
+    "question": "Which Jane Austen novel features the fictional town of Meryton?",
+    "answer": "Pride and Prejudice",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://www.gutenberg.org/files/1342/1342-h/1342-h.htm",
+    "verified": true
+  },
+  {
+    "question": "In which Texas city is NASA's Johnson Space Center, home to Mission Control?",
+    "answer": "Houston",
+    "category": "Geography",
+    "difficulty": "Easy",
+    "source": "https://www.nasa.gov/johnson/",
+    "verified": true
+  },
+  {
+    "question": "Which actor's brother Jim doubled for him in running scenes in Forrest Gump?",
+    "answer": "Tom Hanks",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Forrest_Gump",
+    "verified": true
+  },
+  {
+    "question": "Lurpak is a Danish brand best known for which dairy product?",
+    "answer": "Butter",
+    "category": "Food & Drink",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Lurpak",
+    "verified": true
+  },
+  {
+    "question": "In which year was Paris liberated from Nazi occupation?",
+    "answer": "1944",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Liberation_of_Paris",
+    "verified": true
+  },
+  {
+    "question": "How many levels are on a standard Olympic medal podium?",
+    "answer": "Three",
+    "category": "Sport",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Podium",
+    "verified": true
+  },
+  {
+    "question": "Which architect designed Casa Vicens in Barcelona?",
+    "answer": "Antoni Gaudí",
+    "category": "Art",
+    "difficulty": "Medium",
+    "source": "https://whc.unesco.org/en/list/320/",
+    "verified": true
+  },
+  {
+    "question": "Which equestrian sport comes before \"neck\" in the British name for a high-necked jumper?",
+    "answer": "Polo",
+    "category": "Language",
+    "difficulty": "Easy",
+    "source": "https://www.merriam-webster.com/dictionary/polo%20neck",
+    "verified": true
+  },
+  {
+    "question": "What did the initials NME stand for in the name of the British music magazine?",
+    "answer": "New Musical Express",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://www.britannica.com/topic/New-Musical-Express",
+    "verified": true
+  },
+  {
+    "question": "In Islam, the qibla points towards which city?",
+    "answer": "Mecca",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://www.britannica.com/topic/qiblah",
+    "verified": true
+  },
+  {
+    "question": "Which 1957 film features the personalities Eve White, Eve Black and Jane?",
+    "answer": "The Three Faces of Eve",
+    "category": "Film",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/The_Three_Faces_of_Eve",
+    "verified": true
+  },
+  {
+    "question": "What is the US ten-cent coin called?",
+    "answer": "A dime",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://www.usmint.gov/learn/coins-and-medals/circulating-coins/dime",
+    "verified": true
+  },
+  {
+    "question": "London's Superloop is a network of express routes for which form of public transport?",
+    "answer": "Buses",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://tfl.gov.uk/modes/buses/superloop",
+    "verified": true
+  },
+  {
+    "question": "Which celebrated Italian tenor was born in Naples in 1873?",
+    "answer": "Enrico Caruso",
+    "category": "Music",
+    "difficulty": "Hard",
+    "source": "https://www.britannica.com/biography/Enrico-Caruso",
+    "verified": true
+  },
+  {
+    "question": "In which decade did the videotape format war between VHS and Betamax begin?",
+    "answer": "1970s",
+    "category": "Technology",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Videotape_format_war",
+    "verified": true
+  },
+  {
+    "question": "In a 1973 hit, which holiday did Wizzard wish it could be every day?",
+    "answer": "Christmas",
+    "category": "Music",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/I_Wish_It_Could_Be_Christmas_Everyday",
+    "verified": true
+  },
+  {
+    "question": "Which name associated with luxury hotels gave us the adjective \"ritzy\"?",
+    "answer": "Ritz",
+    "category": "Language",
+    "difficulty": "Medium",
+    "source": "https://www.etymonline.com/word/ritzy",
+    "verified": true
+  },
+  {
+    "question": "Which sharp parts of their paws can domestic cats retract?",
+    "answer": "Claws",
+    "category": "Natural World",
+    "difficulty": "Easy",
+    "source": "https://www.britannica.com/animal/cat",
+    "verified": true
+  },
+  {
+    "question": "What nationality is RoboCop director Paul Verhoeven?",
+    "answer": "Dutch",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://www.britannica.com/biography/Paul-Verhoeven",
+    "verified": true
+  },
+  {
+    "question": "In which Joseph Heller novel does Major Major Major Major appear?",
+    "answer": "Catch-22",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Major_Major_Major_Major",
+    "verified": true
+  },
+  {
+    "question": "The heliosheath is an outer region of the heliosphere surrounding which star?",
+    "answer": "The Sun",
+    "category": "Science",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Heliosphere",
+    "verified": true
+  },
+  {
+    "question": "Which TV sleuth devises stage illusions and works with writer Maddy Magellan?",
+    "answer": "Jonathan Creek",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Jonathan_Creek",
+    "verified": true
+  },
+  {
+    "question": "A clementine is a hybrid of a sweet orange and which other type of citrus fruit?",
+    "answer": "Mandarin",
+    "category": "Food & Drink",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Clementine",
+    "verified": true
+  },
+  {
+    "question": "How many of the Seven Wonders of the Ancient World were in Egypt?",
+    "answer": "Two",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://www.britannica.com/topic/Seven-Wonders-of-the-World",
+    "verified": true
+  },
+  {
+    "question": "Which club won the English Premier League in the 2023–24 season?",
+    "answer": "Manchester City",
+    "category": "Sport",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/2023%E2%80%9324_Premier_League",
+    "verified": true
+  },
+  {
+    "question": "In Utero was the final studio album by which grunge band?",
+    "answer": "Nirvana",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/In_Utero",
+    "verified": true
+  },
+  {
+    "question": "Which shoe designer co-authored Manolo's New Shoes with Suzy Menkes?",
+    "answer": "Manolo Blahnik",
+    "category": "Art",
+    "difficulty": "Hard",
+    "source": "https://openlibrary.org/search?q=manolo%27s+new+shoes",
+    "verified": true
+  },
+  {
+    "question": "Which Soviet newspaper had a name meaning \"truth\" in Russian?",
+    "answer": "Pravda",
+    "category": "Language",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Pravda",
+    "verified": true
+  },
+  {
+    "question": "According to Matthew's Gospel, from which direction did the wise men come to Jerusalem?",
+    "answer": "The east",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://www.biblegateway.com/passage/?search=Matthew%202%3A1&version=KJV",
+    "verified": true
+  },
+  {
+    "question": "Which actor played Vito Corleone as a young man in The Godfather Part II?",
+    "answer": "Robert De Niro",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://www.britannica.com/topic/The-Godfather-Part-II",
+    "verified": true
+  },
+  {
+    "question": "Which former British high street chain was nicknamed Woolies?",
+    "answer": "Woolworths",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Woolworths_Group_(United_Kingdom)",
+    "verified": true
+  },
+  {
+    "question": "Which Kent town is home to the major ferry port opposite Calais?",
+    "answer": "Dover",
+    "category": "Geography",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Port_of_Dover",
+    "verified": true
+  },
+  {
+    "question": "Who composed Europa riconosciuta, the opera that opened La Scala in 1778?",
+    "answer": "Antonio Salieri",
+    "category": "Music",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Europa_riconosciuta",
+    "verified": true
+  },
+  {
+    "question": "Who was Brad Pitt's first wife?",
+    "answer": "Jennifer Aniston",
+    "category": "Celebrity",
+    "difficulty": "Easy",
+    "source": "https://www.britannica.com/biography/Brad-Pitt",
+    "verified": true
+  },
+  {
+    "question": "Which 19-year-old co-founded Microsoft with Paul Allen in 1975?",
+    "answer": "Bill Gates",
+    "category": "Technology",
+    "difficulty": "Easy",
+    "source": "https://www.britannica.com/money/Bill-Gates",
+    "verified": true
+  }
+]

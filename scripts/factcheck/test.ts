@@ -1375,6 +1375,21 @@ test('Fourth History review checks sources, earlier matches and misleading dates
   assert.ok(fourth[86].links.some(link => new URL(link).hostname === 'www.archives.gov'));
 });
 
+test('Fifth History review separates earlier matches, answer mismatches and sourced recommendations', () => {
+  const fifth = checkHistoryReview(5, 191, [
+    [3, 'HISTORY', 1, 166], [27, 'HISTORY', 1, 163], [32, 'HISTORY', 2, 234],
+    [56, 'HISTORY', 2, 221], [68, 'HISTORY', 4, 29], [95, 'HISTORY', 4, 122],
+    [108, 'HISTORY', 4, 153], [112, 'HISTORY', 1, 41], [126, 'GENERAL_KNOWLEDGE', 6, 234],
+    [135, 'HISTORY', 4, 31], [148, 'HISTORY', 1, 237], [161, 'HISTORY', 5, 159],
+    [177, 'HISTORY', 1, 181], [182, 'HISTORY', 2, 67], [190, 'HISTORY', 1, 236],
+    [212, 'HISTORY', 3, 27], [239, 'HISTORY', 1, 142], [248, 'HISTORY', 4, 155],
+  ]);
+  assert.match(fifth[114].reason!, /Missouri/);
+  assert.match(fifth[132].reason!, /CKRQh9i1cn0/);
+  assert.match(fifth[151].reason!, /Harry S. Truman/);
+  assert.ok(fifth[196].links.some(link => new URL(link).hostname === 'www.archives.gov'));
+});
+
 test('Science pilot rejects substitute reports and records evidence or a reason for all 150 decisions', () => {
   const humanBody = Array.from({ length: 150 }, (_, id) => ({ id }));
   const elements = Array.from({ length: 37 }, (_, id) => ({ id: 200 + id }));
