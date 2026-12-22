@@ -109,6 +109,24 @@ npm run factcheck -- --youtube-batch $batch --only unchecked --dry-run --report 
 
 The report counts each video once per linked source. InsertedPerMinute uses imported clips with known positive durations and excludes duplicates and rows held for review. Export totals count each video once across sources. The fact checker only considers active or pending-review questions created by the specified export's imports. If the export has no eligible questions, zero questions are checked. A dry run can contact reference services and write the CSV. Remove --dry-run to record the checks in SQL Server. Review unresolved results before using the questions.
 
+## If a SQL import times out
+
+YouTube imports allow up to five minutes per SQL request, including previews.
+This also applies to Windows trusted connections. Caption limits are unchanged.
+A timeout can leave earlier episodes in the same batch committed. Check
+`npm run youtube:status -- --report` and preview the same batch again.
+Completed episodes are skipped. If the timeout persists, record the episode
+ID and failing step and check SQL Server for blocking or slow queries before
+retrying. No new caption download is needed.
+
+History sampling is independent of the YouTube queue. If PowerShell skipped
+the sample after an import failure, run this command on its own after the
+preceding History review has been applied. Keep the original sample files.
+
+~~~powershell
+npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category HISTORY --next
+~~~
+
 ## If YouTube returns HTTP 429
 
 Leave the queue paused. Run `npm run youtube:status` to see PauseReason and UntilUtc without contacting YouTube. The caption job returns to Pending and the request still counts against the rolling limits. The worker saves no partial transcript for that attempt. Completed captions can still be exported and reviewed. A block stops scans as well as caption downloads.

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
+import sql from 'mssql';
 import { readFileSync } from 'node:fs';
-import { source, select, review, outcome, batchId, pendingFiles, takeNew } from './core';
+import { importRequest, source, select, review, outcome, batchId, pendingFiles, takeNew } from './core';
 import { blockDelay, tighten } from './throttle';
 import { parseJson } from '../db/lib/parsers';
 import { splitBatches } from '../db/lib/db';
@@ -38,6 +39,12 @@ for (const invalid of [[], [{}], [{ ...q, verified: false }], [{ ...q, source: '
   assert.throws(() => review(invalid));
 assert.equal(parseJson(JSON.stringify(review([q])), 'test.json').questions[0].correctAnswer, 'Canberra');
 assert.equal(splitBatches(readFileSync('database/youtube.sql', 'utf8')).length, 2);
+// Check the installed driver's actual overrides without opening a SQL connection.
+const pool = new sql.ConnectionPool({ server: 'localhost', requestTimeout: 15_000 });
+for (const owner of [pool, pool.transaction()]) {
+  assert.equal(Reflect.get(importRequest(owner), 'overrides').requestTimeout, 300_000);
+  assert.equal(Reflect.get(owner.request(), 'overrides').requestTimeout, undefined);
+}
 const another = { ...item, id: '7J3IMasRxJc' };
 const next = { ...item, id: 'CKRQh9i1cn0' };
 assert.deepEqual(takeNew([item, another, another, next], [id], 1), [another]);

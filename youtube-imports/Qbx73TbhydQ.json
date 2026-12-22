@@ -1,0 +1,330 @@
+[
+  {
+    "question": "Merthyr Tydfil is in which country of the UK?",
+    "answer": "Wales",
+    "category": "Geography",
+    "difficulty": "Easy",
+    "source": "https://www.britannica.com/place/Merthyr-Tydfil-Wales",
+    "verified": true
+  },
+  {
+    "question": "The word foodstagram combines food with the name of which social media platform?",
+    "answer": "Instagram",
+    "category": "Technology",
+    "difficulty": "Easy",
+    "source": "https://en.wiktionary.org/wiki/foodstagram",
+    "verified": true
+  },
+  {
+    "question": "Which American fantasy author created Sansa Stark?",
+    "answer": "George R. R. Martin",
+    "category": "Literature",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Sansa_Stark",
+    "verified": true
+  },
+  {
+    "question": "Which German football club has local rivalries with both 1860 Munich and 1. FC Nürnberg?",
+    "answer": "Bayern Munich",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/FC_Bayern_Munich",
+    "verified": true
+  },
+  {
+    "question": "In which British soap opera did Alex Fletcher play Jacqui Dixon?",
+    "answer": "Brookside",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Alex_Fletcher_(actress)",
+    "verified": true
+  },
+  {
+    "question": "Which party made a parliamentary pact with Labour in 1977 under David Steel's leadership?",
+    "answer": "The Liberal Party",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Lib%E2%80%93Lab_pact",
+    "verified": true
+  },
+  {
+    "question": "Which British boy band topped the UK singles chart in 2001 with If You Come Back?",
+    "answer": "Blue",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/If_You_Come_Back",
+    "verified": true
+  },
+  {
+    "question": "Maybelline's Lifter Gloss is designed for which part of the face?",
+    "answer": "Lips",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://www.maybelline.com/lip-makeup/lip-gloss/lifter-gloss-lip-gloss-makeup-with-hyaluronic-acid",
+    "verified": true
+  },
+  {
+    "question": "Amakuchi shoyu is a sweet Japanese variety of which sauce?",
+    "answer": "Soy sauce",
+    "category": "Food & Drink",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Soy_sauce",
+    "verified": true
+  },
+  {
+    "question": "In which century did the British Parliament pass the Slavery Abolition Act?",
+    "answer": "19th century",
+    "category": "History",
+    "difficulty": "Easy",
+    "source": "https://www.britannica.com/topic/Slavery-Abolition-Act",
+    "verified": true
+  },
+  {
+    "question": "In the English tonic sol-fa sequence do, re, mi, fa, sol, la, which syllable comes next?",
+    "answer": "Ti",
+    "category": "Music",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Solf%C3%A8ge",
+    "verified": true
+  },
+  {
+    "question": "In Wightlink's FastCat ferry service, what type of vessel does Cat stand for?",
+    "answer": "Catamaran",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://www.wightlink.co.uk/plan-your-journey/routes/portsmouth-ryde",
+    "verified": true
+  },
+  {
+    "question": "Which British queen did Jenna Coleman play in a TV drama that began in 2016?",
+    "answer": "Queen Victoria",
+    "category": "Television",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Victoria_(British_TV_series)",
+    "verified": true
+  },
+  {
+    "question": "Which art form is Henry Moore best known for?",
+    "answer": "Sculpture",
+    "category": "Art",
+    "difficulty": "Easy",
+    "source": "https://www.tate.org.uk/art/artists/henry-moore-om-ch-1659",
+    "verified": true
+  },
+  {
+    "question": "In anatomy, the adjective appendiceal refers to which organ?",
+    "answer": "The appendix",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://www.merriam-webster.com/medical/appendiceal",
+    "verified": true
+  },
+  {
+    "question": "Which actress played the title role in Quentin Tarantino's Jackie Brown?",
+    "answer": "Pam Grier",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Jackie_Brown",
+    "verified": true
+  },
+  {
+    "question": "A chipotle is usually made by smoking and drying which variety of chilli pepper?",
+    "answer": "Jalapeño",
+    "category": "Food & Drink",
+    "difficulty": "Medium",
+    "source": "https://www.merriam-webster.com/dictionary/chipotle",
+    "verified": true
+  },
+  {
+    "question": "Which Scottish comedian married presenter Laura Whitmore in 2020?",
+    "answer": "Iain Stirling",
+    "category": "Celebrity",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Iain_Stirling",
+    "verified": true
+  },
+  {
+    "question": "Which horseback team sport played with mallets originated in ancient Persia?",
+    "answer": "Polo",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://www.britannica.com/sports/polo",
+    "verified": true
+  },
+  {
+    "question": "Which five-letter poker term also means to turn red in the face?",
+    "answer": "Flush",
+    "category": "Language",
+    "difficulty": "Easy",
+    "source": "https://www.merriam-webster.com/dictionary/flush",
+    "verified": true
+  },
+  {
+    "question": "Which is the coldest continent on Earth?",
+    "answer": "Antarctica",
+    "category": "Geography",
+    "difficulty": "Easy",
+    "source": "https://www.britannica.com/place/Antarctica",
+    "verified": true
+  },
+  {
+    "question": "Which type of network does EE operate in the UK — rail, mobile phone or electricity?",
+    "answer": "Mobile phone",
+    "category": "Technology",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/EE_Limited",
+    "verified": true
+  },
+  {
+    "question": "Which Channel 4 breakfast show did Chris Evans leave in 1994?",
+    "answer": "The Big Breakfast",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/The_Big_Breakfast",
+    "verified": true
+  },
+  {
+    "question": "Which J. R. R. Tolkien novel introduced the dwarves of Thorin's company?",
+    "answer": "The Hobbit",
+    "category": "Literature",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/The_Hobbit",
+    "verified": true
+  },
+  {
+    "question": "Which Manchester football club gave goalkeeper Kasper Schmeichel his first-team debut in 2007?",
+    "answer": "Manchester City",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Kasper_Schmeichel",
+    "verified": true
+  },
+  {
+    "question": "Daughters of Triton is a song in which 1989 Disney animated film?",
+    "answer": "The Little Mermaid",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(1989_soundtrack)",
+    "verified": true
+  },
+  {
+    "question": "On a UK party-list ballot, what mark do voters normally put next to their chosen party?",
+    "answer": "A cross (X)",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://www.parliament.uk/about/how/elections-and-voting/voting-systems/",
+    "verified": true
+  },
+  {
+    "question": "Which Swedish singer had a UK hit with Lush Life?",
+    "answer": "Zara Larsson",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Lush_Life_(Zara_Larsson_song)",
+    "verified": true
+  },
+  {
+    "question": "Which natural fibre from sheep is traditionally used to knit bobble hats?",
+    "answer": "Wool",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Knit_cap",
+    "verified": true
+  },
+  {
+    "question": "What French term describes a water bath used to heat food gently?",
+    "answer": "Bain-marie",
+    "category": "Food & Drink",
+    "difficulty": "Medium",
+    "source": "https://www.merriam-webster.com/dictionary/bain-marie",
+    "verified": true
+  },
+  {
+    "question": "In which Italian city was Niccolò Machiavelli born?",
+    "answer": "Florence",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://www.britannica.com/biography/Niccolo-Machiavelli",
+    "verified": true
+  },
+  {
+    "question": "Which New Zealand soprano was made a Dame Commander of the Order of the British Empire in 1982?",
+    "answer": "Kiri Te Kanawa",
+    "category": "Music",
+    "difficulty": "Hard",
+    "source": "https://www.britannica.com/biography/Kiri-Te-Kanawa",
+    "verified": true
+  },
+  {
+    "question": "The Kingsway Tunnel under the River Mersey links Liverpool to which peninsula?",
+    "answer": "The Wirral",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Kingsway_Tunnel",
+    "verified": true
+  },
+  {
+    "question": "How many distinct pitches are there in one octave of a heptatonic scale?",
+    "answer": "Seven",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Heptatonic_scale",
+    "verified": true
+  },
+  {
+    "question": "Which Dutch artist painted Gauguin's Chair in 1888?",
+    "answer": "Vincent van Gogh",
+    "category": "Art",
+    "difficulty": "Medium",
+    "source": "https://www.vangoghmuseum.nl/en/collection/s0048V1962",
+    "verified": true
+  },
+  {
+    "question": "In which casino dice game might a roll of eleven be called a yo-leven?",
+    "answer": "Craps",
+    "category": "Hobbies & Pastimes",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Craps",
+    "verified": true
+  },
+  {
+    "question": "A brain freeze is also known as an ice cream what?",
+    "answer": "Headache",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Cold-stimulus_headache",
+    "verified": true
+  },
+  {
+    "question": "Who played the unnamed narrator opposite Brad Pitt in Fight Club?",
+    "answer": "Edward Norton",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Fight_Club",
+    "verified": true
+  },
+  {
+    "question": "In which sport can a player be out for a duck?",
+    "answer": "Cricket",
+    "category": "Sport",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Duck_(cricket)",
+    "verified": true
+  },
+  {
+    "question": "What is the highest standard over-the-board chess title awarded by FIDE?",
+    "answer": "Grandmaster",
+    "category": "Hobbies & Pastimes",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Grandmaster_(chess)",
+    "verified": true
+  },
+  {
+    "question": "In which 1962 film did Robert Duvall play Boo Radley?",
+    "answer": "To Kill a Mockingbird",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/To_Kill_a_Mockingbird_(film)",
+    "verified": true
+  }
+]

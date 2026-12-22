@@ -1,0 +1,122 @@
+[
+  {
+    "question": "In which nursery rhyme do all the king's horses and all the king's men fail to put someone back together?",
+    "answer": "Humpty Dumpty",
+    "category": "Literature",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Humpty_Dumpty",
+    "verified": true
+  },
+  {
+    "question": "In Star Trek V, Sybok is the half-brother of which member of the Enterprise crew?",
+    "answer": "Spock",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Star_Trek_V:_The_Final_Frontier",
+    "verified": true
+  },
+  {
+    "question": "Speranza Bon's Coppa Imperiale used the classic ingredients of which Italian dessert?",
+    "answer": "Tiramisu",
+    "category": "Food & Drink",
+    "difficulty": "Hard",
+    "source": "https://it.wikipedia.org/wiki/Tiramis%C3%B9",
+    "verified": true
+  },
+  {
+    "question": "Which element burns in oxygen to form water?",
+    "answer": "Hydrogen",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Hydrogen",
+    "verified": true
+  },
+  {
+    "question": "Which Australian singer had UK number ones with I Should Be So Lucky, Tears on My Pillow and Can't Get You Out of My Head?",
+    "answer": "Kylie Minogue",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Kylie_Minogue_singles_discography",
+    "verified": true
+  },
+  {
+    "question": "Which sport is the subject of Sky Brown's book in the Life-Changing Magic series?",
+    "answer": "Skateboarding",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://openlibrary.org/search?q=sky+brown+skateboarding",
+    "verified": true
+  },
+  {
+    "question": "On which continent do Argentina, Chile, Colombia and Uruguay all use currencies called the peso?",
+    "answer": "South America",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Peso",
+    "verified": true
+  },
+  {
+    "question": "What colour is the upper surface of a typical glass frog?",
+    "answer": "Green",
+    "category": "Natural World",
+    "difficulty": "Easy",
+    "source": "https://www.britannica.com/animal/glass-frog",
+    "verified": true
+  },
+  {
+    "question": "Which oily wood preservative has a name derived from the Greek for \"flesh preserver\"?",
+    "answer": "Creosote",
+    "category": "Science",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Creosote",
+    "verified": true
+  },
+  {
+    "question": "What does the final A in the UK's DVLA stand for?",
+    "answer": "Agency",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://www.gov.uk/government/organisations/driver-and-vehicle-licensing-agency",
+    "verified": true
+  },
+  {
+    "question": "On which Pacific island did Fletcher Christian and other Bounty mutineers settle in 1790?",
+    "answer": "Pitcairn Island",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://www.britannica.com/place/Pitcairn-Island",
+    "verified": true
+  },
+  {
+    "question": "Which singer topped the UK singles chart with I Will Survive in 1979?",
+    "answer": "Gloria Gaynor",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_of_the_1970s",
+    "verified": true
+  },
+  {
+    "question": "Gin became popular in England after which Dutch prince took the English throne in 1689?",
+    "answer": "William III (William of Orange)",
+    "category": "History",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Gin",
+    "verified": true
+  },
+  {
+    "question": "Which word completes the American expression for leaving quickly, \"get out of …\"?",
+    "answer": "Dodge",
+    "category": "Language",
+    "difficulty": "Medium",
+    "source": "https://en.wiktionary.org/wiki/get_out_of_Dodge",
+    "verified": true
+  },
+  {
+    "question": "After losing his right arm in the First World War, Paul Wittgenstein became famous for playing which instrument with his left hand?",
+    "answer": "Piano",
+    "category": "Music",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Paul_Wittgenstein",
+    "verified": true
+  }
+]

@@ -43,6 +43,12 @@ export function outcome(s: string, attempt: number) {
   if (s === 'Deferred' && attempt >= 3) return 'Failed';
   return s;
 }
+// mssql 12.8 accepts per-request options for pools and transactions.
+// Keep the longer wait local to SQL imports, including their dry runs.
+export function importRequest<T>(owner: { request(options: { requestTimeout: number }): T }): T {
+  return owner.request({ requestTimeout: 300_000 });
+}
+
 export function review(rows: unknown) {
   if (!Array.isArray(rows) || !rows.length) throw Error('Expected a non-empty JSON array');
   for (const r of rows) {

@@ -6,7 +6,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { connect, readSettings, splitBatches } from '../db/lib/db';
 import { blockDelay, blockSeconds, tighten, type Limits } from './throttle';
 import { parseJson, tidyQuestions } from '../db/lib/parsers';
-import { source, videoId, batchId, takeNew, pendingFiles, select, outcome, review, type Entry } from './core';
+import { importRequest, source, videoId, batchId, takeNew, pendingFiles, select, outcome, review, type Entry } from './core';
 
 const {
   positionals: [op, arg, file],
@@ -330,8 +330,7 @@ async function main() {
       if (v.commit && !v.confirm) throw Error('Review the evidence first, then pass --commit --confirm');
       let files;
       if (v.batch) {
-        const episodes = await pool
-          .request()
+        const episodes = await importRequest(pool)
           .input('batch', sql.UniqueIdentifier, v.batch)
           .query<{ VideoId: string; Analysis: string }>(
             'SELECT VideoId,Analysis FROM youtube.Video WHERE ExportId=@batch ORDER BY VideoId',
@@ -356,8 +355,11 @@ async function main() {
         return { id, rows, text, name, parsed };
       });
       for (const { id, rows, text, name, parsed } of prepared) {
+        let step = 'starting transaction';
         const run = async () => {
-          const r = v.commit ? request() : pool.request();
+          const owner = v.commit ? current : pool;
+          step = 'checking episode status';
+          const r = importRequest(owner);
           const found = await r
             .input('video', sql.VarChar(11), id)
             .input('exportId', sql.UniqueIdentifier, v.batch ?? null)
@@ -366,7 +368,9 @@ async function main() {
             );
           if (found.recordset[0]?.Analysis !== 'Analysing')
             throw Error('Expected an exported episode awaiting import');
-          const result = await (v.commit ? request() : pool.request())
+          step = 'running ingest.usp_IngestFile';
+          console.log(v.commit ? 'Importing' : 'Previewing', id, '(' + rows.length + ' questions)');
+          const result = await importRequest(owner)
             .input('FileName', sql.NVarChar(260), name)
             .input(
               'FileHash',
@@ -390,17 +394,25 @@ async function main() {
             !['DryRun', 'Completed'].includes(summary.Status)
           )
             throw Error('Import rejected. Check category, difficulty and previous batches.');
-          if (v.commit)
-            await request()
+          if (v.commit) {
+            step = 'saving episode status';
+            await importRequest(owner)
               .input('id', sql.VarChar(11), id)
               .input('batch', sql.Int, result.output.BatchId)
               .input('json', sql.NVarChar(sql.MAX), text)
               .query(
                 "UPDATE youtube.Video SET Analysis='Analysed',ImportId=@batch,Evidence=@json WHERE VideoId=@id",
               );
+            step = 'committing transaction';
+          }
         };
-        if (v.commit) await atomic(run);
-        else await run();
+        try {
+          if (v.commit) await atomic(run);
+          else await run();
+        } catch (error) {
+          const message = error instanceof Error ? error.message : String(error);
+          throw new Error(`YouTube import for ${id} failed while ${step}. ${message}`);
+        }
         if (v.commit) {
           fs.mkdirSync(dir, { recursive: true });
           fs.writeFileSync(

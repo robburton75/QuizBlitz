@@ -1,0 +1,338 @@
+[
+  {
+    "question": "Who was the first US president with the given name Donald?",
+    "answer": "Donald Trump",
+    "category": "History",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/List_of_presidents_of_the_United_States",
+    "verified": true
+  },
+  {
+    "question": "What name is given to the joints in the fingers that people often crack?",
+    "answer": "Knuckles",
+    "category": "Science",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Cracking_joints",
+    "verified": true
+  },
+  {
+    "question": "The Gunge Tank was a feature of which Saturday night show hosted by Noel Edmonds?",
+    "answer": "Noel's House Party",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Noel%27s_House_Party",
+    "verified": true
+  },
+  {
+    "question": "Which of Mark Antony's wives shared her name with a Škoda car model?",
+    "answer": "Octavia",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Octavia_the_Younger",
+    "verified": true
+  },
+  {
+    "question": "Which sandwich chain sells the Italian B.M.T.?",
+    "answer": "Subway",
+    "category": "Food & Drink",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Subway_(restaurant)",
+    "verified": true
+  },
+  {
+    "question": "In which film did Anne Hathaway play fashion magazine assistant Andy Sachs?",
+    "answer": "The Devil Wears Prada",
+    "category": "Film",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/The_Devil_Wears_Prada_(film)",
+    "verified": true
+  },
+  {
+    "question": "Which word can follow both loose and climate to form two familiar phrases?",
+    "answer": "Change",
+    "category": "Wordplay",
+    "difficulty": "Easy",
+    "source": "https://www.merriam-webster.com/dictionary/loose%20change",
+    "verified": true
+  },
+  {
+    "question": "Which former England cricket captain is nicknamed Chef?",
+    "answer": "Alastair Cook",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Alastair_Cook",
+    "verified": true
+  },
+  {
+    "question": "In which ocean does the Canary Current flow?",
+    "answer": "Atlantic Ocean",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://www.britannica.com/place/Canary-Current",
+    "verified": true
+  },
+  {
+    "question": "How many members were in the American rap group Kris Kross?",
+    "answer": "Two",
+    "category": "Music",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Kris_Kross",
+    "verified": true
+  },
+  {
+    "question": "In which country was the fashion retailer Mango founded?",
+    "answer": "Spain",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Mango_(retailer)",
+    "verified": true
+  },
+  {
+    "question": "In the Harry Potter books, what kind of animal is Argus Filch's pet Mrs Norris?",
+    "answer": "A cat",
+    "category": "Literature",
+    "difficulty": "Easy",
+    "source": "https://www.hp-lexicon.org/character/mrs-norris/",
+    "verified": true
+  },
+  {
+    "question": "Which noble gas takes its name from the Greek word for new?",
+    "answer": "Neon",
+    "category": "Science",
+    "difficulty": "Medium",
+    "source": "https://www.britannica.com/science/neon-chemical-element",
+    "verified": true
+  },
+  {
+    "question": "In a mouse speed test, CPS stands for clicks per what?",
+    "answer": "Second",
+    "category": "Technology",
+    "difficulty": "Easy",
+    "source": "https://cpstest.org/",
+    "verified": true
+  },
+  {
+    "question": "Which British singer released the single Illusion in 2024?",
+    "answer": "Dua Lipa",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Illusion_(Dua_Lipa_song)",
+    "verified": true
+  },
+  {
+    "question": "Which wife of Henry VIII was executed with a sword in 1536?",
+    "answer": "Anne Boleyn",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Anne_Boleyn",
+    "verified": true
+  },
+  {
+    "question": "In which Disney film does Pumbaa sing \"When I was a young warthog\"?",
+    "answer": "The Lion King",
+    "category": "Film",
+    "difficulty": "Easy",
+    "source": "https://en.wikiquote.org/wiki/The_Lion_King",
+    "verified": true
+  },
+  {
+    "question": "Who served as British prime minister for about four months in 1827?",
+    "answer": "George Canning",
+    "category": "History",
+    "difficulty": "Hard",
+    "source": "https://www.gov.uk/government/history/past-prime-ministers/george-canning",
+    "verified": true
+  },
+  {
+    "question": "Which county appears in the name of the airport at Newquay?",
+    "answer": "Cornwall",
+    "category": "Geography",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Newquay_Airport",
+    "verified": true
+  },
+  {
+    "question": "Which Emmerdale pub did Alan Turner run in the 1990s?",
+    "answer": "The Woolpack",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/The_Woolpack",
+    "verified": true
+  },
+  {
+    "question": "Which currency replaced the Slovak koruna in 2009?",
+    "answer": "The euro",
+    "category": "Geography",
+    "difficulty": "Medium",
+    "source": "https://www.ecb.europa.eu/euro/changeover/slovakia/html/index.en.html",
+    "verified": true
+  },
+  {
+    "question": "The adjective Sunakian refers to which British politician?",
+    "answer": "Rishi Sunak",
+    "category": "Language",
+    "difficulty": "Easy",
+    "source": "https://en.wiktionary.org/wiki/Sunakian",
+    "verified": true
+  },
+  {
+    "question": "In a study comparing crosswords with computer games, the crossword group showed less shrinkage of which organ?",
+    "answer": "The brain",
+    "category": "Science",
+    "difficulty": "Medium",
+    "source": "https://www.health.harvard.edu/blog/have-you-done-your-crossword-puzzle-today-202211292857",
+    "verified": true
+  },
+  {
+    "question": "Which first name is shared by the American actresses Dern and Linney?",
+    "answer": "Laura",
+    "category": "Celebrity",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Laura_Linney",
+    "verified": true
+  },
+  {
+    "question": "Which Hungarian composer wrote the opera Bluebeard's Castle?",
+    "answer": "Béla Bartók",
+    "category": "Music",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Bluebeard%27s_Castle",
+    "verified": true
+  },
+  {
+    "question": "Which tropical fruit with a spiky crown is often mixed with cottage cheese?",
+    "answer": "Pineapple",
+    "category": "Food & Drink",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Cottage_cheese",
+    "verified": true
+  },
+  {
+    "question": "Heather Peace played firefighter Sally Fields in which ITV drama?",
+    "answer": "London's Burning",
+    "category": "Television",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Heather_Peace",
+    "verified": true
+  },
+  {
+    "question": "When N/A means something does not apply, what does the N stand for?",
+    "answer": "Not",
+    "category": "Language",
+    "difficulty": "Easy",
+    "source": "https://www.merriam-webster.com/dictionary/N%2FA",
+    "verified": true
+  },
+  {
+    "question": "In which Olympic sport does Britain's Amy Hunt compete in the 200 metres?",
+    "answer": "Athletics",
+    "category": "Sport",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Amy_Hunt",
+    "verified": true
+  },
+  {
+    "question": "Africa's largest lake by surface area was named after which British monarch?",
+    "answer": "Queen Victoria",
+    "category": "Geography",
+    "difficulty": "Easy",
+    "source": "https://www.britannica.com/place/Lake-Victoria",
+    "verified": true
+  },
+  {
+    "question": "What nationality is a-ha singer Morten Harket?",
+    "answer": "Norwegian",
+    "category": "Music",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Morten_Harket",
+    "verified": true
+  },
+  {
+    "question": "In which century was Jane Austen's Northanger Abbey first published?",
+    "answer": "19th century",
+    "category": "Literature",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Northanger_Abbey",
+    "verified": true
+  },
+  {
+    "question": "Which acid reacts with aluminium hydroxide to form aluminium sulphate?",
+    "answer": "Sulphuric acid",
+    "category": "Science",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Aluminium_sulfate",
+    "verified": true
+  },
+  {
+    "question": "Which technology company makes the Pencil Pro stylus?",
+    "answer": "Apple",
+    "category": "Technology",
+    "difficulty": "Easy",
+    "source": "https://www.apple.com/apple-pencil/",
+    "verified": true
+  },
+  {
+    "question": "Which rapper released the hit single Houdini in 2024?",
+    "answer": "Eminem",
+    "category": "Music",
+    "difficulty": "Easy",
+    "source": "https://en.wikipedia.org/wiki/Houdini_(Eminem_song)",
+    "verified": true
+  },
+  {
+    "question": "Which pioneering London law enforcement group is featured at the Bow Street Police Museum?",
+    "answer": "The Bow Street Runners",
+    "category": "History",
+    "difficulty": "Medium",
+    "source": "https://bowstreetpolicemuseum.org.uk/",
+    "verified": true
+  },
+  {
+    "question": "Which star of Luther played Macavity in the 2019 film Cats?",
+    "answer": "Idris Elba",
+    "category": "Film",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Cats_(2019_film)",
+    "verified": true
+  },
+  {
+    "question": "Which Pakistani prime minister's autobiography was published in the US as Daughter of Destiny?",
+    "answer": "Benazir Bhutto",
+    "category": "Literature",
+    "difficulty": "Hard",
+    "source": "https://en.wikipedia.org/wiki/Benazir_Bhutto",
+    "verified": true
+  },
+  {
+    "question": "Which Spanish airline uses the IATA code IB?",
+    "answer": "Iberia",
+    "category": "General Knowledge",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Iberia_(airline)",
+    "verified": true
+  },
+  {
+    "question": "In which soap opera did Ellis Hollins play Tom Cunningham?",
+    "answer": "Hollyoaks",
+    "category": "Television",
+    "difficulty": "Medium",
+    "source": "https://en.wikipedia.org/wiki/Ellis_Hollins",
+    "verified": true
+  },
+  {
+    "question": "Which three-letter verb means to make a wager?",
+    "answer": "Bet",
+    "category": "Language",
+    "difficulty": "Easy",
+    "source": "https://www.merriam-webster.com/dictionary/bet",
+    "verified": true
+  },
+  {
+    "question": "Which alloy is used to make the wires in the main cables of the Golden Gate Bridge?",
+    "answer": "Steel",
+    "category": "General Knowledge",
+    "difficulty": "Easy",
+    "source": "https://www.goldengate.org/bridge/history-research/statistics-data/design-construction-stats/",
+    "verified": true
+  }
+]
