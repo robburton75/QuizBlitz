@@ -1390,6 +1390,21 @@ test('Fifth History review separates earlier matches, answer mismatches and sour
   assert.ok(fifth[196].links.some(link => new URL(link).hostname === 'www.archives.gov'));
 });
 
+test('Sixth History review checks prior matches, dates, ambiguous clues and source links', () => {
+  const sixth = checkHistoryReview(6, 190, [
+    [16, 'HISTORY', 5, 26], [21, 'TECHNOLOGY', 4, 13], [33, 'HISTORY', 2, 112],
+    [41, 'HISTORY', 3, 41], [76, 'HISTORY', 2, 76], [77, 'MYTHOLOGY', 4, 74],
+    [95, 'HISTORY', 6, 25], [110, 'HISTORY', 3, 208], [114, 'HISTORY', 3, 248],
+    [119, 'GENERAL_KNOWLEDGE', 4, 79], [123, 'HISTORY', 1, 134], [154, 'HISTORY', 6, 96],
+    [163, 'HISTORY', 2, 163], [169, 'HISTORY', 5, 50], [180, 'HISTORY', 3, 177],
+    [220, 'HISTORY', 3, 54], [224, 'HISTORY', 5, 221], [246, 'HISTORY', 5, 99],
+  ]);
+  assert.match(sixth[0].reason!, /crewed/);
+  assert.match(sixth[58].reason!, /1950/);
+  assert.match(sixth[163].reason!, /1687/);
+  assert.ok(sixth[241].links.some(link => link === 'https://www.archives.gov/founding-docs/constitution-transcript'));
+});
+
 test('Science pilot rejects substitute reports and records evidence or a reason for all 150 decisions', () => {
   const humanBody = Array.from({ length: 150 }, (_, id) => ({ id }));
   const elements = Array.from({ length: 37 }, (_, id) => ({ id: 200 + id }));

@@ -156,6 +156,10 @@ const history = createReview('HISTORY', 'History', [
     exportHash: 'e6c7b7f004a488fad34c30876e584a03ac75788f7639c51a564b1a54065f21cc',
     decisionHash: '532d39b64d96fed21f02eb9e94682bcd92501ed90f95a237913c87a7fa82d906',
   },
+  {
+    exportHash: 'a1a18ac51226a02b2f3bd1ce53e303e55c28367ba5191aba9be620b55f92499c',
+    decisionHash: '7c52a1e827770145744dc7a37e70a9680891931972dcca1847d9ed4300ddc3e5',
+  },
 ]);
 
 const reviews = [mythology, hobbies, technology, generalKnowledge, history];
