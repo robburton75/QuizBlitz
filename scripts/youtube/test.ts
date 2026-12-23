@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import sql from 'mssql';
 import { readFileSync } from 'node:fs';
 import { importRequest, source, select, review, outcome, batchId, pendingFiles, takeNew } from './core';
+import { requirePreview } from './import-diagnostics';
 import { blockDelay, tighten } from './throttle';
 import { parseJson } from '../db/lib/parsers';
 import { splitBatches } from '../db/lib/db';
@@ -40,6 +41,10 @@ for (const invalid of [[], [{}], [{ ...q, verified: false }], [{ ...q, source: '
 assert.equal(parseJson(JSON.stringify(review([q])), 'test.json').questions[0].correctAnswer, 'Canberra');
 assert.equal(splitBatches(readFileSync('database/youtube.sql', 'utf8')).length, 2);
 // Check the installed driver's actual overrides without opening a SQL connection.
+requirePreview('import', {});
+for (const options of [{ commit: true }, { confirm: true }, { commit: true, confirm: true }])
+  assert.throws(() => requirePreview('import', options), /dry run/);
+assert.throws(() => requirePreview('download', {}), /dry run/);
 const pool = new sql.ConnectionPool({ server: 'localhost', requestTimeout: 15_000 });
 for (const owner of [pool, pool.transaction()]) {
   assert.equal(Reflect.get(importRequest(owner), 'overrides').requestTimeout, 300_000);

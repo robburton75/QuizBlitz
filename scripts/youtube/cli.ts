@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { parseArgs, promisify } from 'node:util';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { connect, readSettings, splitBatches } from '../db/lib/db';
+import { diagnosePreview, requirePreview, serverInfo } from './import-diagnostics';
 import { blockDelay, blockSeconds, tighten, type Limits } from './throttle';
 import { parseJson, tidyQuestions } from '../db/lib/parsers';
 import { importRequest, source, videoId, batchId, takeNew, pendingFiles, select, outcome, review, type Entry } from './core';
@@ -26,6 +27,7 @@ const {
     max: { type: 'string' },
     'batch-size': { type: 'string' },
     batch: { type: 'string' },
+    diagnose: { type: 'boolean' },
     commit: { type: 'boolean' },
     confirm: { type: 'boolean' },
   },
@@ -39,6 +41,7 @@ const read = (name: string) => fs.readFileSync(name, 'utf8').replace(/^\uFEFF/, 
 const claim = read('scripts/youtube/claim.sql');
 const dir = 'out/youtube';
 async function main() {
+  if (v.diagnose) requirePreview(op, v);
   if (
     v.throttle !== undefined &&
     (op !== 'setup' ||
@@ -62,6 +65,7 @@ async function main() {
   }
   const sourceId = number(v.source, 0, 2147483647);
   const take = number(v.take, 0, 150);
+  if (v.diagnose) console.log('Connecting to SQL Server for a dry run...');
   const { sql, pool } = await connect(readSettings());
   let current: ReturnType<typeof pool.transaction>;
   async function atomic<T>(action: () => Promise<T>) {
@@ -328,6 +332,7 @@ async function main() {
     }
     if (op === 'import') {
       if (v.commit && !v.confirm) throw Error('Review the evidence first, then pass --commit --confirm');
+      if (v.diagnose) console.table((await pool.request().query(serverInfo)).recordset);
       let files;
       if (v.batch) {
         const episodes = await importRequest(pool)
@@ -370,7 +375,7 @@ async function main() {
             throw Error('Expected an exported episode awaiting import');
           step = 'running ingest.usp_IngestFile';
           console.log(v.commit ? 'Importing' : 'Previewing', id, '(' + rows.length + ' questions)');
-          const result = await importRequest(owner)
+          const execute = () => importRequest(owner)
             .input('FileName', sql.NVarChar(260), name)
             .input(
               'FileHash',
@@ -384,6 +389,7 @@ async function main() {
             .input('DryRun', sql.Bit, !v.commit)
             .output('BatchId', sql.Int)
             .execute('ingest.usp_IngestFile');
+          const result = v.diagnose ? await diagnosePreview(pool, id, execute) : await execute();
           const summary = result.recordset[0];
           console.table(result.recordset);
           if (summary?.RowsInvalid) console.table(Object.values(result.recordsets)[1]);

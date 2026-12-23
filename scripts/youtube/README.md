@@ -119,6 +119,26 @@ Completed episodes are skipped. If the timeout persists, record the episode
 ID and failing step and check SQL Server for blocking or slow queries before
 retrying. No new caption download is needed.
 
+If the status report also fails to connect, check the SQL service and instance
+before retrying. For local Windows installations, run
+`Get-Service -Name 'MSSQLSERVER','MSSQL$*' -ErrorAction SilentlyContinue`.
+Wait until the status report works. Run one preview with diagnostics using
+the original export ID, for example
+
+~~~powershell
+npm run youtube:import -- --batch 758b3223-9c43-46e2-b2b5-843a5418b3da --diagnose
+~~~
+
+This uses the existing dry run and refuses both commit flags. It reports SQL
+edition, database file allocation and elapsed time per procedure call.
+Every 15 seconds it checks for visible ingest requests in this database.
+Run imports one at a time so other sessions do not confuse the result.
+A positive blocker ID identifies a blocking session at that instant.
+A missing sample can mean restricted visibility. No extra permissions are
+required to continue the preview. An unavailable monitor stops sampling
+without cancelling or retrying the import. No SQL text or credentials are
+printed by the monitor. A successful preview still needs a separate commit.
+
 History sampling is independent of the YouTube queue. If PowerShell skipped
 the sample after an import failure, run this command on its own after the
 preceding History review has been applied. Keep the original sample files.

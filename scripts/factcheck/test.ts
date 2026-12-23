@@ -1405,6 +1405,20 @@ test('Sixth History review checks prior matches, dates, ambiguous clues and sour
   assert.ok(sixth[241].links.some(link => link === 'https://www.archives.gov/founding-docs/constitution-transcript'));
 });
 
+test('Seventh History review checks overlaps, inaccurate premises and evidence', () => {
+  const seventh = checkHistoryReview(7, 181, [
+    [1, 'HISTORY', 5, 1], [16, 'HISTORY', 4, 73], [25, 'HISTORY', 3, 52],
+    [54, 'HISTORY', 2, 18], [57, 'HISTORY', 4, 29], [82, 'HISTORY', 6, 240],
+    [93, 'HISTORY', 5, 29], [108, 'HISTORY', 6, 153], [125, 'GENERAL_KNOWLEDGE', 4, 7],
+    [161, 'HISTORY', 1, 35], [163, 'HISTORY', 4, 28], [192, 'HISTORY', 3, 78],
+    [195, 'HISTORY', 5, 80], [244, 'HISTORY', 7, 92],
+  ]);
+  assert.match(seventh[146].reason!, /no formal vow/);
+  assert.match(seventh[165].reason!, /EG8cBrtKwaw/);
+  assert.match(seventh[235].reason!, /CvrKq4XWBQI/);
+  assert.ok(seventh[211].links.some(link => new URL(link).hostname === 'www.nasa.gov'));
+});
+
 test('Science pilot rejects substitute reports and records evidence or a reason for all 150 decisions', () => {
   const humanBody = Array.from({ length: 150 }, (_, id) => ({ id }));
   const elements = Array.from({ length: 37 }, (_, id) => ({ id: 200 + id }));

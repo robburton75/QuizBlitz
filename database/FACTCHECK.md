@@ -1546,9 +1546,9 @@ It excludes all 1,500 reviewed IDs, including holds, and writes
 again before the seventh review refreshes that file. Check the new sample
 for repeated facts under different IDs.
 
-### History reviews 1 to 6
+### History reviews 1 to 7
 
-Keep all six original exports in `out/factcheck`. Each review checks the category,
+Keep all seven original exports in `out/factcheck`. Each review checks the category,
 ordered rows and corresponding decision file before consulting SQL Server.
 
 | Batch | Original export | Recommended | Held |
@@ -1559,28 +1559,29 @@ ordered rows and corresponding decision file before consulting SQL Server.
 | 4 | `category-history-4.json` | 191 | 59 |
 | 5 | `category-history-5.json` | 191 | 59 |
 | 6 | `category-history-6.json` | 190 | 60 |
+| 7 | `category-history-7.json` | 181 | 69 |
 
-Batch 6 holds 18 repeated or closely overlapping facts and 42 other questions
-that need clarification or stronger evidence. For example, the Moon landing
-question needs to specify a crewed landing. The review covers questions and
+Batch 7 holds 14 overlaps with category reviews, two overlaps with YouTube
+inputs and 53 questions with other issues. For example, Trappists practise
+silence without taking a vow of silence. The review covers questions and
 answers only. Check generated options separately.
 
-Preview batch 6 and inspect `out/factcheck/category-history-6-decisions.json`.
-To preview an earlier batch, replace 6 with its batch number.
+Preview batch 7 and inspect `out/factcheck/category-history-7-decisions.json`.
+To preview an earlier batch, replace 7 with its batch number.
 
 ```powershell
-npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category HISTORY --batch 6
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category HISTORY --batch 7
 ```
 
 After reviewing the recommendations, apply them and sample the next questions.
 
 ```powershell
-npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category HISTORY --batch 6 --commit
+npm exec --offline -- tsx scripts/factcheck/category-reviewed.ts --category HISTORY --batch 7 --commit
 if ($LASTEXITCODE -eq 0) { npm exec --offline -- tsx scripts/factcheck/category-preview.ts --category HISTORY --next }
 ```
 
-The next sample skips all 1,500 reviewed IDs, including held questions, and
-writes `out/factcheck/category-history-7.json`. Keep all six original exports
+The next sample skips all 1,750 reviewed IDs, including held questions, and
+writes `out/factcheck/category-history-8.json`. Keep all seven original exports
 because `--next` reads them to exclude previous IDs.
 
 ### YouTube batch reports
